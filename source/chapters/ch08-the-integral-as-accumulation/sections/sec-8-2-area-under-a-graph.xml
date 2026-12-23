@@ -6,12 +6,12 @@
   <p>Given a nonnegative function <m>f</m> on an interval <m>[a,b]</m>, we want to measure the area
 between the graph and the <m>x</m>-axis.</p>
 
-  <p>For a rectangle, area is easy:</p>
+  <p>For a rectangle, one multiplication gives the area:</p>
 
   <p><me>\text{area}=\text{height}\cdot\text{width}.</me></p>
 
-  <p>For a curved graph, the height changes.  The central idea is to replace the curved
-region by many thin rectangles.</p>
+  <p>For a curved graph, the height changes from point to point.  The central idea is to replace
+the curved region by many thin rectangles.</p>
 
   <p><me>\text{curved area}
 \approx
@@ -28,8 +28,9 @@ region by many thin rectangles.</p>
 
   <p>from <m>x=0</m> to <m>x=2</m>.</p>
 
-  <p>The region is not a triangle or a rectangle.  We do not yet have an exact formula for
-its area.  But we can estimate it.</p>
+  <p>The region has a curved edge, so the formulas for triangles and rectangles do not apply to it
+directly.  We first estimate its area with rectangles.  The exact value follows in
+<xref ref="sec-8-3-sigma-notation-and-finite-sums"/>.</p>
 
   <p>Divide <m>[0,2]</m> into four equal intervals:</p>
 
@@ -62,7 +63,7 @@ its area.  But we can estimate it.</p>
   <figure xml:id="fig-left-rectangles-x-squared">
     <caption>Left endpoint rectangles estimate the area under <m>y=x^2</m> on <m>[0,2]</m>.</caption>
     <image width="75%">
-      <description><p>Left endpoint rectangles estimate the area under <m>y=x^2</m> on <m>[0,2]</m>.</p></description><latex-image>
+      <description><p>The curve <m>y=x^2</m> from 0 to 2 with four rectangles of width 0.5 under it. Their heights are 0, 0.25, 1, and 2.25, the values of the function at the left endpoints, and each rectangle stays below the curve.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -85,7 +86,7 @@ its area.  But we can estimate it.</p>
 
 \addplot[very thick, domain=0:2, samples=100] {x^2};
 \node[anchor=west] at (axis cs:1.15,3.45) {\(f(x)=x^2\)};
-\node[anchor=west] at (axis cs:0.15,0.65) {left rectangles};
+\node[anchor=west] at (axis cs:0.1,1.45) {left rectangles};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -103,17 +104,22 @@ too large.</p>
   <p><me>\text{trap the unknown area between a lower estimate and an upper estimate.}</me></p>
 
   <exercise xml:id="checkpoint-8-2-thin-rectangles">
-        <title>Why do thin rectangles make a curved region measurable?</title>
+        <title>Two rectangles, then four</title>
         <statement>
           <p>
-            Area of a rectangle is height times width. A curved region does not have one height. In your own words, why does replacing the region by many thin rectangles turn an unknown area into a sum we can compute, and why should thinner rectangles be better?
+            Let <m>f(x)=4-x^2</m> on <m>[0,2]</m>. Estimate the area under the graph with <m>2</m> left endpoint rectangles, and then with <m>4</m>. Are the estimates too large or too small? Sketch both and explain what happens to the wasted area when each strip is cut in two.
           </p>
         </statement>
         <hint>
           <p>
-            On a narrow strip the height hardly changes, so one sample height is a fair representative. The curved area is the limit of those rectangular sums.
+            The left endpoints are <m>0,1</m> for two rectangles and <m>0,0.5,1,1.5</m> for four. Decide whether the graph rises or falls on <m>[0,2]</m>.
           </p>
         </hint>
+        <answer>
+          <p>
+            With two rectangles the estimate is <m>1(4+3)=7</m>. With four it is <m>0.5(4+3.75+3+1.75)=6.25</m>. The function is decreasing, so each left rectangle reaches above the graph and both estimates are too large. Cutting a strip in two lowers the right half of its rectangle to the height at the new left endpoint, which removes part of the excess. (The exact area is <m>\frac{16}{3}\approx5.33</m>.)
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -121,7 +127,7 @@ too large.</p>
   <subsection xml:id="subsec-left-right-midpoint-sums">
     <title>Left, right, and midpoint sums</title>
 
-  <p>The choice of rectangle height matters.  Three common choices are left endpoints,
+  <p>The estimate depends on where we read the height.  Three common choices are left endpoints,
 right endpoints, and midpoints.</p>
 
   <p>For <m>f(x)=x^2</m> on <m>[0,2]</m>, with four equal subintervals and <m>\Delta x=0.5</m>, the
@@ -186,8 +192,8 @@ L_4=1.75,\qquad M_4=2.625,\qquad R_4=3.75.
 </me></p>
 
   <p>For an increasing function, the left estimate is below the true area and the right
-estimate is above it.  The midpoint estimate often does better, but it is not guaranteed
-to be an upper or lower estimate.</p>
+estimate is above it.  The midpoint estimate is often closer than either one.  Knowing that the
+function increases does not tell us on which side of the true area it falls.</p>
 
   <note xml:id="note-sec-8-2-area-under-a-graph-55">
     <title>Rectangular sums</title>
@@ -203,20 +209,33 @@ to be an upper or lower estimate.</p>
 corresponding subinterval.</p>
   </note>
 
-  <p>The word “sum” is important.  The integral will be a limit of these sums.</p>
+  <p>The integral will be a limit of these sums.</p>
 
   <exercise xml:id="checkpoint-8-2-sample-choice">
-        <title>Why do left, right, and midpoint sums differ before the limit?</title>
+        <title>Order the three estimates before you compute</title>
         <statement>
           <p>
-            Each rule chooses a different height on the same subinterval. In your own words, why can those choices systematically overestimate or underestimate a monotone graph, and why is that disagreement a feature of finite estimates rather than a contradiction?
+            Let <m>f(x)=\dfrac1x</m> on <m>[1,2]</m>, divided into two equal subintervals. First predict which of <m>L_2</m> and <m>R_2</m> is larger than the area under the graph. Then compute <m>L_2</m>, <m>M_2</m>, and <m>R_2</m> to four decimal places. The exact area is <m>0.6931</m> to four places. Which estimate is closest?
           </p>
         </statement>
         <hint>
           <p>
-            They are three attempts to recover one area from incomplete height information. For an increasing function, left rectangles sit below the graph and right rectangles sit above it.
+            The subintervals are <m>[1,1.5]</m> and <m>[1.5,2]</m>, with midpoints <m>1.25</m> and <m>1.75</m>. The function decreases.
           </p>
         </hint>
+        <answer>
+          <p>
+            Since <m>f</m> decreases, <m>L_2</m> is too large and <m>R_2</m> is too small. The values are
+          </p>
+          <p><md>
+            <mrow>L_2\amp=0.5\left(1+\tfrac{1}{1.5}\right)\approx0.8333,</mrow>
+            <mrow>M_2\amp=0.5\left(\tfrac{1}{1.25}+\tfrac{1}{1.75}\right)\approx0.6857,</mrow>
+            <mrow>R_2\amp=0.5\left(\tfrac{1}{1.5}+\tfrac12\right)\approx0.5833.</mrow>
+          </md></p>
+          <p>
+            The midpoint estimate is closest, with an error of about <m>0.007</m>. The other two miss by more than <m>0.1</m>.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -224,11 +243,11 @@ corresponding subinterval.</p>
   <subsection xml:id="subsec-upper-lower-sums">
     <title>Upper and lower sums</title>
 
-  <p>Left and right rectangles are easy to compute, but they are not always upper or lower
-estimates.  If a function decreases, the left rectangles lie above the curve and the right
-rectangles lie below it.  If a function rises and falls, both can be mixed.</p>
+  <p>Whether left and right rectangles overestimate or underestimate depends on the function.  If a
+function decreases, the left rectangles lie above the curve and the right rectangles lie below
+it.  If a function rises and falls, a left sum can mix rectangles of both kinds.</p>
 
-  <p>For a continuous function, a more reliable idea is to use the largest and smallest function values on each small interval. We assume continuity in this construction; later we will use least upper bounds and greatest lower bounds for general bounded functions.</p>
+  <p>For a continuous function, we get guaranteed bounds by using the largest and smallest function values on each small interval. We assume continuity in this construction; in <xref ref="sec-8-7-existence-of-integrals"/> we will use least upper bounds and greatest lower bounds for general bounded functions.</p>
 
   <p>On a subinterval, define:</p>
 
@@ -251,15 +270,17 @@ rectangles lie below it.  If a function rises and falls, both can be mixed.</p>
   <p>Adding all the lower rectangle areas gives a lower sum.  Adding all the upper
 rectangle areas gives an upper sum.</p>
 
-  <p>For a continuous function, the Extreme Value Theorem guarantees that each small
-closed interval really has a largest and smallest value.  This is one reason the
-theorems about continuity matter.</p>
+  <p>The Extreme Value Theorem guarantees that a continuous function has a largest and a smallest
+value on each closed subinterval, so the upper and lower heights exist.  On every subinterval the
+region under the graph contains the lower rectangle and fits inside the upper one.  Therefore</p>
+
+  <p><me>\text{lower sum}\le\text{area}\le\text{upper sum}.</me></p>
 
   <figure xml:id="fig-lower-upper-x-squared">
     <caption>For an increasing function, left rectangles give a lower sum and right rectangles give an upper sum.</caption>
             <sidebyside widths="48% 48%" valign="bottom">
     <image xml:id="fig-lower-upper-x-squared-panel-1">
-      <description><p>Panel 1 of 2. For an increasing function, left rectangles give a lower sum and right rectangles give an upper sum.</p></description><latex-image>
+      <description><p>Panel 1 of 2, the lower sum. Four rectangles under the curve <m>y=x^2</m> on the interval from 0 to 2, with heights taken at left endpoints. Every rectangle lies below the curve.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -285,7 +306,7 @@ theorems about continuity matter.</p>
       </latex-image>
     </image>
     <image xml:id="fig-lower-upper-x-squared-panel-2">
-      <description><p>Panel 2 of 2. For an increasing function, left rectangles give a lower sum and right rectangles give an upper sum.</p></description><latex-image>
+      <description><p>Panel 2 of 2, the upper sum. Four rectangles for the same curve with heights taken at right endpoints. Every rectangle reaches above the curve.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -322,11 +343,11 @@ equal rectangles is the left estimate:</p>
 
   <p><me>3.75.</me></p>
 
-  <p>Thus the true area <m>A</m>, whatever it is, must satisfy</p>
+  <p>Thus the true area <m>A</m> must satisfy</p>
 
   <p><me>1.75\le A\le 3.75.</me></p>
 
-  <p>This is not very sharp.  But if we use more rectangles, the trap tightens.</p>
+  <p>The two bounds are <m>2</m> units apart.  With more rectangles, the trap tightens.</p>
 
   <p><me>\begin{array}{c|c|c|c}
 \text{number of rectangles} \amp \text{lower sum} \amp \text{upper sum} \amp \text{gap}\\
@@ -342,7 +363,9 @@ equal rectangles is the left estimate:</p>
 
   <p><me>\Delta x=\frac{2}{n}.</me></p>
 
-  <p>Because the function is increasing, the upper sum exceeds the lower sum by</p>
+  <p>Because the function is increasing, the upper sum is the right sum and the lower sum is the
+left sum.  The two share every height except two: <m>f(2)</m> appears only in the right sum, and
+<m>f(0)</m> appears only in the left sum.  So the upper sum exceeds the lower sum by</p>
 
   <p><me>\Delta x\bigl(f(2)-f(0)\bigr).</me></p>
 
@@ -354,7 +377,7 @@ equal rectangles is the left estimate:</p>
 
   <p><me>\frac{8}{n}</me></p>
 
-  <p>approaches <m>0</m>.  Therefore the lower and upper estimates are being forced toward
+  <p>approaches <m>0</m>.  Therefore the lower and upper estimates are forced toward
 one common number.  That common number is the area.</p>
 
   <note xml:id="note-sec-8-2-area-under-a-graph-56">
@@ -365,18 +388,118 @@ reasonable number for the area between them.</p>
 
   <p>This is the geometric ancestor of the definite integral.</p>
 
-  <exercise xml:id="checkpoint-8-2-squeezing-idea">
-        <title>Why do upper and lower sums squeeze toward a single area?</title>
+  <exercise xml:id="checkpoint-8-2-left-equals-right">
+        <title>The left and right sums agree. Is the area settled?</title>
         <statement>
           <p>
-            A lower sum uses the smallest height on each piece; an upper sum uses the largest. In your own words, why does forcing those two estimates together leave only one reasonable number for the area between them, and why is that the geometric ancestor of the definite integral?
+            Divide <m>[-1,1]</m> into two equal subintervals and let <m>f(x)=x^2</m>. Compute the left sum, the right sum, the lower sum, and the upper sum. A student sees that the left and right sums are equal and concludes that their common value is the exact area. Do your four numbers support that?
           </p>
         </statement>
         <hint>
           <p>
-            If upper sums and lower sums can be made as close as we want, there is no room left for two different areas.
+            The subintervals are <m>[-1,0]</m> and <m>[0,1]</m>. On each one, find the smallest and the largest value of <m>x^2</m>.
           </p>
         </hint>
+        <answer>
+          <p>
+            The left sum is <m>f(-1)+f(0)=1</m> and the right sum is <m>f(0)+f(1)=1</m>. The lower sum is <m>0+0=0</m> and the upper sum is <m>1+1=2</m>.
+          </p>
+          <p>
+            The guaranteed statement is that the area lies between <m>0</m> and <m>2</m>. The function falls and then rises, so the left and right sums each mix an overestimate with an underestimate, and their agreement proves nothing about the area. A sketch shows that the graph stays below the segments joining <m>(-1,1)</m>, <m>(0,0)</m>, and <m>(1,1)</m>, so the area is less than <m>1</m>.
+          </p>
+        </answer>
+      </exercise>
+
+  <exercise xml:id="checkpoint-8-2-squeezing-idea">
+        <title>Cut a rectangle in two</title>
+        <introduction>
+          <p>
+            Let <m>f(x)=x^2</m> on <m>[1,2]</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find the lower and upper sums with one rectangle. Then cut the interval at <m>x=1.5</m> and find the lower and upper sums with two.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The function increases on <m>[1,2]</m>, so the lower height is at the left end of each piece.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              With one rectangle the sums are <m>1</m> and <m>4</m>. With two they are <m>0.5(1+2.25)=1.625</m> and <m>0.5(2.25+4)=3.125</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              The lower sum went up and the upper sum went down. Explain why adding a cut can never move a lower sum down, for any continuous function.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Compare the smallest value of <m>f</m> on a whole piece with its smallest value on half of the piece.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The smallest value on part of an interval is at least the smallest value on all of it. So each of the two new lower rectangles is at least as tall as the old one, and together they cover at least its area. The same reasoning with largest values shows that a cut never raises an upper sum.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Friends guess that the area is <m>2</m>, <m>2.5</m>, and <m>3.2</m>. Which guess do the two-rectangle sums rule out? What happens to the set of possible guesses as more cuts are made?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              They rule out <m>3.2</m>, which is larger than <m>3.125</m>. With <m>n</m> equal pieces the window has width <m>\frac1n(4-1)=\frac3n</m>, which tends to <m>0</m>. Two different numbers cannot both stay inside, so exactly one number survives, and it is the area.
+            </p>
+          </answer>
+        </task>
+      </exercise>
+
+  <exercise xml:id="checkpoint-8-2-gap-formula">
+        <title>How many strips close the gap?</title>
+        <statement>
+          <p>
+            A continuous function increases on <m>[0,2]</m> from <m>f(0)=1</m> to <m>f(2)=6</m>. No formula for it is given. With <m>n</m> equal subintervals, what is the smallest <m>n</m> for which the upper sum exceeds the lower sum by at most <m>0.05</m>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>200</m></p></statement>
+            <feedback><p>Yes. The gap is <m>\frac2n(6-1)=\frac{10}n</m>, and <m>\frac{10}n\le0.05</m> when <m>n\ge200</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>100</m></p></statement>
+            <feedback><p>This uses width <m>\frac1n</m>. The interval has length <m>2</m>, so each width is <m>\frac2n</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>240</m></p></statement>
+            <feedback><p>This uses the top value <m>6</m> as the difference in heights. The inside heights cancel, and what remains is <m>f(2)-f(0)=5</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>It cannot be found without a formula for <m>f</m>.</p></statement>
+            <feedback><p>For an increasing function the gap depends on the width and on the two end values alone, because every other height appears in both sums.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Write the gap as width times the difference of two heights.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            The gap is <m>\Delta x\,(f(2)-f(0))=\frac2n\cdot5=\frac{10}{n}</m>, which is at most <m>0.05</m> exactly when <m>n\ge200</m>.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -384,19 +507,19 @@ reasonable number for the area between them.</p>
   <subsection xml:id="subsec-area-as-limiting-process">
     <title>Area as a limiting process</title>
 
-  <p>A curved area is not found by one rectangle.  It is found by a limiting process.</p>
+  <p>A curved area is found by a limiting process:</p>
 
   <p><me>\text{area}
 =
 \lim_{\text{rectangle widths}\to0}
 \text{rectangular sums}.</me></p>
 
-  <p>This sentence is not yet a formal definition.  The formal definition will come after we
-develop better notation.  But the idea is already clear:</p>
+  <p>The formal definition comes in <xref ref="sec-8-4-the-definite-integral"/>, after we
+develop better notation.  The idea is this:</p>
 
   <p><me>\text{thin rectangles make the curved region measurable.}</me></p>
 
-  <p>It is helpful to test this idea on a region whose area we already know.</p>
+  <p>Let us test the idea on a region whose area we already know.</p>
 
   <p>Consider</p>
 
@@ -496,7 +619,7 @@ R_n\to2.</me></p>
   <figure xml:id="fig-rectangles-triangle-area">
     <caption>For <m>y=x</m> on <m>[0,2]</m>, rectangular sums approach the known triangle area <m>2</m>.</caption>
     <image width="75%">
-      <description><p>For <m>y=x</m> on <m>[0,2]</m>, rectangular sums approach the known triangle area <m>2</m>.</p></description><latex-image>
+      <description><p>The line <m>y=x</m> from 0 to 2 with eight left endpoint rectangles of width 0.25 below it. The rectangles form a staircase that leaves eight small triangular gaps under the line.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -525,22 +648,86 @@ R_n\to2.</me></p>
     </image>
   </figure>
 
-  <p>For <m>y=x</m>, geometry already knew the answer.  Rectangles confirmed it.</p>
+  <p>For <m>y=x</m>, geometry gave the answer and the rectangles confirmed it.</p>
 
-  <p>For <m>y=x^2</m>, geometry does not give such an immediate answer.  Rectangles become
-the method itself.  Later, the Fundamental Theorem of Calculus will give a fast way
-to compute the same area exactly.</p>
-
-  <p>For now, the main point is this:</p>
+  <p>For <m>y=x^2</m>, rectangles become the method itself.  Later, the Fundamental Theorem of
+Calculus will give a fast way to compute the same area exactly.  In each case,</p>
 
   <p><me>
-\text{Area under a graph is an accumulation of thin rectangular pieces.}
+\text{area under a graph is an accumulation of thin rectangular pieces.}
 </me></p>
 
-  <p>There is one caution.  Not every wild function behaves well enough for this process.
-If a function jumps too violently at every scale, upper and lower sums may refuse to
-come together.  Continuous functions do behave well, and we will return to that fact
-later.</p>
+  <aside xml:id="aside-8-2-archimedes-triangles">
+    <title>Archimedes fills a parabola with triangles</title>
+    <p>
+      In the third century BCE Archimedes found the exact area of a parabolic region by filling it with triangles. Take the region under <m>y=1-x^2</m> from <m>-1</m> to <m>1</m>. Start with the triangle whose vertices are <m>(-1,0)</m>, <m>(1,0)</m>, and <m>(0,1)</m>. Its area is <m>1</m>. In each gap that is left, draw the triangle whose third vertex lies on the curve above the middle of the gap, and repeat.
+    </p>
+    <image width="55%">
+      <description><p>The parabola <m>y=1-x^2</m> above the interval from minus 1 to 1. One large triangle with its top at (0,1) fills most of the region, two thinner triangles sit on its sloping sides, and four slivers sit on the sides of those.</p></description>
+      <latex-image>
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\textwidth,
+    height=0.60\textwidth,
+    xmin=-1.15, xmax=1.15,
+    ymin=0, ymax=1.15,
+    axis x line=bottom,
+    axis y line=none,
+    xtick={-1,-0.5,0,0.5,1},
+    xticklabels={\(-1\),\(-\frac12\),\(0\),\(\frac12\),\(1\)},
+]
+\draw[fill=gray!18, draw=gray!70] (axis cs:-1,0) -- (axis cs:0,1) -- (axis cs:1,0) -- cycle;
+\draw[fill=NavyBlue!30, draw=gray!70] (axis cs:0,1) -- (axis cs:0.5,0.75) -- (axis cs:1,0) -- cycle;
+\draw[fill=NavyBlue!30, draw=gray!70] (axis cs:0,1) -- (axis cs:-0.5,0.75) -- (axis cs:-1,0) -- cycle;
+\draw[fill=BrickRed!55, draw=gray!70] (axis cs:0,1) -- (axis cs:0.25,0.9375) -- (axis cs:0.5,0.75) -- cycle;
+\draw[fill=BrickRed!55, draw=gray!70] (axis cs:0.5,0.75) -- (axis cs:0.75,0.4375) -- (axis cs:1,0) -- cycle;
+\draw[fill=BrickRed!55, draw=gray!70] (axis cs:0,1) -- (axis cs:-0.25,0.9375) -- (axis cs:-0.5,0.75) -- cycle;
+\draw[fill=BrickRed!55, draw=gray!70] (axis cs:-0.5,0.75) -- (axis cs:-0.75,0.4375) -- (axis cs:-1,0) -- cycle;
+\addplot[very thick, domain=-1:1, samples=120] {1-x^2};
+\node at (axis cs:0,0.38) {area \(1\)};
+\node at (axis cs:0.5,0.625) {\(\frac18\)};
+\node at (axis cs:-0.5,0.625) {\(\frac18\)};
+\end{axis}
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      Take a chord over an interval with midpoint <m>u</m> and half-width <m>d</m>. Its midpoint has height <m>1-u^2-d^2</m>, so the curve is exactly <m>d^2</m> higher there. The triangle has area <m>\frac12(2d)(d^2)=d^3</m>. Halving <m>d</m> divides each area by <m>8</m> and doubles the number of triangles, so the total area of each generation is a quarter of the previous one:
+    </p>
+    <p><me>S_n=1+\frac14+\frac1{4^2}+\cdots+\frac1{4^n}.</me></p>
+    <p>
+      Archimedes added a third of the last term. Since <m>\frac1{4^k}+\frac13\cdot\frac1{4^k}=\frac13\cdot\frac1{4^{k-1}}</m>, the whole sum folds up from the end:
+    </p>
+    <p><me>S_n+\frac13\cdot\frac1{4^n}=1+\frac13=\frac43.</me></p>
+    <p>
+      Each triangle covers more than half of the piece it was drawn in, so the uncovered part shrinks to zero and the area is <m>\frac43</m>. The box around the curve has area <m>2</m>, which leaves <m>\frac23</m> for the area under <m>y=x^2</m> from <m>-1</m> to <m>1</m>, and <m>\frac13</m> from <m>0</m> to <m>1</m>. Stretch that last region by <m>2</m> horizontally and by <m>4</m> vertically. What does Archimedes say about the area under <m>y=x^2</m> from <m>0</m> to <m>2</m>, and does it fit the table of upper and lower sums above?
+    </p>
+  </aside>
+
+  <exercise xml:id="checkpoint-8-2-area-as-limit">
+        <title>Another triangle from rectangles</title>
+        <statement>
+          <p>
+            Let <m>f(x)=3x</m> on <m>[0,1]</m>, divided into <m>n</m> equal subintervals. Show that the right endpoint estimate is <m>R_n=\dfrac{3(n+1)}{2n}</m>. Find <m>R_{10}</m>, <m>R_{100}</m>, and the limit as <m>n\to\infty</m>, and compare the limit with the area of the triangle.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            The right endpoints are <m>\frac1n,\frac2n,\ldots,\frac nn</m>. Factor <m>\frac{3}{n^2}</m> out of the sum and use <m>1+2+\cdots+n=\frac{n(n+1)}2</m>.
+          </p>
+        </hint>
+        <answer>
+          <p><me>R_n=\frac1n\left[\frac3n+\frac6n+\cdots+\frac{3n}n\right]=\frac{3}{n^2}\cdot\frac{n(n+1)}2=\frac{3(n+1)}{2n}.</me></p>
+          <p>
+            So <m>R_{10}=1.65</m>, <m>R_{100}=1.515</m>, and <m>R_n=\frac32+\frac3{2n}\to\frac32</m>. The triangle has base <m>1</m> and height <m>3</m>, so its area is also <m>\frac32</m>.
+          </p>
+        </answer>
+      </exercise>
+
+  <p>The method needs a function whose values settle down on small intervals.  Every continuous
+function on a closed interval has this property, and its upper and lower sums come together.  For a
+function that jumps at every scale, the two can stay apart.
+<xref ref="sec-8-7-existence-of-integrals"/> explains the difference.</p>
 
   <p>The next obstacle is notation.  Rectangular sums quickly become long:</p>
 
@@ -549,26 +736,8 @@ later.</p>
 0+\frac{2}{n}+\frac{4}{n}+\cdots+\frac{2(n-1)}{n}
 \right].</me></p>
 
-  <p>To define the integral cleanly, we need a compact language for finite sums.  That is
-where sigma notation enters.
-
-
-
-</p>
-
-  <exercise xml:id="checkpoint-8-2-area-as-limit">
-        <title>Why is a curved area a limiting process rather than a single rectangle?</title>
-        <statement>
-          <p>
-            One rectangle is too crude for a changing height. In your own words, why is the sentence <q>area is the limit of rectangular sums as the widths go to zero</q> already the idea of the integral, even before the formal notation arrives?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Thin rectangles make the curved region measurable. The later definition will name that limit; it will not change the idea.
-          </p>
-        </hint>
-      </exercise>
+  <p>To define the integral cleanly, we need a compact language for finite sums.  That language is
+sigma notation.</p>
 
   </subsection>
 

@@ -35,7 +35,7 @@
   <p>Use the midpoint rule, trapezoidal rule, and Simpson’s Rule on <m>[0,1]</m>.</p>
 
   <table xml:id="tab-sec-12-6-computing-experiments-2">
-    <title>Experiment 1: approximate <m>\pi</m> by integration</title><tabular halign="left" width="100%">
+    <title>Three rules applied to <m>\int_0^1\frac{4}{1+x^2}\,dx</m></title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><m>n</m></cell>
         <cell><m>M_n</m></cell>
@@ -73,8 +73,8 @@
 
   <p><me>\pi=3.1415926535\ldots.</me></p>
 
-  <p>Simpson’s Rule performs very well here because the integrand is smooth on the whole
-interval.</p>
+  <p>Simpson’s Rule is far ahead of the other two.  The integrand is smooth on the whole
+interval, so the higher order of the rule pays off.</p>
 
   <paragraphs>
     <title>Project tasks</title>
@@ -110,23 +110,108 @@ trouble for error bounds?</p>
       </li>
     </ol></p>
 
-  <p>The last question is important.  Two different integrals can equal the same number, but
-they may not be equally good for computation.</p>
+  <p>The last question is important.  Two different integrals can equal the same number, and one of
+them can be much better for computation.</p>
+
+  <p>A surprise awaits in the third task.  The Simpson bound promises a factor of <m>16</m> when <m>n</m> doubles, and
+here the Simpson error shrinks by a factor of about <m>64</m> from <m>n=8</m> onward.  Keep at least twelve decimals to see this.  The leading term of the Simpson error is
+proportional to <m>\frac{f'''(1)-f'''(0)}{n^4}</m>, and for <m>f(x)=\frac4{1+x^2}</m> both third derivatives are <m>0</m>.  The next term is proportional to <m>\frac1{n^6}</m>, and <m>2^6=64</m>.  An error bound is a ceiling, and a lucky integrand can stay far below it.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-12-6-compute-compare-explain">
-        <title>What is a computing experiment supposed to teach?</title>
-        <statement>
+        <title>Read the order of a rule from two errors</title>
+        <introduction>
           <p>
-            A calculator can already produce decimals. In your own words, why is the pattern compute–compare–explain the real purpose of these experiments, and what should change in your explanation when the integrand becomes less smooth?
+            For <m>\int_0^1\frac4{1+x^2}\,dx=\pi</m>, the table gives <m>T_4\approx3.131176</m> and <m>T_8\approx3.138988</m>. Use <m>\pi\approx3.141593</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Watch how answers behave when the step size changes and when the function is no longer smooth. Observed error should match the smoothness the theory assumes.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Compute the two errors and their ratio. Which power of <m>\frac1n</m> does the ratio suggest?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              If the error is about <m>\frac{C}{n^p}</m>, doubling <m>n</m> divides it by <m>2^p</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The errors are about <m>0.010417</m> and <m>0.002605</m>. Their ratio is about <m>4=2^2</m>, so the error behaves like <m>\frac1{n^2}</m>, as the trapezoidal bound predicts.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Predict the value of <m>T_{16}</m> before looking at the table. Then check it.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Divide the last error by <m>4</m>. The trapezoidal values have been too low.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The error should be about <m>0.00065</m>, so <m>T_{16}\approx3.14159-0.00065=3.14094</m>. The table gives <m>3.140942</m>.
+            </p>
+          </answer>
+        </task>
       </exercise>
+
+  <aside xml:id="aside-12-6-random-points">
+    <title>Computing <m>\pi</m> with random points</title>
+    <p>
+      Throw points at random into the unit square and count those with <m>x^2+y^2\lt1</m>. The quarter disk has area <m>\frac\pi4</m>, so the fraction of points inside it estimates <m>\frac\pi4</m>.
+    </p>
+    <image width="46%">
+      <description><p>A unit square containing one hundred scattered points and the quarter circle of radius one centered at the lower left corner. The 77 points inside the quarter circle are blue, and the 23 points outside are red.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=5]
+\fill[NavyBlue!8] (0,0) -- (1,0) arc[start angle=0, end angle=90, radius=1] -- cycle;
+\draw[thick] (0,0) rectangle (1,1);
+\draw[thick] (1,0) arc[start angle=0, end angle=90, radius=1];
+\foreach \p in {%
+{(0.119,0.503)},{(0.103,0.223)},{(0.601,0.557)},{(0.783,0.548)},{(0.751,0.587)},{(0.240,0.614)},%
+{(0.111,0.817)},{(0.450,0.815)},{(0.685,0.679)},{(0.210,0.252)},{(0.514,0.076)},{(0.340,0.557)},%
+{(0.292,0.457)},{(0.577,0.025)},{(0.711,0.364)},{(0.422,0.399)},{(0.586,0.498)},{(0.116,0.506)},%
+{(0.750,0.600)},{(0.259,0.420)},{(0.518,0.025)},{(0.225,0.129)},{(0.049,0.705)},{(0.887,0.103)},%
+{(0.622,0.470)},{(0.482,0.229)},{(0.457,0.469)},{(0.546,0.560)},{(0.670,0.308)},{(0.800,0.502)},%
+{(0.433,0.294)},{(0.269,0.033)},{(0.656,0.597)},{(0.458,0.523)},{(0.260,0.486)},{(0.511,0.826)},%
+{(0.808,0.558)},{(0.317,0.917)},{(0.098,0.689)},{(0.785,0.515)},{(0.479,0.064)},{(0.266,0.498)},%
+{(0.097,0.748)},{(0.411,0.449)},{(0.014,0.000)},{(0.083,0.794)},{(0.248,0.621)},{(0.668,0.635)},%
+{(0.155,0.313)},{(0.583,0.770)},{(0.720,0.135)},{(0.223,0.588)},{(0.505,0.084)},{(0.306,0.412)},%
+{(0.808,0.520)},{(0.197,0.014)},{(0.106,0.888)},{(0.051,0.347)},{(0.353,0.770)},{(0.026,0.510)},%
+{(0.328,0.304)},{(0.326,0.121)},{(0.805,0.154)},{(0.520,0.434)},{(0.336,0.598)},{(0.678,0.070)},%
+{(0.399,0.195)},{(0.921,0.045)},{(0.452,0.755)},{(0.189,0.711)},{(0.878,0.129)},{(0.530,0.785)},%
+{(0.160,0.844)},{(0.390,0.425)},{(0.414,0.079)},{(0.305,0.344)},{(0.263,0.498)}}
+  \fill[NavyBlue] \p circle[radius=0.009];
+\foreach \p in {%
+{(0.512,0.860)},{(0.731,0.768)},{(0.980,0.929)},{(0.805,1.000)},{(0.876,0.704)},{(0.491,0.917)},%
+{(0.926,0.479)},{(0.886,0.627)},{(0.929,0.987)},{(0.479,0.884)},{(0.490,0.922)},{(0.907,0.831)},%
+{(0.453,0.965)},{(0.967,0.842)},{(0.581,0.932)},{(0.752,0.956)},{(0.950,0.492)},{(0.958,0.876)},%
+{(0.669,0.935)},{(0.783,0.915)},{(0.949,0.572)},{(0.545,0.839)},{(0.517,0.957)}}
+  \fill[BrickRed] \p circle[radius=0.009];
+\node[below] at (0,0) {\(0\)};
+\node[below] at (1,0) {\(1\)};
+\node[left] at (0,1) {\(1\)};
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      In the picture <m>77</m> of <m>100</m> points fall inside, so <m>\pi\approx4(0.77)=3.08</m>. Random deviations partly cancel: over <m>n</m> points the total deviation grows like <m>\sqrt n</m>, and dividing by <m>n</m> leaves a typical error of about
+    </p>
+    <p><me>\frac{1.64}{\sqrt n}.</me></p>
+    <p>
+      The constant is <m>4\sqrt{p(1-p)}</m> with <m>p=\frac\pi4</m>, a formula from probability. One more correct digit costs one hundred times as many points. In Experiment 1, Simpson's Rule with <m>n=8</m> used nine function values and had error <m>1.5\times10^{-7}</m>. To match it, random points would need
+    </p>
+    <p><me>n\approx\left(\frac{1.64}{1.5\times10^{-7}}\right)^2\approx1.2\times10^{14}.</me></p>
+    <p>
+      The comparison turns around when there are many variables. A grid with <m>9</m> values per variable has <m>9^{10}</m> points in ten variables, about <m>3.5</m> billion, and the count multiplies by <m>9</m> with every new variable. The law <m>1/\sqrt n</m> stays the same in every dimension. That is why integrals over hundreds of variables, in physics and in finance, are computed with random points. The technique is called the Monte Carlo method.
+    </p>
+  </aside>
 
   </subsection>
 
@@ -148,16 +233,16 @@ they may not be equally good for computation.</p>
 \int_{-1}^{1}
 \frac{1}{\sqrt{2\pi}}e^{-x^2/2}\,dx.</me></p>
 
-  <p>This integral has no elementary antiderivative.  Numerical integration is the natural
+  <p>The integrand has no elementary antiderivative, so numerical integration is the natural
 tool.</p>
 
   <p>Using Simpson’s Rule gives:</p>
 
   <table xml:id="tab-sec-12-6-computing-experiments-3">
-    <title>Experiment 2: estimate a probability from a density</title><tabular halign="left" width="100%">
+    <title>Simpson approximations to <m>P(-1\le Z\le1)</m></title><tabular halign="left" width="100%">
       <col width="50.0%"/><col width="50.0%"/><row bottom="minor">
         <cell><p><m>n</m></p></cell>
-        <cell><p>Simpson approximation to <m>P(-1\le Z\le1)</m></p></cell>
+        <cell><p><m>S_n</m></p></cell>
       </row>
       <row bottom="minor">
         <cell><p><m>4</m></p></cell>
@@ -187,7 +272,7 @@ tool.</p>
   <figure xml:id="fig-normal-density-probability">
     <caption>For a probability density, area under the curve is probability.</caption>
     <image width="75%">
-      <description><p>For a probability density, area under the curve is probability.</p></description><latex-image>
+      <description><p>The bell-shaped graph of the standard normal density, centered at <m>0</m> with peak height about <m>0.4</m>. The region under the curve between <m>-1</m> and <m>1</m> is shaded and bounded by dashed vertical lines.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -255,6 +340,43 @@ integral</p>
   <p>This experiment connects three ideas: numerical integration, improper integrals, and
 probability.</p>
   </paragraphs>
+
+  <exercise xml:id="checkpoint-12-6-one-tail">
+        <title>The probability in one tail</title>
+        <statement>
+          <p>
+            Simpson's Rule gave <m>P(-1\le Z\le1)\approx0.6827</m> for a standard normal quantity <m>Z</m>. The total area under the density is <m>1</m>. What is <m>P(Z\gt1)</m>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice>
+            <statement><p>About <m>0.3173</m></p></statement>
+            <feedback><p>This is the area of both tails together, <m>1-0.6827</m>. Only the right tail has <m>Z\gt1</m>.</p></feedback>
+          </choice>
+          <choice correct="yes">
+            <statement><p>About <m>0.1587</m></p></statement>
+            <feedback><p>Yes. The two tails share <m>1-0.6827=0.3173</m> equally, because the density is symmetric.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>About <m>0.3413</m></p></statement>
+            <feedback><p>This is <m>P(0\le Z\le1)</m>, half of the central area. The question asks about the region to the right of <m>1</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>About <m>0.8413</m></p></statement>
+            <feedback><p>This is <m>P(Z\le1)</m>, the left half of the area plus <m>P(0\le Z\le1)</m>. The right tail is what remains.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            How much area lies outside <m>[-1,1]</m>? How does the symmetry of the density divide it?
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>P(Z\gt1)=\frac12(1-0.6827)\approx0.1587</m>. About <m>16</m> percent of the probability lies more than one standard deviation above the mean.
+          </p>
+        </answer>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-experiment-smooth-rough">
@@ -264,7 +386,7 @@ probability.</p>
 its standard error bound.  The midpoint and trapezoidal bounds need a bounded second
 derivative.</p>
 
-  <p>Smooth functions reward high-order methods.  Less smooth functions may not.</p>
+  <p>Smooth functions reward high-order methods.  For less smooth functions the reward shrinks.</p>
 
   <p>Compare these two integrals:</p>
 
@@ -274,14 +396,14 @@ derivative.</p>
 
   <p><me>I_2=\int_0^1 \sqrt{x}\,dx.</me></p>
 
-  <p>The first integrand is smooth.  The second is continuous, but its derivatives become
-large near <m>x=0</m>.  In fact,</p>
+  <p>The first integrand is smooth.  The second is continuous, and its derivatives grow without
+bound near <m>x=0</m>.  For example,</p>
 
   <p><me>\frac{d^2}{dx^2}\sqrt{x}
 =
 -\frac{1}{4x^{3/2}}</me></p>
 
-  <p>for <m>x&gt;0</m>, which is unbounded near <m>0</m>.</p>
+  <p>for <m>x&gt;0</m>, and this tends to <m>-\infty</m> as <m>x\to0^+</m>.</p>
 
   <p>The exact value of <m>I_2</m> is</p>
 
@@ -294,7 +416,7 @@ large near <m>x=0</m>.  In fact,</p>
   <p>Using Simpson’s Rule gives the following comparison.</p>
 
   <table xml:id="tab-sec-12-6-computing-experiments-4">
-    <title>Experiment 3: compare rules on smooth and rough functions</title><tabular halign="left" width="100%">
+    <title>Simpson’s Rule on a smooth and on a rough integrand</title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><m>n</m></cell>
         <cell>Simpson for <m>\int_0^1 e^{-x^2}\,dx</m></cell>
@@ -323,14 +445,14 @@ large near <m>x=0</m>.  In fact,</p>
     </tabular>
   </table>
 
-  <p>The smooth integral stabilizes very quickly.  The square-root integral improves, but more
-slowly.</p>
+  <p>The smooth integral has settled to six decimals by <m>n=16</m>.  The square-root integral improves more
+slowly: at <m>n=32</m> its error is still about <m>0.00045</m>.</p>
 
   <figure xml:id="fig-smooth-vs-rough-integration">
     <caption>High-order numerical rules are most powerful when the function is smooth enough for their error theory.</caption>
             <sidebyside widths="48% 48%" valign="bottom">
     <image xml:id="fig-smooth-vs-rough-integration-panel-1">
-      <description><p>Panel 1 of 2. High-order numerical rules are most powerful when the function is smooth enough for their error theory.</p></description><latex-image>
+      <description><p>Panel 1 of 2, titled smooth. The graph of <m>e^{-x^2}</m> on <m>[0,1]</m> falls gently from height <m>1</m> to about <m>0.37</m>, with no sharp features.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -353,7 +475,7 @@ slowly.</p>
       </latex-image>
     </image>
     <image xml:id="fig-smooth-vs-rough-integration-panel-2">
-      <description><p>Panel 2 of 2. High-order numerical rules are most powerful when the function is smooth enough for their error theory.</p></description><latex-image>
+      <description><p>Panel 2 of 2, titled not smooth at the endpoint. The graph of <m>\sqrt x</m> on <m>[0,1]</m> leaves the origin vertically and then bends over toward the point <m>(1,1)</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -401,8 +523,8 @@ with <m>n=4,8,16,32</m>.</p>
         <p>Which rule benefits most from smoothness?</p>
       </li>
       <li>
-        <p>Explain why the standard midpoint, trapezoidal, and Simpson error bounds are
-not directly available for <m>\sqrt{x}</m> on <m>[0,1]</m>.</p>
+        <p>Explain which hypothesis of the midpoint, trapezoidal, and Simpson error bounds fails
+for <m>\sqrt{x}</m> on <m>[0,1]</m>.</p>
       </li>
       <li>
         <p>Try splitting the square-root integral:</p>
@@ -414,7 +536,7 @@ improve the result?</p>
       </li>
     </ol></p>
 
-  <p>This experiment is a counterexample to a lazy belief:</p>
+  <p>This experiment is a counterexample to a common belief:</p>
 
   <p><me>\text{``A higher-order rule always achieves its stated convergence order.''}</me></p>
 
@@ -422,17 +544,46 @@ improve the result?</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-12-6-successive-difference">
-        <title>Why is a small change between successive approximations not a proof?</title>
-        <statement>
+        <title>Two equal answers, both wrong</title>
+        <introduction>
           <p>
-            One experiment keeps doubling <m>n</m> until two successive approximations differ by less than a tolerance. In your own words, why is that difference useful evidence, and why is it still not the same thing as an error bound?
+            A program computes <m>T_4,T_8,T_{16},\ldots</m> and stops as soon as two successive values differ by less than <m>10^{-8}</m>. It is given <m>f(x)=\sin^2(8\pi x)</m> on <m>[0,1]</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Two close wrong answers can agree with each other. Stabilization supports confidence; a theorem or independent estimate supplies a guarantee.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find <m>T_4</m> and <m>T_8</m>. What does the program report, and what is the exact integral?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Evaluate <m>8\pi x</m> at the grid points <m>x=\frac j8</m>. For the exact value, use <m>\sin^2\theta=\frac{1-\cos2\theta}2</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              At <m>x=\frac j8</m> the function is <m>\sin^2(\pi j)=0</m>, so <m>T_4=T_8=0</m> and the program reports <m>0</m>. The exact integral is <m>\frac12</m>. Every sample landed on a zero of the wave.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              What would <m>T_{16}</m> have shown? Suggest one change to the program that would expose the problem.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              At the new grid points <m>x=\frac{j}{16}</m> with <m>j</m> odd, the angle is an odd multiple of <m>\frac\pi2</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The eight new samples all equal <m>1</m>, so <m>T_{16}=\frac8{16}=\frac12</m>, the exact value. Comparing with a grid whose size is unrelated to <m>8</m>, such as <m>n=5</m> or <m>n=7</m>, or demanding agreement of three successive values, would expose the problem here. Agreement remains evidence, and a bound needs a theorem.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -442,9 +593,8 @@ improve the result?</p>
 
   <p>A numerical method becomes clearer when you implement it yourself.</p>
 
-  <p>The goal is not to build a professional scientific library.  The goal is to translate the
-formulas into an algorithm and test the algorithm on examples where you know what
-should happen.</p>
+  <p>The goal is to translate the formulas into an algorithm and test the algorithm on examples
+where you know what should happen.</p>
 
   <paragraphs>
     <title>Midpoint rule</title>
@@ -529,7 +679,7 @@ function simpson(f, a, b, n):
   <p>Use these tests.</p>
 
   <table xml:id="tab-sec-12-6-computing-experiments-5">
-    <title>Testing your program</title><tabular halign="left" width="100%">
+    <title>Five integrals with known values</title><tabular halign="left" width="100%">
       <col width="33.3%"/><col width="33.3%"/><col width="33.4%"/><row bottom="minor">
         <cell><p><alert>test integral</alert></p></cell>
         <cell><p><alert>exact value</alert></p></cell>
@@ -567,8 +717,8 @@ function simpson(f, a, b, n):
     </tabular>
   </table>
 
-  <p>If your program fails one of these tests, do not move on.  A mistake in the loop limits
-or weights can produce convincing-looking wrong numbers.</p>
+  <p>If your program fails one of these tests, repair it before moving on.  A mistake in the loop limits
+or weights can produce convincing wrong numbers.</p>
   </paragraphs>
 
   <paragraphs>
@@ -606,7 +756,7 @@ Then complete the following.</p>
 and one paragraph explaining when its advantage is less dramatic.</p>
       </li>
       <li>
-        <p>Add a safety check to your Simpson function so that it refuses odd <m>n</m>.</p>
+        <p>Make a copy of your Simpson function without the test for odd <m>n</m>, and run it on <m>f(x)=1</m> over <m>[0,1]</m> with <m>n=5</m>. The exact integral is <m>1</m>. Which value does the program return, and which weights cause the error?</p>
       </li>
       <li>
         <p>Add an optional feature that keeps doubling <m>n</m> until two successive
@@ -616,7 +766,7 @@ approximations differ by less than a chosen tolerance.</p>
 
   <note xml:id="note-sec-12-6-computing-experiments-49">
     <title>What the project tests</title>
-      <p>A numerical answer should not arrive alone.  It should come with checks:</p>
+      <p>A numerical answer should arrive together with its checks:</p>
         <p><me>\text{Does the algorithm reproduce simple exact cases?}</me></p>
         <p><me>\text{Do the approximations stabilize as \(n\) increases?}</me></p>
         <p><me>\text{Do the observed errors match the smoothness of the function?}</me></p>
@@ -625,17 +775,46 @@ approximations differ by less than a chosen tolerance.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-12-6-test-the-implementation">
-        <title>Why should a numerical program reproduce simple exact cases?</title>
-        <statement>
+        <title>Find the bug from one constant</title>
+        <introduction>
           <p>
-            Before trusting a homemade integrator on a hard integral, we test it on cases whose exact values we know. In your own words, why is that a mathematical check and not just a programming convenience?
+            Simpson's Rule has the form <m>\frac{\Delta x}{3}\left[w_0f(x_0)+w_1f(x_1)+\cdots+w_nf(x_n)\right]</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            If the code cannot recover a line, a quadratic, or another exact case the rule should get right, later decimals have no authority.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Apply the rule to <m>f(x)=1</m> on <m>[a,b]</m>. What must the weights add up to? Check your answer for <m>n=4</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The result must be <m>b-a</m>, and <m>b-a=n\,\Delta x</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>\frac{\Delta x}3W=n\,\Delta x</m> gives <m>W=3n</m>. For <m>n=4</m> the weights <m>1,4,2,4,1</m> add up to <m>12</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              A student's program returns <m>5.8333</m> for <m>\int_0^15\,dx</m> with <m>n=4</m>. What is the sum of the weights in this program? Which single mistake in the loop produces that sum?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Solve <m>\frac{0.25}{3}\cdot5W=5.8333</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>W=14</m>, which is <m>1+4+4+4+1</m>. The program gives every interior point weight <m>4</m>, so the test for even <m>i</m> is missing or wrong. One constant function was enough to find the error.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -643,8 +822,8 @@ approximations differ by less than a chosen tolerance.</p>
   <subsection xml:id="subsec-final-computational-habit">
     <title>A final computational habit</title>
 
-  <p>Numerical computation is not button pressing.  It is mathematical experimentation
-with responsibility.</p>
+  <p>Numerical computation is mathematical experimentation, and every result needs an account of
+its error.</p>
 
   <p>For every numerical answer, ask:</p>
 
@@ -669,29 +848,58 @@ with responsibility.</p>
   <p>This chapter began with numerical integration: approximating accumulated quantities.
 It then returned to numerical root-finding: approximating solutions of equations.</p>
 
-  <p>Both examples illustrate the need to test a stopping criterion against a known reference.</p>
+  <p>In both cases we tested the method first on a problem whose answer was known.</p>
 
   <p><me>
 \text{An approximation is useful only when we understand its error.}
 </me></p>
 
   <p>The next chapter carries this lesson into a new setting.  A differential equation gives a
-law for a derivative, but the unknown function may not have a formula we can write
-down.  Then we must do for functions what we have done for numbers and integrals:
+law for a derivative, and the unknown function may have no formula that we can write
+down.  Then we do for functions what we have done for numbers and integrals:
 build approximations step by step, and ask how much to trust them.</p>
 
   <exercise xml:id="checkpoint-12-6-five-questions">
-        <title>What five questions should travel with every numerical answer?</title>
-        <statement>
+        <title>Audit a lab report</title>
+        <introduction>
           <p>
-            The section ends with a computational habit: name the exact quantity, the rule, the hypotheses, the error evidence, and a test case. In your own words, why would omitting any one of those five leave the answer incomplete?
+            A report says: “Simpson's Rule with <m>n=32</m> gives <m>\int_0^1\sqrt x\,dx\approx0.666218</m>. By the bound <m>\frac{K(b-a)^5}{180n^4}</m>, the error is below <m>10^{-6}</m>.”
           </p>
-        </statement>
-        <hint>
-          <p>
-            A decimal without a method, a method without hypotheses, or a result without a check is still only a number with arithmetic attached.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Compute the exact integral and the actual error. How does the error compare with the claim?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The antiderivative of <m>\sqrt x</m> is elementary.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The exact value is <m>\frac23</m>, so the error is about <m>0.00045</m>, roughly <m>450</m> times the claimed maximum.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Which of the five questions above did the author skip? Rewrite the second sentence of the report so that it is true and useful.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              What number <m>K</m> would the bound need here?
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The author skipped the hypotheses. The fourth derivative of <m>\sqrt x</m> is unbounded near <m>0</m>, so no <m>K</m> exists and the bound says nothing. One accurate version: “The values for <m>n=16</m> and <m>n=32</m> are <m>0.665398</m> and <m>0.666218</m>, still changing in the third decimal place, and comparison with the exact value <m>\frac23</m> shows an error of about <m>0.00045</m>.”
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   <p>For further numerical methods, the optional sections <xref ref="sec-additional-richardson-romberg"/> and <xref ref="sec-additional-adaptive-quadrature"/> derive extrapolation and provide a complete adaptive algorithm with a stopping rule and explicit failure conditions.</p>

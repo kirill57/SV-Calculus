@@ -45,7 +45,7 @@
       <row bottom="minor">
         <cell><p>inverse</p></cell>
         <cell><p><m>\displaystyle (f^{-1})'(b)=\frac1{f'(a)}</m></p></cell>
-        <cell><p>reversing a graph reverses slope</p></cell>
+        <cell><p>reflecting a graph turns slopes into reciprocals</p></cell>
       </row>
       <row bottom="minor">
         <cell><p>logarithmic differentiation</p></cell>
@@ -55,7 +55,7 @@
       <row>
         <cell><p>elementary functions</p></cell>
         <cell><p>tables below</p></cell>
-        <cell><p>special functions have special rates</p></cell>
+        <cell><p>a short list of rates to remember</p></cell>
       </row>
     </tabular>
   </table>
@@ -63,7 +63,7 @@
   <figure xml:id="fig-chapter-5-derivative-workflow">
     <caption>A good derivative calculation reads the function first and checks the result afterward.</caption>
     <image width="75%">
-      <description><p>A good derivative calculation reads the function first and checks the result afterward.</p></description><latex-image>
+      <description><p>A cycle of four boxes joined by arrows: read the structure, choose the rule, compute the derivative, check meaning (units, sign, domain), and back to reading the structure.</p></description><latex-image>
 \begin{tikzpicture}[every node/.style={font=\small}, node distance=2.2cm]
   \node[draw, rounded corners, align=center, minimum width=3.2cm, minimum height=0.9cm] (structure) at (0,0)
   {read the\\ structure};
@@ -82,24 +82,30 @@
   \draw[-&gt;, thick] (formula) -- (meaning);
   \draw[-&gt;, thick] (meaning) -- (structure);
 
-  \node[align=center] at (4.2,1.25)
-  {Derivative calculations are not a race.\\
-  They are a reading task.};
+  \node[align=center] at (4.2,1.1)
+  {A derivative calculation begins with reading.};
 \end{tikzpicture}
       </latex-image>
     </image>
   </figure>
 
   <exercise xml:id="checkpoint-5-10-structure-determines-rule">
-        <title>Why does the way a function is built determine the derivative rule?</title>
+        <title>Five combinations of the same two functions</title>
         <statement>
-          <p>Explain how the differentiation rule depends on whether an expression is a sum, product, quotient, composition, or inverse. Why must this structure be identified before applying a formula?</p>
+          <p>
+            Combine <m>x^2</m> and <m>\sin x</m> in five ways: <m>x^2+\sin x</m>, <m>x^2\sin x</m>, <m>\sin(x^2)</m>, <m>(\sin x)^2</m>, and <m>\dfrac{\sin x}{x^2}</m>. Name the rule for each and find its slope at <m>x=\pi</m>.
+          </p>
         </statement>
         <hint>
           <p>
-            Each construction changes for a different reason. The table of elementary derivatives is useful only when paired with the matching rule.
+            At <m>x=\pi</m>, <m>\sin x=0</m> and <m>\cos x=-1</m>, so many terms vanish.
           </p>
         </hint>
+        <answer>
+          <p>
+            Sum: <m>2x+\cos x</m>, slope <m>2\pi-1\approx5.28</m>. Product: <m>2x\sin x+x^2\cos x</m>, slope <m>-\pi^2\approx-9.87</m>. Chain, square inside: <m>2x\cos(x^2)</m>, slope <m>2\pi\cos(\pi^2)\approx-5.67</m>. Chain, sine inside: <m>2\sin x\cos x</m>, slope <m>0</m>. Quotient: <m>\dfrac{x^2\cos x-2x\sin x}{x^4}</m>, slope <m>-\dfrac1{\pi^2}\approx-0.10</m>.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -133,7 +139,7 @@ a^x \amp (\ln a)a^x,\quad a&gt;0\\
 \tanh x \amp \operatorname{sech}^2x
 \end{array}</me></p>
 
-  <p>The table is only useful when paired with the rules:</p>
+  <p>The table works together with the rules:</p>
 
   <p><md>
     <mrow>(af+bg)'\amp=af'+bg',</mrow>
@@ -142,14 +148,52 @@ a^x \amp (\ln a)a^x,\quad a&gt;0\\
     <mrow>(f(g(x)))'\amp=f'(g(x))g'(x).</mrow>
   </md></p>
 
-  <p>Most real derivative calculations use both a table formula and a rule.</p>
+  <p>Most derivative calculations use both a table formula and a rule.</p>
+
+  <exercise xml:id="checkpoint-5-10-hundredth-derivative">
+        <title>Derivatives far down the line</title>
+        <introduction>
+          <p>
+            A pattern can replace a long calculation.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Write down the first four derivatives of <m>\sin x</m>. What is the <m>101</m>st derivative?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              After four steps the list repeats. Divide <m>101</m> by <m>4</m> and look at the remainder.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>\cos x</m>, <m>-\sin x</m>, <m>-\cos x</m>, <m>\sin x</m>. Since <m>101=4\cdot25+1</m>, the <m>101</m>st derivative is <m>\cos x</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Find the first three derivatives of <m>xe^x</m>, guess a formula for the <m>n</m>th derivative, and check that differentiating your formula once more continues the pattern.
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>(x+1)e^x</m>, <m>(x+2)e^x</m>, <m>(x+3)e^x</m>. The <m>n</m>th derivative is <m>(x+n)e^x</m>, and its derivative is <m>e^x+(x+n)e^x=(x+n+1)e^x</m>.
+            </p>
+          </answer>
+        </task>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-worked-mixed-derivative-examples">
     <title>Worked mixed examples</title>
 
   <example xml:id="ex-sec-5-10-chapter-review-and-discovery-problems-1">
-    <title>Example</title>
+    <title>A fading wave plus a logarithm</title>
     <p>Differentiate</p>
 
   <p><me>F(x)=e^{-x}\cos(2x)+\ln(1+x^2).</me></p>
@@ -199,10 +243,12 @@ F'(x)
 -e^{-x}\bigl(\cos(2x)+2\sin(2x)\bigr)
 +
 \frac{2x}{1+x^2}.</me></p>
+
+  <p>As a check, <m>F'(0)=-1</m>.  At <m>x=0</m> the factor <m>e^{-x}</m> falls with slope <m>-1</m>, while <m>\cos(2x)</m> and <m>\ln(1+x^2)</m> are both level.</p>
     </example>
 
   <example xml:id="ex-sec-5-10-chapter-review-and-discovery-problems-2">
-    <title>Example</title>
+    <title>A variable exponent over a positive base</title>
     <p>Differentiate</p>
 
   <p><me>y=(x^2+1)^{\sin x}.</me></p>
@@ -211,7 +257,7 @@ F'(x)
 
   <p><me>x^2+1&gt;0,</me></p>
 
-  <p>logarithmic differentiation is safe.</p>
+  <p>logarithmic differentiation applies for every real <m>x</m>.</p>
 
   <p>Take natural logarithms:</p>
 
@@ -256,7 +302,7 @@ y'
     </example>
 
   <example xml:id="ex-sec-5-10-chapter-review-and-discovery-problems-3">
-    <title>Example</title>
+    <title>An implicit curve with a sine and an exponential</title>
     <p>Find <m>dy/dx</m> if</p>
 
   <p><me>x^2y+\sin y=e^x.</me></p>
@@ -291,11 +337,11 @@ y'
 \frac{e^x-2xy}{x^2+\cos y}.
 </me></p>
 
-  <p>The denominator warns us: if</p>
+  <p>The formula holds where the denominator is nonzero.  Points with</p>
 
-  <p><me>x^2+\cos y=0,</me></p>
+  <p><me>x^2+\cos y=0</me></p>
 
-  <p>then this equation does not determine a finite value of <m>dy/dx</m>.  The algebra may be pointing to a vertical tangent or to a place where the curve is not a single differentiable branch <m>y(x)</m>.</p>
+  <p>need a separate look.  One of them is <m>(0,\pi/2)</m>, which lies on the curve because <m>0+\sin(\pi/2)=1=e^0</m>.  There the denominator is <m>0</m> and the numerator is <m>1</m>, so the slopes nearby are unbounded and the tangent line is vertical.</p>
     </example>
   </subsection>
 
@@ -451,17 +497,41 @@ y'
     </ol></p>
 
   <exercise xml:id="checkpoint-5-10-implicit-and-inverse">
-        <title>Why do implicit and inverse derivatives reverse two different things?</title>
-        <statement>
+        <title>One slope, two methods</title>
+        <introduction>
           <p>
-            Implicit differentiation treats <m>y</m> as changing because <m>x</m> changes, even with no formula <m>y=f(x)</m>. The inverse rule reverses a graph and therefore reverses slope. In your own words, why are those two ideas related to the chain rule, yet not the same task?
+            The curve <m>x=y+e^y</m> passes through <m>(1,0)</m>. No elementary formula gives <m>y</m> in terms of <m>x</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            One starts from a relation and solves for <m>dy/dx</m>. The other starts from a reversible function and takes the reciprocal slope at the matching point.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find <m>\dfrac{dy}{dx}</m> at <m>(1,0)</m> by implicit differentiation. Then find it again with the inverse derivative formula, using the function <m>g(y)=y+e^y</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              On the curve, <m>y=g^{-1}(x)</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              Implicitly, <m>1=(1+e^y)y'</m>, so <m>y'=\dfrac1{1+e^y}=\tfrac12</m>. With the inverse formula, <m>(g^{-1})'(1)=\dfrac1{g'(0)}=\dfrac1{1+1}=\tfrac12</m>. Both methods apply the chain rule to <m>g(y(x))=x</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Use the slope to estimate <m>y</m> when <m>x=1.1</m>, and check your estimate in the equation of the curve.
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>y\approx0+\tfrac12(0.1)=0.05</m>. Check: <m>0.05+e^{0.05}\approx1.1013</m>, close to <m>1.1</m>.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -478,7 +548,7 @@ y'
       <li>
         <p>In the chain rule</p>
           <p><me>(f(g(x)))'=f'(g(x))g'(x),</me></p>
-        <p>why is <m>f'</m> evaluated at <m>g(x)</m> instead of at <m>x</m>?</p>
+        <p>why is <m>f'</m> evaluated at the inside value <m>g(x)</m>?</p>
       </li>
       <li>
         <p>Why must angles be measured in radians for</p>
@@ -492,7 +562,7 @@ y'
         <p>In the inverse derivative formula</p>
           <p><me>(f^{-1})'(b)=\frac1{f'(a)},
 \qquad b=f(a),</me></p>
-        <p>why must the derivative of <m>f</m> be evaluated at <m>a</m>, not at <m>b</m>?</p>
+        <p>why must the derivative of <m>f</m> be evaluated at <m>a</m>?</p>
       </li>
       <li>
         <p>Give an example of a function that has an inverse, but whose inverse is not differentiable at one point.</p>
@@ -560,7 +630,7 @@ y'
   <subsection xml:id="subsec-chapter-5-proof-practice">
     <title>Proof practice</title>
 
-  <p>These problems ask you to justify the rules, not only use them.</p>
+  <p>These problems ask you to justify the rules.</p>
 
     <p><ol>
       <li>
@@ -720,7 +790,7 @@ f(x)=\cos x</me></p>
 
   <p><me>a=2,\quad a=3,\quad a=10.</me></p>
 
-  <p>Since <m>f(0)=1</m>, this is just the estimated slope at <m>0</m>.  Compare the results with</p>
+  <p>Since <m>f(0)=1</m>, this is the estimated slope at <m>0</m>.  Compare the results with</p>
 
   <p><me>\ln2,\qquad \ln3,\qquad \ln10.</me></p>
 
@@ -839,7 +909,7 @@ For <m>x&gt;0</m>, differentiate</p>
         <p>Hint: take logarithms first.</p>
       </li>
       <li>
-        <p><alert>A curve with no solved formula.</alert>
+        <p><alert>Another folium.</alert>
 The equation</p>
           <p><me>x^3+y^3=6xy</me></p>
         <p>defines a curve called the folium of Descartes.  Use implicit differentiation to find <m>dy/dx</m>.  Then find the slope at</p>
@@ -851,7 +921,7 @@ The equation</p>
   <subsection xml:id="subsec-chapter-5-hook-shape">
     <title>Where the chapter points next</title>
 
-  <p>A derivative is more than a number to compute.  It is information about shape.</p>
+  <p>A derivative is information about shape.</p>
 
   <p>For example, consider</p>
 
@@ -878,7 +948,7 @@ The equation</p>
   <figure xml:id="fig-chapter-5-hook-derivative-shape">
     <caption>The derivative gives information about the shape of the original graph.</caption>
     <image width="75%">
-      <description><p>The derivative gives information about the shape of the original graph.</p></description><latex-image>
+      <description><p>The cubic y equals x cubed minus 3x, solid, with marked points (negative 1, 2) and (1, negative 2), and its derivative, the dashed parabola 3x squared minus 3. The parabola is above the axis where the cubic rises, below it where the cubic falls, and crosses the axis at the two marked inputs.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -913,24 +983,48 @@ The equation</p>
 \qquad\text{and}\qquad
 x=1,</me></p>
 
-  <p>the derivative is <m>0</m>.  The graph has horizontal tangents there.  One is a high point nearby; the other is a low point nearby.</p>
+  <p>the derivative is <m>0</m>.  The graph has horizontal tangents there.  The point <m>(-1,2)</m> is higher than its neighbors on the graph, and <m>(1,-2)</m> is lower than its neighbors.</p>
 
   <p>That observation opens the next part of the book.</p>
 
-  <p>Derivatives compute slopes.  But slopes tell us when a function rises, when it falls, where it turns, and where it bends.  The next chapter asks how much of a graph we can understand from its derivative.</p>
+  <p>Slopes tell us when a function rises, when it falls, where it turns, and where it bends.  The next chapter asks how much of a graph we can understand from its derivative.</p>
 
   <exercise xml:id="checkpoint-5-10-slopes-become-shape">
-        <title>Why is a computed derivative already information about shape?</title>
-        <statement>
+        <title>Read a graph from its slopes</title>
+        <introduction>
           <p>
-            The sign of <m>f'</m> tells where a graph rises or falls, and a zero of <m>f'</m> marks a horizontal tangent. In your own words, why was this chapter’s working language built not only to compute more derivatives, but to prepare for reading a graph from its slopes?
+            Let <m>f(x)=x^2-8\ln x</m> for <m>x&gt;0</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            A derivative is local slope information. Collected point by point, those slopes begin to describe the whole curve.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find <m>f'(x)</m>, write it as a single fraction, and factor the numerator. For which <m>x</m> is the graph rising, falling, and level?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              For <m>x&gt;0</m> only one factor of the derivative can change sign.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>f'(x)=2x-\dfrac8x=\dfrac{2(x-2)(x+2)}{x}</m>. The graph falls for <m>0&lt;x&lt;2</m>, is level at <m>x=2</m>, and rises for <m>x&gt;2</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Compute <m>f(1)</m>, <m>f(2)</m>, and <m>f(4)</m>, using <m>\ln2\approx0.693</m>, and the slopes at <m>x=1</m> and <m>x=4</m>. Then sketch the graph.
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>f(1)=1</m>, <m>f(2)=4-8\ln2\approx-1.5</m>, and <m>f(4)=16-16\ln2\approx4.9</m>. The slopes are <m>f'(1)=-6</m> and <m>f'(4)=6</m>. The graph comes down steeply from the left, reaches its lowest point near <m>(2,-1.5)</m>, and climbs from there.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>

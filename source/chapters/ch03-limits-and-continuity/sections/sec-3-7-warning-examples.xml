@@ -1,7 +1,7 @@
 <section xml:id="sec-3-7-warning-examples">
   <title>Warning examples</title>
 
-  <introduction><p>The Intermediate Value Theorem requires continuity on an interval. The Extreme Value Theorem requires continuity on a closed, bounded interval. The examples below show how their conclusions can fail when these conditions are removed. We will also distinguish a function value from its nearby limit.</p></introduction><subsection xml:id="subsec-no-limit-at-jump-warning">
+  <introduction><p>The Intermediate Value Theorem requires continuity on a closed interval. The Extreme Value Theorem requires continuity on a closed, bounded interval. The examples below remove one condition at a time and show how the conclusion can fail. They begin with two ways for a limit to be missing: a jump and unbounded growth.</p></introduction><subsection xml:id="subsec-no-limit-at-jump-warning">
     <title>Jump discontinuity: unequal one-sided limits</title>
 
   <p>A two-sided limit needs one target.  A jump gives two targets.</p>
@@ -31,7 +31,7 @@
   <figure xml:id="fig-jump-warning-no-limit">
     <caption>A jump creates two different one-sided limits, so the two-sided limit fails.</caption>
     <image width="75%">
-      <description><p>A jump creates two different one-sided limits, so the two-sided limit fails.</p></description><latex-image>
+      <description><p>A step function: height <m>0</m> to the left of <m>x=0</m>, ending in an open circle at the origin, and height <m>1</m> from <m>x=0</m> onward, starting with a filled dot at <m>(0,1)</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.68\textwidth,
@@ -58,37 +58,42 @@
     </image>
   </figure>
 
-  <p>Changing the value at <m>x=0</m> cannot repair the two-sided limit.  The problem is not the point itself.  The problem is that the nearby values on the two sides head toward different numbers.</p>
+  <p>The value assigned at <m>x=0</m> plays no part in this conclusion.  The nearby values on the two sides head toward different numbers, and they do so for every choice of <m>J(0)</m>.</p>
 
-  <p><me>\text{A two-sided limit is about agreement from both sides.}</me></p>
+  <p><me>\text{A two-sided limit requires agreement from both sides.}</me></p>
 
   <exercise xml:id="checkpoint-3-7-jump-two-targets">
-        <title>Why can changing the value at a jump never repair a two-sided limit?</title>
+        <title>Two dials on a jump</title>
         <statement>
           <p>
-            At a jump, the left-hand and right-hand limits disagree. In your own words, why is the problem not the point itself, and why does a two-sided limit demand agreement from both sides?
+            Let <m>f(x)=0</m> for <m>x&lt;0</m>, <m>f(0)=c</m>, and <m>f(x)=k</m> for <m>x&gt;0</m>, where <m>c</m> and <m>k</m> are numbers you can set. For which <m>c</m> and <m>k</m> does <m>\lim_{x\to0}f(x)</m> exist? For which <m>c</m> and <m>k</m> is <m>f</m> continuous at <m>0</m>?
           </p>
         </statement>
         <hint>
           <p>
-            Nearby values on the two sides are already heading toward different numbers. Relabeling the single center point cannot make those two neighborhoods share a target.
+            Write down the two one-sided limits. Which of the two dials do they depend on?
           </p>
         </hint>
+        <answer>
+          <p>
+            The one-sided limits are <m>0</m> and <m>k</m>, so the limit exists exactly when <m>k=0</m>, whatever <m>c</m> is. Continuity needs <m>k=0</m> and <m>c=0</m>. Turning the dial <m>c</m> alone, which changes one point, leaves a jump exactly as it was.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-infinite-not-finite-warning">
-    <title>A limit that is infinite, not finite</title>
+    <title>An infinite limit</title>
 
-  <p>A different kind of failure happens when the values do not settle near any finite number.</p>
+  <p>A finite limit is also missing when the values grow past every bound.</p>
 
   <p>Consider</p>
 
   <p><me>f(x)=\frac{1}{x^2},
 \qquad x\neq0.</me></p>
 
-  <p>As <m>x</m> gets close to <m>0</m>, the denominator <m>x^2</m> gets close to <m>0</m>, but stays positive.  The quotient grows larger and larger.</p>
+  <p>As <m>x</m> gets close to <m>0</m>, the denominator <m>x^2</m> gets close to <m>0</m> and stays positive.  The quotient grows larger and larger.</p>
 
   <p><me>\begin{array}{c|cccccc}
 x \amp -0.1 \amp -0.01 \amp -0.001 \amp 0.001 \amp 0.01 \amp 0.1\\
@@ -101,16 +106,14 @@ x \amp -0.1 \amp -0.01 \amp -0.001 \amp 0.001 \amp 0.01 \amp 0.1\\
 
   <p><me>\lim_{x\to0}\frac1{x^2}=\infty.</me></p>
 
-  <p>This notation does not mean that the function has a finite limit.  It means the values grow beyond every fixed positive bound.</p>
-
-  <p>There is no real number <m>L</m> such that</p>
+  <p>This notation says that the values grow beyond every fixed positive bound.  There is no real number <m>L</m> such that</p>
 
   <p><me>\lim_{x\to0}\frac1{x^2}=L.</me></p>
 
   <figure xml:id="fig-infinite-limit-warning">
-    <caption>The values of <m>1/x^2</m> grow without bound near <m>0</m>.  This is infinite behavior, not a finite limit.</caption>
+    <caption>The values of <m>1/x^2</m> grow without bound near <m>0</m>, on both sides of the vertical asymptote <m>x=0</m>.</caption>
     <image width="75%">
-      <description><p>The values of <m>1/x^2</m> grow without bound near <m>0</m>.  This is infinite behavior, not a finite limit.</p></description><latex-image>
+      <description><p>The graph of <m>1/x^2</m>: two curves, mirror images of each other, rising steeply on both sides of the dashed vertical line <m>x=0</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.70\textwidth,
@@ -128,41 +131,65 @@ x \amp -0.1 \amp -0.01 \amp -0.001 \amp 0.001 \amp 0.01 \amp 0.1\\
 \addplot[thick, domain=-1:-0.19, samples=120] {1/(x^2)};
 \addplot[thick, domain=0.19:1, samples=120] {1/(x^2)};
 \draw[dashed, thick] (axis cs:0,0) -- (axis cs:0,30);
-\node[anchor=west] at (axis cs:0.12,12) {\(x=0\)};
+\node[anchor=south west] at (axis cs:0.32,11) {\(y=1/x^2\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
     </image>
   </figure>
 
-  <p>A removable discontinuity can be repaired by filling in one value.  Infinite divergent behavior cannot.  No choice of <m>f(0)</m> can keep the nearby values close to a finite number.</p>
+  <p>A removable discontinuity can be repaired by filling in one value.  Here the nearby values pass every bound, so for every choice of <m>f(0)</m> the function stays discontinuous at <m>0</m>.</p>
 
-  <p><me>\infty\text{ describes unbounded behavior.  It is not a real-number target.}</me></p>
+  <p><me>\infty\text{ describes unbounded behavior.  A finite limit is a real number.}</me></p>
 
   <exercise xml:id="checkpoint-3-7-infinity-not-a-finite-target">
-        <title>Why is <m>\infty</m> not a real-number target?</title>
-        <statement>
-          <p>
-            The values of <m>\frac1{x^2}</m> grow beyond every fixed positive bound as <m>x\to0</m>. In your own words, why is that infinite behavior not a finite limit, and why can no choice of a value at the missing point keep the nearby outputs close to a real number <m>L</m>?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            A finite limit requires outputs to settle inside some <m>\varepsilon</m>-window around a real target. Unbounded growth refuses every such window. Filling one point cannot cage an exploding neighborhood.
-          </p>
-        </hint>
+        <title>What is infinity minus infinity?</title>
+        <task>
+          <statement>
+            <p>
+              Someone claims that <m>\lim_{x\to0}\frac{1}{x^2}</m> is the real number <m>1{,}000{,}000</m>, since the table reaches that value at <m>x=0.001</m>. Find an input closer to <m>0</m> whose output misses this target by more than <m>1</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Halve the input.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              At <m>x=0.0005</m> the output is <m>4{,}000{,}000</m>, which misses by three million. Every real target is overtaken in the same way.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Let <m>f(x)=\frac1{x^2}+5</m> and <m>g(x)=\frac{1}{x^2}</m>. Find the limits of <m>f</m>, of <m>g</m>, and of <m>f-g</m> as <m>x\to0</m>. Then replace <m>f</m> by <m>\frac{2}{x^2}</m> and repeat. Why can <m>\infty-\infty</m> have no fixed value?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Subtract the formulas before taking the limit.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              In both cases <m>f\to\infty</m> and <m>g\to\infty</m>. The first difference is always <m>5</m>, so its limit is <m>5</m>. The second is <m>\frac{1}{x^2}\to\infty</m>. Two differences of the form <m>\infty-\infty</m> behave differently, so the symbols alone determine no answer, and the limit laws are stated for finite limits.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-ivt-fails-without-continuity-warning">
-    <title>The Intermediate Value Theorem fails without continuity</title>
+    <title>Without continuity, an intermediate value can be skipped</title>
 
   <p>The Intermediate Value Theorem said:</p>
 
-  <p><em>continuous graph+endpoint values <m>\Longrightarrow</m> all intermediate values are hit.</em></p>
+  <p><em>continuous on <m>[a,b]</m> <m>\Longrightarrow</m> every value between <m>f(a)</m> and <m>f(b)</m> is taken.</em></p>
 
-  <p>The word <em>continuous</em> cannot be removed.</p>
+  <p>The word <em>continuous</em> is essential.</p>
 
   <p>Define</p>
 
@@ -178,16 +205,16 @@ x \amp -0.1 \amp -0.01 \amp -0.001 \amp 0.001 \amp 0.01 \amp 0.1\\
 \qquad\text{and}\qquad
 S(1)=2.</me></p>
 
-  <p>The number <m>1</m> lies between <m>0</m> and <m>2</m>.  If we tried to use the Intermediate Value Theorem, we might expect some <m>c\in[-1,1]</m> such that</p>
+  <p>The number <m>1</m> lies between <m>0</m> and <m>2</m>.  For a continuous function the Intermediate Value Theorem would supply some <m>c\in[-1,1]</m> such that</p>
 
   <p><me>S(c)=1.</me></p>
 
-  <p>But no such <m>c</m> exists.  The function takes only the values <m>0</m> and <m>2</m>.  It jumps over <m>1</m>.</p>
+  <p>Here there is no such <m>c</m>.  The function takes only the values <m>0</m> and <m>2</m>.  It jumps over <m>1</m>.</p>
 
   <figure xml:id="fig-ivt-warning-fails">
     <caption>Without continuity, a function can jump over an intermediate value.</caption>
     <image width="75%">
-      <description><p>Without continuity, a function can jump over an intermediate value.</p></description><latex-image>
+      <description><p>A step function with height <m>0</m> for negative inputs and height <m>2</m> from <m>x=0</m> onward. A dashed horizontal line at height <m>1</m> passes between the two pieces and meets neither.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.68\textwidth,
@@ -214,32 +241,55 @@ S(1)=2.</me></p>
     </image>
   </figure>
 
-  <p>The theorem fails because <m>S</m> is not continuous at <m>0</m>.</p>
+  <p>The theorem does not apply, because <m>S</m> is not continuous at <m>0</m>.</p>
 
   <p><me>\text{The Intermediate Value Theorem is a no-jump theorem.}</me></p>
 
   <exercise xml:id="checkpoint-3-7-ivt-no-jump">
-        <title>Which hypothesis of the Intermediate Value Theorem must be checked?</title>
+        <title>Where does the theorem deliver a zero?</title>
         <statement>
           <p>
-            The Intermediate Value Theorem is a no-jump theorem: continuous graph plus endpoint values imply that intermediate heights are hit. In your own words, why does dropping continuity let a function skip a height, and what should you check before using the theorem to prove that an equation has a solution?
+            For which function does the Intermediate Value Theorem, applied on <m>[0,2]</m>, guarantee a <m>c</m> with <m>f(c)=0</m>?
           </p>
         </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>f(x)=x^3-3</m></p></statement>
+            <feedback><p>Yes. A polynomial is continuous on <m>[0,2]</m>, and <m>f(0)=-3</m> and <m>f(2)=5</m> have opposite signs.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>f(x)=\dfrac{1}{x-1}</m></p></statement>
+            <feedback><p>The endpoint values <m>-1</m> and <m>1</m> have opposite signs, and the function is undefined at <m>x=1</m>. Continuity on <m>[0,2]</m> fails, and this function is never <m>0</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>f(x)=(x-1)^2</m></p></statement>
+            <feedback><p>This function is continuous and has a zero at <m>x=1</m>. The theorem gives no information about it, because <m>f(0)=f(2)=1</m> and <m>0</m> is not between these values.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>f(x)=-1</m> for <m>x&lt;1</m> and <m>f(x)=1</m> for <m>x\ge1</m></p></statement>
+            <feedback><p>The sign changes through a jump at <m>x=1</m>, and the only values are <m>-1</m> and <m>1</m>.</p></feedback>
+          </choice>
+        </choices>
         <hint>
           <p>
-            A theorem is a machine with conditions. If the graph can jump, an intermediate value is no longer guaranteed. Check continuity on the closed interval first.
+            Check two things for each function: continuity on the whole interval <m>[0,2]</m>, and opposite signs at the endpoints.
           </p>
         </hint>
+        <answer>
+          <p>
+            <m>f(x)=x^3-3</m>. It is continuous on <m>[0,2]</m>, with <m>f(0)=-3&lt;0&lt;5=f(2)</m>. The zero is <m>\sqrt[3]{3}\approx1.442</m>.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-evt-fails-open-interval-warning">
-    <title>The Extreme Value Theorem fails on an open interval</title>
+    <title>On an open interval, extreme values can be missing</title>
 
   <p>The Extreme Value Theorem said:</p>
 
-  <p><em>continuous on [a,b] <m>\Longrightarrow</m> absolute maximum and minimum are reached.</em></p>
+  <p><em>continuous on <m>[a,b]</m> <m>\Longrightarrow</m> an absolute maximum and an absolute minimum are reached.</em></p>
 
   <p>The closed interval <m>[a,b]</m> includes its endpoints.  If the endpoints are missing, the conclusion can fail.</p>
 
@@ -251,18 +301,20 @@ S(1)=2.</me></p>
 
   <p><me>(0,1).</me></p>
 
-  <p>The function is continuous at every point of its domain.  Its values get close to <m>1</m>, but never equal <m>1</m>, because <m>x=1</m> is not in the interval.</p>
+  <p>The function is continuous at every point of its domain.  Suppose someone proposes <m>f(c)=c</m> as the largest value, with <m>0&lt;c&lt;1</m>.  The midpoint between <m>c</m> and <m>1</m> is also in the interval, and it gives a larger value:</p>
+
+  <p><me>f\left(\frac{c+1}{2}\right)=\frac{c+1}{2}&gt;c.</me></p>
 
   <p>So <m>f</m> has no absolute maximum on <m>(0,1)</m>.</p>
 
-  <p>The values also get close to <m>0</m>, but never equal <m>0</m>, because <m>x=0</m> is not in the interval.</p>
+  <p>In the same way, <m>\frac c2</m> beats every proposed smallest value <m>c</m>.</p>
 
   <p>So <m>f</m> has no absolute minimum on <m>(0,1)</m>.</p>
 
   <figure xml:id="fig-evt-warning-open-interval">
-    <caption>On <m>(0,1)</m>, the function <m>f(x)=x</m> approaches its lowest and highest possible values but never reaches them.</caption>
+    <caption>On <m>(0,1)</m>, the function <m>f(x)=x</m> approaches the heights <m>0</m> and <m>1</m> without reaching either one.</caption>
     <image width="75%">
-      <description><p>On <m>(0,1)</m>, the function <m>f(x)=x</m> approaches its lowest and highest possible values but never reaches them.</p></description><latex-image>
+      <description><p>The segment <m>y=x</m> between <m>(0,0)</m> and <m>(1,1)</m>, with open circles at both ends to show that the endpoints are missing.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.68\textwidth,
@@ -280,37 +332,64 @@ S(1)=2.</me></p>
 \addplot[thick, domain=0.02:0.98, samples=2] {x};
 \addplot[only marks, mark=*, mark options={fill=white}, mark size=3pt, thick] coordinates {(0,0) (1,1)};
 \node[anchor=west] at (axis cs:1,1) {not reached};
-\node[anchor=west] at (axis cs:0,0) {not reached};
+\node[anchor=south west] at (axis cs:0.14,0.0) {not reached};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
     </image>
   </figure>
 
-  <p>The problem is not the formula.  The formula <m>f(x)=x</m> is perfectly continuous.  The problem is the domain.  The endpoints are missing.</p>
+  <p>The same formula on the closed interval <m>[0,1]</m> has minimum <m>0</m> and maximum <m>1</m>.  The two endpoints make the difference.</p>
 
   <p><me>\text{For the Extreme Value Theorem, endpoints matter.}</me></p>
 
-  <exercise xml:id="checkpoint-3-7-evt-hypotheses">
-        <title>Which Extreme Value Theorem hypotheses fail in these examples?</title>
-        <statement>
-          <p>
-            On an open interval, <m>f(x)=x</m> approaches its apparent highest and lowest values without reaching them. On <m>[0,\infty)</m>, the same formula has no largest value. In your own words, why do both <q>closed</q> and <q>bounded</q> matter, and what does it mean to say that a theorem’s output is no longer guaranteed when a condition is missing?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Endpoints can be the place where a max or min is attained. An interval that stretches forever can let values escape. The examples are reminders of what the theorem actually says, not exceptions to it.
-          </p>
-        </hint>
-      </exercise>
+  <aside xml:id="aside-3-7-a-shortest-walk-that-does-not-exist">
+    <title>A shortest walk that does not exist</title>
+    <p>
+      Town <m>B</m> lies one kilometer due east of town <m>A</m>. The rule for today's walk from <m>A</m> to <m>B</m> is that you must set out due north, for some positive distance <m>h</m>, before turning straight toward <m>B</m>. What is the shortest walk that obeys the rule?
+    </p>
+    <image width="55%">
+      <description><p>Points A and B on a horizontal line, one kilometer apart. Three paths start at A, go straight up by different heights, and then run in a straight line down to B. The lower the first leg, the closer the path lies to the segment from A to B.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=1.6]
+\draw[gray!60, dashed] (0,0) -- (4,0);
+\draw[thick, gray!70!black] (0,0) -- (0,1.5) -- (4,0);
+\draw[thick, NavyBlue] (0,0) -- (0,0.85) -- (4,0);
+\draw[very thick, BrickRed] (0,0) -- (0,0.35) -- (4,0);
+\fill (0,0) circle (0.045) (4,0) circle (0.045);
+\node[below] at (0,0) {\(A\)};
+\node[below] at (4,0) {\(B\)};
+\node[below] at (2,-0.05) {\(1\) km};
+\node[left] at (0,0.85) {\(h\)};
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      The length is <m>\ell(h)=h+\sqrt{1+h^2}</m>, a continuous function of <m>h</m>:
+    </p>
+    <p><me>
+\ell(0.1)\approx1.10499,\qquad \ell(0.01)\approx1.01005,\qquad \ell(0.001)\approx1.00100.
+    </me></p>
+    <p>
+      Since <m>1&lt;\sqrt{1+h^2}&lt;1+h</m> for <m>h&gt;0</m>,
+    </p>
+    <p><me>
+1&lt;\ell(h)&lt;1+2h.
+    </me></p>
+    <p>
+      The lengths come as close to <m>1</m> as we like and always exceed it. Every walk can be improved, so there is no shortest one. The best choice would be <m>h=0</m>, and the rule excludes it: the allowed distances <m>h&gt;0</m> form an interval with a missing endpoint.
+    </p>
+    <p>
+      Great mathematicians were caught by this. Riemann, among others, had taken for granted that in certain problems a best solution must exist. In 1870 Karl Weierstrass showed by an example that the assumption can be false. Since then, proving that a best solution exists has counted as a step of its own.
+    </p>
+  </aside>
 
   </subsection>
 
   <subsection xml:id="subsec-evt-fails-unbounded-interval-warning">
-    <title>The Extreme Value Theorem fails on an unbounded interval</title>
+    <title>On an unbounded interval, values can escape</title>
 
-  <p>A closed interval is not enough if it stretches forever.</p>
+  <p>An interval can contain its endpoint and still stretch forever.</p>
 
   <p>Consider</p>
 
@@ -324,13 +403,11 @@ S(1)=2.</me></p>
 
   <p><me>f(0)=0.</me></p>
 
-  <p>But <m>f</m> has no absolute maximum.  Given any value <m>f(x)=x</m>, we can choose a larger input, such as <m>x+1</m>, and get</p>
+  <p>There is no absolute maximum.  Given any value <m>f(x)=x</m>, we can choose a larger input, such as <m>x+1</m>, and get</p>
 
   <p><me>f(x+1)=x+1&gt;f(x).</me></p>
 
-  <p>So no largest value exists.</p>
-
-  <p>A physical version is also common.  Recall the cooling model</p>
+  <p>A physical example shows a missing minimum.  Recall the cooling model</p>
 
   <p><me>T(t)=70+\frac{90}{t+1},
 \qquad t\ge0.</me></p>
@@ -339,21 +416,59 @@ S(1)=2.</me></p>
 
   <p><me>T(0)=160,</me></p>
 
-  <p>and approaches <m>70</m> as <m>t\to\infty</m>.  It never reaches <m>70</m> for any finite <m>t</m>, because</p>
+  <p>and approaches <m>70</m> as <m>t\to\infty</m>.  At every finite <m>t</m> it is above <m>70</m>, because</p>
 
   <p><me>\frac{90}{t+1}&gt;0.</me></p>
 
-  <p>So this continuous function has an absolute maximum on <m>[0,\infty)</m>, but no absolute minimum.</p>
+  <p>So this continuous function has the absolute maximum <m>160</m> on <m>[0,\infty)</m> and no absolute minimum.</p>
 
   <p><me>\text{A function can approach a best value forever without reaching it.}</me></p>
 
-  <p>The word “bounded” in the Extreme Value Theorem prevents this escape to infinity.</p>
+  <p>The word “bounded” in the Extreme Value Theorem rules out this escape to infinity.</p>
+
+  <exercise xml:id="checkpoint-3-7-evt-hypotheses">
+        <title>Extremes present, extremes missing</title>
+        <task>
+          <statement>
+            <p>
+              Let <m>f(x)=\dfrac{1}{1+x^2}</m> on <m>[0,\infty)</m>. Find the absolute maximum and the absolute minimum, or explain why one is missing. Which hypothesis of the Extreme Value Theorem fails?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              How does the denominator change as <m>x</m> grows? What is the limit as <m>x\to\infty</m>?
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The denominator increases from <m>1</m>, so the maximum is <m>f(0)=1</m>. The values approach <m>0</m> and stay positive, so there is no minimum. The interval is unbounded.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Give a continuous function on the open interval <m>(0,1)</m> that does have both an absolute maximum and an absolute minimum. Does your example contradict the theorem?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Arrange for the highest and lowest points to lie strictly inside the interval. A full wave works.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>f(x)=\sin(2\pi x)</m> has maximum <m>1</m> at <m>x=\frac14</m> and minimum <m>-1</m> at <m>x=\frac34</m>. A constant function also works. There is no contradiction: the theorem says what happens when its hypotheses hold, and it is silent about the other cases.
+            </p>
+          </answer>
+        </task>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-map-of-warnings">
     <title>A map of the warnings</title>
 
-  <p>The examples above are not exceptions to the theorems.  They are reminders of what the theorems actually say.</p>
+  <p>The examples above agree with the theorems.  In each one a hypothesis is missing, and with it the guarantee.</p>
 
   <table xml:id="tab-sec-3-7-warning-examples-4">
     <title>A map of the warnings</title><tabular halign="left" width="100%">
@@ -364,39 +479,39 @@ S(1)=2.</me></p>
       </row>
       <row bottom="minor">
         <cell><p><m>\lim_{x\to a}f(x)</m> exists</p></cell>
-        <cell><p>left and right sides agree</p></cell>
-        <cell><p>jump gives two targets</p></cell>
+        <cell><p>agreement of the left and right sides</p></cell>
+        <cell><p>a jump gives two targets</p></cell>
       </row>
       <row bottom="minor">
         <cell><p>
 finite limit exists</p></cell>
-        <cell><p>values stay bounded near <m>a</m></p></cell>
-        <cell><p>vertical asymptote</p></cell>
+        <cell><p>values that stay bounded near <m>a</m></p></cell>
+        <cell><p>values pass every bound at a vertical asymptote</p></cell>
       </row>
       <row bottom="minor">
         <cell><p>
 IVT conclusion</p></cell>
         <cell><p>continuity</p></cell>
-        <cell><p>intermediate value can be skipped</p></cell>
+        <cell><p>an intermediate value can be skipped</p></cell>
       </row>
       <row bottom="minor">
         <cell><p>
 EVT conclusion</p></cell>
         <cell><p>closed interval</p></cell>
-        <cell><p>endpoint value may not be reached</p></cell>
+        <cell><p>a value at a missing endpoint is approached and not reached</p></cell>
       </row>
       <row>
         <cell><p>
 EVT conclusion</p></cell>
         <cell><p>bounded interval</p></cell>
-        <cell><p>largest or smallest value may escape to infinity</p></cell>
+        <cell><p>values can grow forever, or approach a limit without reaching it</p></cell>
       </row>
     </tabular>
   </table>
 
-  <p>A theorem is a machine with conditions.  If a condition is missing, the output is no longer guaranteed.</p>
+  <p>Before using a theorem, check its conditions one at a time.</p>
 
-  <p>Limits and continuity have now given us a careful language for functions of a real variable <m>x</m>.  But some limiting processes arrive as lists:</p>
+  <p>Limits and continuity now give us an exact language for functions of a real variable <m>x</m>.  Some limiting processes arrive as lists:</p>
 
   <p><me>1,\quad \frac12,\quad \frac13,\quad \frac14,\quad \ldots</me></p>
 
@@ -404,7 +519,7 @@ EVT conclusion</p></cell>
 
   <p><me>1.4,\quad 1.41,\quad 1.414,\quad 1.4142,\quad \ldots</me></p>
 
-  <p>The input is no longer every nearby real number.  The input is the whole-number step <m>n</m>.  That leads to sequences.</p>
+  <p>Here the input is a whole-number step <m>n=1,2,3,\ldots</m>.  That leads to sequences.</p>
   </subsection>
 
 

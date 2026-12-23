@@ -1,7 +1,7 @@
 <section xml:id="sec-5-2-product-and-quotient-rules">
   <title>Product and quotient rules</title>
 
-  <introduction><p>Sums are easy because changes add.  Products are more interesting because the factors interact.</p>
+  <introduction><p>In a sum, the changes add.  In a product, the factors interact.</p>
 
   <p>If a rectangle has width <m>w</m> and height <m>h</m>, then its area is</p>
 
@@ -32,11 +32,11 @@ H(t)=t^2.</me></p>
 \qquad
 H'(t)=2t.</me></p>
 
-  <p>If we incorrectly multiplied the derivatives, we would get</p>
+  <p>A tempting guess is to multiply the two rates.  That gives</p>
 
   <p><me>w'(t)H'(t)=1\cdot2t=2t,</me></p>
 
-  <p>which is not <m>3t^2</m>.</p>
+  <p>while the true rate is <m>3t^2</m>.  At <m>t=2</m> the guess is <m>4</m> and the true rate is <m>12</m>.</p>
 
   <p>The missing idea is that each factor helps change the product:</p>
 
@@ -48,7 +48,7 @@ H'(t)=2t.</me></p>
 
   <p>That matches <m>A'(t)</m>.</p>
 
-  <p>The derivative of a product is not the product of the derivatives.  It is a sum of two effects.</p>
+  <p>The derivative of a product is a sum of two effects.</p>
 
   <p><me>
 \text{change in product}
@@ -61,17 +61,46 @@ H'(t)=2t.</me></p>
   <p>More precisely, each change is weighted by the other factor.</p>
 
   <exercise xml:id="checkpoint-5-2-two-terms-not-product">
-        <title>Why does the product rule have two terms?</title>
-        <statement>
+        <title>Wider and shorter at once</title>
+        <introduction>
           <p>
-            The derivative of a product is not the product of the derivatives. In your own words, why must each factor contribute its own change, weighted by the other factor, and what do the two strips in the area picture represent?
+            At one instant a rectangle is <m>8</m> centimeters wide and <m>5</m> centimeters high. Its width is growing at <m>0.3</m> centimeter per second, and its height is shrinking at <m>0.2</m> centimeter per second.
           </p>
-        </statement>
-        <hint>
-          <p>
-            If only the width changes, the area still changes. If only the height changes, the area still changes. Both can happen at once.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find the contribution of the changing width to the rate of change of the area, and the contribution of the changing height. Is the area growing or shrinking at this instant?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Weight each rate by the length of the other side, and give the shrinking side a negative rate.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              Width: <m>0.3\cdot5=1.5</m>. Height: <m>8\cdot(-0.2)=-1.6</m>. The total is <m>-0.1</m> square centimeter per second, so the area is shrinking slowly.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              A classmate multiplies the two rates and reports <m>-0.06</m>. Use units to show that this number measures something other than a rate of change of area.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Carry the units of both factors through the multiplication.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              Each rate is in centimeters per second, so their product is in square centimeters per second squared. A rate of change of area is in square centimeters per second.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -79,7 +108,7 @@ H'(t)=2t.</me></p>
   <subsection xml:id="subsec-product-rule-area">
     <title>Product rule from changing area</title>
 
-  <p>For a moment, suppose <m>f(x)</m> and <m>g(x)</m> are positive, so that we can picture</p>
+  <p>Suppose first that <m>f(x)</m> and <m>g(x)</m> are positive, so that we can picture</p>
 
   <p><me>f(x)g(x)</me></p>
 
@@ -118,7 +147,7 @@ g(x)+\Delta g.</me></p>
   <figure xml:id="fig-product-rule-area">
     <caption>When both factors change, a product changes by two main strips and a small corner.</caption>
     <image width="75%">
-      <description><p>When both factors change, a product changes by two main strips and a small corner.</p></description><latex-image>
+      <description><p>A rectangle of width f and height g with area fg. A strip of width delta f along the right side is labeled g delta f. A strip of height delta g along the top is labeled f delta g. A small darker rectangle in the upper right corner between the strips is labeled delta f times delta g.</p></description><latex-image>
 \begin{tikzpicture}[scale=1.05, every node/.style={font=\small}]
   % Dimensions
   \def\f{3.0}
@@ -266,21 +295,30 @@ d(fg)=g\,df+f\,dg.
 
   <p><me>\Delta f\,\Delta g</me></p>
 
-  <p>is a product of two small changes.  It is smaller than first order and is not part of the linear approximation.</p>
+  <p>is a product of two small changes.  It shrinks faster than the step does, so the linear approximation leaves it out.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-5-2-corner-vanishes">
-        <title>Why does the tiny corner disappear in the limit?</title>
+        <title>Watch the corner shrink</title>
         <statement>
           <p>
-            The exact change in a product includes the extra term <m>\Delta f\,\Delta g</m>. In your own words, why does that corner not survive in the derivative, and why does the argument need differentiability of the factors?
+            Let <m>f(x)=x</m> and <m>g(x)=x^2</m>, and start at <m>x=2</m>. For <m>h=0.1</m> and again for <m>h=0.01</m>, compute the three pieces
+          </p>
+          <p><me>g(2)\,\frac{\Delta f}{h},\qquad f(2)\,\frac{\Delta g}{h},\qquad \frac{\Delta f\,\Delta g}{h}.</me></p>
+          <p>
+            What does each piece approach as <m>h\to0</m>, and what derivative do the limits add up to?
           </p>
         </statement>
         <hint>
           <p>
-            A product of two small changes is smaller than first order. Differentiability implies continuity, so <m>\Delta f\to 0</m> while the remaining difference quotient stays finite.
+            Here <m>\Delta f=h</m> and <m>\Delta g=(2+h)^2-4=4h+h^2</m>. Divide by <m>h</m> before substituting numbers.
           </p>
         </hint>
+        <answer>
+          <p>
+            For <m>h=0.1</m> the pieces are <m>4</m>, <m>8.2</m>, and <m>0.41</m>. For <m>h=0.01</m> they are <m>4</m>, <m>8.02</m>, and <m>0.0401</m>. The strips approach <m>4</m> and <m>8</m>, and the corner piece <m>4h+h^2</m> approaches <m>0</m>. The sum <m>12</m> is the slope of <m>x\cdot x^2=x^3</m> at <m>x=2</m>.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -289,7 +327,7 @@ d(fg)=g\,df+f\,dg.
     <title>Using the product rule</title>
 
   <example xml:id="ex-sec-5-2-product-and-quotient-rules-3">
-    <title>Example</title>
+    <title>A product of polynomials, checked by expanding</title>
     <p>Differentiate</p>
 
   <p><me>F(x)=(x^2+1)(x^3-5).</me></p>
@@ -324,11 +362,11 @@ F'(x)=5x^4+3x^2-10x.
 
   <p><me>(x^2+1)(x^3-5)=x^5+x^3-5x^2-5.</me></p>
 
-  <p>But the product rule works even when expansion is not practical.</p>
+  <p>The product rule keeps working when expansion is long or impossible.</p>
     </example>
 
   <example xml:id="ex-sec-5-2-product-and-quotient-rules-4">
-    <title>Example</title>
+    <title>A power times a quadratic</title>
     <p>Differentiate</p>
 
   <p><me>P(x)=x^4(x^2-3x+2).</me></p>
@@ -349,7 +387,7 @@ g'(x)=2x-3.</me></p>
 
   <p><me>P'(x)=4x^3(x^2-3x+2)+x^4(2x-3).</me></p>
 
-  <p>This is already a correct derivative.  If desired, simplify:</p>
+  <p>This is a correct derivative, ready to use.  Collecting powers of <m>x</m> gives a shorter form:</p>
 
   <p><me>P'(x)=4x^5-12x^4+8x^3+2x^5-3x^4,</me></p>
 
@@ -358,10 +396,12 @@ g'(x)=2x-3.</me></p>
   <p><me>
 P'(x)=6x^5-15x^4+8x^3.
 </me></p>
+
+  <p>At <m>x=1</m> both forms give <m>-1</m>: the first is <m>4\cdot0+1\cdot(-1)</m> and the second is <m>6-15+8</m>.</p>
     </example>
 
   <paragraphs>
-    <title>Warning: <m>(fg)'\neq f'g'</m></title>
+    <title>A test that rules out <m>f'g'</m></title>
 
   <p>Take</p>
 
@@ -381,27 +421,82 @@ g(x)=x.</me></p>
 
   <p><me>f'(x)g'(x)=1\cdot1=1.</me></p>
 
-  <p>These are not the same function.</p>
+  <p>The two results agree only at <m>x=\tfrac12</m>, so <m>f'g'</m> fails as a general formula.  The product rule</p>
 
-  <p>The product rule says</p>
+  <p><me>(fg)'=f'g+fg'</me></p>
 
-  <p><me>(fg)'=f'g+fg',</me></p>
-
-  <p>not</p>
-
-  <p><me>(fg)'=f'g'.</me></p>
+  <p>gives <m>1\cdot x+x\cdot1=2x</m>, as it should.</p>
   </paragraphs>
 
-  <paragraphs>
-    <title>A hypothesis warning</title>
+  <aside xml:id="aside-5-2-leibniz-tests-a-rule">
+    <title>The wrong product rule that Leibniz tested</title>
+    <p>
+      If you once guessed that the derivative of a product is the product of the derivatives, you are in good company. In manuscripts of November 1675, while he was inventing the notation we still use, Leibniz asked whether <m>d(uv)</m> is the same as <m>du\,dv</m>, and he rejected the idea by testing an example.
+    </p>
+    <p>
+      We can repeat such a test with <m>u=v=x</m>. If <m>x</m> grows by <m>dx</m>, the product <m>x\cdot x</m> grows by
+    </p>
+    <p><me>(x+dx)^2-x^2=2x\,dx+(dx)^2,</me></p>
+    <p>
+      while <m>du\,dv</m> is only <m>(dx)^2</m>. At <m>x=10</m> with <m>dx=0.1</m>, the product grows from <m>100</m> to <m>102.01</m>, a change of <m>2.01</m>. The guess offers <m>0.01</m>. It has kept the tiny corner of the area picture and thrown away both strips.
+    </p>
+    <p>
+      The correct rule appeared in print in 1684, in the first paper ever published on the differential calculus:
+    </p>
+    <p><me>d(uv)=u\,dv+v\,du.</me></p>
+    <p>
+      The method is worth copying. When you are unsure of a formula, try it on a case whose answer you already know. One failure is enough to discard it.
+    </p>
+  </aside>
 
-  <p>The product rule says that if both factors are differentiable, then the product is differentiable.  The converse is not true.</p>
+  <exercise xml:id="checkpoint-5-2-three-factors">
+        <title>Three factors and a growing box</title>
+        <introduction>
+          <p>
+            A product of three functions can be read as a product of two: <m>fgk=(fg)k</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Apply the product rule twice to find a formula for <m>(fgk)'</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Start with <m>\bigl((fg)k\bigr)'=(fg)'k+(fg)k'</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>(fgk)'=f'gk+fg'k+fgk'</m>. Each factor takes one turn at changing while the other two hold still.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              A box measures <m>2</m> by <m>3</m> by <m>5</m> centimeters, and every side is growing at <m>0.1</m> centimeter per second. How fast is the volume growing? Which geometric quantity of the box multiplies the rate <m>0.1</m>?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>V'=0.1(3\cdot5)+0.1(2\cdot5)+0.1(2\cdot3)=0.1(31)=3.1</m> cubic centimeters per second. The number <m>31</m> is the total area of the three faces that meet at one corner, which is half of the surface area.
+            </p>
+          </answer>
+        </task>
+      </exercise>
+
+  <paragraphs>
+    <title>A differentiable product with a corner in one factor</title>
+
+  <p>The product rule says that if both factors are differentiable, then the product is differentiable.  The converse is false.</p>
 
   <p>Let</p>
 
   <p><me>F(x)=x|x|.</me></p>
 
-  <p>The factor <m>|x|</m> is not differentiable at <m>0</m>, so the product rule cannot be used at <m>0</m>.  But <m>F</m> itself is differentiable at <m>0</m>.  Indeed,</p>
+  <p>The factor <m>|x|</m> has a corner at <m>0</m>, so the product rule gives no information there.  The definition of the derivative does:</p>
 
   <p><me>F'(0)
 =
@@ -411,7 +506,7 @@ g(x)=x.</me></p>
 =
 0.</me></p>
 
-  <p>So a product may have a derivative even when one factor does not.  The rule gives a safe sufficient condition, not a complete test for every possible product.</p>
+  <p>So <m>F</m> is differentiable at <m>0</m> although one factor has a corner there.  The factor <m>x</m> is zero at that point and flattens the corner.  Differentiability of both factors is a sufficient condition for differentiability of the product.</p>
   </paragraphs>
   </subsection>
 
@@ -422,7 +517,7 @@ g(x)=x.</me></p>
 
   <p><me>u(x)=\frac1{g(x)},</me></p>
 
-  <p>then <m>u</m> changes in the opposite direction from <m>g</m>.  When the denominator increases, the reciprocal decreases.</p>
+  <p>then <m>u</m> changes in the opposite direction from <m>g</m>.  When a positive denominator increases, the reciprocal decreases.</p>
 
   <p>The derivative formula is:</p>
 
@@ -480,7 +575,7 @@ g(x)=x.</me></p>
   </paragraphs>
 
   <example xml:id="ex-sec-5-2-product-and-quotient-rules-8">
-    <title>Example</title>
+    <title>The reciprocal of <m>x^2+1</m></title>
     <p>Differentiate</p>
 
   <p><me>R(x)=\frac1{x^2+1}.</me></p>
@@ -506,6 +601,8 @@ g(x)=x.</me></p>
 =
 -\frac{2x}{(x^2+1)^2}.
 </me></p>
+
+  <p>The signs fit the graph.  For <m>x&gt;0</m> the denominator <m>x^2+1</m> grows, so the reciprocal falls and its slope is negative.  For <m>x&lt;0</m> the denominator shrinks as <m>x</m> moves right, and the slope is positive.</p>
     </example>
 
   <paragraphs>
@@ -549,8 +646,27 @@ g(x)=x.</me></p>
 
   <p><me>\frac{d}{dx}x^r=rx^{r-1}.</me></p>
 
-  <p>We have now proved it for positive and negative integer powers.  Fractional powers will come later.</p>
+  <p>We have now proved it for positive and negative integer powers.  <xref ref="sec-5-8-general-power-rule-and-hyperbolic-functions"/> proves it for every real power.</p>
   </paragraphs>
+
+  <exercise xml:id="checkpoint-5-2-light-falls-off">
+        <title>Stepping back from a lamp</title>
+        <statement>
+          <p>
+            At a distance of <m>d</m> meters from a lamp, the illumination is <m>I(d)=\dfrac{90}{d^2}</m> lux. Write <m>I</m> as a negative power, find <m>I'(3)</m> with units, and use it to estimate the illumination at <m>3.1</m> meters. Compare your estimate with the exact value.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            <m>I(d)=90d^{-2}</m>. Lower the exponent by one, which makes it <m>-3</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>I'(d)=-180d^{-3}</m>, so <m>I'(3)=-\tfrac{180}{27}\approx-6.67</m> lux per meter. Since <m>I(3)=10</m>, the estimate at <m>3.1</m> meters is <m>10-0.67=9.33</m> lux. The exact value is <m>90/9.61\approx9.37</m> lux.
+          </p>
+        </answer>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-quotient-rule">
@@ -610,21 +726,46 @@ f\cdot\left(\frac1g\right)'.</me></p>
 
 
   <exercise xml:id="checkpoint-5-2-reciprocal-then-quotient">
-        <title>Why is a quotient a product with a reciprocal?</title>
-        <statement>
+        <title>Which term carries the minus sign?</title>
+        <introduction>
           <p>
-            When a denominator increases, the reciprocal decreases, and the quotient rule follows by combining that fact with the product rule. In your own words, why does the minus sign appear, and why must we still require <m>g(x)\neq 0</m>?
+            The numerator of the quotient rule is a difference, so its order matters. A student writes
           </p>
-        </statement>
-        <hint>
-          <p>
-            A larger denominator makes each output smaller. The reciprocal is undefined where the original function is zero.
-          </p>
-        </hint>
+          <p><me>\left(\frac{x^2}{3x+1}\right)'=\frac{x^2\cdot3-2x(3x+1)}{(3x+1)^2}.</me></p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Set <m>f(x)=1</m> in the quotient rule and compare the result with the reciprocal rule. Which of the two products in the numerator must carry the minus sign?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              If <m>f(x)=1</m>, then <m>f'(x)=0</m> and one product vanishes.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              With <m>f=1</m> the rule must give <m>-g'/g^2</m>, so the product <m>fg'</m> carries the minus sign. A growing denominator pulls the quotient down.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Correct the student's derivative and evaluate it at <m>x=1</m>. Confirm the sign by comparing the values of the quotient at <m>x=1</m> and <m>x=1.1</m>.
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>\dfrac{(3x+1)2x-x^2\cdot3}{(3x+1)^2}=\dfrac{3x^2+2x}{(3x+1)^2}</m>, which is <m>\tfrac5{16}</m> at <m>x=1</m>. The student's formula gives <m>-\tfrac5{16}</m>. The quotient rises from <m>0.25</m> at <m>x=1</m> to <m>1.21/4.3\approx0.281</m> at <m>x=1.1</m>, so the positive sign is correct.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   <example xml:id="ex-sec-5-2-product-and-quotient-rules-11">
-    <title>Example</title>
+    <title>A quotient undefined at <m>x=3</m></title>
     <p>Differentiate</p>
 
   <p><me>Q(x)=\frac{x^2+1}{x-3}.</me></p>
@@ -667,7 +808,7 @@ Q'(x)=\frac{x^2-6x-1}{(x-3)^2}
     </example>
 
   <example xml:id="ex-sec-5-2-product-and-quotient-rules-12">
-    <title>Example</title>
+    <title>A quotient defined for every <m>x</m></title>
     <p>Differentiate</p>
 
   <p><me>R(x)=\frac{x^3}{x^2+1}.</me></p>
@@ -703,7 +844,82 @@ g'(x)=2x.</me></p>
   <p><me>
 R'(x)=\frac{x^4+3x^2}{(x^2+1)^2}.
 </me></p>
+
+  <p>The numerator equals <m>x^2(x^2+3)\ge0</m>, so no tangent line to this graph has negative slope.</p>
     </example>
+
+  <example xml:id="ex-5-2-income-per-person">
+    <title>Income per person when income and population both grow</title>
+    <p>A country has a yearly income of <m>G=800</m> billion dollars, growing at <m>24</m> billion dollars per year.  Its population is <m>P=20</m> million, growing at <m>0.5</m> million per year.  Is income per person rising?</p>
+
+  <p>Income per person is <m>G/P=800/20=40</m> thousand dollars, because a billion divided by a million is a thousand.  By the quotient rule,</p>
+
+  <p><me>\left(\frac GP\right)'=\frac{PG'-GP'}{P^2}
+=\frac{20(24)-800(0.5)}{20^2}
+=\frac{480-400}{400}=0.2.</me></p>
+
+  <p>Income per person is rising by <m>0.2</m> thousand dollars, or <m>200</m> dollars, per year.</p>
+
+  <p>The numerator shows the contest.  Growing income pushes the quotient up with strength <m>480</m>, and growing population pulls it down with strength <m>400</m>.  If the population grew by <m>0.6</m> million per year, the two would balance and income per person would stand still.</p>
+    </example>
+
+  <aside xml:id="aside-5-2-percent-changes-add">
+    <title>Percent changes add</title>
+    <p>
+      Divide the product rule by the product itself. For positive <m>f</m> and <m>g</m>,
+    </p>
+    <p><me>\frac{(fg)'}{fg}=\frac{f'g+fg'}{fg}=\frac{f'}{f}+\frac{g'}{g}.</me></p>
+    <p>
+      The quantity <m>f'/f</m> is the <em>relative rate of change</em> of <m>f</m>, the rate measured as a fraction of the present size. So the product rule has a second reading: when quantities multiply, their relative rates add. If output per worker grows by <m>2</m> percent per year and the number of workers grows by <m>1</m> percent per year, total output grows by about <m>3</m> percent per year. The exact figure after one year is <m>1.02\times1.01=1.0302</m>, and the extra <m>0.02</m> percent is the small corner of the area picture.
+    </p>
+    <p>
+      The quotient rule becomes equally short:
+    </p>
+    <p><me>\frac{(f/g)'}{f/g}=\frac{f'}{f}-\frac{g'}{g}.</me></p>
+    <p>
+      In the preceding example, income grows by <m>24/800=3</m> percent and population by <m>0.5/20=2.5</m> percent, so income per person grows by <m>0.5</m> percent. Half a percent of <m>40{,}000</m> dollars is <m>200</m> dollars, in agreement with the quotient rule.
+    </p>
+    <p>
+      Try it on a cube of side <m>x</m>. If the side grows by <m>1</m> percent, by about what percent does the volume <m>x\cdot x\cdot x</m> grow?
+    </p>
+  </aside>
+
+  <exercise xml:id="checkpoint-5-2-quotient-from-a-table">
+        <title>A quotient from four numbers</title>
+        <statement>
+          <p>
+            Two differentiable functions satisfy <m>f(1)=2</m>, <m>f'(1)=3</m>, <m>g(1)=4</m>, and <m>g'(1)=-1</m>. What is the derivative of <m>\dfrac{f(x)}{g(x)}</m> at <m>x=1</m>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>\dfrac78</m></p></statement>
+            <feedback><p>Yes: <m>\dfrac{4\cdot3-2(-1)}{4^2}=\dfrac{14}{16}</m>. The numerator is growing and the positive denominator is shrinking, and both push the quotient up.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\dfrac58</m></p></statement>
+            <feedback><p>This comes from <m>\dfrac{12-2}{16}</m>. Subtracting <m>f(1)g'(1)=-2</m> adds <m>2</m> to the numerator.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>-3</m></p></statement>
+            <feedback><p>This is <m>f'(1)/g'(1)</m>. The derivative of a quotient also uses the values <m>f(1)</m> and <m>g(1)</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\dfrac72</m></p></statement>
+            <feedback><p>The numerator <m>14</m> is right. The denominator is the square of <m>g(1)</m>.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Write <m>\dfrac{gf'-fg'}{g^2}</m> first, then substitute the four numbers with their signs.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>\dfrac{g(1)f'(1)-f(1)g'(1)}{g(1)^2}=\dfrac{12+2}{16}=\dfrac78</m>.
+          </p>
+        </answer>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-denominator-erases-point">
@@ -713,9 +929,7 @@ R'(x)=\frac{x^4+3x^2}{(x^2+1)^2}.
 
   <p><me>g(x)\neq0.</me></p>
 
-  <p>This matters.</p>
-
-  <p>Consider</p>
+  <p>To see what this requirement protects, consider</p>
 
   <p><me>H(x)=\frac{x^2-1}{x-1}.</me></p>
 
@@ -727,7 +941,7 @@ R'(x)=\frac{x^4+3x^2}{(x^2+1)^2}.
 
   <p><me>H'(x)=1.</me></p>
 
-  <p>But the original function <m>H</m> is not defined at <m>x=1</m>.  Therefore <m>H'(1)</m> does not exist.  A function cannot have a derivative at a point where it is not defined.</p>
+  <p>The original function <m>H</m> has no value at <m>x=1</m>.  The definition of <m>H'(1)</m> uses the number <m>H(1)</m>, so <m>H'(1)</m> does not exist.</p>
 
   <p>If we fill the hole by defining a new function</p>
 
@@ -747,22 +961,32 @@ R'(x)=\frac{x^4+3x^2}{(x^2+1)^2}.
 
 
   <exercise xml:id="checkpoint-5-2-hole-not-automatically-filled">
-        <title>Why does simplifying a quotient not define the missing point?</title>
-        <statement>
+        <title>True or false: the slope at a hole</title>
+        <statement correct="no">
           <p>
-            For <m>x\neq 1</m>, the quotient <m>\dfrac{x^2-1}{x-1}</m> agrees with <m>x+1</m>, but the original function is not defined at <m>x=1</m>. In your own words, why can there be no derivative at a point where the function itself does not exist?
+            Let <m>K(x)=\dfrac{x^2-9}{x+3}</m>. Since <m>K(x)</m> simplifies to <m>x-3</m>, a line of slope <m>1</m>, we have <m>K'(-3)=1</m>.
           </p>
         </statement>
+        <feedback>
+          <p>
+            Try to write the difference quotient of <m>K</m> at <m>-3</m>. It contains <m>K(-3)</m>, which is <m>0/0</m> and has no value.
+          </p>
+        </feedback>
         <hint>
           <p>
-            Algebra can reveal nearby behavior. Differentiability still requires the function to have a value at the point.
+            Which numbers appear in <m>\dfrac{K(-3+h)-K(-3)}{h}</m>?
           </p>
         </hint>
+        <answer>
+          <p>
+            False. The simplification holds for <m>x\ne-3</m>, and there <m>K'(x)=1</m>. At <m>x=-3</m> the function has no value, so it has no derivative. If we fill the hole by defining <m>K(-3)=-6</m>, the new function equals <m>x-3</m> everywhere and its derivative at <m>-3</m> is <m>1</m>.
+          </p>
+        </answer>
       </exercise>
 
   <warning xml:id="warn-sec-5-2-product-and-quotient-rules-113">
-    <title>A quotient rule warning</title>
-      <p>Simplifying a quotient can reveal nearby behavior, but it does not automatically define the missing point.  Differentiability at a point requires the function to exist at that point.</p>
+    <title>A derivative needs a point on the graph</title>
+      <p>Simplifying a quotient reveals the behavior near a hole.  Differentiability at the point itself requires the function to have a value there, so the hole must first be filled by a definition.</p>
   </warning>
   </subsection>
 
@@ -788,7 +1012,7 @@ R'(x)=\frac{x^4+3x^2}{(x^2+1)^2}.
 
   <p>These rules handle many expressions built by adding, scaling, multiplying, and dividing.</p>
 
-  <p>But one common construction is still missing.  Many functions are nested:</p>
+  <p>One common construction is still missing.  Many functions are nested:</p>
 
   <p><me>(x^2+1)^5,
 \qquad

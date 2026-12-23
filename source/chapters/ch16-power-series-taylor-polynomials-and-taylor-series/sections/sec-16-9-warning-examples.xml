@@ -1,11 +1,11 @@
 <section xml:id="sec-16-9-warning-examples">
   <title>Warning examples</title>
 
-  <introduction><p>A Taylor series may fail to represent its defining function, and convergence inside an interval does not decide endpoint behavior. Also, term-by-term differentiation and integration require hypotheses on convergence. The examples below distinguish these failures.</p></introduction><subsection xml:id="subsec-taylor-series-not-function">
-    <title>A Taylor series can converge but not to the function</title>
+  <introduction><p>Each example in this section shows what one hypothesis of the chapter protects. The first is a Taylor series that converges to a different function. The second group compares endpoints with the interior. The third shows sums that cannot be integrated or differentiated term by term. The last follows a good approximation out to where it breaks down.</p></introduction><subsection xml:id="subsec-taylor-series-not-function">
+    <title>A Taylor series can converge to a different function</title>
 
-  <p>The most surprising warning is this: all derivatives at one point may fail to determine
-the function near that point.</p>
+  <p>Two different functions can share every derivative at a point.  Then their Taylor series there are the
+same, and wherever the two functions differ, the series equals at most one of them.</p>
 
   <p>Define</p>
 
@@ -19,13 +19,13 @@ e^{-1/x^2}, \amp x\neq0,\\
 
   <p><me>f(1)=e^{-1}&gt;0.</me></p>
 
-  <p>But near <m>0</m>, the values are extremely small.  The factor <m>e^{-1/x^2}</m> goes to <m>0</m>
-faster than any power of <m>x</m>.</p>
+  <p>Near <m>0</m> the values are extremely small.  At <m>x=0.1</m>, for example, <m>f(0.1)=e^{-100}\approx4\times10^{-44}</m>.  The
+factor <m>e^{-1/x^2}</m> goes to <m>0</m> faster than any power of <m>x</m>.</p>
 
   <figure xml:id="fig-flat-function">
-    <caption>The function <m>e^{-1/x^2}</m>, with <m>f(0)=0</m>, is positive away from <m>0</m> but is infinitely flat at <m>0</m>.</caption>
+    <caption>The function <m>e^{-1/x^2}</m>, with <m>f(0)=0</m>, is positive away from <m>0</m> and infinitely flat at <m>0</m>.</caption>
     <image width="75%">
-      <description><p>The function <m>e^{-1/x^2}</m>, with <m>f(0)=0</m>, is positive away from <m>0</m> but is infinitely flat at <m>0</m>.</p></description><latex-image>
+      <description><p>The graph of <m>f</m> for <m>-2\le x\le2</m>, symmetric about the vertical axis. Between about <m>-0.3</m> and <m>0.3</m> the curve lies on the horizontal axis at this scale. It rises on both sides, passing through height <m>0.37</m> at <m>x=\pm1</m> and reaching about <m>0.78</m> at <m>x=\pm2</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -44,8 +44,9 @@ faster than any power of <m>x</m>.</p>
 \addplot[very thick, domain=0.05:2, samples=200] {exp(-1/(x^2))};
 \addplot[only marks, mark=*] coordinates {(0,0)};
 \addplot[thick, dashed, domain=-2:2, samples=2] {0};
-\node[anchor=west] at (axis cs:0.65,0.38) {\(e^{-1/x^2}\)};
-\node[anchor=south west] at (axis cs:0.05,0.04) {flat at \(0\)};
+\node[anchor=west] at (axis cs:1.02,0.33) {\(e^{-1/x^2}\)};
+\node[anchor=west] (flat) at (axis cs:0.08,0.42) {flat at \(0\)};
+\draw[->] (flat.south west) -- (axis cs:0.02,0.03);
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -58,17 +59,25 @@ faster than any power of <m>x</m>.</p>
 =
 \lim_{h\to0}\frac{e^{-1/h^2}}{h}.</me></p>
 
-  <p>The numerator goes to <m>0</m> faster than the denominator goes to <m>0</m>, so</p>
+  <p>Put <m>t=\frac1{h^2}</m>.  Then <m>t\to\infty</m> as <m>h\to0</m>, and</p>
+
+  <p><me>\left|\frac{e^{-1/h^2}}h\right|=\sqrt t\,e^{-t}\to0,</me></p>
+
+  <p>because the exponential outgrows every power of <m>t</m>.  So</p>
 
   <p><me>f'(0)=0.</me></p>
 
-  <p>The same phenomenon happens for every higher derivative.  For <m>x\neq0</m>, each
+  <p>The same thing happens for every higher derivative.  For <m>x\neq0</m>, each
 derivative has the form</p>
 
   <p><me>f^{(n)}(x)=P_n\left(\frac1x\right)e^{-1/x^2},</me></p>
 
-  <p>where <m>P_n</m> is some polynomial.  The polynomial may grow as <m>x\to0</m>, but the
-exponential factor still wins.  Therefore</p>
+  <p>where <m>P_n</m> is some polynomial, because the product and chain rules only produce more powers of <m>\frac1x</m>.
+If <m>f^{(n)}(0)=0</m>, then</p>
+
+  <p><me>f^{(n+1)}(0)=\lim_{h\to0}\frac{f^{(n)}(h)-0}h=\lim_{h\to0}\frac1h\,P_n\left(\frac1h\right)e^{-1/h^2}=0,</me></p>
+
+  <p>since a polynomial in <m>\frac1h</m> times <m>e^{-1/h^2}</m> tends to <m>0</m> by the same comparison.  Step by step,</p>
 
   <p><me>f^{(n)}(0)=0</me></p>
 
@@ -86,38 +95,110 @@ exponential factor still wins.  Therefore</p>
 0.
 </me></p>
 
-  <p>This series converges for every <m>x</m>.  But it does not equal <m>f(x)</m> when <m>x\neq0</m>,
-because</p>
+  <p>This series converges to <m>0</m> for every <m>x</m>.  For <m>x\neq0</m>,</p>
 
   <p><me>f(x)=e^{-1/x^2}&gt;0.</me></p>
 
-  <p>So we have found a function whose Taylor series converges everywhere but agrees with
+  <p>So the Taylor series of <m>f</m> converges everywhere and agrees with
 the function only at the center.</p>
 
   <note xml:id="note-sec-16-9-warning-examples-53">
     <title>Moral</title>
-      <p>The Taylor series is built from derivative data at one point.  That data can be
-insufficient.  To prove that a Taylor series equals a function, we need the remainder
+      <p>The Taylor series is built from derivative data at one point, and different functions can share
+that data.  To prove that a Taylor series equals a function, we need the remainder
 to satisfy</p>
         <p><me>R_n(x)\to0.</me></p>
   </note>
 
-  <p>This is why Taylor’s theorem was not optional bookkeeping.  The remainder is the
-bridge between the Taylor polynomials and the function.</p>
+  <p>The remainder is the bridge between the Taylor polynomials and the function, and Taylor’s theorem
+gives us a way to estimate it.</p>
 
   <exercise xml:id="checkpoint-16-9-series-not-the-function">
-        <title>Why can a Taylor series converge without equaling the function?</title>
-        <statement>
-          <p>
-            The flat function that is <m>e^{-1/x^2}</m> away from <m>0</m> has every derivative zero at the origin, so its Taylor series is identically zero. In your own words, why does that show that derivative data at one point can be insufficient, and what extra statement is needed before the series is the function?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            The Taylor series records only the derivatives at the center. If those derivatives cannot see the function, the series cannot either. The remainder must tend to zero.
-          </p>
-        </hint>
-      </exercise>
+    <title>Two functions, one Maclaurin series</title>
+    <introduction>
+      <p>
+        Let <m>f</m> be the flat function: <m>f(x)=e^{-1/x^2}</m> for <m>x\ne0</m>, and <m>f(0)=0</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Find the remainder <m>R_n(1)=f(1)-T_n(1)</m> for every <m>n</m>. Does it tend to <m>0</m>?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Every Maclaurin polynomial of <m>f</m> is the zero polynomial.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          <m>R_n(1)=e^{-1}\approx0.368</m> for every <m>n</m>. The remainder is constant and positive, so it does not tend to <m>0</m>.
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Find a function <m>g</m>, different from <m>e^x</m>, whose Maclaurin series is <m>1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots</m>. What does your example say about recovering a function from its derivatives at one point?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Which function can you add to <m>e^x</m> without changing any derivative at <m>0</m>?
+        </p>
+      </hint>
+      <answer>
+        <p>
+          <m>g(x)=e^x+f(x)</m>. All derivatives of <m>f</m> at <m>0</m> are <m>0</m>, so <m>g</m> and <m>e^x</m> have the same derivatives at <m>0</m> and the same Maclaurin series, and <m>g(x)>e^x</m> for <m>x\ne0</m>. Derivatives at one point determine the series, and several functions can share it.
+        </p>
+      </answer>
+    </task>
+  </exercise>
+
+  <aside xml:id="aside-16-9-smooth-start">
+    <title>Functions that wake up smoothly</title>
+    <p>
+      An animated character should start from rest, move, and come to a gentle stop. A common choice in computer graphics is the curve <m>q(t)=3t^2-2t^3</m> on <m>[0,1]</m>, called smoothstep, with position <m>0</m> before and <m>1</m> after. Its slope is <m>0</m> at both ends. Its second derivative <m>6-12t</m> jumps from <m>0</m> to <m>6</m> at the start, so the acceleration switches on suddenly.
+    </p>
+    <p>
+      The flat function removes every jump. Let <m>w(t)=e^{-1/t^2}</m> for <m>t>0</m> and <m>w(t)=0</m> for <m>t\le0</m>, and define
+    </p>
+    <p><me>s(t)=\frac{w(t)}{w(t)+w(1-t)}.</me></p>
+    <image width="62%">
+      <description><p>Two curves rising from 0 to 1 as t goes from 0 to 1, crossing at the point one half, one half. The dashed cubic q rises gradually from the start. The solid curve s stays near 0 until about t equal to 0.35, rises steeply through the middle, and is nearly 1 after about 0.65.</p></description>
+      <latex-image>
+\begin{tikzpicture}
+\begin{axis}[
+    width=9.5cm, height=5.4cm,
+    xmin=-0.4, xmax=1.4, ymin=-0.12, ymax=1.18,
+    axis lines=left,
+    xlabel={\(t\)},
+    xtick={0,0.5,1}, ytick={0,0.5,1},
+    grid=both, grid style={line width=.1pt, draw=gray!25},
+    legend style={draw=none, at={(0.03,0.97)}, anchor=north west, font=\small},
+    legend cell align=left
+]
+\addplot[very thick, NavyBlue, domain=0.06:0.94, samples=160] {exp(-1/(x^2))/(exp(-1/(x^2))+exp(-1/((1-x)^2)))};
+\addlegendentry{\(s(t)\)}
+\addplot[thick, dashed, BrickRed, domain=0:1, samples=80] {3*x^2-2*x^3};
+\addlegendentry{\(q(t)\)}
+\addplot[very thick, NavyBlue, forget plot] coordinates {(-0.4,0) (0.06,0)};
+\addplot[very thick, NavyBlue, forget plot] coordinates {(0.94,1) (1.4,1)};
+\end{axis}
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      The denominator is positive for every <m>t</m>, because <m>t</m> and <m>1-t</m> cannot both be negative or zero. So <m>s</m> has derivatives of all orders everywhere. For <m>t\le0</m> it equals <m>0</m>, and for <m>t\ge1</m> it equals <m>1</m>. All its derivatives vanish at both ends.
+    </p>
+    <p>
+      The Taylor series of <m>s</m> at <m>t=0</m> is the zero series, although the motion begins at that moment. A function equal to its Taylor series near <m>0</m> could not do this: it would have to stay at <m>0</m> a little longer.
+    </p>
+    <p>
+      Show that <m>s(t)+s(1-t)=1</m>. What does this say about <m>s\left(\frac12\right)</m> and about the shape of the graph?
+    </p>
+  </aside>
 
   </subsection>
 
@@ -127,12 +208,12 @@ bridge between the Taylor polynomials and the function.</p>
   <p>Inside the radius of convergence, power series behave predictably.  They converge
 absolutely.  They can be differentiated and integrated term by term.</p>
 
-  <p>At the endpoints, that safety margin disappears.</p>
+  <p>At the endpoints, the safety margin of <xref ref="sec-16-8-uniform-convergence-preview"/> disappears.</p>
 
-  <p>Several power series have the same radius but different endpoint behavior:</p>
+  <p>Here are four power series with the same radius and four different kinds of endpoint behavior:</p>
 
   <table xml:id="tab-sec-16-9-warning-examples-2">
-    <title>Endpoint behavior differs from interior behavior</title><tabular halign="left" width="100%">
+    <title>One radius, four intervals</title><tabular halign="left" width="100%">
       <col width="33.3%"/><col width="33.3%"/><col width="33.4%"/><row bottom="minor">
         <cell><p><alert>series</alert></p></cell>
         <cell><p><alert>radius</alert></p></cell>
@@ -161,7 +242,7 @@ absolutely.  They can be differentiated and integrated term by term.</p>
     </tabular>
   </table>
 
-  <p>The radius only tells us what happens when</p>
+  <p>The radius tells us what happens when</p>
 
   <p><me>|x|&lt;1</me></p>
 
@@ -169,7 +250,7 @@ absolutely.  They can be differentiated and integrated term by term.</p>
 
   <p><me>|x|&gt;1.</me></p>
 
-  <p>It does not decide what happens at</p>
+  <p>It leaves open what happens at</p>
 
   <p><me>x=-1
 \qquad\text{or}\qquad
@@ -201,7 +282,7 @@ used.</p>
 
   <p><me>(-1,1).</me></p>
 
-  <p>So the original series converged at <m>x=-1</m>, but the differentiated series does not.</p>
+  <p>So the original series converges at <m>x=-1</m>, and the differentiated series diverges there.</p>
   </paragraphs>
 
   <paragraphs>
@@ -217,8 +298,8 @@ used.</p>
   <p><me>x+\frac{x^2}{2}+\frac{x^3}{3}+\frac{x^4}{4}+\cdots.</me></p>
 
   <p>The original geometric series diverges at both endpoints.  The integrated series
-converges at <m>x=-1</m> by the Alternating Series Test, but diverges at <m>x=1</m> as the
-harmonic series.</p>
+converges at <m>x=-1</m> by the Alternating Series Test, and at <m>x=1</m> it is the harmonic series,
+which diverges.</p>
 
   <p>So the integrated series has interval</p>
 
@@ -228,37 +309,59 @@ harmonic series.</p>
 
   <note xml:id="note-sec-16-9-warning-examples-54">
     <title>Endpoint rule</title>
-      <p>Differentiation and integration preserve the radius of convergence, but they do not
-preserve endpoint behavior.</p>
+      <p>Differentiation and integration preserve the radius of convergence.  They may change what
+happens at the endpoints.</p>
       <p>After any term-by-term operation, test endpoints again.</p>
   </note>
   </paragraphs>
 
   <exercise xml:id="checkpoint-16-9-endpoints-not-interior">
-        <title>Why is endpoint behavior not decided by the interior?</title>
-        <statement>
-          <p>
-            Differentiation and integration preserve radius but not endpoint behavior. In your own words, why can the interior be completely safe while an endpoint still requires a fresh numerical test, and why should every term-by-term operation be followed by that test?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Inside the radius there is a geometric margin. An endpoint sits exactly where that margin vanishes, so a new series may gain or lose an endpoint even though <m>R</m> is unchanged.
-          </p>
-        </hint>
-      </exercise>
+    <title>What survives differentiation?</title>
+    <statement>
+      <p>
+        The series <m>F(x)=\sum c_nx^n</m> has interval of convergence <m>(-2,2]</m>. What is guaranteed about the differentiated series <m>\sum nc_nx^{n-1}</m>?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement><p>It converges for <m>|x|&lt;2</m>, and the endpoints need their own tests</p></statement>
+        <feedback><p>Yes. The radius stays <m>2</m>, and the behavior at <m>x=2</m> depends on the coefficients.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p>It converges on <m>(-2,2]</m>, the same interval as <m>F</m></p></statement>
+        <feedback><p>The radius is the same, and the interval may change. Differentiating <m>\sum\frac{x^n}n</m> loses the endpoint <m>x=-1</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p>It converges for <m>|x|&lt;2</m> and always diverges at <m>x=2</m></p></statement>
+        <feedback><p>An endpoint can be lost, and it can also survive. The answer below shows one series of each kind.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p>Its radius is smaller than <m>2</m>, because the factor <m>n</m> makes the terms larger</p></statement>
+        <feedback><p>For <m>|x|&lt;2</m> the geometric decay absorbs the factor <m>n</m>, so the radius stays <m>2</m>.</p></feedback>
+      </choice>
+    </choices>
+    <hint>
+      <p>
+        Test <m>\displaystyle\sum_{n=1}^\infty\frac{(-1)^nx^n}{n2^n}</m> and its derivative at <m>x=2</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        It converges for <m>|x|&lt;2</m>. At <m>x=2</m> both outcomes occur. For <m>\sum\frac{(-1)^nx^n}{n2^n}</m> the derivative at <m>x=2</m> is <m>\frac12\sum(-1)^n</m>, which diverges. For <m>\displaystyle\sum_{n=2}^\infty\frac{(-1)^nx^n}{2^n\,n\ln n}</m>, which also has interval <m>(-2,2]</m>, the derivative at <m>x=2</m> is <m>\frac12\sum\frac{(-1)^n}{\ln n}</m>, which converges by the Alternating Series Test.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-termwise-operations-fail">
-    <title>Termwise operations can fail for arbitrary function series</title>
+    <title>Term-by-term operations need more than pointwise convergence</title>
 
   <p>Power series behave well inside their radius because they have geometric control.
 Arbitrary infinite sums of functions may have no such control.</p>
 
-  <p>Here is a concrete failure for integration.</p>
-
-  <p>For <m>n\ge2</m>, define a triangular spike on <m>[0,1]</m>:</p>
+  <p>The triangular spikes of <xref ref="sec-16-8-uniform-convergence-preview"/> give a series whose sum has one integral,
+and whose integrals have a different sum.  Recall that for <m>n\ge2</m> the spike on <m>[0,1]</m> is</p>
 
   <p><me>g_n(x)=
 \begin{cases}
@@ -295,7 +398,7 @@ n^2x, \amp 0\le x\le \frac1n,\\
 
   <p><me>g_n(x)\to0</me></p>
 
-  <p>pointwise on <m>[0,1]</m>, even though every spike has area <m>1</m>.</p>
+  <p>pointwise on <m>[0,1]</m>, and every spike has area <m>1</m>.</p>
 
   <p>Now define</p>
 
@@ -332,7 +435,7 @@ g_2(x)-g_{N+1}(x).</me></p>
 =
 1.</me></p>
 
-  <p>But each <m>h_n</m> has integral</p>
+  <p>Then integrate each <m>h_n</m> and add the results:</p>
 
   <p><me>\int_0^1 h_n(x)\,dx
 =
@@ -356,14 +459,14 @@ g_2(x)-g_{N+1}(x).</me></p>
 \sum_{n=2}^{\infty}\int_0^1 h_n(x)\,dx.
 </me></p>
 
-  <p>The failure came from the moving spike.  The spike disappears at every fixed point, but
-its area does not disappear.  Pointwise convergence did not control the accumulated
-error.</p>
+  <p>The moving spike explains the difference.  The error of the partial sum <m>S_N</m> is the spike <m>g_{N+1}</m>.  At every
+fixed point it is eventually <m>0</m>, and its area is always <m>1</m>.  Pointwise convergence leaves the
+accumulated error free.</p>
 
   <paragraphs>
-    <title>Differentiation has its own warning</title>
+    <title>Differentiation needs control of the derivatives</title>
 
-  <p>Even uniform convergence of functions is not enough to justify differentiating limits.</p>
+  <p>Uniform convergence protects continuity and integrals.  Differentiability can still be lost in the limit.</p>
 
   <p>On <m>[-1,1]</m>, define</p>
 
@@ -373,42 +476,48 @@ error.</p>
 
   <p><me>F_n(x)\to |x|</me></p>
 
-  <p>uniformly on <m>[-1,1]</m>.  Indeed,</p>
+  <p>uniformly on <m>[-1,1]</m>.  To see this, multiply and divide by the sum of the two terms:</p>
 
   <p><me>0\le F_n(x)-|x|
-\le \frac1{\sqrt n}.</me></p>
+=\frac{\frac1n}{\sqrt{x^2+\frac1n}+|x|}
+\le\frac{\frac1n}{\sqrt{\frac1n}}
+=\frac1{\sqrt n}.</me></p>
 
-  <p>But the limit function</p>
+  <p>The limit function</p>
 
   <p><me>|x|</me></p>
 
-  <p>is not differentiable at <m>0</m>.</p>
+  <p>has a corner at <m>0</m>, so it has no derivative there.</p>
 
-  <p>So differentiating the approximating functions did not guarantee differentiability of the
-limit.  To pass derivatives through a limit or an infinite sum, we need extra control,
-usually control of the derivative series itself.</p>
+  <p>Smooth functions converged uniformly to a function with a corner.  To pass derivatives through a limit
+or an infinite sum, we need control of the derivatives themselves, usually their uniform convergence.</p>
 
   <note xml:id="note-sec-16-9-warning-examples-55">
     <title>Moral</title>
-      <p>Pointwise convergence is usually too weak for term-by-term operations.</p>
+      <p>Term-by-term operations on general function series need more than pointwise convergence.</p>
       <p>Power series are special because they converge uniformly on every closed interval
 strictly inside their radius of convergence.</p>
   </note>
   </paragraphs>
 
   <exercise xml:id="checkpoint-16-9-termwise-needs-hypotheses">
-        <title>Why do term-by-term operations need hypotheses?</title>
-        <statement>
-          <p>
-            Arbitrary series of functions can fail to pass integrals or derivatives through the limit, even when each approximant is well behaved. In your own words, why is pointwise convergence usually too weak, and why are power series special inside their radius?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Passing an integral or a derivative through a limit is an interval-wide claim. Power series earn that claim by uniform geometric control on compact subintervals of the open interval of convergence.
-          </p>
-        </hint>
-      </exercise>
+    <title>Small waves with steep slopes</title>
+    <statement>
+      <p>
+        Let <m>f_n(x)=\dfrac{\sin(n^2x)}n</m>. Show that <m>f_n\to0</m> uniformly on the real line. Then compute <m>f_n'(0)</m>. Do the derivatives converge to the derivative of the limit?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        The sine is bounded by <m>1</m>. By the chain rule, <m>f_n'(x)=n\cos(n^2x)</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>|f_n(x)|\le\frac1n</m> for every <m>x</m>, and <m>\frac1n\to0</m>, so the convergence is uniform. At <m>0</m>, <m>f_n'(0)=n\to\infty</m>, and the derivative of the limit function is <m>0</m>. The waves become lower, and they become narrow even faster, so their slopes grow. Term-by-term differentiation needs control of the derivatives, and power series supply it inside their radius.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 
@@ -416,7 +525,7 @@ strictly inside their radius of convergence.</p>
     <title>A good local approximation can become bad far away</title>
 
   <p>Taylor polynomials are local approximations.  They are built from derivative information
-at one center.  A polynomial that is excellent near the center can be useless far away.</p>
+at one center, and their quality usually drops as the input moves away from it.</p>
 
   <p>The geometric series gives the clearest example:</p>
 
@@ -443,9 +552,9 @@ at one center.  A polynomial that is excellent near the center can be useless fa
 =
 \frac1{2^N}.</me></p>
 
-  <p>So the approximation becomes excellent quickly.</p>
+  <p>Each new term cuts the error in half.</p>
 
-  <p>But at <m>x=2</m>, the function is perfectly defined:</p>
+  <p>At <m>x=2</m> the function also has a value:</p>
 
   <p><me>\frac1{1-2}=-1.</me></p>
 
@@ -453,16 +562,15 @@ at one center.  A polynomial that is excellent near the center can be useless fa
 
   <p><me>S_N(2)=1+2+2^2+\cdots+2^N=2^{N+1}-1.</me></p>
 
-  <p>These values grow without bound.  They do not approach <m>-1</m>.</p>
+  <p>These values are <m>1,3,7,15,\ldots</m>, and they grow without bound, away from <m>-1</m>.</p>
 
-  <p>The problem is not that <m>1/(1-x)</m> is undefined at <m>2</m>.  It is defined there.  The
-problem is that the power series centered at <m>0</m> has radius <m>1</m>.  The singularity at
+  <p>The function is defined at <m>2</m>, and the power series centered at <m>0</m> has radius <m>1</m>.  The singularity at
 <m>x=1</m> blocks the series before it can reach <m>x=2</m>.</p>
 
   <figure xml:id="fig-local-series-radius-block">
-    <caption>The Maclaurin series for <m>\frac1{1-x}</m> has radius <m>1</m>.  It cannot pass the singularity at <m>x=1</m>, even though the function is defined again at <m>x=2</m>.</caption>
+    <caption>The Maclaurin series for <m>\frac1{1-x}</m> has radius <m>1</m>.  The singularity at <m>x=1</m> stops the series, and the function is defined again at <m>x=2</m>.</caption>
     <image width="75%">
-      <description><p>The Maclaurin series for <m>\frac1{1-x}</m> has radius <m>1</m>.  It cannot pass the singularity at <m>x=1</m>, even though the function is defined again at <m>x=2</m>.</p></description><latex-image>
+      <description><p>A number line with the interval from <m>-1</m> to <m>1</m> drawn thick, with open circles at both ends and a dot at the center <m>0</m>. The interval is labeled as the place where the series works. An arrow marks the singularity at <m>x=1</m>, and a second arrow marks <m>x=2</m>, where the function is defined and the series diverges.</p></description><latex-image>
 \begin{tikzpicture}[xscale=1.3, every node/.style={font=\normalsize}]
   \draw[&lt;-&gt;, thick] (-2.5,0) -- (3.85,0);
 
@@ -495,22 +603,32 @@ problem is that the power series centered at <m>0</m> has radius <m>1</m>.  The 
   </figure>
 
   <warning xml:id="warn-sec-16-9-warning-examples-56">
-    <title>Local approximation warning</title>
+    <title>Local information, local approximation</title>
       <p>A Taylor polynomial may be excellent near its center and poor far away.</p>
       <p>A Taylor series may represent a function only on part of the function’s domain.</p>
   </warning>
 
-  <p>A power-series calculation needs a specified domain, convergence justification, and an applicable remainder estimate. Without these, formal manipulations may not establish an identity or an accurate approximation.</p>
+  <p>Every power-series calculation in this chapter rests on three things: a stated domain, a reason for convergence there, and, when the sum is claimed to equal a function, a proof or a remainder estimate.</p>
 
   <exercise xml:id="checkpoint-16-9-local-becomes-bad">
-        <title>Why can a good local approximation become useless far away?</title>
-        <statement>
-          <p>
-            The geometric partial sums approach <m>1/(1-x)</m> for <m>|x|&lt;1</m>, but at <m>x=2</m> they explode while the function is perfectly defined. In your own words, why is a Taylor polynomial a local object, and why does existence of the function at a far point not license using the series there?
-          </p>
-        </statement>
-        <hint><p>A Taylor polynomial is built from data at one center, but being a polynomial it is defined everywhere. Its accuracy away from that center needs a remainder estimate. The associated infinite Taylor series has its own convergence radius and need not represent the function beyond it.</p></hint>
-      </exercise>
+    <title>Reach <m>x=2</m> from another center</title>
+    <statement>
+      <p>
+        The Maclaurin series of <m>\frac1{1-x}</m> diverges at <m>x=2</m>. Expand the same function in powers of <m>x-3</m>, find the interval of convergence, and add the series at <m>x=2</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Write <m>1-x=-2-(x-3)=-2\left(1+\frac{x-3}2\right)</m> and use the geometric series.
+      </p>
+    </hint>
+    <answer>
+      <p><me>\frac1{1-x}=-\frac12\sum_{n=0}^\infty(-1)^n\left(\frac{x-3}2\right)^n,\qquad 1&lt;x&lt;5.</me></p>
+      <p>
+        At <m>x=2</m> we have <m>\frac{x-3}2=-\frac12</m>, so the sum is <m>-\frac12\left(1+\frac12+\frac14+\cdots\right)=-1</m>, the correct value. The radius <m>2</m> is again the distance from the center to the singularity at <m>x=1</m>. The interval belongs to the center as much as to the function.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 

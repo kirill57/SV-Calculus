@@ -44,25 +44,12 @@ sum is</p>
       <p>The same rule works for subtraction.</p>
   </note>
 
-  <p>At minimum, this is safe inside the smaller of the two radii of convergence.  Sometimes
-the resulting series may converge farther because of cancellation, but the common
-interior is the guaranteed region.</p>
-
-
-  <exercise xml:id="checkpoint-16-2-algebra-like-polynomials">
-        <title>When may power series be added like polynomials?</title>
-        <statement>
-          <p>Why can two power series with the same center be added coefficient by coefficient at any point where both converge, even if convergence there is conditional? Why does this fact alone not justify multiplying or differentiating series at an endpoint?</p>
-        </statement>
-        <hint>
-          <p>
-            Add the two finite partial sums, then apply the limit law for sums. No rearrangement is needed. General multiplication and differentiation need further justification, and a differentiated series may diverge at an endpoint.
-          </p>
-        </hint>
-      </exercise>
+  <p>The rule needs no rearrangement: add the two partial sums and use the limit law for sums.  It
+is guaranteed inside the smaller of the two radii of convergence.  Cancellation sometimes makes the
+combined series converge farther out, where the two separate sums have no meaning.</p>
 
   <example xml:id="ex-sec-16-2-working-with-power-series-1">
-    <title>Example</title>
+    <title>Adding two series of radius <m>1</m></title>
     <p>Let</p>
 
   <p><me>F(x)=\sum_{n=1}^{\infty}\frac{x^n}{n}</me></p>
@@ -77,8 +64,47 @@ interior is the guaranteed region.</p>
 =
 \sum_{n=1}^{\infty}\left(\frac1n+\frac1{n^2}\right)x^n.</me></p>
 
-  <p>This is just coefficient-by-coefficient addition.</p>
+  <p>Each coefficient of the sum is the sum of the two coefficients.  The first few terms are
+<m>2x+\frac34x^2+\frac49x^3+\cdots</m>.</p>
     </example>
+
+  <exercise xml:id="checkpoint-16-2-algebra-like-polynomials">
+    <title>Adding at an endpoint, and one sum too many</title>
+    <task>
+      <statement>
+        <p>
+          The series <m>F(x)=\sum_{n=1}^\infty\frac{x^n}n</m> and <m>G(x)=\sum_{n=1}^\infty\frac{x^n}{n^2}</m> both converge at the endpoint <m>x=-1</m>, the first one only conditionally. Write <m>F(-1)+G(-1)</m> as a single series, and name the fact about limits that justifies it.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Add the two partial sums through <m>n=N</m> first. Then let <m>N\to\infty</m>.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          <m>F(-1)+G(-1)=\displaystyle\sum_{n=1}^\infty(-1)^n\left(\frac1n+\frac1{n^2}\right)</m>. The partial sums satisfy <m>S_N+T_N\to F(-1)+G(-1)</m> because the limit of a sum is the sum of the limits. The terms keep their order, so conditional convergence is enough.
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Let <m>A(x)=\sum_{n=0}^\infty x^n</m> and <m>B(x)=\sum_{n=0}^\infty\left(\frac1{3^n}-1\right)x^n</m>. Add the coefficients and find the radius of convergence of the combined series. Does the combined series give <m>A(2)+B(2)</m> at <m>x=2</m>?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          The coefficients of <m>A</m> cancel the <m>-1</m> in the coefficients of <m>B</m>. Check separately whether <m>A(2)</m> exists.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          The combined series is <m>\sum\frac{x^n}{3^n}</m>, with radius <m>3</m>. At <m>x=2</m> it converges to <m>\frac1{1-\frac23}=3</m>, yet <m>A(2)</m> and <m>B(2)</m> both diverge, so <m>A(2)+B(2)</m> has no meaning. The addition rule holds where both series converge, here for <m>|x|&lt;1</m>.
+        </p>
+      </answer>
+    </task>
+  </exercise>
 
   <paragraphs>
     <title>Multiplying by a power of <m>x</m></title>
@@ -99,15 +125,14 @@ interior is the guaranteed region.</p>
 =
 x^2+x^3+x^4+x^5+\cdots.</me></p>
 
-  <p>This kind of shift is one of the most common algebra moves with power series.</p>
+  <p>Shifts of this kind appear throughout the chapter.</p>
   </paragraphs>
 
   <paragraphs>
     <title>Multiplying two power series</title>
 
-  <p>Multiplication is a little more delicate.  Every term in one series can multiply every
-term in the other.  The coefficient of a given power collects all products whose powers
-add to that value.</p>
+  <p>In a product, every term of one series multiplies every term of the other.  The coefficient
+of a given power collects all products whose powers add to that value.</p>
 
   <p>If</p>
 
@@ -135,11 +160,17 @@ d_n=a_0b_n+a_1b_{n-1}+a_2b_{n-2}+\cdots+a_nb_0.
 d_n=\sum_{k=0}^{n} a_k b_{n-k}.
 </me></p>
 
-  <p>This is called the <em>Cauchy product</em>.</p>
+  <p>This is called the <em>Cauchy product</em>.  It converges to <m>F(x)G(x)</m> at every <m>x</m> whose distance to the center is less than both
+radii.  At such an <m>x</m> both series converge absolutely.  Make one list of all the products
+<m>a_ix^i\cdot b_jx^j</m>.  The absolute values of any finitely many of them add to at most
+<m>\left(\sum|a_ix^i|\right)\left(\sum|b_jx^j|\right)</m>, so the list converges absolutely, and by
+<xref ref="sec-15-7-rearrangement-and-the-danger-of-infinity"/> its sum is the same in every order.  Added in
+square blocks, first all <m>i,j\le N</m>, it gives the product of two partial sums, which tends to <m>F(x)G(x)</m>.
+Added by total power, it gives <m>\sum d_nx^n</m>.</p>
   </paragraphs>
 
   <example xml:id="ex-sec-16-2-working-with-power-series-4">
-    <title>Example</title>
+    <title>Squaring the geometric series</title>
     <p>Multiply</p>
 
   <p><me>(1+x+x^2+x^3+\cdots)</me></p>
@@ -172,9 +203,53 @@ d_n=\sum_{k=0}^{n} a_k b_{n-k}.
 =
 \sum_{n=0}^{\infty}(n+1)x^n.</me></p>
 
-  <p>We have not yet identified the left side as a familiar function.  We are only using the
-algebra of the infinite polynomial where the series converges absolutely.</p>
+  <p>This identity uses only the algebra of the infinite polynomial, at inputs where the series converges
+absolutely.  For a check, take <m>x=\frac12</m>: the left side is <m>2^2=4</m>, and the partial sums
+<m>1,\ 2,\ 2.75,\ 3.25,\ 3.5625,\ldots</m> on the right climb toward <m>4</m>.</p>
     </example>
+
+  <aside xml:id="aside-16-2-fibonacci-in-one-over-89">
+    <title>Fibonacci numbers in the decimal of 1/89</title>
+    <p>
+      Divide <m>1</m> by <m>89</m>:
+    </p>
+    <p><me>\frac1{89}=0.01123595505\ldots.</me></p>
+    <p>
+      After the first zero come <m>1,1,2,3,5</m>, the opening Fibonacci numbers, in which each number is the sum of the two before it. To see why, use these numbers as coefficients:
+    </p>
+    <p><me>F(x)=1+x+2x^2+3x^3+5x^4+8x^5+\cdots.</me></p>
+    <p>
+      The <m>n</m>th coefficient is at most <m>2^n</m>, so the series converges for <m>|x|&lt;\frac12</m>. Multiplying by <m>x</m> shifts the coefficients one place, and multiplying by <m>x^2</m> shifts them two. In <m>F-xF-x^2F</m>, every coefficient from <m>x^2</m> on is a Fibonacci number minus the two before it, which is <m>0</m>. The coefficient of <m>x</m> is <m>1-1=0</m>. Only the <m>1</m> survives:
+    </p>
+    <p><me>(1-x-x^2)F(x)=1,\qquad F(x)=\frac1{1-x-x^2}.</me></p>
+    <p>
+      Put <m>x=\frac1{10}</m>. Then <m>F=\frac1{0.89}=\frac{100}{89}</m>, and dividing by <m>100</m> gives
+    </p>
+    <p><me>\frac1{89}=0.01+0.001+0.0002+0.00003+0.000005+0.0000008+0.00000013+\cdots.</me></p>
+    <p>
+      The pattern appears to break after the <m>5</m> because <m>13</m> needs two digits, and its <m>1</m> carries into the <m>8</m> to make <m>9</m>. Give each number more room with <m>x=\frac1{100}</m>. Which fraction then has the decimal <m>0.0001010203050813\ldots</m>?
+    </p>
+  </aside>
+
+  <exercise xml:id="checkpoint-16-2-collect-a-coefficient">
+    <title>Collect the coefficient of <m>x^3</m></title>
+    <statement>
+      <p>
+        For <m>|x|&lt;1</m>, multiply <m>1+2x+3x^2+4x^3+\cdots</m> by <m>1-x+x^2-x^3+\cdots</m>. Find the coefficients of <m>1</m>, <m>x</m>, <m>x^2</m>, and <m>x^3</m> in the product.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        For <m>x^3</m>, list the four pairs of terms whose powers add to <m>3</m>: <m>1\cdot(-x^3)</m>, <m>2x\cdot x^2</m>, and two more.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>d_0=1</m>, <m>d_1=-1+2=1</m>, <m>d_2=1-2+3=2</m>, and <m>d_3=-1+2-3+4=2</m>. The product begins <m>1+x+2x^2+2x^3+\cdots</m>. Multiplying matching coefficients would give <m>1-2x+3x^2-4x^3</m>, which leaves out most of the pairs.
+      </p>
+    </answer>
+  </exercise>
+
   </subsection>
 
   <subsection xml:id="subsec-differentiating-power-series">
@@ -203,26 +278,12 @@ F'(x)=\sum_{n=1}^{\infty} n c_n(x-a)^{n-1}
 must be checked separately.</p>
   </note>
 
-  <p>This theorem is one of the reasons power series are so useful.  An infinite polynomial
-can still be differentiated like a polynomial, as long as we stay inside its radius.</p>
-
-
-  <exercise xml:id="checkpoint-16-2-termwise-differentiation">
-        <title>Why can a power series be differentiated term by term inside its radius?</title>
-        <statement>
-          <p>
-            Inside the radius of convergence, an infinite polynomial may be differentiated like a finite one. In your own words, why is that a theorem rather than an algebraic reflex, and why can endpoint behavior change even though the radius stays the same?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Differentiation is a limit operation on an infinite sum, so it needs control. The interior has a geometric safety margin; an endpoint does not, so the differentiated series must be tested there again.
-          </p>
-        </hint>
-      </exercise>
+  <p>Inside its radius, an infinite polynomial is differentiated by the same rule as a finite one.  The
+derivative of an infinite sum is a limit of limits, so this statement needs a proof, which appears in
+<xref ref="subsec-why-power-series-trustworthy" text="title"/>.</p>
 
   <example xml:id="ex-sec-16-2-working-with-power-series-5">
-    <title>Example</title>
+    <title>Differentiating the geometric series</title>
     <p>Let</p>
 
   <p><me>F(x)=\sum_{n=0}^{\infty} x^n
@@ -244,7 +305,7 @@ can still be differentiated like a polynomial, as long as we stay inside its rad
     </example>
 
   <example xml:id="ex-sec-16-2-working-with-power-series-6">
-    <title>Example</title>
+    <title>A derivative that loses an endpoint</title>
     <p>Let</p>
 
   <p><me>G(x)=\sum_{n=1}^{\infty}\frac{x^n}{n}.</me></p>
@@ -264,9 +325,7 @@ G'(x)=1+x+x^2+x^3+\cdots,
 \qquad |x|&lt;1.
 </me></p>
 
-  <p>Notice what happened at the endpoints.</p>
-
-  <p>The original series</p>
+  <p>Now compare the endpoints.  The original series</p>
 
   <p><me>\sum_{n=1}^{\infty}\frac{x^n}{n}</me></p>
 
@@ -276,7 +335,7 @@ G'(x)=1+x+x^2+x^3+\cdots,
 
   <p>diverges at both <m>x=-1</m> and <m>x=1</m>.</p>
 
-  <p>The radius is the same, but endpoint behavior changed.</p>
+  <p>The radius stayed equal to <m>1</m> while the endpoint behavior changed.</p>
 
   </example>
   <warning xml:id="warn-sec-16-2-working-with-power-series-67">
@@ -286,6 +345,29 @@ G'(x)=1+x+x^2+x^3+\cdots,
       <p>Even if the original series converges at an endpoint, the differentiated series may
 diverge there.</p>
   </warning>
+
+  <exercise xml:id="checkpoint-16-2-termwise-differentiation">
+    <title>Differentiate twice and watch the endpoints</title>
+    <statement>
+      <p>
+        The series <m>F(x)=\displaystyle\sum_{n=1}^{\infty}\frac{x^n}{n^2}</m> has interval of convergence <m>[-1,1]</m>. Find the series for <m>F'</m> and for <m>F''</m> on <m>(-1,1)</m>. Then find the interval of convergence of each new series.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Each derivative multiplies the coefficient by the old exponent. The radius stays <m>1</m>, so only <m>x=1</m> and <m>x=-1</m> need tests.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>F'(x)=\displaystyle\sum_{n=1}^\infty\frac{x^{n-1}}n</m> converges at <m>-1</m> (alternating harmonic) and diverges at <m>1</m> (harmonic), so its interval is <m>[-1,1)</m>.
+      </p>
+      <p>
+        <m>F''(x)=\displaystyle\sum_{n=2}^\infty\frac{n-1}n\,x^{n-2}</m> has terms of absolute value <m>\frac{n-1}n\to1</m> at both endpoints, so it diverges at both, and its interval is <m>(-1,1)</m>. The three intervals are <m>[-1,1]</m>, <m>[-1,1)</m>, <m>(-1,1)</m>.
+      </p>
+    </answer>
+  </exercise>
+
     </subsection>
 
   <subsection xml:id="subsec-integrating-power-series">
@@ -322,26 +404,11 @@ must be checked separately.</p>
 
   <p><me>c_n\frac{(x-a)^{n+1}}{n+1}.</me></p>
 
-  <p>The small step <m>dt</m> carries the direction of accumulation, just as it did in the
+  <p>The small step <m>dt</m> carries the direction of accumulation, as it did in the
 Fundamental Theorem.</p>
 
-
-  <exercise xml:id="checkpoint-16-2-termwise-integration">
-        <title>Why is term-by-term integration often gentler than differentiation?</title>
-        <statement>
-          <p>
-            Integrating a power series term by term preserves the radius and can even improve endpoint behavior. In your own words, why does dividing by <m>n+1</m> help the tail, and why must endpoints still be checked after integrating?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Integration makes coefficients smaller, so convergence can only get easier in the interior. Endpoints remain numerical series of a new shape, so they are a fresh question.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-16-2-working-with-power-series-7">
-    <title>Example</title>
+    <title>An integral that gains an endpoint</title>
     <p>Integrate</p>
 
   <p><me>1+x+x^2+x^3+\cdots</me></p>
@@ -361,9 +428,9 @@ x+\frac{x^2}{2}+\frac{x^3}{3}+\frac{x^4}{4}+\cdots,
 \qquad |x|&lt;1.
 </me></p>
 
-  <p>The power series on the right still has radius <m>1</m>, but its endpoint behavior is different
-from the original geometric series.  At <m>x=-1</m>, it becomes an alternating harmonic-type
-series and converges.  At <m>x=1</m>, it becomes the harmonic series and diverges.</p>
+  <p>The power series on the right still has radius <m>1</m>, and its endpoint behavior differs
+from that of the original geometric series.  At <m>x=-1</m>, it becomes <m>-1+\frac12-\frac13+\frac14-\cdots</m>,
+which converges by the Alternating Series Test.  At <m>x=1</m>, it becomes the harmonic series and diverges.</p>
 
   <p>So the interval of convergence for the integrated series is</p>
 
@@ -374,7 +441,7 @@ information.</p>
     </example>
 
   <example xml:id="ex-sec-16-2-working-with-power-series-8">
-    <title>Example centered away from zero</title>
+    <title>Integrating a series centered at <m>1</m></title>
     <p>Let</p>
 
   <p><me>F(x)=\sum_{n=0}^{\infty}\frac{(x-1)^n}{2^n}.</me></p>
@@ -406,16 +473,84 @@ information.</p>
 
   <p>The center <m>1</m> remains visible.  The powers are still powers of <m>x-1</m>.</p>
     </example>
+
+  <exercise xml:id="checkpoint-16-2-termwise-integration">
+    <title>Sum a series by integrating it</title>
+    <introduction>
+      <p>
+        Let <m>F(x)=\displaystyle\sum_{n=0}^\infty(n+1)x^n=1+2x+3x^2+4x^3+\cdots</m> for <m>|x|&lt;1</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Integrate term by term to find <m>\displaystyle\int_0^xF(t)\,dt</m>, and write the result without a sum.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          The factor <m>\frac1{n+1}</m> from integration cancels the coefficient <m>n+1</m>. What remains is geometric.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          <m>\displaystyle\int_0^xF(t)\,dt=\sum_{n=0}^\infty x^{n+1}=\frac x{1-x}</m> for <m>|x|&lt;1</m>.
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Differentiate your formula to find <m>F(x)</m>, and use it to add <m>1+\frac22+\frac34+\frac48+\frac5{16}+\cdots</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          By the Fundamental Theorem, the derivative of <m>\int_0^xF(t)\,dt</m> is <m>F(x)</m>. Then choose <m>x</m> so that <m>x^n=\frac1{2^n}</m>.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          <m>F(x)=\left(\dfrac x{1-x}\right)'=\dfrac1{(1-x)^2}</m>. At <m>x=\frac12</m> the sum is <m>4</m>.
+        </p>
+      </answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="checkpoint-16-2-endpoint-converse">
+    <title>From the integral back to the series</title>
+    <statement correct="no">
+      <p>
+        True or false: if the integrated series <m>\sum_{n=0}^\infty \frac{c_n}{n+1}x^{n+1}</m> converges at <m>x=1</m>, then the original series <m>\sum_{n=0}^\infty c_nx^n</m> also converges at <m>x=1</m>.
+      </p>
+    </statement>
+    <feedback>
+      <p>
+        Test the claim with <m>c_n=(-1)^n</m>. Integration divides the coefficients by <m>n+1</m>, so the integrated series can converge at an endpoint where the original terms do not even tend to <m>0</m>.
+      </p>
+    </feedback>
+    <hint>
+      <p>
+        Look for coefficients <m>c_n</m> that stay away from <m>0</m>, while <m>\frac{c_n}{n+1}</m> gives a series you know to converge.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        False. With <m>c_n=(-1)^n</m>, the integrated series at <m>x=1</m> is <m>1-\frac12+\frac13-\cdots</m>, which converges, and the original series is <m>1-1+1-\cdots</m>, which diverges. An endpoint gained by integration carries no information about the original series there.
+      </p>
+    </answer>
+  </exercise>
+
   </subsection>
 
   <subsection xml:id="subsec-why-power-series-behave-better">
     <title>Why power series behave better than arbitrary series</title>
 
-  <p>Term-by-term differentiation and integration are not gifts we receive for every infinite
-sum of functions.  They are special properties of power series inside their radius of
-convergence.</p>
+  <p>Term-by-term differentiation and integration are special properties of power series inside
+their radius of convergence.  <xref ref="sec-16-9-warning-examples"/> shows other infinite sums of functions for which these operations
+give wrong answers.</p>
 
-  <p>The reason is that power series have a geometric safety margin.</p>
+  <p>The reason for the good behavior is that power series have a geometric safety margin.</p>
 
   <p>Suppose</p>
 
@@ -434,7 +569,7 @@ convergence.</p>
   <figure xml:id="fig-safe-interval-inside-radius">
     <caption>Inside a smaller interval <m>[a-r,a+r]</m>, a power series is controlled uniformly by geometric bounds.</caption>
     <image width="75%">
-      <description><p>Inside a smaller interval <m>[a-r,a+r]</m>, a power series is controlled uniformly by geometric bounds.</p></description><latex-image>
+      <description><p>A number line with center <m>a</m> and open circles at <m>a-R</m> and <m>a+R</m>. Drawn just above it, a shorter closed segment runs from <m>a-r</m> to <m>a+r</m>, labeled as the safe closed interval for estimates.</p></description><latex-image>
 \begin{tikzpicture}[xscale=1.05, every node/.style={font=\small}]
   \draw[&lt;-&gt;, thick] (-5.1,0) -- (5.1,0);
 
@@ -483,12 +618,12 @@ convergence.</p>
 
   <p><me>\sum_{n=0}^{\infty}|c_n|r^n</me></p>
 
-  <p>converges by comparison with the convergent series at distance <m>\rho</m>.  So the power
-series is controlled on the whole smaller interval, not just point by point.</p>
+  <p>converges by comparison with the convergent series at distance <m>\rho</m>.  So one convergent
+numerical series controls the power series on the whole smaller interval at once.</p>
 
   <p>This interval-wide bound gives <em>uniform convergence</em>, which justifies passing the limit through an integral. Differentiation also needs control of the differentiated series. <xref ref="sec-16-8-uniform-convergence-preview"/> proves both bounds and explains the distinction.</p>
 
-  <p>For now, the practical rule is enough.</p>
+  <p>The practical rule is this.</p>
 
   <note xml:id="note-sec-16-2-working-with-power-series-69">
     <title>Safe operations inside the radius</title>
@@ -534,36 +669,65 @@ series is controlled on the whole smaller interval, not just point by point.</p>
       <row bottom="minor">
         <cell><p>differentiation</p></cell>
         <cell><p>safe term by term</p></cell>
-        <cell><p>may fail</p></cell>
+        <cell><p>may lose an endpoint; test again</p></cell>
       </row>
       <row>
         <cell><p>integration</p></cell>
         <cell><p>safe term by term</p></cell>
-        <cell><p>may improve or fail</p></cell>
+        <cell><p>may gain an endpoint; test again</p></cell>
       </row>
     </tabular>
   </table>
 
-  <p>This is why power series are more than a new kind of series.  They are a new kind of
-function-building machine.</p>
+  <p>Power series are therefore a way to build functions, and every function built this way can be
+differentiated and integrated term by term inside its radius.</p>
 
   <p>Next we derive series representations from the geometric series by substitution, differentiation, and integration. These methods produce logarithm and inverse-tangent series and help justify the identity</p>
 
   <p><me>e^{i\theta}=\cos\theta+i\sin\theta.</me></p>
 
   <exercise xml:id="checkpoint-16-2-safety-margin">
-        <title>Why do power series behave better than arbitrary function series?</title>
-        <statement>
-          <p>
-            Term-by-term calculus is not a gift given to every infinite sum of functions. In your own words, why does staying a fixed distance inside the radius give geometric control, and why does that control fail at the endpoints?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            On a smaller closed interval around the center, the terms are dominated by a single convergent numerical series independent of <m>x</m>. At an endpoint that dominating geometric bound is lost.
-          </p>
-        </hint>
-      </exercise>
+    <title>One bound for every input</title>
+    <introduction>
+      <p>
+        Look at the geometric series <m>\sum_{n=0}^\infty x^n</m> on two different sets of inputs.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Find a bound for the tail <m>|x^{N+1}+x^{N+2}+\cdots|</m> that depends only on <m>N</m> and holds for every <m>x</m> in <m>[-0.9,0.9]</m>. How large must <m>N</m> be for your bound to fall below <m>0.001</m>?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Replace each <m>|x|^n</m> by its largest possible value <m>0.9^n</m> and add the resulting geometric tail.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          The tail is at most <m>\dfrac{0.9^{N+1}}{1-0.9}=10(0.9)^{N+1}</m>. This is below <m>0.001</m> when <m>0.9^{N+1}&lt;0.0001</m>, that is, when <m>N+1>87.4</m>, so <m>N=87</m> works for every input at once.
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Repeat the attempt on the whole interval <m>(-1,1)</m>. What is the smallest number <m>M_n</m> with <m>|x^n|\le M_n</m> for every <m>x</m> in <m>(-1,1)</m>, and what happens to <m>\sum M_n</m>?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          How close to <m>1</m> can <m>|x|^n</m> come when <m>|x|</m> may be any number below <m>1</m>?
+        </p>
+      </hint>
+      <answer>
+        <p>
+          Values of <m>|x|^n</m> come as close to <m>1</m> as we like, so <m>M_n=1</m>, and <m>\sum1</m> diverges. The common bound exists on <m>[-r,r]</m> for each <m>r&lt;1</m>, and it is lost on the full open interval.
+        </p>
+      </answer>
+    </task>
+  </exercise>
 
   </subsection>
 

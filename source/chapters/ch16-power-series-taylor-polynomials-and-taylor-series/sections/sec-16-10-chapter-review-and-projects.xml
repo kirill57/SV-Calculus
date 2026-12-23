@@ -1,10 +1,10 @@
 <section xml:id="sec-16-10-chapter-review-and-projects">
   <title>Chapter review and projects</title>
 
-  <introduction><p>These problems determine convergence intervals, construct Taylor polynomials and series, bound remainders, and justify operations on function series. Distinguish a convergent formal series from a series that actually represents the given function.</p></introduction><subsection xml:id="subsec-skills-power-series-taylor-series">
+  <introduction><p>These problems determine convergence intervals, construct Taylor polynomials and series, bound remainders, and justify operations on function series. In each problem, separate two claims: that a series converges, and that its sum is the given function.</p></introduction><subsection xml:id="subsec-skills-power-series-taylor-series">
     <title>Skills: power series and Taylor series</title>
 
-  <p>Here are the main skills of the chapter.</p>
+  <p>The table lists the main skills of the chapter.</p>
 
   <table xml:id="tab-sec-16-10-chapter-review-and-projects-1">
     <title>Skills: power series and Taylor series</title><tabular halign="left" width="100%">
@@ -49,7 +49,7 @@
   <p>The most common Maclaurin series are these:</p>
 
   <table xml:id="tab-sec-16-10-chapter-review-and-projects-2">
-    <title>Skills: power series and Taylor series</title><tabular halign="left" width="100%">
+    <title>Common Maclaurin series</title><tabular halign="left" width="100%">
       <col width="33.3%"/><col width="33.3%"/><col width="33.4%"/><row bottom="minor">
         <cell><p><alert>function</alert></p></cell>
         <cell><p><alert>Maclaurin series</alert></p></cell>
@@ -255,18 +255,23 @@ but a poor approximation far away.  Explain what goes wrong.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-16-10-polynomial-versus-series">
-        <title>What is the difference between a Taylor polynomial and a Taylor series?</title>
-        <statement>
-          <p>
-            A Taylor polynomial is a finite local approximation with a remainder. A Taylor series is the infinite limit of those polynomials. In your own words, why does <m>\lim T_n(x)=f(x)</m> not follow from the mere fact that <m>T_n</m> is the Taylor polynomial of <m>f</m>?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Matching derivatives at a point produces the polynomials. Equality with the function is a statement about leftovers tending to zero, which can fail even if the series converges.
-          </p>
-        </hint>
-      </exercise>
+    <title>One polynomial on both sides of the boundary</title>
+    <statement>
+      <p>
+        Compute the fourth-degree Maclaurin polynomial of <m>\ln(1+x)</m> at <m>x=\frac12</m> and at <m>x=2</m>. Compare with <m>\ln1.5\approx0.405465</m> and <m>\ln3\approx1.098612</m>. At which of the two points would a higher degree help?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        <m>T_4(x)=x-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4</m>. The interval of convergence of the full series is <m>(-1,1]</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>T_4\left(\frac12\right)=\frac{77}{192}\approx0.4010</m>, with error about <m>0.0044</m>. <m>T_4(2)=2-2+\frac83-4=-\frac43</m>, far from <m>1.0986</m>. At <m>x=\frac12</m> the polynomials converge to <m>\ln1.5</m>, so a higher degree helps. At <m>x=2</m> the terms <m>\frac{2^n}n</m> grow, and a higher degree makes the values swing more widely. The polynomial is defined at every <m>x</m>. The series represents the function only on <m>(-1,1]</m>.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 
@@ -285,7 +290,7 @@ but a poor approximation far away.  Explain what goes wrong.</p>
 
   <p><me>|\sin x-S|&lt;\tau.</me></p>
 
-  <p>Do not use a built-in sine function except to check your answers.</p>
+  <p>Use a built-in sine function only to check your answers.</p>
   </paragraphs>
 
   <paragraphs>
@@ -321,7 +326,7 @@ but a poor approximation far away.  Explain what goes wrong.</p>
 
   <p><me>-\pi\le r&lt;-\frac{\pi}{2}.</me></p>
 
-  <p>After this reduction, <m>\sin x=\sin r</m>, and the new input <m>r</m> has smaller absolute value.</p>
+  <p>After this reduction, <m>\sin x=\sin r</m>, and <m>|r|\le\frac\pi2</m>.</p>
   </paragraphs>
 
   <paragraphs>
@@ -336,7 +341,7 @@ r-\frac{r^3}{3!}+\frac{r^5}{5!}-\frac{r^7}{7!}+\cdots.</me></p>
   <p>The terms alternate, and their absolute values decrease.  Therefore the error after
 stopping is at most the first omitted term.</p>
 
-  <p>Instead of computing factorials each time, use the recurrence</p>
+  <p>A recurrence produces each term from the previous one and avoids computing factorials:</p>
 
   <p><me>u_0=r,</me></p>
 
@@ -413,33 +418,45 @@ compared with a built-in sine function.</p>
 reducing the angle first?</p>
       </li>
       <li>
-        <p>Why is it dangerous to ask for an error tolerance much smaller than the precision of
+        <p>What goes wrong if you ask for an error tolerance much smaller than the precision of
 the computer’s arithmetic?</p>
       </li>
     </ol></p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-16-10-error-makes-an-algorithm">
-        <title>Why does a series calculator need a stopping rule?</title>
-        <statement>
-          <p>
-            A sine calculator built from Taylor polynomials is an algorithm only when it knows when to stop. In your own words, why is a list of more and more terms not yet a computation, and what does an error bound add that a graph of partial sums cannot replace?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            An algorithm must guarantee a tolerance, not merely look as if it has settled. Remainder estimates convert an infinite process into a finite, checkable procedure.
-          </p>
-        </hint>
-      </exercise>
+    <title>Run the algorithm by hand for <m>\sin10</m></title>
+    <statement>
+      <p>
+        Follow Steps 1 to 3 for <m>x=10</m> and <m>\tau=10^{-6}</m>. Find the reduced angle, the terms <m>u_0,u_1,u_2,\ldots</m> that you need, and the returned value.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Start with <m>10-4\pi\approx-2.566371</m>, which lies between <m>-\pi</m> and <m>-\frac\pi2</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        With <m>k=2</m>, <m>r=10-4\pi\approx-2.566371</m>. The symmetry step replaces it by <m>-\pi-r\approx-0.575222</m>. The recurrence gives
+      </p>
+      <p><md>
+        <mrow>u_0 \amp\approx-0.575222, \amp u_1 \amp\approx0.031722,</mrow>
+        <mrow>u_2 \amp\approx-0.000525, \amp u_3 \amp\approx0.000004,</mrow>
+        <mrow>|u_4| \amp\approx2\times10^{-8}. \amp \amp</mrow>
+      </md></p>
+      <p>
+        The rule stops when <m>|u_4|&lt;10^{-6}</m> and returns <m>u_0+u_1+u_2+u_3\approx-0.544021</m>. This agrees with <m>\sin10=-0.544021\ldots</m>. Without the reduction, the terms at <m>x=10</m> first grow to about <m>2756</m>.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-project-compare-taylor-visually">
     <title>Project: compare Taylor approximations visually</title>
 
-  <p>Taylor polynomials are easiest to understand when we see where they succeed and where
-they fail.</p>
+  <p>A graph shows where a Taylor polynomial follows its function and where it leaves it.</p>
 
   <paragraphs>
     <title>Goal</title>
@@ -482,7 +499,7 @@ x-\frac{x^3}{3!}+\frac{x^5}{5!},\qquad \ldots.</me></p>
 
   <p><me>[-1,1]</me></p>
 
-  <p>and a larger interval chosen to reveal failure or slower convergence.</p>
+  <p>and a larger interval chosen to show slower convergence or divergence.</p>
 
   <p>Suggested larger intervals:</p>
 
@@ -513,7 +530,7 @@ x-\frac{x^3}{3!}+\frac{x^5}{5!},\qquad \ldots.</me></p>
   <p>Record your results in a table:</p>
 
   <table xml:id="tab-sec-16-10-chapter-review-and-projects-3">
-    <title>Part C: plot the error</title><tabular halign="left" width="100%">
+    <title>Largest observed errors</title><tabular halign="left" width="100%">
       <col width="25.0%"/><col width="25.0%"/><col width="25.0%"/><col width="25.0%"/><row bottom="minor">
         <cell><p><alert>function</alert></p></cell>
         <cell><p><alert>degree</alert></p></cell>
@@ -581,22 +598,28 @@ e^{-1/x^2}, \amp x\neq0,\\
 \end{cases}</me></p>
 
   <p>Compare it with its Taylor series centered at <m>0</m>.  Explain why every Taylor polynomial
-is the zero polynomial, even though the function is not zero away from <m>0</m>.</p>
+is the zero polynomial, although the function is positive away from <m>0</m>.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-16-10-three-questions">
-        <title>What three questions should every power series answer?</title>
-        <statement>
-          <p>
-            The review asks, every time: what is the center, where does the series converge, and if it is a Taylor series, why does it equal the function? In your own words, why are those three questions a complete checklist rather than optional extras?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Center locates the local data. Convergence names the domain. Remainder vanishing is the only bridge from the formal series back to the original function.
-          </p>
-        </hint>
-      </exercise>
+    <title>Three questions for <m>\frac1x</m> at the center <m>5</m></title>
+    <statement>
+      <p>
+        Find the Taylor series of <m>\frac1x</m> centered at <m>5</m>, and answer the three questions of the review: What is the center? Where does the series converge? Why does it equal the function there?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        <m>\dfrac1x=\dfrac1{5+(x-5)}=\dfrac15\cdot\dfrac1{1+\frac{x-5}5}</m>.
+      </p>
+    </hint>
+    <answer>
+      <p><me>\frac1x=\frac15\sum_{n=0}^\infty(-1)^n\left(\frac{x-5}5\right)^n.</me></p>
+      <p>
+        The center is <m>5</m>. The series is geometric with ratio <m>-\frac{x-5}5</m>, so it converges exactly when <m>|x-5|&lt;5</m>, on the interval <m>(0,10)</m>. At <m>x=0</m> and <m>x=10</m> the terms have constant size, and the series diverges. It equals <m>\frac1x</m> on <m>(0,10)</m> because the geometric sum formula gives the function directly, and a power series centered at <m>5</m> that equals the function near <m>5</m> is its Taylor series.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 
@@ -607,7 +630,7 @@ is the zero polynomial, even though the function is not zero away from <m>0</m>.
 
   <p><me>e^{i\theta}=\cos\theta+i\sin\theta.</me></p>
 
-  <p>Now the formula no longer looks impossible.  We have the three series that will create it:</p>
+  <p>We now have the three series behind this formula:</p>
 
   <p><me>e^x
 =
@@ -671,7 +694,7 @@ e^{i\theta}=\cos\theta+i\sin\theta.
   <figure xml:id="fig-euler-formula-hook">
     <caption>The Taylor series hint that <m>e^{i\theta}</m> traces the unit circle.</caption>
     <image width="75%">
-      <description><p>The Taylor series hint that <m>e^{i\theta}</m> traces the unit circle.</p></description><latex-image>
+      <description><p>The unit circle in the plane with a real horizontal axis and an imaginary vertical axis. An arrow from the origin makes the angle <m>\theta</m> with the real axis and ends on the circle at the point <m>\cos\theta+i\sin\theta</m>. Dashed lines from that point mark <m>\cos\theta</m> on the real axis and <m>\sin\theta</m> on the imaginary axis.</p></description><latex-image>
 \begin{tikzpicture}[scale=2.3, every node/.style={font=\small}]
   \draw[-&gt;] (-1.25,0) -- (1.35,0) node[right] {real};
   \draw[-&gt;] (0,-1.25) -- (0,1.35) node[above] {imaginary};
@@ -696,17 +719,29 @@ e^{i\theta}=\cos\theta+i\sin\theta.
     </image>
   </figure>
 
-  <p>This is the doorway to the next chapter.  The next chapter develops that geometry further, and the exponential function will become a language for rotation.</p>
+  <p>The next chapter develops this geometry, and there the exponential function becomes a language for rotation.</p>
 
   <exercise xml:id="checkpoint-16-10-series-hide-rotation">
-        <title>What do the sine and cosine series hide together?</title>
-        <statement>
-          <p>
-            The series for <m>e^x</m>, <m>\sin x</m>, and <m>\cos x</m> are now in hand, and they will produce Euler’s formula. In your own words, why is it plausible that those three series belong to one rotating picture rather than three unrelated identities?
-          </p>
-        </statement>
-        <hint><p>Cosine and sine are respectively the even and odd parts of the exponential series after the imaginary substitution that cycles the signs. The next chapter turns that cycle into rotation in the plane.</p></hint>
-      </exercise>
+    <title>Is the point almost on the circle?</title>
+    <statement>
+      <p>
+        Take <m>\theta=1</m>. Compute <m>C=1-\frac1{2!}+\frac1{4!}</m> and <m>S=1-\frac1{3!}+\frac1{5!}</m>. How close is the point <m>(C,S)</m> to the unit circle? Then list <m>i^0,i^1,\ldots,i^5</m>, and explain which powers contribute to <m>C</m> and which to <m>S</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Compute <m>C^2+S^2</m>. Multiplication by <m>i</m> turns a point of the plane by a quarter turn.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>C\approx0.541667</m>, <m>S\approx0.841667</m>, and <m>C^2+S^2\approx1.0018</m>, so the point is within <m>0.001</m> of the circle. More terms bring it closer to <m>(\cos1,\sin1)</m>.
+      </p>
+      <p>
+        The powers are <m>1,i,-1,-i,1,i</m>. The even powers are real and give the terms of <m>C</m> with alternating signs. The odd powers are multiples of <m>i</m> and give the terms of <m>S</m>. The cycle of four powers is a cycle of four quarter turns.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 

@@ -48,7 +48,7 @@
   <figure xml:id="fig-geometric-partial-sums-function">
     <caption>Partial sums of the geometric series approach <m>\frac1{1-x}</m> on <m>(-1,1)</m>.</caption>
     <image width="75%">
-      <description><p>Partial sums of the geometric series approach <m>\frac1{1-x}</m> on <m>(-1,1)</m>.</p></description><latex-image>
+      <description><p>For <m>x</m> between about <m>-0.84</m> and <m>0.84</m>, a solid curve shows <m>\frac1{1-x}</m>, which rises steeply toward the right. Dashed, dotted, and dash-dotted curves show the partial sums of degree <m>1</m>, <m>3</m>, and <m>7</m>. All four pass through <m>(0,1)</m>, and the higher partial sums follow the solid curve farther out.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -65,7 +65,7 @@
     legend style={draw=none, at={(0.03,0.97)}, anchor=north west}
 ]
 \addplot[very thick, domain=-0.84:0.84, samples=200] {1/(1-x)};
-\addlegendentry{\(\dfrac1{1-x}\)}
+\addlegendentry{\(1/(1-x)\)}
 
 \addplot[thick, dashed, domain=-0.84:0.84, samples=200] {1+x};
 \addlegendentry{\(1+x\)}
@@ -85,43 +85,72 @@
 
   <p><me>\frac1{1-x}=1+x+x^2+x^3+\cdots</me></p>
 
-  <p>is not true for every <m>x</m>.  At <m>x=2</m>, the right side is</p>
+  <p>holds exactly when <m>|x|&lt;1</m>.  At <m>x=2</m>, the left side is <m>-1</m> and the right side is</p>
 
   <p><me>1+2+4+8+\cdots,</me></p>
 
-  <p>which diverges.  At <m>x=-1</m>, the right side is</p>
+  <p>which diverges.  At <m>x=-1</m>, the left side is <m>\frac12</m> and the right side is</p>
 
   <p><me>1-1+1-1+\cdots,</me></p>
 
   <p>which also diverges.</p>
 
-  <p>So the formula always carries its home with it:</p>
+  <p>So the formula always travels with its condition:</p>
 
   <p><me>|x|&lt;1.</me></p>
 
-  <p>A power series representation is not only an identity.  It is an identity together with
-an interval where the identity is valid.</p>
+  <p>A power series representation is an identity together with an interval on which the
+identity holds.</p>
 
   <exercise xml:id="checkpoint-16-3-geometric-seed">
-        <title>Why is a power series representation an identity together with an interval?</title>
-        <statement>
-          <p>
-            The geometric series gives <m>1/(1-x)=1+x+x^2+\cdots</m> only for <m>|x|&lt;1</m>. In your own words, why is the interval part of the mathematics rather than a footnote, and why is the formula false at <m>x=2</m> even though the left side is defined there?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            The right side is a limit of partial sums. Outside <m>|x|&lt;1</m> those partial sums do not approach the function, so the two sides are not the same object.
-          </p>
-        </hint>
-      </exercise>
+    <title>The error that shrinks and the error that grows</title>
+    <introduction>
+      <p>
+        Let <m>S_N(x)=1+x+\cdots+x^N</m>. The finite sum formula gives the exact error <m>\displaystyle\frac1{1-x}-S_N(x)=\frac{x^{N+1}}{1-x}</m> for every <m>x\ne1</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Compute <m>S_3(x)</m> and <m>\frac1{1-x}</m> at <m>x=\frac12</m> and at <m>x=-2</m>. Check that the error formula gives the difference in both cases.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Here <m>N=3</m>, so the error is <m>\frac{x^4}{1-x}</m>.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          At <m>x=\frac12</m>: <m>S_3=1.875</m>, the function value is <m>2</m>, and the error is <m>\frac{1/16}{1/2}=\frac18</m>. At <m>x=-2</m>: <m>S_3=1-2+4-8=-5</m>, the function value is <m>\frac13</m>, and the error is <m>\frac{16}3=\frac13-(-5)</m>.
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement>
+        <p>
+          The function has a value at both inputs. Use the error formula to explain why the series represents it at only one of them.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Follow <m>|x|^{N+1}</m> as <m>N</m> grows.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          At <m>x=\frac12</m> the error <m>\frac{(1/2)^{N+1}}{1/2}=\frac1{2^N}</m> tends to <m>0</m>. At <m>x=-2</m> its size is <m>\frac{2^{N+1}}3</m>, which grows without bound, so the partial sums move away from <m>\frac13</m>. The error tends to <m>0</m> exactly when <m>|x|&lt;1</m>.
+        </p>
+      </answer>
+    </task>
+  </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-series-for-one-over-one-minus-x">
     <title>Series for <m>\frac1{1-x}</m></title>
 
-  <p>The geometric series is a machine.  Once we know</p>
+  <p>One known series produces many others.  Once we know</p>
 
   <p><me>\frac1{1-x}=\sum_{n=0}^{\infty}x^n,
 \qquad |x|&lt;1,</me></p>
@@ -130,7 +159,7 @@ an interval where the identity is valid.</p>
 value less than <m>1</m>.</p>
 
   <example xml:id="ex-sec-16-3-representing-functions-by-power-series-1">
-    <title>replacing <m>x</m> by <m>-x</m></title>
+    <title>Replacing <m>x</m> by <m>-x</m></title>
     <p>Since</p>
 
   <p><me>\frac1{1-u}=1+u+u^2+u^3+\cdots,
@@ -159,7 +188,7 @@ value less than <m>1</m>.</p>
     </example>
 
   <example xml:id="ex-sec-16-3-representing-functions-by-power-series-2">
-    <title>replacing <m>x</m> by <m>x^2</m></title>
+    <title>Replacing <m>x</m> by <m>x^2</m></title>
     <p>Put</p>
 
   <p><me>u=x^2.</me></p>
@@ -189,7 +218,7 @@ value less than <m>1</m>.</p>
     </example>
 
   <example xml:id="ex-sec-16-3-representing-functions-by-power-series-3">
-    <title>a different radius</title>
+    <title>A series for <m>\frac1{2-x}</m> with radius <m>2</m></title>
     <p>Find a power series for</p>
 
   <p><me>\frac1{2-x}</me></p>
@@ -225,11 +254,12 @@ value less than <m>1</m>.</p>
 \qquad |x|&lt;2.
 </me></p>
 
-  <p>The radius is <m>2</m>, not <m>1</m>, because the actual ratio is <m>x/2</m>.</p>
+  <p>The ratio of this geometric series is <m>x/2</m>, so its radius is <m>2</m>.  For a check, set <m>x=1</m>:
+the left side is <m>1</m>, and the right side is <m>\frac12+\frac14+\frac18+\cdots=1</m>.</p>
     </example>
 
   <example xml:id="ex-sec-16-3-representing-functions-by-power-series-4">
-    <title>a series centered at <m>2</m></title>
+    <title>The reciprocal <m>\frac1x</m> centered at <m>2</m></title>
     <p>Find a power series for</p>
 
   <p><me>\frac1x</me></p>
@@ -284,8 +314,8 @@ center:</p>
 
   <p><me>0&lt;x&lt;4.</me></p>
 
-  <p>This makes sense.  The function <m>1/x</m> has trouble at <m>x=0</m>, and that point is exactly
-distance <m>2</m> from the center <m>2</m>.</p>
+  <p>The function itself explains this radius.  The reciprocal <m>1/x</m> is undefined at <m>x=0</m>, and that
+point lies at distance exactly <m>2</m> from the center <m>2</m>.</p>
     </example>
 
   <paragraphs>
@@ -337,33 +367,79 @@ distance <m>2</m> from the center <m>2</m>.</p>
         <p>Rewrite the function until the known pattern appears.</p>
       </li>
       <li>
-        <p>Substitute carefully.</p>
+        <p>Substitute, keeping parentheses around the new expression.</p>
       </li>
       <li>
         <p>State the convergence condition.</p>
       </li>
       <li>
-        <p>If you differentiate or integrate, keep the same radius but test endpoints again.</p>
+        <p>If you differentiate or integrate, keep the same radius and test the endpoints again.</p>
       </li>
     </ol></p>
   </note>
 
-  <p>The endpoint warning is not decoration.  The next examples show why.</p>
+  <p>The next two series are found by integration, and each gains at least one endpoint.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-16-3-machine-from-geometry">
-        <title>How can one seed series grow new representations?</title>
-        <statement>
-          <p>
-            Once the geometric series is known, substitution, differentiation, and integration produce series for other functions. In your own words, why must a substitution keep the new inner expression inside the original radius, and why do differentiated or integrated series keep the radius but not the endpoints?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Replacing <m>x</m> by <m>u(x)</m> is legal only where <m>|u(x)|&lt;1</m>. Calculus operations are justified inside the radius; the endpoints are a separate numerical question after the operation.
-          </p>
-        </hint>
-      </exercise>
+    <title>The radius after a substitution</title>
+    <statement>
+      <p>
+        Substituting <m>u=-4x^2</m> into <m>\frac1{1-u}=1+u+u^2+\cdots</m> gives
+      </p>
+      <p><me>\frac1{1+4x^2}=1-4x^2+16x^4-64x^6+\cdots.</me></p>
+      <p>
+        For which <m>x</m> does this identity hold?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement><p><m>|x|&lt;\frac12</m></p></statement>
+        <feedback><p>Yes. The condition <m>|u|&lt;1</m> reads <m>4x^2&lt;1</m>, so <m>x^2&lt;\frac14</m> and <m>|x|&lt;\frac12</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>|x|&lt;1</m></p></statement>
+        <feedback><p>That is the condition on <m>u</m>. Translate <m>|u|&lt;1</m> into a condition on <m>x</m>. At <m>x=0.9</m> the terms are powers of <m>-3.24</m>, which grow.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>|x|&lt;\frac14</m></p></statement>
+        <feedback><p>This solves <m>4|x|&lt;1</m>. The substitution contains <m>x^2</m>, so take a square root after dividing by <m>4</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p>Every real <m>x</m></p></statement>
+        <feedback><p>The function on the left is defined for every real <m>x</m>. The series has a smaller domain: at <m>x=1</m> its terms are <m>1,-4,16,-64,\ldots</m>.</p></feedback>
+      </choice>
+    </choices>
+    <hint>
+      <p>
+        The original series needs <m>|u|&lt;1</m>. Write that inequality in terms of <m>x</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        It holds for <m>|x|&lt;\frac12</m>, because <m>|{-4x^2}|&lt;1</m> means <m>x^2&lt;\frac14</m>.
+      </p>
+    </answer>
+  </exercise>
+
+  <exercise xml:id="checkpoint-16-3-sum-of-n-over-powers">
+    <title>Two sums from one derivative</title>
+    <statement>
+      <p>
+        Multiply the series for <m>\dfrac1{(1-x)^2}</m> by <m>x</m> to obtain a formula for <m>\displaystyle\sum_{n=1}^\infty nx^n</m>. Use it to evaluate <m>\displaystyle\sum_{n=1}^\infty\frac n{2^n}</m> and <m>\displaystyle\sum_{n=1}^\infty\frac n{10^n}</m>. What do you notice about the decimal of the second sum?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        <m>x(1+2x+3x^2+\cdots)=x+2x^2+3x^3+\cdots</m>. The two sums are values of this series at <m>x=\frac12</m> and <m>x=\frac1{10}</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>\displaystyle\sum_{n=1}^\infty nx^n=\frac x{(1-x)^2}</m> for <m>|x|&lt;1</m>. At <m>x=\frac12</m> the sum is <m>\frac{1/2}{1/4}=2</m>. At <m>x=\frac1{10}</m> it is <m>\frac{0.1}{0.81}=\frac{10}{81}=0.1234567901\ldots</m>. The digits count upward because the sum is <m>0.1+0.02+0.003+\cdots</m>. The count breaks near <m>9</m>, where <m>10</m> no longer fits in one decimal place and carries.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 
@@ -421,19 +497,16 @@ endpoints must be tested separately.</p>
 
   <p><me>-1-\frac12-\frac13-\frac14-\cdots,</me></p>
 
-  <p>which diverges.  This also matches the function side, because <m>\ln(1+x)</m> is not
-defined at <m>x=-1</m>.</p>
+  <p>which diverges.  The function stops there too: <m>\ln(1+x)</m> is defined only for <m>x&gt;-1</m>.</p>
 
   <p>So the power series has interval of convergence</p>
 
   <p><me>(-1,1].</me></p>
 
-  <p>There is one subtle point: term-by-term integration directly proved the formula only
-for <m>-1&lt;x&lt;1</m>.  Why is the endpoint <m>x=1</m> allowed in the identity?</p>
+  <p>Term-by-term integration proved the identity for <m>-1&lt;x&lt;1</m>.  At <m>x=1</m> we know so far that the
+series converges.  To show that its sum is <m>\ln2</m>, we estimate a remainder.</p>
 
-  <p>Here is a concrete remainder argument.</p>
-
-  <p>For every <m>N</m>,</p>
+  <p>For every <m>N</m> and every <m>t\ge0</m>, the finite geometric sum gives</p>
 
   <p><me>\frac1{1+t}
 =
@@ -471,21 +544,46 @@ for <m>-1&lt;x&lt;1</m>.  Why is the endpoint <m>x=1</m> allowed in the identity
 1-\frac12+\frac13-\frac14+\cdots.
 </me></p>
 
-  <p>The endpoint did not come for free.  It came from a separate estimate.</p>
+  <p>The endpoint <m>x=1</m> belongs to the identity because of this separate estimate.  The logarithm
+series therefore equals <m>\ln(1+x)</m> on all of <m>(-1,1]</m>.</p>
 
   <exercise xml:id="checkpoint-16-3-log-endpoints">
-        <title>Why can integration pick up an endpoint that differentiation would lose?</title>
-        <statement>
-          <p>
-            Integrating the series for <m>1/(1+x)</m> produces the series for <m>\ln(1+x)</m> on <m>(-1,1]</m>. In your own words, why is the identity first proved only inside the radius, and why is the endpoint <m>x=1</m> a separate argument rather than an automatic gift?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Term-by-term integration is guaranteed in the open interval. At <m>x=1</m> the series becomes the alternating harmonic series, whose convergence and identification with <m>\ln 2</m> need their own reasons.
-          </p>
-        </hint>
-      </exercise>
+    <title>Two series for <m>\ln2</m></title>
+    <task>
+      <statement>
+        <p>
+          The remainder in <m>\ln2=1-\frac12+\frac13-\cdots+\frac{(-1)^N}{N+1}+\cdots</m> is at most <m>\frac1{N+2}</m>. How many terms does this estimate require for an error of at most <m>0.01</m>?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Solve <m>\frac1{N+2}\le0.01</m>. The sum starts at <m>n=0</m>, so it has <m>N+1</m> terms.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          <m>N+2\ge100</m> gives <m>N=98</m>, which is <m>99</m> terms.
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Since <m>\ln2=-\ln\frac12</m>, substitute <m>x=-\frac12</m> in the series for <m>\ln(1+x)</m> to find another series for <m>\ln2</m>. Add its first four terms and compare with <m>\ln2\approx0.6931</m>. Does this input need the separate endpoint argument?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Every term of the series for <m>\ln\left(1-\frac12\right)</m> is negative, so changing the overall sign makes every term positive.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          <m>\ln2=\displaystyle\sum_{n=1}^\infty\frac1{n2^n}=\frac12+\frac18+\frac1{24}+\frac1{64}+\cdots</m>. Four terms give about <m>0.6823</m>, already within <m>0.011</m>. The input <m>-\frac12</m> lies inside <m>(-1,1)</m>, where term-by-term integration proves the identity, so no endpoint argument is needed. The endpoint <m>x=1</m> had to be justified by its remainder.
+        </p>
+      </answer>
+    </task>
+  </exercise>
 
   </subsection>
 
@@ -557,7 +655,7 @@ x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots,
 
   <p><me>[-1,1].</me></p>
 
-  <p>Again, equality at the endpoints needs justification.  The finite identity</p>
+  <p>Equality at the endpoints again needs its own argument.  The finite identity</p>
 
   <p><me>\frac1{1+t^2}
 =
@@ -588,7 +686,52 @@ x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots,
 1-\frac13+\frac15-\frac17+\cdots.
 </me></p>
 
-  <p>At the justified endpoint, this inverse-tangent series gives the displayed representation of <m>\pi</m>.</p>
+  <p>At <m>x=-1</m> both <m>\arctan x</m> and its series change sign, so equality holds there as well.  The
+series equals <m>\arctan x</m> on all of <m>[-1,1]</m>, and at the endpoint it becomes a formula for <m>\pi</m>.</p>
+
+  <aside xml:id="aside-16-3-kerala-correction">
+    <title>Kerala, two centuries before Leibniz</title>
+    <p>
+      Leibniz found <m>\frac\pi4=1-\frac13+\frac15-\cdots</m> in the 1670s. Astronomers in Kerala, in southwest India, had it long before. Sixteenth-century texts of their school give the arctangent series and credit it to Madhava of Sangamagrama, who lived from about 1340 to about 1425.
+    </p>
+    <p>
+      They also repaired its slowness. Let <m>S_n</m> be the sum of the first <m>n</m> terms. Consecutive partial sums lie on opposite sides of <m>\frac\pi4</m> and differ by <m>\frac1{2n+1}</m>. A sensible guess is that <m>\frac\pi4</m> lies near the middle, so we correct <m>S_n</m> by half of the next term, about <m>\frac1{4n}</m>. After ten terms, the correction must be added:
+    </p>
+    <p><me>4S_{10}=3.0418\ldots,\qquad 4\left(S_{10}+\frac1{40}\right)=3.1418\ldots.</me></p>
+    <p>
+      The Kerala texts record a much sharper correction, <m>\dfrac{n^2+1}{4n^3+5n}</m>. For <m>n=10</m> it is <m>\frac{101}{4050}</m>, and
+    </p>
+    <p><me>4\left(S_{10}+\frac{101}{4050}\right)=3.14159270\ldots,\qquad \pi=3.14159265\ldots.</me></p>
+    <p>
+      The error in <m>4S_n</m> alone is close to <m>\frac1n</m>, so the plain series would need about twenty million terms to match ten terms and one fraction.
+    </p>
+    <p>
+      Try <m>n=3</m>, where <m>S_3</m> is too large and the correction <m>\frac{10}{123}</m> must be subtracted.
+    </p>
+  </aside>
+
+  <exercise xml:id="checkpoint-16-3-arctan-substitution">
+    <title>Substitute inside the inverse tangent</title>
+    <statement>
+      <p>
+        Write the first three nonzero terms of the power series for <m>\arctan(2x)</m> and state the interval on which the series equals the function. Then estimate <m>\arctan(0.2)</m> with two terms and bound the error.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Replace <m>x</m> by <m>2x</m> everywhere, including in the condition <m>-1\le x\le1</m>. For the estimate, <m>2x=0.2</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>\arctan(2x)=2x-\dfrac{8x^3}3+\dfrac{32x^5}5-\cdots</m> for <m>-\frac12\le x\le\frac12</m>.
+      </p>
+      <p>
+        With <m>2x=0.2</m>, <m>\arctan(0.2)\approx0.2-\frac{0.008}3\approx0.197333</m>. The series alternates with decreasing terms, so the error is at most the next term, <m>\frac{0.2^5}5=0.000064</m>. A calculator in radian mode gives <m>0.197396</m>.
+      </p>
+    </answer>
+  </exercise>
+
   </subsection>
 
   <subsection xml:id="subsec-estimating-pi-from-series">
@@ -623,7 +766,7 @@ the error after stopping is at most the size of the first omitted term.</p>
 \frac4{2N+3}.
 </me></p>
 
-  <p>This is useful, but slow.  To guarantee an error less than <m>0.01</m>, we need</p>
+  <p>This estimate shrinks slowly.  To guarantee an error less than <m>0.01</m>, we need</p>
 
   <p><me>\frac4{2N+3}&lt;0.01,</me></p>
 
@@ -631,11 +774,9 @@ the error after stopping is at most the size of the first omitted term.</p>
 
   <p><me>2N+3&gt;400.</me></p>
 
-  <p>That means about <m>200</m> terms.</p>
+  <p>The smallest such <m>N</m> is <m>199</m>, so the sum needs <m>200</m> terms for two decimal places.</p>
 
-  <p>The series is beautiful, but it is not efficient.</p>
-
-  <p>A better idea is to use the same arctangent series at smaller inputs.  Smaller powers
+  <p>A better idea is to use the same arctangent series at smaller inputs, where the powers
 shrink faster.</p>
 
   <p>Let</p>
@@ -654,7 +795,8 @@ B=\arctan\frac13.</me></p>
 =
 1.</me></p>
 
-  <p>Since <m>A</m> and <m>B</m> are positive acute angles,</p>
+  <p>Since <m>A</m> and <m>B</m> are positive acute angles, their sum lies between <m>0</m> and <m>\pi</m>, where
+the only angle with tangent <m>1</m> is <m>\frac\pi4</m>.  So</p>
 
   <p><me>A+B=\frac{\pi}{4}.</me></p>
 
@@ -700,34 +842,63 @@ quickly.</p>
 
   <note xml:id="note-sec-16-3-representing-functions-by-power-series-92">
     <title>Computational lesson</title>
-      <p>A series representation is not only a formula.  It is also an algorithm.  Its usefulness
+      <p>A series representation is both a formula and an algorithm.  Its value as an algorithm
 depends on how fast its terms shrink.</p>
   </note>
 
-  <p>The geometric series gave us logarithms and inverse tangents.  But the functions</p>
+  <aside xml:id="aside-16-3-machin-hundred-digits">
+    <title>One hundred digits in 1706</title>
+    <p>
+      In 1706 William Jones published a textbook that did two memorable things. It used the letter <m>\pi</m> for the ratio of a circle's circumference to its diameter, and it printed one hundred decimal digits of <m>\pi</m>, computed by John Machin from
+    </p>
+    <p><me>\pi=16\arctan\frac15-4\arctan\frac1{239}.</me></p>
+    <p>
+      To check this, let <m>\alpha=\arctan\frac15</m> and double the angle twice with <m>\tan2\theta=\frac{2\tan\theta}{1-\tan^2\theta}</m>:
+    </p>
+    <p><me>\tan2\alpha=\frac{2/5}{1-1/25}=\frac5{12},\qquad \tan4\alpha=\frac{5/6}{1-25/144}=\frac{120}{119}.</me></p>
+    <p>
+      So <m>4\alpha</m> is slightly larger than <m>\frac\pi4</m>, and the excess satisfies
+    </p>
+    <p><me>\tan\left(4\alpha-\frac\pi4\right)=\frac{\frac{120}{119}-1}{1+\frac{120}{119}}=\frac1{239}.</me></p>
+    <p>
+      Hence <m>4\alpha-\frac\pi4=\arctan\frac1{239}</m>. Multiply by <m>4</m> to finish.
+    </p>
+    <p>
+      In the arctangent series, each term at <m>\frac15</m> is less than <m>\frac1{25}</m> of the term before it, and at <m>\frac1{239}</m> the factor is below <m>\frac1{57000}</m>. By the alternating estimate, <m>71</m> terms of the first series and <m>21</m> of the second push each error below <m>10^{-100}</m>. At <m>x=1</m>, the estimate <m>\frac4{2N+3}</m> would call for about <m>2\cdot10^{100}</m> terms, far more than there are atoms in the observable universe.
+    </p>
+    <p>
+      Four terms at <m>\frac15</m> and one at <m>\frac1{239}</m> are a pleasant calculation. How close do you get?
+    </p>
+  </aside>
+
+  <p>The geometric series gave us logarithms and inverse tangents.  The functions</p>
 
   <p><me>e^x,\qquad \sin x,\qquad \cos x</me></p>
 
-  <p>do not obviously come from the geometric series.  To reach them, we need a new
-question:</p>
+  <p>call for a different starting point.  To reach them, we ask a new question:</p>
 
   <p><em>Can the derivatives of a function tell us which polynomial should approximate it?</em></p>
 
   <p>That question leads to Taylor polynomials.</p>
 
   <exercise xml:id="checkpoint-16-3-series-as-computation">
-        <title>Why can a slowly convergent series still be the right idea?</title>
-        <statement>
-          <p>
-            The Leibniz series for <m>\pi/4</m> is beautiful but slow, while arctangent at smaller inputs is faster. In your own words, why does a series representation become a computational tool, and why does using the same series closer to its center change the efficiency?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            A series is useful only where its remainder is controllable. Smaller inputs make powers shrink faster, so the same identity can be a poor calculator or a good one depending on where it is evaluated.
-          </p>
-        </hint>
-      </exercise>
+    <title>Six decimal places at two inputs</title>
+    <statement>
+      <p>
+        The alternating estimate bounds the error in the series for <m>\arctan x</m> by the first omitted term, <m>\frac{x^{2n+1}}{2n+1}</m> after <m>n</m> terms. How many terms does it require for an error below <m>10^{-6}</m> at <m>x=1</m>? At <m>x=\frac13</m>?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        At <m>x=1</m>, solve <m>\frac1{2n+1}&lt;10^{-6}</m>. At <m>x=\frac13</m>, try <m>n=4</m> and <m>n=5</m>, using <m>3^9=19683</m> and <m>3^{11}=177147</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        At <m>x=1</m>, <m>2n+1>10^6</m> gives <m>n=500{,}000</m> terms. At <m>x=\frac13</m>, <m>n=4</m> gives <m>\frac1{9\cdot19683}\approx5.6\times10^{-6}</m> and <m>n=5</m> gives <m>\frac1{11\cdot177147}\approx5.1\times10^{-7}</m>, so five terms are enough. The formula is the same, and the distance from the center decides the cost.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 

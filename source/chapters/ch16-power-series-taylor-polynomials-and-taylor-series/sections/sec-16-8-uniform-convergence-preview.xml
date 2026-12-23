@@ -51,21 +51,20 @@ f_3(x)=x^3,\qquad \ldots.</me></p>
         <p><me>\lim_{n\to\infty}f_n(x)=f(x).</me></p>
   </note>
 
-  <p>The words “for each fixed <m>x</m>” are important.  Pointwise convergence lets the speed
-of convergence depend on the point.</p>
+  <p>The words “for each fixed <m>x</m>” let the speed of convergence depend on the point.</p>
 
   <p>Near <m>x=0</m>, the powers <m>x^n</m> shrink quickly.  Near <m>x=1</m>, they shrink slowly.</p>
 
   <figure xml:id="fig-pointwise-xn">
-    <caption>The functions <m>x^n</m> converge pointwise on <m>[0,1]</m>, but the convergence is slow near <m>x=1</m>.</caption>
+    <caption>The functions <m>x^n</m> converge pointwise on <m>[0,1]</m>, and the convergence is slow near <m>x=1</m>.</caption>
     <image width="75%">
-      <description><p>The functions <m>x^n</m> converge pointwise on <m>[0,1]</m>, but the convergence is slow near <m>x=1</m>.</p></description><latex-image>
+      <description><p>The graphs of <m>x</m>, <m>x^2</m>, <m>x^5</m>, and <m>x^{20}</m> on <m>[0,1]</m>. All of them end at <m>(1,1)</m>, and higher powers stay near <m>0</m> longer before rising. The pointwise limit is drawn as a thick segment on the line <m>y=0</m> with an open circle at <m>(1,0)</m> and a solid dot at <m>(1,1)</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
     height=0.48\textwidth,
     xmin=0, xmax=1.05,
-    ymin=-0.08, ymax=1.12,
+    ymin=-0.2, ymax=1.12,
     axis lines=left,
     xlabel={\(x\)},
     ylabel={\(y\)},
@@ -90,32 +89,36 @@ of convergence depend on the point.</p>
 \addplot[very thick, domain=0:0.985, samples=2] {0};
 \addplot[only marks, mark=*, mark options={fill=white}, mark size=2.8pt, thick] coordinates {(1,0)};
 \addplot[only marks, mark=*, mark size=2.3pt] coordinates {(1,1)};
-\node[anchor=west] at (axis cs:0.33,0.09) {pointwise limit};
+\node[anchor=north] at (axis cs:0.5,-0.02) {pointwise limit};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
     </image>
   </figure>
 
-  <p>A surprising thing happened: every <m>f_n(x)=x^n</m> is continuous, but the pointwise
-limit is not continuous.  The limit jumps at <m>x=1</m>.</p>
+  <p>Every <m>f_n(x)=x^n</m> is continuous, and the pointwise limit jumps at <m>x=1</m>.  Continuity was
+lost in the limit.</p>
 
-  <p>This is our first warning that pointwise convergence is too weak to preserve all the good
-behavior of the approximating functions.</p>
+  <p>To keep continuity, and later to exchange limits with integrals, we need a stronger kind of convergence.</p>
 
   <exercise xml:id="checkpoint-16-8-pointwise-means-each-x">
-        <title>What does pointwise convergence of functions mean?</title>
-        <statement>
-          <p>
-            The powers <m>x^n</m> converge to <m>0</m> for each fixed <m>x</m> in <m>[0,1)</m>, but to <m>1</m> at <m>x=1</m>. In your own words, why does pointwise convergence let the speed depend on the point, and why is that already a warning about treating a sequence of functions like a sequence of numbers?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            For each fixed <m>x</m> you get an ordinary numerical limit, possibly with its own <m>N</m>. Near <m>x=1</m> the wait becomes arbitrarily long, so the whole interval is not controlled at once.
-          </p>
-        </hint>
-      </exercise>
+    <title>How long does each point wait?</title>
+    <statement>
+      <p>
+        Find the smallest <m>n</m> with <m>x^n&lt;0.01</m> for <m>x=0.5</m>, for <m>x=0.9</m>, and for <m>x=0.99</m>. Is there one <m>n</m> that gives <m>x^n&lt;0.01</m> for every <m>x</m> in <m>[0,1)</m>?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Take logarithms: <m>n>\dfrac{\ln0.01}{\ln x}</m>. The inequality turns around because <m>\ln x&lt;0</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        The values are <m>7</m>, <m>44</m>, and <m>459</m>. As <m>x\to1^-</m> we have <m>\ln x\to0</m>, and the required <m>n</m> grows without bound, so no single <m>n</m> works on all of <m>[0,1)</m>. Each point has a finite wait, and there is no longest wait.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 
@@ -136,7 +139,7 @@ every <m>\varepsilon&gt;0</m>, there is an integer <m>N</m> such that</p>
   <p>Compare the two ideas.</p>
 
   <table xml:id="tab-sec-16-8-uniform-convergence-preview-1">
-    <title>Uniform convergence as one error bound for all points</title><tabular halign="left" width="100%">
+    <title>Pointwise and uniform convergence compared</title><tabular halign="left" width="100%">
       <col width="50.0%"/><col width="50.0%"/><row bottom="minor">
         <cell><p><alert>pointwise convergence</alert></p></cell>
         <cell><p><alert>uniform convergence</alert></p></cell>
@@ -150,29 +153,15 @@ every <m>\varepsilon&gt;0</m>, there is an integer <m>N</m> such that</p>
         <cell><p>The error is controlled on the whole set.</p></cell>
       </row>
       <row>
-        <cell><p>Good at individual points.</p></cell>
-        <cell><p>Good on an interval all at once.</p></cell>
+        <cell><p>Answers questions about individual points.</p></cell>
+        <cell><p>Answers questions about the whole set, such as continuity and area.</p></cell>
       </row>
     </tabular>
   </table>
 
 
-  <exercise xml:id="checkpoint-16-8-one-error-bound">
-        <title>What extra demand is uniform convergence making?</title>
-        <statement>
-          <p>
-            Uniform convergence requires one <m>N</m> that works for every point in the set. In your own words, why is that the same as having one error bound for all points, and why does staying a fixed distance away from a bad endpoint often restore uniformity?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            If <m>0\le x\le r&lt;1</m>, then <m>x^n\le r^n</m>, and <m>r^n</m> is a single numerical sequence. One bound for the worst point is then a bound for every point.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-16-8-uniform-convergence-preview-1">
-    <title>uniform convergence on a smaller interval</title>
+    <title>Uniform convergence of <m>x^n</m> on <m>[0,r]</m></title>
     <p>The functions</p>
 
   <p><me>f_n(x)=x^n</me></p>
@@ -186,7 +175,7 @@ on any interval</p>
 
   <p><me>0&lt;r&lt;1.</me></p>
 
-  <p>Indeed, if <m>0\le x\le r</m>, then</p>
+  <p>If <m>0\le x\le r</m>, then</p>
 
   <p><me>0\le x^n\le r^n.</me></p>
 
@@ -200,7 +189,7 @@ on any interval</p>
 
   <p>for every <m>x\in[0,r]</m> at once.</p>
 
-  <p>The endpoint <m>1</m> was the problem.  Staying a fixed distance away from it gives a
+  <p>The slow convergence happens near the endpoint <m>1</m>.  Staying a fixed distance away from it gives a
 uniform error bound.</p>
     </example>
 
@@ -228,11 +217,11 @@ error is still</p>
 
   <p><me>\frac34.</me></p>
 
-  <p>The convergence is pointwise, but not uniform.</p>
+  <p>On <m>[0,1)</m> the convergence is pointwise only.</p>
   </paragraphs>
 
   <example xml:id="ex-sec-16-8-uniform-convergence-preview-3">
-    <title>geometric series with a uniform error bound</title>
+    <title>A uniform error bound for the geometric series</title>
     <p>Let</p>
 
   <p><me>S_N(x)=1+x+x^2+\cdots+x^N.</me></p>
@@ -277,16 +266,38 @@ error is still</p>
 
   <p>the convergence is uniform on <m>[-r,r]</m>.</p>
 
-  <p>This is the key pattern for power series:</p>
+  <p>For example, with <m>r=\frac12</m> and <m>N=9</m>, the error is at most <m>\frac{(1/2)^{10}}{1/2}=\frac1{512}</m> at every point of
+<m>\left[-\frac12,\frac12\right]</m>.</p>
+
+  <p>The same pattern works for every power series:</p>
 
   <p><em>inside the radius, leave a safety margin; then one error bound controls the interval.</em></p>
     </example>
+
+  <exercise xml:id="checkpoint-16-8-one-error-bound">
+    <title>The same functions on two domains</title>
+    <statement>
+      <p>
+        Let <m>f_n(x)=\frac xn</m>. Find the pointwise limit for every real <m>x</m>. Is the convergence uniform on <m>[-5,5]</m>? Is it uniform on the whole real line?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Find the largest value of <m>|f_n(x)|</m> on <m>[-5,5]</m>. On the real line, look at the point <m>x=n</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        For each fixed <m>x</m>, <m>\frac xn\to0</m>. On <m>[-5,5]</m> the error is at most <m>\frac5n</m> at every point, and <m>\frac5n\to0</m>, so the convergence is uniform there. On the real line, <m>f_n(n)=1</m> for every <m>n</m>, so no <m>N</m> brings the error below <m>\frac12</m> everywhere, and the convergence is not uniform. Uniformity depends on the functions and on the set.
+      </p>
+    </answer>
+  </exercise>
   </subsection>
 
   <subsection xml:id="subsec-interchanging-limits-integrals">
     <title>Interchanging limits and integrals</title>
 
-  <p>Uniform convergence matters because it allows us to pass limits through integrals.</p>
+  <p>Uniform convergence allows us to pass limits through integrals.</p>
 
   <note xml:id="note-sec-16-8-uniform-convergence-preview-84">
     <title>Uniform convergence and integrals</title>
@@ -306,7 +317,11 @@ error is still</p>
 </me></p>
   </note>
 
-  <p>Here is the reason. First, the uniform limit <m>f</m> is continuous: choose a single approximant with error less than <m>\varepsilon/3</m> everywhere, then use its continuity at the chosen point and the triangle inequality to bound the change in <m>f</m> by <m>\varepsilon</m>. Thus all the following integrals exist.</p>
+  <p>The proof has two steps.  First, the uniform limit <m>f</m> is continuous.  Fix a point <m>p</m> in <m>[a,b]</m> and choose one <m>f_n</m> whose error is less than <m>\varepsilon/3</m> everywhere.  For <m>x</m> near <m>p</m>, continuity gives <m>|f_n(x)-f_n(p)|&lt;\varepsilon/3</m>.  Then</p>
+
+  <p><me>|f(x)-f(p)|\le|f(x)-f_n(x)|+|f_n(x)-f_n(p)|+|f_n(p)-f(p)|&lt;\varepsilon.</me></p>
+
+  <p>Thus all the following integrals exist.  Second, we compare the integrals.</p>
 
   <p>If the convergence is uniform, then for a chosen error <m>\varepsilon&gt;0</m>, we can make</p>
 
@@ -346,7 +361,7 @@ error is still</p>
 error is controlled.</p>
 
   <example xml:id="ex-sec-16-8-uniform-convergence-preview-4">
-    <title>integrating the geometric series</title>
+    <title>Integrating the geometric series, now with a reason</title>
     <p>For <m>|t|&lt;1</m>,</p>
 
   <p><me>\frac1{1-t}=1+t+t^2+t^3+\cdots.</me></p>
@@ -385,18 +400,37 @@ because that interval lies inside <m>[-r,r]</m>.  Therefore we may integrate ter
 =
 x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots.</me></p>
 
-  <p>The term-by-term integration was not symbol pushing.  It was justified by uniform
-control on a smaller closed interval inside the radius of convergence.</p>
+  <p>Uniform control on a smaller closed interval inside the radius of convergence justifies the
+term-by-term integration.</p>
     </example>
 
+  <exercise xml:id="checkpoint-16-8-integral-error-bound">
+    <title>From an error bound to an integral bound</title>
+    <statement>
+      <p>
+        On <m>\left[0,\frac12\right]</m> the partial sum <m>S_N(x)=1+x+\cdots+x^N</m> satisfies <m>\left|\frac1{1-x}-S_N(x)\right|\le\frac{(1/2)^{N+1}}{1/2}=\frac1{2^N}</m>. Use this bound to estimate the error when <m>\displaystyle\int_0^{1/2}S_N(x)\,dx</m> replaces <m>\displaystyle\int_0^{1/2}\frac{dx}{1-x}=\ln2</m>. Which <m>N</m> guarantees an error below <m>0.001</m>?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        An error of at most <m>E</m> at every point of an interval of length <m>L</m> gives an integral error of at most <m>EL</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        The interval has length <m>\frac12</m>, so the integral error is at most <m>\frac1{2^{N+1}}</m>. This is below <m>0.001</m> for <m>N=9</m>, since <m>2^{10}=1024</m>. The approximation is <m>\ln2\approx\frac12+\frac1{2\cdot2^2}+\cdots+\frac1{10\cdot2^{10}}\approx0.69306</m>. The true error is about <m>0.00008</m>. The bound is safe and not sharp, because it uses the worst point, <m>x=\frac12</m>, for the whole interval.
+      </p>
+    </answer>
+  </exercise>
+
   <paragraphs>
-    <title>Why pointwise convergence is not enough</title>
+    <title>Spikes that vanish pointwise and keep their area</title>
 
-  <p>Pointwise convergence can fail to control area.</p>
+  <p>Under pointwise convergence alone, the areas may behave differently from the functions.</p>
 
-  <figure xml:id="fig-shrinking-spikes-fixed-area"><caption>The spikes for <m>n=4</m> and <m>n=8</m> become narrower and taller, while each has area <m>1</m>.</caption><image width="75%"><description><p>The spikes for <m>n=4</m> and <m>n=8</m> become narrower and taller, while each has area <m>1</m>.</p></description><latex-image>
+  <figure xml:id="fig-shrinking-spikes-fixed-area"><caption>The spikes for <m>n=4</m> and <m>n=8</m> become narrower and taller, while each has area <m>1</m>.</caption><image width="75%"><description><p>Two triangular spikes on <m>[0,1]</m>. The solid spike for <m>n=4</m> rises from the origin to height <m>4</m> at <m>x=\frac14</m> and returns to <m>0</m> at <m>x=\frac12</m>. The dashed spike for <m>n=8</m> rises to height <m>8</m> at <m>x=\frac18</m> and returns to <m>0</m> at <m>x=\frac14</m>.</p></description><latex-image>
 \begin{tikzpicture}
-\begin{axis}[width=0.8\textwidth,height=0.48\textwidth,xmin=0,xmax=1,ymin=0,ymax=9,axis lines=left,xlabel={$x$},ylabel={$g_n(x)$},xtick={0,0.125,0.25,0.5,1},ytick={0,4,8},legend style={draw=none,at={(0.98,0.97)},anchor=north east}]
+\begin{axis}[width=0.8\textwidth,height=0.48\textwidth,xmin=0,xmax=1,ymin=0,ymax=9,axis lines=left,xlabel={$x$},ylabel={$g_n(x)$},xtick={0,0.125,0.25,0.5,1},xticklabels={$0$,$\frac18$,$\frac14$,$\frac12$,$1$},ytick={0,4,8},legend style={draw=none,at={(0.98,0.97)},anchor=north east}]
 \addplot[very thick] coordinates {(0,0)(0.25,4)(0.5,0)(1,0)};\addlegendentry{$n=4$}
 \addplot[very thick,dashed] coordinates {(0,0)(0.125,8)(0.25,0)(1,0)};\addlegendentry{$n=8$}
 \end{axis}
@@ -452,8 +486,9 @@ n^2x, \amp 0\le x\le \frac1n,\\
 \neq
 \int_0^1 \lim_{n\to\infty}g_n(x)\,dx.</me></p>
 
-  <p>The spike gets narrower, but taller.  It disappears at each fixed point, yet it keeps area
-<m>1</m>.  Pointwise convergence did not control accumulated error.</p>
+  <p>As the spike gets narrower, it gets taller.  At each fixed point the values are eventually <m>0</m>, and
+the area stays equal to <m>1</m>.  The largest error on the interval is the height <m>n</m>, which grows, so the convergence is
+not uniform.</p>
 
   <note xml:id="note-sec-16-8-uniform-convergence-preview-85">
     <title>Moral</title>
@@ -464,18 +499,87 @@ n^2x, \amp 0\le x\le \frac1n,\\
   </paragraphs>
 
   <exercise xml:id="checkpoint-16-8-spikes-keep-area">
-        <title>Why is pointwise convergence not enough for integrals?</title>
-        <statement>
-          <p>
-            A sequence of tall, thin spikes can go to zero at every point while each spike still has area <m>1</m>. In your own words, why does that show that limits and integrals cannot always be interchanged, and what kind of control would prevent the spike from hiding?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Each fixed <m>x</m> is eventually outside the spike, so the pointwise limit is zero. Area is an interval-wide quantity, so it needs interval-wide error control, which is what uniform convergence supplies.
-          </p>
-        </hint>
-      </exercise>
+    <title>Spikes of four heights</title>
+    <statement>
+      <p>
+        Keep the base <m>\left[0,\frac2n\right]</m> of the triangular spike and change its height to <m>H_n</m>. For <m>H_n=1</m>, <m>H_n=\sqrt n</m>, <m>H_n=n</m>, and <m>H_n=n^2</m>, find the area of the <m>n</m>-th spike and its limit. In which cases do the areas tend to the integral of the pointwise limit, and is the convergence uniform in any of the four cases?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        The area is <m>\frac12\cdot\frac2n\cdot H_n</m>. In all four cases the pointwise limit is <m>0</m>. The largest error on <m>[0,1]</m> is <m>H_n</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        The areas are <m>\frac1n</m>, <m>\frac1{\sqrt n}</m>, <m>1</m>, and <m>n</m>. They tend to <m>0</m>, the integral of the limit, in the first two cases. In the third the limit is <m>1</m>, and in the fourth the areas grow without bound.
+      </p>
+      <p>
+        No case is uniform, because <m>H_n</m> does not tend to <m>0</m>. Uniform convergence guarantees that the integrals converge. The first two cases show that the integrals may converge without it.
+      </p>
+    </answer>
+  </exercise>
+
+  <exercise xml:id="checkpoint-16-8-continuous-limit">
+    <title>Does a continuous limit imply uniform convergence?</title>
+    <statement correct="no">
+      <p>
+        True or false: if continuous functions <m>f_n</m> converge pointwise on <m>[0,1]</m> to a continuous function <m>f</m>, then the convergence is uniform.
+      </p>
+    </statement>
+    <feedback>
+      <p>
+        Uniform convergence of continuous functions gives a continuous limit. This statement goes in the other direction, so test it on an example from this section.
+      </p>
+    </feedback>
+    <hint>
+      <p>
+        Which sequence in this section converges pointwise to the zero function while its largest value grows?
+      </p>
+    </hint>
+    <answer>
+      <p>
+        False. The triangular spikes <m>g_n</m> are continuous and converge pointwise to the continuous function <m>0</m>, yet the largest error is <m>n</m>. A discontinuous limit of continuous functions proves that the convergence is not uniform. A continuous limit leaves the question open.
+      </p>
+    </answer>
+  </exercise>
+
+  <aside xml:id="aside-16-8-staircase-length">
+    <title>The staircase that never gets shorter</title>
+    <p>
+      Walk from <m>(0,0)</m> to <m>(1,1)</m> on a staircase with <m>n</m> equal steps, each going right by <m>\frac1n</m> and then up by <m>\frac1n</m>.
+    </p>
+    <image width="78%">
+      <description><p>Three unit squares side by side, each with its diagonal dashed. Staircases with 2, 5, and 16 equal steps run from the lower left corner to the upper right corner, just below the diagonal. The staircase with 16 steps is hard to tell apart from the diagonal.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=2.3, every node/.style={font=\small}]
+\foreach \n/\s in {2/0,5/1.35,16/2.7}{
+  \begin{scope}[xshift=\s cm]
+    \draw[gray!50] (0,0) rectangle (1,1);
+    \draw[thick, dashed, NavyBlue] (0,0) -- (1,1);
+    \foreach \k in {1,...,\n}{
+      \draw[thick, BrickRed] ({(\k-1)/\n},{(\k-1)/\n}) -- ({\k/\n},{(\k-1)/\n}) -- ({\k/\n},{\k/\n});
+    }
+    \node[below] at (0.5,-0.03) {\(n=\n\)};
+  \end{scope}
+}
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      The staircase stays within <m>\frac1n</m> of the diagonal <m>y=x</m>, measured vertically, everywhere at once. This is a uniform error bound, and it tends to <m>0</m>. The area between the staircase and the diagonal consists of <m>n</m> triangles:
+    </p>
+    <p><me>n\cdot\frac12\cdot\frac1n\cdot\frac1n=\frac1{2n}\to0,</me></p>
+    <p>
+      as the theorem on integrals leads us to expect. Now measure the length. The horizontal pieces add to <m>1</m> and the vertical pieces add to <m>1</m>, so every staircase has length <m>2</m>. The diagonal has length <m>\sqrt2</m>.
+    </p>
+    <p>
+      The curves converge uniformly, and their lengths stay at <m>2</m>. Length depends on slopes, and the slopes never settle down: every step is horizontal or vertical, and the diagonal has slope <m>1</m>. Uniform closeness controls heights and areas. The lengths also converge when the derivatives converge uniformly, and here they do not.
+    </p>
+    <p>
+      Replace each step by a zigzag of slopes <m>2</m> and <m>-2</m> above the segment from <m>(0,0)</m> to <m>(1,0)</m>. What length does the zigzag have, however small its teeth are?
+    </p>
+  </aside>
 
   </subsection>
 
@@ -497,7 +601,7 @@ geometric safety margin.</p>
 
   <p><me>a-r\le x\le a+r.</me></p>
 
-  <p>This interval stays safely inside the radius.</p>
+  <p>This interval stays a positive distance inside the interval of convergence.</p>
 
   <p>Now choose a number <m>\rho</m> such that</p>
 
@@ -525,12 +629,15 @@ geometric safety margin.</p>
 
   <p><me>\sum_{n=0}^{\infty}|c_n|\rho^n</me></p>
 
-  <p>is a convergent numerical series independent of <m>x</m>.  Therefore the power series is
-controlled uniformly on</p>
+  <p>is a convergent numerical series independent of <m>x</m>.  Its tails bound the error of the partial sums
+<m>S_N(x)=\sum_{n=0}^{N}c_n(x-a)^n</m>:</p>
+
+  <p><me>|F(x)-S_N(x)|\le\sum_{n=N+1}^{\infty}|c_n|\rho^n.</me></p>
+
+  <p>The right side tends to <m>0</m> as <m>N\to\infty</m> and is the same for every <m>x</m>.  Therefore the power
+series converges uniformly on</p>
 
   <p><me>[a-r,a+r].</me></p>
-
-  <p>This is the uniform-convergence reason behind the safe operations.</p>
 
   <note xml:id="note-sec-16-8-uniform-convergence-preview-86">
     <title>Power series inside their radius</title>
@@ -550,7 +657,7 @@ its radius of convergence.</p>
 
   <p><me>n c_n(x-a)^{n-1}.</me></p>
 
-  <p>The extra factor <m>n</m> looks dangerous, but the geometric safety margin absorbs it.</p>
+  <p>The geometric safety margin absorbs the extra factor <m>n</m>.</p>
 
   <p>Since</p>
 
@@ -573,7 +680,7 @@ its radius of convergence.</p>
 
   <p>converges.  So the differentiated series is also uniformly controlled on <m>[a-r,a+r]</m>.</p>
 
-  <p>To finish the differentiation justification, let <m>P_N</m> be the polynomial partial sums and <m>G</m> the uniformly convergent sum of their derivatives on this smaller interval. The Fundamental Theorem gives <m>P_N(x)-P_N(a)=\int_a^x P_N\prime(t)\,dt</m>. Passing to the limit through the integral gives <m>F(x)-F(a)=\int_a^x G(t)\,dt</m>. Since <m>G</m> is continuous, another application of the Fundamental Theorem gives <m>F\prime=G</m>. This explains the theorem from <xref ref="subsec-differentiating-power-series" text="title"/>:</p>
+  <p>To finish the differentiation justification, let <m>P_N</m> be the polynomial partial sums and <m>G</m> the uniformly convergent sum of their derivatives on this smaller interval. The Fundamental Theorem gives <m>P_N(x)-P_N(a)=\int_a^x P_N'(t)\,dt</m>. Passing to the limit through the integral gives <m>F(x)-F(a)=\int_a^x G(t)\,dt</m>. Since <m>G</m> is continuous, another application of the Fundamental Theorem gives <m>F'=G</m>. This explains the theorem from <xref ref="subsec-differentiating-power-series" text="title"/>:</p>
 
   <p><me>\frac{d}{dx}\left(\sum_{n=0}^{\infty}c_n(x-a)^n\right)
 =
@@ -581,17 +688,26 @@ its radius of convergence.</p>
 
   <p>inside the radius of convergence.</p>
 
-  <p>Integration is even gentler.  The integrated terms are</p>
+  <p>The differentiated series has the same radius <m>R</m>.  We have shown that it converges absolutely for every
+<m>x</m> with <m>|x-a|&lt;R</m>, so its radius is at least <m>R</m>.  For <m>n\ge1</m>,</p>
+
+  <p><me>|c_n(x-a)^n|\le|x-a|\cdot|n c_n(x-a)^{n-1}|.</me></p>
+
+  <p>So wherever the differentiated series converges absolutely, the original series does too, and the radius of the
+differentiated series is at most <m>R</m>.</p>
+
+  <p>Integration needs even less.  The integrated terms are</p>
 
   <p><me>c_n\frac{(x-a)^{n+1}}{n+1}.</me></p>
 
-  <p>The factor <m>1/(n+1)</m> helps rather than hurts.  Uniform convergence allows</p>
+  <p>The factor <m>1/(n+1)</m> makes the terms smaller.  Uniform convergence allows</p>
 
   <p><me>\int \left(\sum_{n=0}^{\infty}c_n(x-a)^n\right)dx
 =
 C+\sum_{n=0}^{\infty}c_n\frac{(x-a)^{n+1}}{n+1}</me></p>
 
-  <p>inside the radius.</p>
+  <p>inside the radius.  Differentiating the integrated series gives back the original one, so these two series also have the
+same radius.</p>
 
   <note xml:id="note-sec-16-8-uniform-convergence-preview-87">
     <title>The safety-margin rule</title>
@@ -601,7 +717,7 @@ their radius of convergence.</p>
 separately.</p>
   </note>
 
-  <p>This is the hidden reason the earlier sections worked.  When we integrated</p>
+  <p>This rule supports the calculations of the earlier sections.  When we integrated</p>
 
   <p><me>1-x+x^2-x^3+\cdots</me></p>
 
@@ -618,27 +734,31 @@ closed interval.</p>
 
   <p>we were again working inside the radius.</p>
 
-  <p>The endpoint behavior was never automatic.  It had to be checked separately.</p>
+  <p>The endpoints were always checked separately.</p>
 
   <p>Uniform convergence explains the good behavior of power series inside the radius.  The
-next section shows what can go wrong when we forget the warnings: Taylor series may
-have surprising endpoint behavior, term-by-term operations may fail for arbitrary
-function series, and a Taylor series may even converge without converging to the function
-that produced it.</p>
+next section explores the borders of these results: endpoints that behave differently from one series to another, function
+series that cannot be differentiated term by term, and a Taylor series that converges to a different
+function from the one that produced it.</p>
 
   <exercise xml:id="checkpoint-16-8-why-power-series-trustworthy">
-        <title>Why are power series trustworthy inside their radius?</title>
-        <statement>
-          <p>
-            A power series converges uniformly on every closed interval strictly inside its radius. In your own words, why does that geometric safety margin justify term-by-term integration and differentiation there, and why does the same justification stop at the endpoints?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Inside a smaller radius, the terms are dominated by a convergent numerical series independent of <m>x</m>. That one bound controls the whole interval. At an endpoint the dominating geometric comparison is gone.
-          </p>
-        </hint>
-      </exercise>
+    <title>The factor <m>n</m> against a safety margin</title>
+    <statement>
+      <p>
+        Term-by-term differentiation puts a factor <m>n</m> in front of the terms. Take <m>\frac r\rho=0.9</m>. Compute <m>n(0.9)^{n-1}</m> for <m>n=1</m>, <m>n=10</m>, and <m>n=100</m>, show that <m>\displaystyle\sum_{n=1}^\infty n(0.9)^{n-1}</m> converges, and find its sum. What happens to the series if the margin disappears and <m>\frac r\rho=1</m>?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Use the Ratio Test for convergence, and <m>\displaystyle\sum_{n=1}^\infty nx^{n-1}=\frac1{(1-x)^2}</m> for the sum.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        The values are <m>1</m>, about <m>3.87</m>, and about <m>0.003</m>. The factor <m>n</m> wins at first, and the geometric factor wins in the long run. The ratio of successive terms is <m>\frac{n+1}n\cdot0.9\to0.9&lt;1</m>, so the series converges, and its sum is <m>\frac1{(0.1)^2}=100</m>. With <m>\frac r\rho=1</m> the terms are <m>1,2,3,\ldots</m>, and the series diverges.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 

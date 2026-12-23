@@ -4,9 +4,9 @@
   <introduction><p>A real number can have infinitely many decimal places.  A machine stores only finitely
 many digits.</p>
 
-  <p>That difference is small in many calculations and large in some.</p>
+  <p>In most calculations the effect is tiny.  In some it decides the answer.</p>
 
-  <p>Calculus cares about small errors, so we must know how numerical errors enter.</p>
+  <p>Calculus works with small differences, so we need to know how numerical errors enter.</p>
 
   </introduction><subsection xml:id="appsubsec-exact-and-floating-point">
     <title>Exact arithmetic and floating-point arithmetic</title>
@@ -17,24 +17,23 @@ many digits.</p>
 
   <p>is exactly one third.</p>
 
-  <p>In decimal floating-point arithmetic, it must be stored approximately:</p>
+  <p>In decimal floating-point arithmetic, it is stored approximately, for example as</p>
 
-  <p><me>0.333333333333\ldots</me></p>
+  <p><me>0.333333333333,</me></p>
 
-  <p>with only finitely many digits.</p>
+  <p>with finitely many digits.</p>
 
   <p>Similarly,</p>
 
   <p><me>\sqrt2</me></p>
 
-  <p>is an exact number in mathematics, but a decimal approximation in a calculator.</p>
+  <p>is an exact number, and a calculator stores a decimal approximation of it.</p>
 
   <p>A computer typically stores a number in scientific notation, roughly like</p>
 
   <p><me>\pm d_1.d_2d_3\cdots d_k\times 10^m,</me></p>
 
-  <p>where only finitely many digits are kept.  The exact storage system depends on the
-machine and software, but the main idea is universal:</p>
+  <p>where finitely many digits are kept.  Most computers use base <m>2</m> in place of base <m>10</m>.  A number such as <c>0.1</c> in Python is stored with <m>53</m> binary digits, worth about <m>16</m> decimal digits.  The details vary from one system to another, and one fact is universal:</p>
 
   <p><me>
 \text{Most real numbers are rounded when stored.}
@@ -46,14 +45,22 @@ machine and software, but the main idea is universal:</p>
 nearby machine-representable number.</p>
   </note>
 
-  <p>This does not make computation unreliable.  It means computation must be interpreted
-with error in mind.</p>
+  <p>Roundoff errors are usually tiny, and their size can be estimated.  We read a computed number together with its possible error.</p>
+
+  <aside xml:id="aside-e-2-vancouver-index">
+    <title>The stock index that lost half its value to rounding</title>
+    <p>In January 1982 the Vancouver Stock Exchange started a new index at <m>1000</m>. By late November 1983 it had sunk to <m>524.811</m>, although stock prices had held up well. The cause was a line of arithmetic. After every update, the computer kept three decimal places of the index and discarded the remaining digits.</p>
+    <p>Discarding digits always moves a positive number down. The lost part lies between <m>0</m> and <m>0.001</m>, so on average it is about <m>0.0005</m>. The index is reported to have been updated about <m>3000</m> times a day, which gives a daily loss of about</p>
+    <p><me>3000\times0.0005=1.5\text{ points}.</me></p>
+    <p>When the exchange corrected the method over a weekend, the index rose to <m>1098.892</m>. The arithmetic had hidden about <m>574</m> points in roughly <m>470</m> trading days, or <m>1.2</m> points a day, close to our estimate.</p>
+    <p>Rounding to the nearest thousandth would have made errors of both signs, each at most <m>0.0005</m>. Such errors largely cancel: over the same <m>1.4</m> million updates they typically add up to less than one point. The size of a single error was harmless. The trouble came from its constant sign.</p>
+  </aside>
   </subsection>
 
   <subsection xml:id="appsubsec-cancellation">
     <title>Subtraction can magnify relative error</title>
 
-  <p>The most dangerous basic operation is often subtraction of nearly equal numbers.</p>
+  <p>The basic operation that can lose the most accuracy is subtraction of nearly equal numbers.</p>
 
   <p>Suppose a calculator stores the two numbers</p>
 
@@ -65,10 +72,9 @@ with error in mind.</p>
 
   <p><me>0.0000001.</me></p>
 
-  <p>If each input has small rounding error, the difference may have a large relative error,
-because the true answer is very small.</p>
+  <p>Each stored number may be off by half a unit in its last digit, <m>0.00000005</m>.  Then the difference may be off by <m>0.0000001</m>, which is as large as the answer itself.  The inputs had tiny relative errors, and the difference has a relative error of up to <m>100\%</m>.</p>
 
-  <p>This problem is called <em>cancellation</em>.</p>
+  <p>This loss of accuracy is called <em>cancellation</em>.</p>
 
   <p>Calculus produces cancellation often.  The difference quotient</p>
 
@@ -79,14 +85,14 @@ computer, roundoff error can overwhelm the improvement we expected from taking a
 smaller interval.</p>
 
   <example xml:id="ex-sec-e-2-numerical-precision-and-roundoff-1">
-    <title>a numerically unstable expression</title>
+    <title>One square-root quotient, two formulas</title>
     <p>Consider</p>
 
   <p><me>Q(x)=\frac{\sqrt{1+x}-1}{x}</me></p>
 
   <p>for <m>x</m> near <m>0</m>.</p>
 
-  <p>Mathematically, rationalize:</p>
+  <p>Rationalize the numerator:</p>
 
   <p><me>\frac{\sqrt{1+x}-1}{x}
 \cdot
@@ -109,8 +115,8 @@ smaller interval.</p>
 \quad\text{and}\quad
 1.</me></p>
 
-  <p>The rationalized form avoids that subtraction.  Near <m>x=0</m>, it is usually more stable
-numerically.</p>
+  <p>The rationalized form avoids that subtraction, so it is more stable
+numerically near <m>x=0</m>.</p>
 
   <p><me>
 \frac{\sqrt{1+x}-1}{x}
@@ -118,15 +124,23 @@ numerically.</p>
 \frac{1}{\sqrt{1+x}+1}
 </me></p>
 
-  <p>are algebraically equivalent for <m>x\neq0</m>, but not equally safe for numerical
-evaluation.</p>
+  <p>are algebraically equivalent for <m>x\neq0</m>, and a machine treats them differently.  In Python at <m>x=10^{-12}</m>, the first form returns <m>0.50004445</m> and the second returns <m>0.50000000</m>.  At <m>x=10^{-16}</m> the first form returns <m>0</m>, because <m>1+10^{-16}</m> is rounded to <m>1</m>, and the second still returns <m>0.5</m>.</p>
 
   </example>
   <note xml:id="note-sec-e-2-numerical-precision-and-roundoff-22">
     <title>Numerical algebra habit</title>
-      <p>Algebraic simplification is not only for exact answers.  It can also make numerical
+      <p>Algebraic simplification helps twice.  It gives exact answers, and it can make numerical
 answers more stable.</p>
   </note>
+
+  <exercise xml:id="checkpoint-e-2-ten-digit-calculator">
+    <title>One half or one third?</title>
+    <statement><p>A calculator rounds the result of every operation to <m>10</m> significant digits. Use it to evaluate</p><p><me>\frac{\sqrt{1+x}-1}{x}
+\qquad\text{and}\qquad
+\frac1{\sqrt{1+x}+1}</me></p><p>at <m>x=0.000000003</m>. You may use <m>\sqrt{1.000000003}=1.00000000149999\ldots</m> Both formulas describe the same number, about <m>0.5</m>. Which operation spoils one of the two results?</p></statement>
+    <hint><p>Write <m>1.00000000149999\ldots</m> with ten significant digits first. Then carry out the remaining operations with that stored value.</p></hint>
+    <answer><p>The calculator stores the root as <m>1.000000001</m>. The first formula gives</p><p><me>\frac{0.000000001}{0.000000003}=0.3333333333,</me></p><p>and the second gives <m>\frac1{2.000000001}=0.4999999998</m>. The subtraction does the damage. Rounding the root changed it by about <m>5\times10^{-10}</m>, a negligible part of <m>1</m> and one third of the true difference <m>1.5\times10^{-9}</m>.</p></answer>
+  </exercise>
     </subsection>
 
   <subsection xml:id="appsubsec-roundoff-vs-truncation">
@@ -152,7 +166,7 @@ answers more stable.</p>
   </table>
 
   <example xml:id="ex-sec-e-2-numerical-precision-and-roundoff-2">
-    <title>derivative approximation</title>
+    <title>Two errors in one derivative estimate</title>
     <p>To approximate <m>f'(a)</m>, we might use</p>
 
   <p><me>\frac{f(a+h)-f(a)}{h}.</me></p>
@@ -163,14 +177,13 @@ That is truncation error.</p>
   <p>If <m>h</m> is extremely small, then <m>f(a+h)</m> and <m>f(a)</m> may be almost equal as stored
 numbers.  Their subtraction may lose important digits.  That is roundoff error.</p>
 
-  <p>So making <m>h</m> smaller is not always better on a machine.</p>
+  <p>For <m>f(x)=\sin x</m> at <m>a=1</m>, Python's quotient differs from <m>\cos1</m> by about <m>4\times10^{-3}</m> when <m>h=10^{-2}</m>, by about <m>3\times10^{-9}</m> when <m>h=10^{-8}</m>, and again by about <m>4\times10^{-3}</m> when <m>h=10^{-14}</m>.  The first error is mostly truncation, and the last is roundoff.  The best step lies between them, and <xref ref="sec-12-4-numerical-differentiation"/> shows how to estimate it.</p>
 
   </example>
   <warning xml:id="warn-sec-e-2-numerical-precision-and-roundoff-23">
-    <title>Computing warning</title>
-      <p>In exact mathematics,</p>
-        <p><me>h\to0</me></p>
-      <p>is the right idea.</p>
+    <title>The step can be too small</title>
+      <p>In exact mathematics, the quotient approaches the derivative as</p>
+        <p><me>h\to0.</me></p>
       <p>In floating-point computation, taking <m>h</m> too small can make the numerical result
 worse.</p>
   </warning>
@@ -179,11 +192,11 @@ worse.</p>
   <subsection xml:id="appsubsec-residuals-step-sizes">
     <title>Residuals and step sizes</title>
 
-  <p>When an algorithm produces an approximate answer, do not ask only:</p>
+  <p>When an algorithm produces an approximate answer, begin with the question</p>
 
   <p><me>\text{Did the program stop?}</me></p>
 
-  <p>Ask:</p>
+  <p>and continue with</p>
 
   <p><me>\text{Why did it stop?}</me></p>
 
@@ -197,19 +210,18 @@ zero.</p>
   <p>The number <m>|x_n-x_{n-1}|</m> is a step size.  It tells how much the approximate root
 changed in the last step.</p>
 
-  <p>Both can matter.</p>
+  <p>Each one can mislead when it is used alone.</p>
 
   <p>A small step size alone does not prove that <m>f(x_n)</m> is small.  An algorithm might be
 stuck.</p>
 
-  <p>A small residual alone does not always prove the root is known accurately.  If the graph
-is very flat or very steep, residual size and input error can behave differently.</p>
+  <p>A small residual alone does not prove that the root is known accurately.  For <m>f(x)=(x-1)^{10}</m> and <m>x_n=1.1</m>, the residual is <m>10^{-10}</m>, while the error in the root is <m>0.1</m>.  A flat graph makes the residual much smaller than the error, and a steep graph does the opposite.</p>
 
   <note xml:id="note-sec-e-2-numerical-precision-and-roundoff-24">
     <title>Numerical stopping habit</title>
       <p>For iterative methods, record at least:</p>
         <p><me>x_n,\qquad f(x_n),\qquad |x_n-x_{n-1}|.</me></p>
-      <p>A good computation leaves a trail.</p>
+      <p>With these three columns, a reader can check why the computation stopped.</p>
   </note>
   </subsection>
 

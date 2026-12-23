@@ -27,12 +27,12 @@ x_2=x_0+2\Delta x.</me></p>
   <p><me>(x_0,f(x_0)),\qquad (x_1,f(x_1)),\qquad (x_2,f(x_2)),</me></p>
 
   <p>there is exactly one polynomial of degree at most two. Simpson’s Rule integrates that interpolant
-instead of the original function.</p>
+in place of the original function.</p>
 
   <figure xml:id="fig-simpson-quadratic-through-three-points">
     <caption>Simpson’s Rule replaces the graph on two subintervals by the parabola through three sample points.</caption>
     <image width="75%">
-      <description><p>Simpson’s Rule replaces the graph on two subintervals by the parabola through three sample points.</p></description><latex-image>
+      <description><p>A solid curve and a dashed parabola over the interval from <m>x_0</m> to <m>x_2</m>, meeting at the three marked sample points above <m>x_0</m>, <m>x_1</m>, and <m>x_2</m>. The region below the parabola is shaded. Between the samples the curve runs below the parabola on the first subinterval and above it on the second.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -71,7 +71,7 @@ instead of the original function.</p>
     </image>
   </figure>
 
-  <p>The formula is simple:</p>
+  <p>The integral of the interpolant is</p>
 
   <p><me>
 \int_{x_0}^{x_2} f(x)\,dx
@@ -161,8 +161,8 @@ A\int_{-1}^{1}u^2\,du+C\int_{-1}^{1}1\,du.</me></p>
 =
 \frac13(y_0+4y_1+y_2).</me></p>
 
-  <p>Finally, returning to <m>x</m>-coordinates multiplies the integral by the spacing
-<m>\Delta x</m>.  Thus</p>
+  <p>Finally, return to <m>x</m>-coordinates with <m>x=x_1+u\,\Delta x</m>.  Then <m>dx=\Delta x\,du</m>, so the integral
+is multiplied by the spacing <m>\Delta x</m>.  Thus</p>
 
   <p><me>\int_{x_0}^{x_2}p(x)\,dx
 =
@@ -190,23 +190,27 @@ f(a)+4f(m)+f(b)
   </note>
   </paragraphs>
 
-
-  <exercise xml:id="checkpoint-12-3-quadratic-on-pairs">
-        <title>Why does Simpson’s Rule use three sample points at a time?</title>
+  <exercise xml:id="checkpoint-12-3-weights-by-testing">
+        <title>Recover the weights from two test functions</title>
         <statement>
           <p>
-            Linear interpolation uses two distinct inputs, while interpolation by a polynomial of degree at most two uses three. In your own words, why does Simpson’s Rule therefore work on pairs of subintervals, and why must composite Simpson’s Rule use an even number of subintervals?
+            Suppose a symmetric rule on <m>[-1,1]</m> has the form <m>\int_{-1}^1f(x)\,dx\approx\alpha f(-1)+\beta f(0)+\alpha f(1)</m>. Require it to be exact for <m>f(x)=1</m> and for <m>f(x)=x^2</m>, and solve for <m>\alpha</m> and <m>\beta</m>. Which rule have you found?
           </p>
         </statement>
         <hint>
           <p>
-            Three equally spaced values determine one quadratic interpolant. Pairing subintervals means <m>n</m> is even.
+            Each test function gives one equation. For <m>f(x)=1</m> the equation is <m>2\alpha+\beta=2</m>.
           </p>
         </hint>
+        <answer>
+          <p>
+            For <m>f(x)=x^2</m> the equation is <m>2\alpha=\frac23</m>, so <m>\alpha=\frac13</m> and <m>\beta=2-\frac23=\frac43</m>. The rule is <m>\frac13[f(-1)+4f(0)+f(1)]</m>, Simpson's Rule. The weights <m>1,4,1</m> are forced by two easy integrals.
+          </p>
+        </answer>
       </exercise>
 
   <example xml:id="ex-sec-12-3-simpson-s-rule-2">
-    <title>exact for a quadratic</title>
+    <title>Three samples of <m>x^2</m> give its exact integral</title>
     <p>Use Simpson’s Rule to compute</p>
 
   <p><me>\int_0^2 x^2\,dx.</me></p>
@@ -237,16 +241,79 @@ f(a)+4f(m)+f(b)
 
   <p>So Simpson’s Rule is exact in this example.</p>
 
-  <p>That should not be surprising.  Simpson’s Rule integrates the quadratic interpolating
-polynomial.  If the original function is already quadratic, the approximation is the
-function itself.</p>
+  <p>The reason is built into the rule.  Simpson’s Rule integrates the interpolating polynomial of degree at most two.
+When the original function is quadratic, that polynomial is the function itself.</p>
     </example>
+
+  <aside xml:id="aside-12-3-kepler-barrels">
+    <title>Kepler's wine barrels</title>
+    <p>
+      In 1613 Johannes Kepler bought wine for his wedding and watched the merchant price a barrel by the length of a stick pushed through the bunghole to the far edge. He doubted the method, and in 1615 he published a whole book on the volumes of barrels. The barrel rule that carries his name needs three cross-sectional areas:
+    </p>
+    <p><me>V\approx\frac h6\left(A_{\text{bottom}}+4A_{\text{middle}}+A_{\text{top}}\right).</me></p>
+    <p>
+      This is Simpson's Rule applied to the area function <m>A(y)</m>. Thomas Simpson was born in 1710, nearly a century after Kepler's book.
+    </p>
+    <image width="34%">
+      <description><p>An upright barrel of height <m>h</m> with bulging sides. Three horizontal cross-sections are shaded: equal small disks at the bottom and top, and a larger disk halfway up.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=1.25]
+\draw[thick, fill=gray!10]
+  (-1,0) .. controls (-1.27,1) and (-1.27,2) .. (-1,3)
+  -- (1,3) .. controls (1.27,2) and (1.27,1) .. (1,0)
+  arc[start angle=0, end angle=-180, x radius=1, y radius=0.22];
+\draw[dashed, fill=NavyBlue!18] (0,0) ellipse (1 and 0.22);
+\draw[thick] (-1,0) arc[start angle=180, end angle=360, x radius=1, y radius=0.22];
+\draw[dashed, fill=BrickRed!20] (0,1.5) ellipse (1.2 and 0.26);
+\draw[thick] (-1.2,1.5) arc[start angle=180, end angle=360, x radius=1.2, y radius=0.26];
+\draw[thick, fill=NavyBlue!18] (0,3) ellipse (1 and 0.22);
+\node[anchor=west] at (1.35,3) {\(A_{\text{top}}\)};
+\node[anchor=west] at (1.35,1.5) {\(A_{\text{middle}}\)};
+\node[anchor=west] at (1.35,0) {\(A_{\text{bottom}}\)};
+\draw[&lt;-&gt;] (-1.6,0) -- node[left] {\(h\)} (-1.6,3);
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      Take a barrel <m>90</m> cm tall, <m>60</m> cm across at the ends and <m>70</m> cm across in the middle. The radii are <m>30</m>, <m>35</m>, and <m>30</m> cm, so
+    </p>
+    <p><me>V\approx\frac{90}{6}\left(900\pi+4\cdot1225\pi+900\pi\right)=100{,}500\,\pi\approx315{,}700\text{ cm}^3,</me></p>
+    <p>
+      about <m>316</m> liters. If the staves are arcs of parabolas, the exact volume is <m>100{,}200\,\pi\text{ cm}^3</m>, only <m>0.3</m> percent less.
+    </p>
+    <p>
+      For many solids the rule is exact, because their cross-sectional area is a quadratic function of height. A ball of radius <m>r</m> has areas <m>0</m>, <m>\pi r^2</m>, and <m>0</m>, so
+    </p>
+    <p><me>V=\frac{2r}6\left(0+4\pi r^2+0\right)=\frac43\pi r^3.</me></p>
+    <p>
+      Try the rule on a cone of height <m>h</m> whose base has area <m>B</m>.
+    </p>
+  </aside>
+
+  <exercise xml:id="checkpoint-12-3-egyptian-frustum">
+        <title>A truncated pyramid on an Egyptian papyrus</title>
+        <statement>
+          <p>
+            The Moscow Mathematical Papyrus, whose contents date from about 1850 BCE, asks for the volume of a pyramid whose top has been cut off. The base is a square of side <m>4</m>, the top is a square of side <m>2</m>, and the height is <m>6</m>. Let <m>A(y)</m> be the area of the horizontal cross-section at height <m>y</m>, and compute <m>\int_0^6A(y)\,dy</m> with one panel of Simpson's Rule. Is the result exact?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            The side length changes linearly from <m>4</m> to <m>2</m>. What is it halfway up? What is the degree of <m>A(y)</m>?
+          </p>
+        </hint>
+        <answer>
+          <p>
+            Halfway up the side is <m>3</m>, so <m>V=\frac66\left(16+4\cdot9+4\right)=56</m>, the number that the scribe obtained. The side is linear in <m>y</m>, so <m>A(y)</m> is quadratic and Simpson's Rule gives the exact volume.
+          </p>
+        </answer>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-composite-simpsons-rule">
     <title>Composite Simpson’s Rule</title>
 
-  <p>One parabola over a wide interval may not be enough.  As before, we divide the interval
+  <p>Over a wide interval, one parabola is a crude model of the graph.  As before, we divide the interval
 into smaller pieces.</p>
 
   <p>Let <m>[a,b]</m> be divided into <m>n</m> equal subintervals, where <m>n</m> is even.  Define</p>
@@ -309,7 +376,7 @@ f(x_0)+f(x_n)
   <p>The odd interior points get weight <m>4</m>.  The even interior points get weight <m>2</m>.</p>
 
   <paragraphs>
-    <title>Warning: <m>n</m> must be even</title>
+    <title>Why <m>n</m> must be even</title>
 
   <p>Composite Simpson’s Rule pairs neighboring subintervals.  If <m>n</m> is odd, one
 subinterval is left unpaired.</p>
@@ -318,15 +385,56 @@ subinterval is left unpaired.</p>
 in two pairs, but one remains.  In that situation, either change <m>n</m> to an even number
 or combine Simpson’s Rule with another rule on the leftover interval.</p>
 
-  <p>For this course, when using Simpson’s Rule, choose <m>n</m> even.</p>
+  <p>In this course, choose <m>n</m> even whenever you use Simpson’s Rule.</p>
   </paragraphs>
 
-
+  <exercise xml:id="checkpoint-12-3-quadratic-on-pairs">
+        <title>Seven power readings, then eight</title>
+        <introduction>
+          <p>
+            A house draws power at the rates <m>2,\ 5,\ 6,\ 4,\ 3,\ 5,\ 8</m> kilowatts, read every half hour from <m>t=0</m> to <m>t=3</m> hours.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Use Simpson's Rule on all seven readings to estimate the energy used, in kilowatt-hours.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Seven readings make six subintervals. The weights are <m>1,4,2,4,2,4,1</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>S_6=\frac{0.5}{3}\left(2+20+12+16+6+20+8\right)=\frac{0.5}{3}(84)=14</m> kilowatt-hours.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              An eighth reading, <m>10</m> kilowatts at <m>t=3.5</m> hours, arrives. Why can Simpson's Rule alone no longer use every reading? Combine it with another rule to estimate the energy used in all <m>3.5</m> hours.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Count the subintervals. Each parabola covers two of them.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              Eight readings make seven subintervals, and pairs cover only six. Keep <m>S_6</m> for the first three hours and use one trapezoid for the last half hour: <m>14+\frac{0.5}{2}(8+10)=18.5</m> kilowatt-hours.
+            </p>
+          </answer>
+        </task>
+      </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-simpson-example-e-minus-x-squared">
-    <title>Example: Simpson’s Rule for <m>\int_0^1 e^{-x^2}\,dx</m></title>
+    <title>Simpson’s Rule for <m>\int_0^1 e^{-x^2}\,dx</m></title>
 
   <p>Approximate</p>
 
@@ -393,10 +501,10 @@ e^{-x_i^2} \amp 1.000000 \amp 0.939413 \amp 0.778801 \amp 0.569783 \amp 0.367879
 
   <p><me>0.746824\ldots,</me></p>
 
-  <p>so this approximation is already quite good.</p>
+  <p>so the error is about <m>0.00003</m>.</p>
 
   <table xml:id="tab-sec-12-3-simpson-s-rule-1">
-    <title>Example: Simpson’s Rule for <m>\int_0^1 e^{-x^2}\,dx</m></title><tabular halign="left" width="100%">
+    <title>The three rules compared at <m>n=4</m></title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><alert>rule with <m>n=4</m></alert></cell>
         <cell><alert>approximation to <m>\int_0^1 e^{-x^2}\,dx</m></alert></cell>
@@ -416,7 +524,7 @@ e^{-x_i^2} \amp 1.000000 \amp 0.939413 \amp 0.778801 \amp 0.569783 \amp 0.367879
     </tabular>
   </table>
 
-  <p>The Simpson value is much closer in this example.  The next subsection explains why
+  <p>The Simpson value is much closer to <m>0.746824</m>.  The next subsection explains why
 this often happens.</p>
   </subsection>
 
@@ -485,12 +593,10 @@ linear combination of</p>
 powers gives exactness for every cubic.</p>
 
   <note xml:id="note-sec-12-3-simpson-s-rule-89">
-    <title>Key fact</title>
+    <title>One degree better than its construction</title>
       <p>Simpson’s Rule is built from a quadratic approximation, but it integrates every cubic
 polynomial exactly.</p>
   </note>
-
-  <p>This is why Simpson’s Rule can outperform what its construction suggests.</p>
 
   <p>There is also a useful geometric way to remember the improvement.  On a concave-up
 graph, the trapezoidal rule tends to overestimate and the midpoint rule tends to
@@ -503,9 +609,9 @@ S=\frac13T+\frac23M
   <p>on a single interval, where <m>T</m> is the one-trapezoid approximation and <m>M</m> is the
 midpoint approximation.</p>
 
-  <p>Indeed,</p>
+  <p>To check this, write</p>
 
-  <p><me>T=\frac{b-a}{2}\bigl(f(a)+f(b)\bigr),</me></p>
+  <p><me>T=\frac{b-a}{2}\bigl(f(a)+f(b)\bigr)</me></p>
 
   <p>and</p>
 
@@ -530,21 +636,70 @@ f(a)+4f(m)+f(b)
 
   <p>which is Simpson’s Rule.</p>
 
-  <p>The leading curvature errors of <m>T</m> and <m>M</m> have opposite signs.  Simpson’s Rule
-combines them in just the right proportion to cancel much of that error.</p>
+  <p>The leading curvature errors of <m>T</m> and <m>M</m> have opposite signs, and the trapezoidal error is
+about twice as large.  Giving <m>M</m> twice the weight of <m>T</m> makes these leading errors cancel.</p>
 
-  <exercise xml:id="checkpoint-12-3-exact-for-cubics">
-        <title>Why is Simpson’s Rule exact for cubics, not only quadratics?</title>
+  <p>The same average works for the composite rules.  Apply it on each of <m>n</m> subintervals and add:</p>
+
+  <p><me>S_{2n}=\frac13T_n+\frac23M_n.</me></p>
+
+  <p>The left side has index <m>2n</m> because the grid points and the midpoints together divide the interval into <m>2n</m> pieces.</p>
+
+  <exercise xml:id="checkpoint-12-3-simpson-from-t-and-m">
+        <title>A Simpson value from two old ones</title>
         <statement>
           <p>
-            Simpson’s Rule is built by integrating a quadratic interpolant, yet it also integrates every cubic exactly. In your own words, why is that possible, and how does writing Simpson as the weighted average <m>\frac13 T+\frac23 M</m> help explain the improvement?
+            For <m>\int_0^1e^{-x^2}\,dx</m> the previous section found <m>T_4\approx0.742984</m> and <m>M_4\approx0.748747</m>. Combine them into a Simpson value without evaluating the function again. Which Simpson value is it, and how does its error compare with the errors of <m>T_4</m> and <m>M_4</m>? The true value is about <m>0.746824</m>.
           </p>
         </statement>
         <hint>
           <p>
-            On a symmetric interval, the odd cubic term integrates to zero in both the true integral and Simpson’s formula. The leading curvature errors of the trapezoid and midpoint have opposite signs.
+            Use <m>S_{2n}=\frac13T_n+\frac23M_n</m> with <m>n=4</m>.
           </p>
         </hint>
+        <answer>
+          <p>
+            <m>S_8=\frac13(0.742984)+\frac23(0.748747)\approx0.746826</m>. Its error is about <m>0.000002</m>. The errors of <m>T_4</m> and <m>M_4</m> are about <m>-0.0038</m> and <m>+0.0019</m>, so a weighted average has removed almost all of both.
+          </p>
+        </answer>
+      </exercise>
+
+  <exercise xml:id="checkpoint-12-3-exact-for-cubics">
+        <title>A cubic, then a quartic</title>
+        <introduction>
+          <p>
+            Use one panel of Simpson's Rule on <m>[0,2]</m>, with sample points <m>0,1,2</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Compare Simpson's Rule with the exact integral of <m>x^3</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The rule is <m>\frac26\left[f(0)+4f(1)+f(2)\right]</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              Simpson gives <m>\frac13(0+4+8)=4</m>, and <m>\int_0^2x^3\,dx=4</m>. The result is exact, as it is for every cubic.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Do the same for <m>x^4</m>. What is the error, and what does it tell you about the largest degree that Simpson's Rule always integrates exactly?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              Simpson gives <m>\frac13(0+4+16)=\frac{20}3</m>, and the exact value is <m>\frac{32}5</m>. The error is <m>\frac{20}{3}-\frac{32}5=\frac4{15}\approx0.267</m>. Exactness holds through degree <m>3</m> and stops there.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -552,11 +707,12 @@ combines them in just the right proportion to cancel much of that error.</p>
   <subsection xml:id="subsec-simpson-error-bound">
     <title>Simpson error bound</title>
 
-  <p>The midpoint and trapezoidal error bounds were controlled by <m>f''</m>, because lines
-fail when curvature is present.</p>
+  <p>The midpoint and trapezoidal error bounds were controlled by <m>f''</m>, because curvature is
+what a line misses.</p>
 
   <p>Simpson’s Rule is exact for cubics.  So its first possible error comes from behavior
-beyond cubic.  That is why the fourth derivative appears.</p>
+beyond cubic, and the fourth derivative measures that behavior.  The proof of the following bound refines
+the argument for the trapezoidal rule and is given in courses on numerical analysis.</p>
 
   <note xml:id="note-sec-12-3-simpson-s-rule-90">
     <title>Error bound for composite Simpson’s Rule</title>
@@ -585,8 +741,45 @@ where <m>n</m> is even.  Then</p>
   <p>That is a much faster improvement than the <m>1/n^2</m> behavior of the midpoint and
 trapezoidal rules.</p>
 
+  <exercise xml:id="checkpoint-12-3-fourth-derivative">
+        <title>Double the number of subintervals</title>
+        <statement>
+          <p>
+            For a certain smooth function, the Simpson error bound with <m>n=10</m> is <m>3.2\times10^{-5}</m>. What is the bound with <m>n=20</m>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice>
+            <statement><p><m>1.6\times10^{-5}</m></p></statement>
+            <feedback><p>This halves the bound, which matches a factor <m>\frac1n</m>. The Simpson bound contains <m>\frac1{n^4}</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>8\times10^{-6}</m></p></statement>
+            <feedback><p>Division by <m>4</m> is right for the midpoint and trapezoidal rules, whose bounds contain <m>\frac1{n^2}</m>.</p></feedback>
+          </choice>
+          <choice correct="yes">
+            <statement><p><m>2\times10^{-6}</m></p></statement>
+            <feedback><p>Yes. Doubling <m>n</m> divides <m>\frac1{n^4}</m> by <m>2^4=16</m>, and <m>3.2\times10^{-5}/16=2\times10^{-6}</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>3.2\times10^{-9}</m></p></statement>
+            <feedback><p>Division by <m>10^4</m> would follow from ten times as many subintervals. Here <m>n</m> only doubles.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Write the bound as <m>\frac{C}{n^4}</m> and take the ratio of its values at <m>n=20</m> and <m>n=10</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>2\times10^{-6}</m>, because doubling <m>n</m> divides the bound by <m>16</m>.
+          </p>
+        </answer>
+      </exercise>
+
   <example xml:id="ex-sec-12-3-simpson-s-rule-4">
-    <title>a guaranteed Simpson approximation</title>
+    <title>Four subintervals guarantee an error below <m>0.0005</m></title>
     <p>Use Simpson’s Rule to approximate</p>
 
   <p><me>\int_0^1 e^{-x^2}\,dx</me></p>
@@ -601,7 +794,8 @@ trapezoidal rules.</p>
 
   <p><me>f^{(4)}(x)=\left(16x^4-48x^2+12\right)e^{-x^2}.</me></p>
 
-  <p>On <m>[0,1]</m>, a derivative check shows</p>
+  <p>To bound this on <m>[0,1]</m>, put <m>t=x^2</m> and study <m>g(t)=(16t^2-48t+12)e^{-t}</m> for <m>0\le t\le1</m>.  Its derivative is
+<m>(-16t^2+80t-60)e^{-t}</m>, which is zero in this interval only at <m>t\approx0.92</m>.  The values to compare are <m>g(0)=12</m>, <m>g(0.92)\approx-7.42</m>, and <m>g(1)\approx-7.36</m>.  Hence</p>
 
   <p><me>|f^{(4)}(x)|\le 12.</me></p>
 
@@ -643,20 +837,20 @@ trapezoidal rules.</p>
 
   <p><me>S_4\approx0.746855.</me></p>
 
-  <p>The actual error is even smaller than the guaranteed bound.</p>
+  <p>The bound at <m>n=4</m> is <m>\frac{1}{15\cdot256}\approx0.00026</m>, and the actual error is about <m>0.00003</m>.</p>
 
   </example>
 
   <note xml:id="note-sec-12-3-simpson-s-rule-91">
-    <title>A bound is a guarantee, not a prediction</title>
-      <p>An error bound tells us the approximation cannot be worse than a certain amount.
-It does not usually tell us the actual error exactly.</p>
+    <title>A bound is a ceiling</title>
+      <p>An error bound gives a ceiling that the error stays under.  The actual error may lie far below
+the ceiling.</p>
   </note>
     <paragraphs>
     <title>Why the hypotheses matter</title>
 
-  <p>The Simpson error bound assumes that <m>f^{(4)}</m> exists, is continuous, and is bounded
-on the interval.</p>
+  <p>The Simpson error bound assumes that <m>f^{(4)}</m> exists and is continuous on the whole closed
+interval, which makes it bounded there.</p>
 
   <p>For example,</p>
 
@@ -669,50 +863,65 @@ on the interval.</p>
   <p>exists.  But the derivatives of <m>f</m> become singular near <m>x=0</m>.  In particular, the
 fourth derivative is unbounded near <m>0</m>.</p>
 
-  <p>Simpson’s Rule may still produce useful approximations, but the standard Simpson
-error bound does not apply on <m>[0,1]</m>.</p>
+  <p>Simpson’s Rule still gives approximations that improve as <m>n</m> grows.  The standard error
+bound is unavailable on <m>[0,1]</m>, and the improvement is slower than the factor <m>16</m> that the bound promises for smooth functions.</p>
 
   <p><me>
-\text{The numerical rule can still be used.  The guarantee is what fails.}
+\text{The rule can still be used.  Its guarantee is lost.}
 </me></p>
 
-  <p>That warning is important in computation.  A formula can return a number even when
-the theorem that estimates its error does not apply.</p>
+  <p>In computation, a formula returns a number whether or not the theorem about its error applies.
+Checking the hypotheses is part of the calculation.</p>
+  </paragraphs>
 
-  <p>Numerical integration approximates accumulation.  But the other half of calculus can
+    <exercise xml:id="checkpoint-12-3-hypotheses-still-matter">
+        <title>Measure the improvement factor</title>
+        <introduction>
+          <p>
+            When <m>n</m> doubles from <m>4</m> to <m>8</m>, the Simpson bound for a smooth function shrinks by a factor of <m>16</m>. Test two integrals against this number.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              For <m>\int_0^1e^{-x^2}\,dx\approx0.74682413</m>, the values are <m>S_4\approx0.74685538</m> and <m>S_8\approx0.74682612</m>. By what factor did the error shrink?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Subtract the true value from each approximation, then divide the first error by the second.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The errors are about <m>3.13\times10^{-5}</m> and <m>1.99\times10^{-6}</m>, and their ratio is about <m>15.7</m>, close to <m>16</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              For <m>\int_0^1\sqrt x\,dx=\frac23</m>, the values are <m>S_4\approx0.656526</m> and <m>S_8\approx0.663079</m>. Find the factor again. Which hypothesis of the error bound explains the difference?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Follow the same steps, then look at the derivatives of <m>\sqrt x</m> near <m>0</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The errors are about <m>0.01014</m> and <m>0.00359</m>, with ratio about <m>2.8</m>. The fourth derivative of <m>\sqrt x</m> is unbounded near <m>0</m>, so the bound and its factor of <m>16</m> are unavailable. The values still improve, at a much slower rate.
+            </p>
+          </answer>
+        </task>
+      </exercise>
+
+  <p>Numerical integration approximates accumulation.  The other half of calculus can
 also be approximated.  If we know values of a function from data, can we estimate its
 derivative?</p>
 
   <p>That question leads to numerical differentiation.</p>
-  </paragraphs>
-
-  <exercise xml:id="checkpoint-12-3-fourth-derivative">
-        <title>Why does Simpson’s error bound involve the fourth derivative?</title>
-        <statement>
-          <p>
-            Midpoint and trapezoidal errors are controlled by <m>f''</m>. Simpson’s bound is controlled by <m>f^{(4)}</m> and shrinks like <m>1/n^4</m>. In your own words, why does exactness through cubics push the first possible error to the next derivative, and why is a bound still only a guarantee?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            A rule that is exact for polynomials up through degree <m>3</m> first feels the failure of a degree-<m>4</m> term. Doubling <m>n</m> divides the bound by <m>16</m>, but the actual error may be smaller.
-          </p>
-        </hint>
-      </exercise>
-
-    <exercise xml:id="checkpoint-12-3-hypotheses-still-matter">
-        <title>What fails when the fourth derivative is unbounded?</title>
-        <statement>
-          <p>
-            Simpson’s Rule can still be applied to <m>\int_0^1\sqrt{x}\,dx</m>, even though <m>f^{(4)}</m> blows up at <m>x=0</m>. In your own words, what exactly fails in that situation, and what does that teach about trusting a formula that still returns a number?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            The numerical rule can still be used. The theorem that estimates its error is what no longer applies.
-          </p>
-        </hint>
-      </exercise>
 </subsection>
 
 

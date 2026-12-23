@@ -1,16 +1,13 @@
 <section xml:id="sec-9-2-fundamental-theorem-part-i">
   <title>Fundamental Theorem, Part I</title>
 
-  <introduction><p>The previous section discovered the idea:</p>
+  <introduction><p>The previous section read the difference quotient of an accumulation function as an average height:</p>
 
   <p><me>\frac{A(x+h)-A(x)}{h}
 =
 \text{average height of \(f\) near \(x\)}.</me></p>
 
-  <p>If <m>f</m> is continuous, then nearby heights of <m>f</m> are close to <m>f(x)</m>.  So the average
-height over a tiny interval should approach <m>f(x)</m>.</p>
-
-  <p>This is the first part of the Fundamental Theorem of Calculus.</p>
+  <p>If <m>f</m> is continuous, then nearby heights of <m>f</m> are close to <m>f(x)</m>, so the average height over a tiny interval approaches <m>f(x)</m>.  The first part of the Fundamental Theorem of Calculus turns this observation into a statement we can prove.</p>
 
   </introduction><subsection xml:id="subsec-derivative-accumulation-function">
     <title>The derivative of an accumulation function</title>
@@ -41,22 +38,52 @@ other.</p>
   <p><em>integrate first, then differentiate <m>\Longrightarrow</m> return to the original function.</em></p>
 
   <exercise xml:id="checkpoint-9-2-ftc-undo">
-        <title>Why does differentiating an integral recover the integrand?</title>
-        <statement>
+        <title>Two starting points, one rate</title>
+        <introduction>
           <p>
-            The Fundamental Theorem says that if <m>A(x)=\int_a^x f(t)\,dt</m>, then <m>A'(x)=f(x)</m>. In your own words, why should accumulating <m>f</m> from a fixed starting point, then asking how fast that accumulation is changing, return <m>f</m> itself?
+            Rain falls into a barrel at the rate <m>r(t)=\dfrac{10t}{1+t^2}</m> liters per hour, <m>t</m> hours after noon. Two gauges record the water collected. Gauge <m>A</m> starts counting at <m>t=1</m> and gauge <m>B</m> starts at <m>t=2</m>:
           </p>
-        </statement>
-        <hint><p>Think of <m>A(x)</m> as a position record built from a continuous velocity record <m>f</m>. Its rate of change is the current velocity. An odometer instead records total distance and therefore accumulates speed.</p></hint>
+          <p><me>A(x)=\int_1^x\frac{10t}{1+t^2}\,dt,
+\qquad
+B(x)=\int_2^x\frac{10t}{1+t^2}\,dt.</me></p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find <m>A'(3)</m> and <m>B'(3)</m>, with units.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Part I gives each derivative directly from the integrand. No integral has to be evaluated.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              Both equal <m>r(3)=\dfrac{30}{10}=3</m> liters per hour.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              The two readings differ at <m>t=3</m>. What does their difference measure, and why does it have no effect on the derivatives?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>A(x)-B(x)=\int_1^2 r(t)\,dt</m> is the water that fell between <m>t=1</m> and <m>t=2</m>. It is a constant, so its derivative is <m>0</m>. The rate at which a total grows depends only on the inflow at that moment.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-continuity-needed-ftc1">
-    <title>Continuity as the needed hypothesis</title>
+    <title>What continuity contributes</title>
 
-  <p>The word <em>continuous</em> is not decoration.  It prevents a hidden jump inside the
-thin strip.</p>
+  <p>The word <em>continuous</em> carries the argument: it guarantees that every height in a thin strip is close to <m>f(x)</m>.  A jump inside the strip breaks that guarantee.</p>
 
   <p>Consider the step function</p>
 
@@ -98,7 +125,7 @@ slope is <m>1</m>.  So <m>A'(0)</m> does not exist.</p>
     <caption>A jump in <m>f</m> can produce a corner in the accumulation function <m>A</m>.</caption>
             <sidebyside widths="48% 48%" valign="bottom">
     <image xml:id="fig-ftc1-step-counterexample-panel-1">
-      <description><p>Panel 1 of 2. A jump in <m>f</m> can produce a corner in the accumulation function <m>A</m>.</p></description><latex-image>
+      <description><p>Panel 1 of 2. The graph of <m>f</m> is horizontal at height 0 for <m>t&lt;0</m>, with an open circle at the origin, and horizontal at height 1 for <m>t\ge0</m>, with a filled dot at (0,1).</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -123,7 +150,7 @@ slope is <m>1</m>.  So <m>A'(0)</m> does not exist.</p>
       </latex-image>
     </image>
     <image xml:id="fig-ftc1-step-counterexample-panel-2">
-      <description><p>Panel 2 of 2. A jump in <m>f</m> can produce a corner in the accumulation function <m>A</m>.</p></description><latex-image>
+      <description><p>Panel 2 of 2. The graph of <m>A</m> runs along the horizontal axis for <m>x\le0</m> and then rises along the line <m>A(x)=x</m> for <m>x&gt;0</m>. The two pieces meet in a corner at the origin.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -151,36 +178,56 @@ slope is <m>1</m>.  So <m>A'(0)</m> does not exist.</p>
     </sidebyside>
   </figure>
 
-  <p>The problem is exactly what the theorem avoids.  Near <m>0</m>, the function <m>f</m> has no
-single nearby height.  From the left it is <m>0</m>.  From the right it is <m>1</m>.  The average
-height over a shrinking interval depends on the side from which we approach.</p>
+  <p>Near <m>0</m>, the function <m>f</m> has two nearby heights: <m>0</m> on the left and <m>1</m> on the right.  The average height over a shrinking interval therefore depends on the side from which we approach.</p>
 
-  <p>Continuity gives one nearby height.  That is why it appears in the theorem.</p>
+  <p>Continuity gives one nearby height, and the average height settles on it.  This is what the theorem needs.</p>
 
   <note xml:id="note-sec-9-2-fundamental-theorem-part-i-58">
-    <title>Moral</title>
+    <title>Where the derivative formula is guaranteed</title>
       <p>The conclusion</p>
         <p><me>\frac{d}{dx}\int_a^x f(t)\,dt=f(x)</me></p>
       <p>is guaranteed when <m>f</m> is continuous.  At a jump, the accumulation function may have
 a corner.</p>
   </note>
 
-  <p>Continuity is a safe hypothesis, not the weakest possible one.  But it is the right
-hypothesis for a first version of the theorem because it matches the geometry exactly:
-short intervals around <m>x</m> have heights close to <m>f(x)</m>.</p>
+  <p>The proof below uses continuity only at the point <m>x</m>, together with integrability of <m>f</m> on the interval.  Continuity on all of <m>I</m> is the convenient hypothesis for a first version of the theorem, because it gives the conclusion at every interior point at once and matches the geometry: short intervals around <m>x</m> have heights close to <m>f(x)</m>.</p>
 
   <exercise xml:id="checkpoint-9-2-continuity">
-        <title>Why does Part I need continuity?</title>
-        <statement>
+        <title>A pump that switches speed</title>
+        <introduction>
           <p>
-            For the step function that jumps from <m>0</m> to <m>1</m> at <m>t=0</m>, the accumulation function has a corner, so <m>A'(0)</m> does not exist. In your own words, why does a jump in <m>f</m> prevent the average height of a shrinking strip from settling on a single nearby height?
+            A pump runs at <m>2</m> liters per second for <m>t&lt;3</m> and at <m>5</m> liters per second for <m>t\ge3</m>. Call this rate <m>f(t)</m> and let <m>A(x)=\int_0^x f(t)\,dt</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Continuity gives one nearby height. From the left of a jump the nearby height is one number; from the right it is another.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find <m>A(3)</m>, <m>A(2.9)</m>, and <m>A(3.1)</m>. Then compute the average rate over <m>[2.9,3]</m> and over <m>[3,3.1]</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Each area is made of rectangles. The average rate over an interval is the change in <m>A</m> divided by the width.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>A(3)=6</m>, <m>A(2.9)=5.8</m>, and <m>A(3.1)=6.5</m>. The average rates are <m>\dfrac{0.2}{0.1}=2</m> and <m>\dfrac{0.5}{0.1}=5</m> liters per second.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Repeat with width <m>h</m> in place of <m>0.1</m>. What does the result say about <m>A'(3)</m>? Is <m>A</m> continuous at <m>3</m>?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              The averages stay at <m>2</m> on the left and <m>5</m> on the right for every small <m>h</m>, so <m>A'(3)</m> does not exist and the graph of <m>A</m> has a corner. <m>A</m> is continuous at <m>3</m>, because <m>A(3-h)=6-2h</m> and <m>A(3+h)=6+5h</m> both tend to <m>6</m>. The rate jumps, and the total bends.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -188,7 +235,7 @@ short intervals around <m>x</m> have heights close to <m>f(x)</m>.</p>
   <subsection xml:id="subsec-ftc1-geometric-proof-idea">
     <title>Geometric proof idea</title>
 
-  <p>The proof is almost contained in one picture.</p>
+  <p>One picture contains the idea of the proof.</p>
 
   <p>Let</p>
 
@@ -207,7 +254,7 @@ to <m>f(x)</m>.</p>
   <figure xml:id="fig-ftc1-squeeze-strip">
     <caption>Continuity squeezes the average height of a thin strip toward <m>f(x)</m>.</caption>
     <image width="75%">
-      <description><p>Continuity squeezes the average height of a thin strip toward <m>f(x)</m>.</p></description><latex-image>
+      <description><p>A gently curving graph with a narrow shaded strip under it between <m>x</m> and <m>x+h</m>. A dashed box around the top of the strip runs from height <m>f(x)-\varepsilon</m> to height <m>f(x)+\varepsilon</m>, and the curve stays inside the box. A dotted segment marks the height <m>f(x)</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -233,9 +280,10 @@ to <m>f(x)</m>.</p>
 \draw[dotted, thick] (axis cs:1.8,2.8) -- (axis cs:2.4,2.8);
 \draw[dashed] (axis cs:1.8,0) -- (axis cs:1.8,3.35);
 \draw[dashed] (axis cs:2.4,0) -- (axis cs:2.4,3.35);
-\node[anchor=west] at (axis cs:2.55,3.35) {upper nearby height};
-\node[anchor=west] at (axis cs:2.55,2.25) {lower nearby height};
-\node[anchor=west] at (axis cs:2.55,2.8) {current height \(f(x)\)};
+\node[anchor=west] at (axis cs:2.5,3.42) {upper nearby height};
+\node[anchor=west] at (axis cs:2.5,2.0) {lower nearby height};
+\draw[-&gt;] (axis cs:1.35,3.75) -- (axis cs:1.78,2.86);
+\node[anchor=south] at (axis cs:1.15,3.75) {current height \(f(x)\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -329,16 +377,34 @@ f(x).</me></p>
 
   <p>This proves the theorem. <m>\square</m></p>
   </paragraphs>
+
+  <exercise xml:id="checkpoint-9-2-strip-tolerance">
+        <title>How thin must the strip be?</title>
+        <statement>
+          <p>
+            Let <m>f(t)=2t+1</m> and <m>A(x)=\int_0^x f(t)\,dt</m>, and take <m>x=3</m>, where <m>f(3)=7</m>. Following the proof with <m>\varepsilon=0.01</m>, find a <m>\delta</m> that forces <m>|f(t)-7|&lt;0.01</m> whenever <m>|t-3|&lt;\delta</m>. What does this guarantee about <m>\dfrac{A(3+h)-A(3)}{h}</m> when <m>0&lt;|h|&lt;\delta</m>?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Write <m>|f(t)-7|</m> as a multiple of <m>|t-3|</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>|f(t)-7|=2|t-3|</m>, so <m>\delta=0.005</m> works. For <m>0&lt;|h|&lt;0.005</m> every height in the strip lies between <m>6.99</m> and <m>7.01</m>, so the average height, which is the difference quotient, lies between them too. Direct calculation gives the quotient <m>7+h</m>, well inside that range.
+          </p>
+        </answer>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-examples-variable-upper-limits">
     <title>Examples with variable upper limits</title>
 
-  <p>The theorem gives derivatives of functions that may be difficult, or even impossible, to
-write using elementary formulas.</p>
+  <p>The theorem differentiates functions that are difficult, or even impossible, to write using elementary formulas.</p>
 
   <example xml:id="ex-sec-9-2-fundamental-theorem-part-i-2">
-    <title>an accumulation with no simple antiderivative</title>
+    <title>Differentiating an integral that has no elementary formula</title>
     <p>Let</p>
 
   <p><me>G(x)=\int_2^x \sqrt{1+t^4}\,dt.</me></p>
@@ -353,17 +419,20 @@ write using elementary formulas.</p>
 G'(x)=\sqrt{1+x^4}.
 </me></p>
 
-  <p>We did not have to evaluate the integral.  We only had to recognize it as accumulated
-area with moving endpoint <m>x</m>.</p>
+  <p>The integral stays unevaluated.  It is enough to recognize it as accumulated area with moving endpoint <m>x</m>.  For instance, <m>G(2)=0</m> and</p>
+
+  <p><me>G'(2)=\sqrt{17}\approx4.12,</me></p>
+
+  <p>so the tangent line at <m>2</m> gives <m>G(2.1)\approx0.41</m>.</p>
     </example>
 
   <example xml:id="ex-sec-9-2-fundamental-theorem-part-i-3">
-    <title>a moving endpoint inside another function</title>
+    <title>The endpoint <m>x^2</m> and the chain rule</title>
     <p>Let</p>
 
   <p><me>H(x)=\int_0^{x^2} \cos(t^3)\,dt.</me></p>
 
-  <p>The upper endpoint is not <m>x</m>.  It is <m>x^2</m>.  Define</p>
+  <p>The upper endpoint is <m>x^2</m>, itself a function of <m>x</m>.  Define</p>
 
   <p><me>A(u)=\int_0^u \cos(t^3)\,dt.</me></p>
 
@@ -389,12 +458,11 @@ area with moving endpoint <m>x</m>.</p>
 H'(x)=2x\cos(x^6).
 </me></p>
 
-  <p>The chain rule is still doing its old job.  The outside function is an accumulation
-function.</p>
+  <p>The chain rule works as usual, with an accumulation function on the outside.  The factor <m>\cos(x^6)</m> is the height at the moving endpoint, and <m>2x</m> is the speed at which that endpoint moves.</p>
     </example>
 
   <example xml:id="ex-sec-9-2-fundamental-theorem-part-i-4">
-    <title>a moving lower limit</title>
+    <title>A moving lower limit trims area away</title>
     <p>Let</p>
 
   <p><me>K(x)=\int_x^4 e^{-t^2}\,dt.</me></p>
@@ -413,12 +481,11 @@ function.</p>
 K'(x)=-e^{-x^2}.
 </me></p>
 
-  <p>The minus sign comes from orientation.  Increasing the lower limit removes area from
-the interval of accumulation.</p>
+  <p>The minus sign comes from orientation.  Since <m>e^{-t^2}&gt;0</m>, increasing the lower limit removes area from the interval of accumulation, so the total falls.</p>
     </example>
 
   <example xml:id="ex-sec-9-2-fundamental-theorem-part-i-5">
-    <title>two moving limits</title>
+    <title>Two moving limits</title>
     <p>Let</p>
 
   <p><me>P(x)=\int_{\sin x}^{x^2} (1+t^2)\,dt.</me></p>
@@ -459,22 +526,70 @@ the interval of accumulation.</p>
 P'(x)=2x(1+x^4)-(1+\sin^2 x)\cos x.
 </me></p>
 
+  <p>We can test the formula near <m>x=0</m>, where it gives <m>P(0)=0</m> and <m>P'(0)=0-1=-1</m>.  For small positive <m>x</m>, the limits are about <m>x</m> and <m>x^2</m> and the integrand is about <m>1</m>, so <m>P(x)\approx x^2-x\approx-x</m>.  The slope agrees.</p>
+
   <p>This example contains the whole pattern:</p>
 
-  <p><em>differentiate an accumulation function + use the chain rule for a moving endpoint.</em></p>
+  <p><em>at each moving endpoint, multiply the height there by the rate at which the endpoint moves; add at the upper limit and subtract at the lower limit.</em></p>
     </example>
   <exercise xml:id="checkpoint-9-2-moving-endpoint">
-        <title>Why does a moving endpoint bring in the chain rule?</title>
+        <title>An endpoint that moves like <m>x^3</m></title>
         <statement>
           <p>
-            If <m>H(x)=\int_a^{g(x)} f(t)\,dt</m>, then <m>H'(x)=f(g(x))g'(x)</m>. In your own words, why is it not enough to plug the moving endpoint into <m>f</m>, and why does increasing a lower limit subtract area rather than add it?
+            Let <m>\displaystyle H(x)=\int_0^{x^3}\cos(t^2)\,dt</m>. Which formula gives <m>H'(x)</m>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>3x^2\cos(x^6)</m></p></statement>
+            <feedback><p>Yes. The height at the endpoint <m>t=x^3</m> is <m>\cos\bigl((x^3)^2\bigr)=\cos(x^6)</m>, and the endpoint moves at the rate <m>3x^2</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\cos(x^6)</m></p></statement>
+            <feedback><p>This is the height at the moving endpoint. The endpoint <m>x^3</m> moves at the rate <m>3x^2</m>, and the chain rule includes that factor.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>3x^2\cos(x^2)</m></p></statement>
+            <feedback><p>The factor <m>3x^2</m> is right. The height must be read at <m>t=x^3</m>, so square <m>x^3</m> inside the cosine.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>-6x^5\sin(x^6)</m></p></statement>
+            <feedback><p>This is the derivative of <m>\cos(x^6)</m>. Part I returns the integrand itself, undifferentiated.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Set <m>A(u)=\int_0^u\cos(t^2)\,dt</m> and write <m>H(x)=A(x^3)</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>H'(x)=A'(x^3)\cdot3x^2=3x^2\cos(x^6)</m>.
+          </p>
+        </answer>
+      </exercise>
+
+  <exercise xml:id="checkpoint-9-2-left-to-pump">
+        <title>How much is left to pump?</title>
+        <statement>
+          <p>
+            A tank is emptied over <m>10</m> hours at the rate <m>r(t)=60-4t</m> liters per hour. The amount still in the tank after <m>x</m> hours is
+          </p>
+          <p><me>W(x)=\int_x^{10}(60-4t)\,dt.</me></p>
+          <p>
+            Find <m>W'(4)</m>, with units, and explain its sign. Then use a trapezoid to find <m>W(0)</m>. What does that number mean?
           </p>
         </statement>
         <hint>
           <p>
-            The outside function is still an accumulation function. The chain rule asks how fast the endpoint itself is moving; orientation decides whether that motion adds or removes accumulated amount.
+            The input <m>x</m> is the lower limit. Reverse the limits before applying Part I.
           </p>
         </hint>
+        <answer>
+          <p>
+            <m>W'(x)=-(60-4x)</m>, so <m>W'(4)=-44</m> liters per hour. The sign is negative because the amount remaining falls as <m>x</m> grows. The trapezoid has parallel sides <m>60</m> and <m>20</m> and width <m>10</m>, so <m>W(0)=400</m> liters, the full contents of the tank at the start.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -486,11 +601,7 @@ P'(x)=2x(1+x^4)-(1+\sin^2 x)\cos x.
 
   <p><me>A(x)=\int_a^x f(t)\,dt.</me></p>
 
-  <p>That is a remarkable statement.</p>
-
-  <p>A function <m>F</m> with <m>F'=f</m> is called an <em>antiderivative</em> of <m>f</m>. Before this theorem, such a function was something we might hope to find by guessing.
-Now we know an antiderivative exists for every continuous function, even if no elementary
-formula can describe it.</p>
+  <p>A function <m>F</m> with <m>F'=f</m> is called an <em>antiderivative</em> of <m>f</m>. Until now we could find one only by guessing.  Part I shows that every continuous function on an open interval has an antiderivative there, even when no elementary formula can describe it.</p>
 
   <p>For example,</p>
 
@@ -508,14 +619,114 @@ e^{-x^2},
 \qquad
 \int_a^x \cos(t^3)\,dt.</me></p>
 
-  <p>These may not simplify into familiar elementary expressions.  They are still perfectly good
-functions.</p>
+  <p>None of the three can be written with elementary formulas.  Each one is still a function in full standing: it has a value at every <m>x</m>, a graph, and a derivative that we know exactly.</p>
 
   <note xml:id="note-sec-9-2-fundamental-theorem-part-i-59">
     <title>A new kind of function</title>
-      <p>An integral with a moving endpoint is not merely a way to compute area.  It is a way to
-create functions whose derivatives are known.</p>
+      <p>An integral with a moving endpoint creates a new function, and its derivative is known from the start.</p>
   </note>
+
+  <exercise xml:id="checkpoint-9-2-existence">
+        <title>No formula, no antiderivative?</title>
+        <statement correct="no">
+          <p>
+            True or false: since <m>e^{-x^2}</m> has no elementary antiderivative formula, no function <m>F</m> satisfies <m>F'(x)=e^{-x^2}</m> for all real <m>x</m>.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Separate two questions: whether a function with this derivative exists, and whether it can be written with powers, exponentials, logarithms, and trigonometric functions.
+          </p>
+        </feedback>
+        <hint>
+          <p>
+            What does Part I say about <m>\int_0^x e^{-t^2}\,dt</m>?
+          </p>
+        </hint>
+        <answer>
+          <p>
+            False. The integrand is continuous everywhere, so <m>F(x)=\int_0^x e^{-t^2}\,dt</m> satisfies <m>F'(x)=e^{-x^2}</m> for every <m>x</m>. The missing item is a formula, and a function can be defined, graphed, and tabulated without one.
+          </p>
+        </answer>
+      </exercise>
+
+  <exercise xml:id="checkpoint-9-2-shape-without-formula">
+        <title>Sketch a function that has no formula</title>
+        <statement>
+          <p>
+            Let <m>E(x)=\int_0^x e^{-t^2}\,dt</m>. Without evaluating any integral except <m>E(0)</m>, find where <m>E</m> is increasing, where it is concave up, and where it has an inflection point. What is the slope of the graph at the origin? Sketch the graph.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Part I gives <m>E'</m>. Differentiate once more for <m>E''</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>E'(x)=e^{-x^2}&gt;0</m>, so <m>E</m> is increasing everywhere. <m>E''(x)=-2xe^{-x^2}</m> is positive for <m>x&lt;0</m> and negative for <m>x&gt;0</m>, so the graph is concave up on the left, concave down on the right, with an inflection point at <m>(0,0)</m>. The slope at the origin is <m>1</m>. The graph is an S-shaped curve that flattens on both sides, because <m>E'</m> shrinks rapidly toward <m>0</m>.
+          </p>
+        </answer>
+      </exercise>
+
+  <aside xml:id="aside-9-2-euler-spiral">
+    <title>The curve that guides highways</title>
+    <p>
+      A driver leaves a straight road at constant speed and enters a bend, turning the steering wheel steadily. What curve does the car follow? Two accumulation functions answer the question:
+    </p>
+    <p><me>C(s)=\int_0^s\cos(t^2)\,dt,
+\qquad
+S(s)=\int_0^s\sin(t^2)\,dt.</me></p>
+    <p>
+      Neither has an elementary formula. Part I gives both derivatives at once: <m>C'(s)=\cos(s^2)</m> and <m>S'(s)=\sin(s^2)</m>.
+    </p>
+    <image width="55%">
+      <description><p>A curve that begins as a horizontal straight road along the axis to the origin, then bends upward and to the left more and more sharply, winding inward in shrinking loops around a point near (0.63, 0.63). Dots mark the positions at times 0, 1, and 2.</p></description>
+      <latex-image>
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.80\textwidth,
+    axis equal image,
+    xmin=-0.55, xmax=1.15,
+    ymin=-0.12, ymax=1.02,
+    axis lines=left,
+    xlabel={\(C(s)\)},
+    ylabel={\(S(s)\)},
+    xtick={0,0.5,1},
+    ytick={0,0.5,1},
+    grid=both,
+    grid style={line width=.1pt, draw=gray!25},
+]
+\addplot[very thick, gray] coordinates {(-0.5,0) (0,0)};
+\addplot[thick, NavyBlue, smooth] coordinates {
+(0.000,0.000) (0.100,0.000) (0.200,0.003) (0.300,0.009) (0.399,0.021) (0.497,0.041) (0.592,0.071) (0.683,0.112)
+(0.768,0.166) (0.843,0.232) (0.905,0.310) (0.950,0.399) (0.974,0.496) (0.975,0.596) (0.950,0.692) (0.899,0.778)
+(0.826,0.845) (0.782,0.869) (0.735,0.886) (0.685,0.894) (0.635,0.893) (0.586,0.884) (0.540,0.866) (0.498,0.839)
+(0.461,0.805) (0.433,0.764) (0.413,0.718) (0.403,0.669) (0.404,0.619) (0.416,0.571) (0.438,0.526) (0.470,0.488)
+(0.510,0.458) (0.556,0.438) (0.605,0.431) (0.655,0.435) (0.702,0.452) (0.743,0.481) (0.775,0.519) (0.796,0.564)
+(0.803,0.613) (0.797,0.663) (0.777,0.708) (0.745,0.747) (0.703,0.774) (0.655,0.787) (0.605,0.785) (0.558,0.769)
+(0.519,0.738) (0.491,0.697) (0.478,0.649) (0.481,0.600) (0.500,0.554) (0.533,0.517) (0.577,0.493) (0.626,0.486)
+(0.675,0.497) (0.717,0.524) (0.746,0.564) (0.759,0.612) (0.753,0.661) (0.730,0.705) (0.691,0.737) (0.644,0.752)
+};
+\addplot[only marks, mark=*, mark size=1.8pt, NavyBlue] coordinates {(0,0) (0.905,0.310) (0.461,0.805)};
+\node[anchor=south east] at (axis cs:0,0.01) {\(s=0\)};
+\node[anchor=north west] at (axis cs:0.90,0.30) {\(1\)};
+\node[anchor=south east] at (axis cs:0.46,0.80) {\(2\)};
+\end{axis}
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      Put the car at the point <m>(C(s),S(s))</m> at time <m>s</m>. Its horizontal velocity is <m>\cos(s^2)</m> and its vertical velocity is <m>\sin(s^2)</m>. The speed is <m>\sqrt{\cos^2(s^2)+\sin^2(s^2)}=1</m>, and the car points in the direction of the angle <m>\theta=s^2</m>. The heading therefore turns at the rate
+    </p>
+    <p><me>\frac{d\theta}{ds}=2s,</me></p>
+    <p>
+      which starts at <m>0</m> and grows at a constant pace, exactly what a steadily turning wheel produces. Road and railway engineers use an early piece of this curve, called an Euler spiral or clothoid, to join a straight track to a circular bend. A line joined directly to a circle would demand the full turn of the wheel in an instant.
+    </p>
+    <p>
+      At what time <m>s</m> does the car first drive straight up the page?
+    </p>
+  </aside>
 
   <p>Part I answers one direction:</p>
 
@@ -533,20 +744,6 @@ create functions whose derivatives are known.</p>
   <p>without taking a limit of Riemann sums?</p>
 
   <p>That question leads to Part II of the Fundamental Theorem.</p>
-
-  <exercise xml:id="checkpoint-9-2-existence">
-        <title>What kind of function does an accumulation create?</title>
-        <statement>
-          <p>
-            Part I says that every continuous <m>f</m> is the derivative of <m>A(x)=\int_a^x f(t)\,dt</m>, even when no elementary formula for <m>A</m> exists. In your own words, why is that still a perfectly good function, and why does this change what it means to <q>have an antiderivative</q>?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            An antiderivative is a function whose derivative is <m>f</m>. Existence is a different question from writing a familiar closed-form expression.
-          </p>
-        </hint>
-      </exercise>
 
   </subsection>
 

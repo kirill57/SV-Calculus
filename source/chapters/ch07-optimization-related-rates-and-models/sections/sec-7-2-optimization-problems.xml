@@ -26,7 +26,7 @@ the other three sides.</p>
 
   <p><me>A=xy.</me></p>
 
-  <p>We want to maximize <m>A</m>, but right now <m>A</m> uses two variables.  Use the constraint</p>
+  <p>We want to maximize <m>A</m>.  At this point <m>A</m> depends on two variables.  Use the constraint</p>
 
   <p><me>2x+y=200</me></p>
 
@@ -69,12 +69,12 @@ For <m>0&lt;x&lt;100</m>, the rectangle has positive area.</p>
 x=50,\qquad y=100.
 </me></p>
 
-  <p>The farmer should build a field <m>50</m> meters wide and <m>100</m> meters long.</p>
+  <p>The farmer should build a field <m>50</m> meters wide and <m>100</m> meters long.  For comparison, a square field with three fenced sides would have side <m>200/3\approx66.7</m> meters and area about <m>4444</m> square meters, less than <m>5000</m>.</p>
 
   <figure xml:id="fig-fence-river-optimization">
     <caption>The river supplies one side, so the fencing constraint is <m>2x+y=200</m>.</caption>
     <image width="75%">
-      <description><p>The river supplies one side, so the fencing constraint is <m>2x+y=200</m>.</p></description><latex-image>
+      <description><p>A rectangular field next to a straight river. The side along the river has no fence. The two sides perpendicular to the river have length <m>x</m>, and the side opposite the river has length <m>y</m>.</p></description><latex-image>
 \begin{tikzpicture}[scale=0.85, every node/.style={font=\small}]
   % river
   \draw[very thick] (-0.5,3.2) -- (7,3.2);
@@ -106,18 +106,42 @@ x=50,\qquad y=100.
 and the domain came from requiring nonnegative side lengths.</p>
 
   <exercise xml:id="checkpoint-7-2-translation-first">
-        <title>Why is the first task of optimization translation, not calculus?</title>
-        <statement>
-          <p>
-            A real question arrives as a sentence about a box, a fence, or a can, not as <q>maximize <m>f(x)</m></q>. In your own words, why must we first name the objective, the constraint, and the domain, and why is that translation already most of the mathematics?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            The derivative can only act on a function. Until the situation has been written as a function of one variable, there is nothing to differentiate.
-          </p>
-        </hint>
-      </exercise>
+    <title>Translate the poster problem, then stop</title>
+    <introduction>
+      <p>
+        A poster needs <m>600</m> square centimeters of printed area. Blank margins surround the print: <m>3</m> centimeters at the top and bottom, <m>2</m> centimeters at the left and right. The printer wants to use as little paper as possible. Let <m>w</m> be the width and <m>h</m> the height of the printed rectangle, in centimeters.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          State the objective and the constraint as formulas in <m>w</m> and <m>h</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Draw two nested rectangles. The outer one is wider by two side margins and taller by two margins.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          Objective: minimize the paper area <m>A=(w+4)(h+6)</m>. Constraint: <m>wh=600</m>.
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Write <m>A</m> as a function of <m>w</m> alone and give its domain. No differentiation is needed yet.
+        </p>
+      </statement>
+      <answer>
+        <p>
+          <m>A(w)=(w+4)\left(\dfrac{600}{w}+6\right)=624+6w+\dfrac{2400}{w}</m>, for <m>w>0</m>. From here the problem is ordinary calculus. If you continue, <m>A'(w)=6-\frac{2400}{w^2}=0</m> gives <m>w=20</m> and <m>h=30</m>, a sheet of <m>24</m> by <m>36</m> centimeters.
+        </p>
+      </answer>
+    </task>
+  </exercise>
 
   </subsection>
 
@@ -150,34 +174,36 @@ reduce to one variable.</p>
         <p><ol><li><p>Identify the quantity to optimize.</p></li><li><p>Name the variables.</p></li><li><p>Write the objective function.</p></li><li><p>Write the constraint.</p></li><li><p>Use the constraint to get one variable.</p></li><li><p>Find the physical domain.</p></li><li><p>Use derivatives and endpoint checks.</p></li><li><p>Translate the answer back into the problem.</p></li></ol></p>
   </note>
 
-  <p>The domain is not optional.  It is part of the model.</p>
-
-  <p>A critical number outside the physical domain is not a possible solution.  An endpoint
-inside the domain may be the best solution.</p>
+  <p>The domain is part of the model.  Discard any critical number that lies outside it, and test every endpoint that belongs to it.</p>
 
   <exercise xml:id="checkpoint-7-2-constraint-one-variable">
-        <title>Why does a constraint reduce an optimization problem to one variable?</title>
-        <statement>
-          <p>
-            Many problems begin with two quantities linked by a restriction, such as a fixed amount of fencing. In your own words, why do we use that restriction to eliminate a variable, and what would go wrong if we differentiated an objective that still contained two independent inputs?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            The constraint is what makes the choices depend on one another. After substituting, the objective becomes an ordinary one-variable function.
-          </p>
-        </hint>
-      </exercise>
+    <title>What goes wrong when <m>y</m> is treated as a constant?</title>
+    <statement>
+      <p>
+        In the fence problem, <m>A=xy</m> and <m>2x+y=200</m>. A student differentiates <m>A=xy</m> with respect to <m>x</m>, writes <m>A'=y</m>, sets <m>y=0</m>, and announces the best field. What area does this field have? Find the slip, and repair the calculation without eliminating <m>y</m> first.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        The constraint makes <m>y</m> a function of <m>x</m>. Use the product rule on <m>xy</m>, and differentiate the constraint to find <m>y'</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        The field with <m>y=0</m> has area <m>0</m>, the worst choice. The student held <m>y</m> fixed while <m>x</m> changed, but the fence ties them together. The product rule gives <m>A'=y+xy'</m>, and the constraint gives <m>2+y'=0</m>, so <m>y'=-2</m>. Then <m>A'=y-2x=0</m> gives <m>y=2x</m>. With <m>2x+y=200</m> this is <m>x=50</m>, <m>y=100</m>, the same field as before.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-geometry-optimization">
     <title>Geometry: boxes, fences, cans, and light paths</title>
 
-  <p>Geometry problems are good training because the constraints are visible.</p>
+  <p>In a geometry problem the constraint can be seen in a picture.</p>
 
   <example xml:id="ex-sec-7-2-optimization-problems-1">
-    <title>the largest open box from a square sheet</title>
+    <title>The largest open box from a square sheet</title>
     <p>A square sheet of cardboard is <m>12</m> inches by <m>12</m> inches.  Equal squares of side
 length <m>x</m> are cut from the four corners.  The sides are folded up to make an open box.</p>
 
@@ -251,7 +277,7 @@ x=2.</me></p>
   <figure xml:id="fig-open-box-cardboard">
     <caption>Cutting out four squares of side length <m>x</m> leaves an open box with volume <m>V=x(12-2x)^2</m>.</caption>
     <image width="75%">
-      <description><p>Cutting out four squares of side length <m>x</m> leaves an open box with volume <m>V=x(12-2x)^2</m>.</p></description><latex-image>
+      <description><p>A 12 by 12 square with a shaded square of side <m>x</m> in each corner. Dashed fold lines join the corner squares and outline the base of the box, whose sides are <m>12-2x</m>.</p></description><latex-image>
 \begin{tikzpicture}[scale=0.45, every node/.style={font=\small}]
   % square sheet
   \draw[thick] (0,0) rectangle (12,12);
@@ -287,8 +313,27 @@ x=2.</me></p>
   </figure>
     </example>
 
+  <exercise xml:id="checkpoint-7-2-box-from-any-sheet">
+    <title>The best cut for a sheet of any size</title>
+    <statement>
+      <p>
+        Replace the <m>12</m>-inch sheet by a square sheet of side <m>s</m>. What fraction of the side should be cut from each corner to give the largest open box? Find the largest volume in terms of <m>s</m>, and check your formula at <m>s=12</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Write <m>V(x)=x(s-2x)^2</m> on <m>0\le x\le\frac s2</m>. When you factor <m>V'(x)</m>, treat <m>s</m> as a constant and keep the common factor <m>s-2x</m> in front.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>V'(x)=(s-2x)^2-4x(s-2x)=(s-2x)(s-6x)</m>. The interior critical number is <m>x=\frac s6</m>, and <m>V=0</m> at both endpoints, so the best cut is one sixth of the side. The volume is <m>\frac s6\left(\frac{2s}{3}\right)^2=\frac{2s^3}{27}</m>. For <m>s=12</m> this gives <m>x=2</m> and <m>V=128</m>, as in the example.
+      </p>
+    </answer>
+  </exercise>
+
   <example xml:id="ex-sec-7-2-optimization-problems-2">
-    <title>the least material for a closed can</title>
+    <title>The least material for a closed can</title>
     <p>A closed cylindrical can must hold volume <m>V_0</m>.  What shape uses the least surface
 area?</p>
 
@@ -358,19 +403,19 @@ h=2r.
   <figure xml:id="fig-closed-can-min-area">
     <caption>For a closed cylinder with fixed volume, the surface area is minimized when height equals diameter.</caption>
     <image width="75%">
-      <description><p>For a closed cylinder with fixed volume, the surface area is minimized when height equals diameter.</p></description><latex-image>
+      <description><p>A closed cylinder with radius <m>r</m> marked on its top and height <m>h</m> marked along its side. The height is drawn equal to the diameter.</p></description><latex-image>
 \begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
   % cylinder
   \draw[thick] (-1.5,1.5) arc[start angle=180,end angle=360,x radius=1.5,y radius=0.35];
-  \draw[dashed] (1.5,1.5) arc[start angle=0,end angle=180,x radius=1.5,y radius=0.35];
+  \draw[thick] (1.5,1.5) arc[start angle=0,end angle=180,x radius=1.5,y radius=0.35];
   \draw[thick] (-1.5,-1.5) arc[start angle=180,end angle=360,x radius=1.5,y radius=0.35];
-  \draw[thick] (-1.5,-1.5) arc[start angle=180,end angle=0,x radius=1.5,y radius=0.35];
+  \draw[dashed] (-1.5,-1.5) arc[start angle=180,end angle=0,x radius=1.5,y radius=0.35];
   \draw[thick] (-1.5,1.5) -- (-1.5,-1.5);
   \draw[thick] (1.5,1.5) -- (1.5,-1.5);
 
   % radius
   \draw[-&gt;, thick] (0,1.5) -- (1.5,1.5);
-  \node[above] at (0.75,1.5) {\(r\)};
+  \node[below, inner sep=2pt] at (0.6,1.5) {\(r\)};
 
   % height
   \draw[&lt;-&gt;] (2.1,1.5) -- (2.1,-1.5);
@@ -386,11 +431,66 @@ h=2r.
 
   <p><me>S''(r)=4\pi+\frac{4V_0}{r^3}&gt;0.</me></p>
 
-  <p>So <m>S</m> is concave up at every positive <m>r</m>.  The critical point is the least surface area.</p>
+  <p>So <m>S</m> is concave up at every positive <m>r</m>.  The critical point gives the least surface area.</p>
     </example>
 
+  <exercise xml:id="checkpoint-7-2-how-wasteful-is-a-tall-can">
+    <title>How wasteful is a tall soup can?</title>
+    <introduction>
+      <p>
+        A soup can has radius <m>3.3</m> centimeters and height <m>10.2</m> centimeters. Its height is well above its diameter of <m>6.6</m> centimeters.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Find the volume of the can and its surface area.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          <m>V=\pi r^2h</m> and <m>S=2\pi r^2+2\pi rh</m>.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          <m>V\approx349</m> cubic centimeters and <m>S\approx279.9</m> square centimeters.
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Find the radius and surface area of the least-material can with the same volume. By what percentage does the real can exceed the minimum?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          The minimizing radius satisfies <m>2\pi r^3=V</m>. With <m>h=2r</m> the area becomes <m>S=6\pi r^2</m>.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          <m>r=\left(\frac{349}{2\pi}\right)^{1/3}\approx3.82</m> centimeters and <m>S=6\pi r^2\approx274.4</m> square centimeters. The real can uses only about <m>2</m> percent more metal.
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement>
+        <p>
+          The radius of the real can is about <m>14</m> percent below the best radius. Which fact about <m>S'</m> explains why the cost is so small?
+        </p>
+      </statement>
+      <answer>
+        <p>
+          At the best radius <m>S'(r)=0</m>, so the graph of <m>S</m> is flat there, and a moderate change in <m>r</m> changes <m>S</m> by a small amount only. Designers can choose a shape that is easier to hold or to stack and pay almost nothing for it.
+        </p>
+      </answer>
+    </task>
+  </exercise>
+
   <example xml:id="ex-sec-7-2-optimization-problems-3">
-    <title>the shortest reflected path</title>
+    <title>The shortest path by way of a mirror</title>
     <p>A point <m>A</m> is located <m>a</m> units above a straight mirror, and a point <m>B</m> is located
 <m>b</m> units above the same mirror.  Their horizontal separation is <m>L</m>.  A light ray travels
 from <m>A</m> to the mirror and then to <m>B</m>.  Where should it hit the mirror to make the
@@ -459,12 +559,12 @@ x=\frac{aL}{a+b}.
 </me></p>
 
   <p>Here <m>a,b,L&gt;0</m>. The second derivative is <m>D''(x)=a^2/(x^2+a^2)^{3/2}+b^2/((L-x)^2+b^2)^{3/2}&gt;0</m>, and the critical point lies in <m>(0,L)</m>, so it is the unique absolute minimum. This condition is the familiar reflection rule: the incoming and outgoing angles are equal.
-The derivative has found the law of reflection from a shortest-path principle.</p>
+The derivative has found the law of reflection from a shortest-path principle.  <xref ref="sec-7-7-light-time-and-extremal-principles"/> returns to this result and adds light that crosses from one material into another.</p>
 
   <figure xml:id="fig-reflection-shortest-path">
     <caption>The total path length is <m>D(x)=\sqrt{x^2+a^2}+\sqrt{(L-x)^2+b^2}</m>.</caption>
     <image width="75%">
-      <description><p>The total path length is <m>D(x)=\sqrt{x^2+a^2}+\sqrt{(L-x)^2+b^2}</m>.</p></description><latex-image>
+      <description><p>A horizontal mirror with point <m>A=(0,a)</m> above its left end and point <m>B=(L,b)</m> above its right end. A path runs in a straight segment from <m>A</m> down to <m>P=(x,0)</m> on the mirror and then up to <m>B</m>.</p></description><latex-image>
 \begin{tikzpicture}[scale=0.85, every node/.style={font=\small}]
   % mirror
   \draw[very thick] (-0.5,0) -- (7.5,0);
@@ -479,9 +579,9 @@ The derivative has found the law of reflection from a shortest-path principle.</
   \fill (P) circle (2pt);
   \fill (B) circle (2pt);
 
-  \node[left] at (A) {\(A=(0,a)\)};
+  \node[above] at (A) {\(A=(0,a)\)};
   \node[below] at (P) {\(P=(x,0)\)};
-  \node[right] at (B) {\(B=(L,b)\)};
+  \node[above] at (B) {\(B=(L,b)\)};
 
   % paths
   \draw[thick] (A) -- (P) -- (B);
@@ -506,17 +606,67 @@ The derivative has found the law of reflection from a shortest-path principle.</
     </image>
   </figure>
     </example>
+
+  <example xml:id="ex-sec-7-2-where-to-stand">
+    <title>Where should you stand to see a painting?</title>
+    <p>
+      A painting hangs high on a wall. Its bottom edge is <m>1</m> meter above your eye level, and its top edge is <m>4</m> meters above your eye level. From far away the painting looks small. From directly below, you see it at a sharp slant and it looks small again. What distance <m>x</m> from the wall makes the viewing angle <m>\theta</m> largest?
+    </p>
+    <image width="42%">
+      <description><p>An eye at the left looks toward a vertical wall at distance x on the right. A thick segment on the wall, from height 1 to height 4 above eye level, is the painting. Two sight lines from the eye to the ends of the painting enclose the angle theta.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=1.05, every node/.style={font=\small}]
+\draw[thick] (2.6,-0.3) -- (2.6,4.5);
+\draw[dashed] (0,0) -- (2.6,0);
+\draw[NavyBlue, line width=2.6pt] (2.6,1) -- (2.6,4);
+\draw[thick] (0,0) -- (2.6,1);
+\draw[thick] (0,0) -- (2.6,4);
+\draw[BrickRed, thick] (21.04:0.95) arc[start angle=21.04, end angle=56.98, radius=0.95];
+\node[BrickRed] at (39:1.22) {\(\theta\)};
+\fill (0,0) circle (2.2pt);
+\node[left] at (0,0) {eye};
+\node[below] at (1.3,0) {\(x\)};
+\draw[&lt;->] (2.95,0) -- (2.95,1);
+\node[right] at (2.95,0.5) {\(1\)};
+\draw[&lt;->] (3.55,0) -- (3.55,4);
+\node[right] at (3.55,2) {\(4\)};
+\draw[gray!60] (2.6,1) -- (3.05,1);
+\draw[gray!60] (2.6,4) -- (3.65,4);
+\draw[gray!60] (2.6,0) -- (3.65,0);
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      The sight line to the top edge makes the angle <m>\arctan\frac4x</m> with the horizontal, and the sight line to the bottom edge makes the angle <m>\arctan\frac1x</m>. So
+    </p>
+    <p><me>\theta(x)=\arctan\frac4x-\arctan\frac1x,\qquad x>0.</me></p>
+    <p>
+      By the chain rule, for a constant <m>b</m>,
+    </p>
+    <p><me>\frac{d}{dx}\arctan\frac bx=\frac{1}{1+b^2/x^2}\cdot\left(-\frac{b}{x^2}\right)=-\frac{b}{x^2+b^2}.</me></p>
+    <p>
+      Therefore
+    </p>
+    <p><me>\theta'(x)=-\frac{4}{x^2+16}+\frac{1}{x^2+1}
+=\frac{(x^2+16)-4(x^2+1)}{(x^2+16)(x^2+1)}
+=\frac{3(4-x^2)}{(x^2+16)(x^2+1)}.</me></p>
+    <p>
+      The derivative is positive for <m>0&lt;x&lt;2</m> and negative for <m>x>2</m>. The viewing angle is largest at <m>x=2</m> meters. There
+    </p>
+    <p><me>\theta(2)=\arctan2-\arctan\tfrac12\approx0.644\text{ radians}\approx36.9^\circ.</me></p>
+    <p>
+      For comparison, <m>\theta(1)\approx31.0^\circ</m> and <m>\theta(4)\approx31.0^\circ</m>. Standing too close and standing too far away cost the same here.
+    </p>
+    <p>
+      With edges at heights <m>a</m> and <m>b</m>, the same calculation gives <m>a(x^2+b^2)=b(x^2+a^2)</m>, so <m>x^2=ab</m>. The best distance is the geometric mean <m>\sqrt{ab}</m>. The astronomer Regiomontanus posed a problem of this kind in a letter of 1471, asking where on the ground a hanging rod looks longest.
+    </p>
+  </example>
   </subsection>
 
   <subsection xml:id="subsec-endpoint-checks-physical-feasibility">
     <title>Endpoint checks and physical feasibility</title>
 
-  <p>Optimization problems are not finished when we find a critical number.</p>
-
-  <p>A critical number is a candidate.  It may give a maximum, a minimum, neither, or it may
-not be physically allowed.</p>
-
-  <p>The correct conclusion depends on the domain.</p>
+  <p>A critical number is a candidate.  It may give a maximum, a minimum, or neither, and it may lie outside the physical domain.  The conclusion comes from comparing all the candidates that the domain allows.</p>
 
   <note xml:id="note-sec-7-2-optimization-problems-81">
     <title>Closed interval method for applications</title>
@@ -540,9 +690,52 @@ V(6)=0.</me></p>
 
   <p>So <m>x=2</m> gave the absolute maximum.</p>
 
-  <p>But endpoints do not always lose.  If a problem asks for a minimum, an endpoint may win.
-If a domain is open, the best value may not be attained at all.  If a critical point lies outside
-the physical domain, it is irrelevant.</p>
+  <p>In other problems an endpoint wins.  On an open interval the best value may not be attained at all.  A critical point outside
+the physical domain drops out of the comparison.</p>
+
+  <exercise xml:id="checkpoint-7-2-one-wire-two-shapes">
+    <title>One wire, two shapes</title>
+    <statement>
+      <p>
+        A wire <m>100</m> centimeters long is cut into two pieces. A piece of length <m>x</m> is bent into a circle, and the rest is bent into a square. The total enclosed area is
+      </p>
+      <p><me>A(x)=\frac{x^2}{4\pi}+\frac{(100-x)^2}{16},\qquad 0\le x\le100.</me></p>
+      <p>
+        Which cut gives the least total area, and which gives the greatest?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        There is one critical number. Compare the area there with <m>A(0)</m> and <m>A(100)</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>A'(x)=\dfrac{x}{2\pi}-\dfrac{100-x}{8}=0</m> gives <m>x=\dfrac{100\pi}{4+\pi}\approx44.0</m>. The candidates are <m>A(0)=625</m>, <m>A(44.0)\approx350</m>, and <m>A(100)=\frac{2500}{\pi}\approx796</m> square centimeters. The least area comes from the critical number. The greatest comes from the endpoint <m>x=100</m>: leave the wire uncut and make one circle.
+      </p>
+    </answer>
+  </exercise>
+
+  <aside xml:id="aside-7-2-37-percent-rule">
+    <title>The 37 percent rule</title>
+    <p>
+      Many candidates arrive one at a time, in random order. After each interview you must hire that person or let them go for good. You can compare a candidate only with the ones already seen. How do you give yourself the best chance of hiring the best one of all?
+    </p>
+    <p>
+      Here is a sensible plan. Let a fraction <m>x</m> of the candidates go by as a sample. Then hire the first one who beats everybody in the sample. The plan fails if the best candidate was in the sample. When the number of candidates is large, the probability that this plan catches the best one is close to
+    </p>
+    <p><me>f(x)=-x\ln x,\qquad 0&lt;x\le1.</me></p>
+    <p>
+      We take this formula as given and optimize it. The derivative is <m>f'(x)=-\ln x-1</m>, which is zero at <m>x=\frac1e</m>. Since <m>f''(x)=-\frac1x&lt;0</m>, this is the maximum, and
+    </p>
+    <p><me>f\left(\frac1e\right)=-\frac1e\ln\frac1e=\frac1e\approx0.37.</me></p>
+    <p>
+      So let <m>37</m> percent go by, then act. The plan finds the best candidate about <m>37</m> percent of the time, whether there are a hundred candidates or a million.
+    </p>
+    <p>
+      Test the idea on three candidates with quality <m>1</m>, <m>2</m>, <m>3</m>. Let the first one go and hire the next one who is better. List the six orders of arrival. The plan hires candidate <m>3</m> in the orders <m>132</m>, <m>213</m>, and <m>231</m>, three cases out of six. Picking at random succeeds in one case out of three.
+    </p>
+  </aside>
 
   <paragraphs>
     <title>Warning example: a critical point outside the domain</title>
@@ -560,11 +753,11 @@ the physical domain, it is irrelevant.</p>
   <p><me>q=20.</me></p>
 
   <p>If the company can produce any number of units between <m>0</m> and <m>50</m>, then <m>q=20</m>
-is a real candidate.  But if a contract requires</p>
+is a genuine candidate.  Now suppose a contract requires</p>
 
-  <p><me>30\le q\le 50,</me></p>
+  <p><me>30\le q\le 50.</me></p>
 
-  <p>then <m>q=20</m> is not physically allowed.  On the interval <m>[30,50]</m>,</p>
+  <p>Then <m>q=20</m> lies outside the allowed production levels.  On the interval <m>[30,50]</m>,</p>
 
   <p><me>P'(q)=-2q+40&lt;0.</me></p>
 
@@ -573,35 +766,56 @@ at the endpoint</p>
 
   <p><me>q=30.</me></p>
 
-  <p>The derivative found the best point for the wrong domain.</p>
+  <p>The critical point <m>q=20</m> answers the question for a different domain.</p>
 
   <note xml:id="note-sec-7-2-optimization-problems-82">
     <title>The domain is part of the problem</title>
-      <p>A formula alone does not know what choices are possible.  The domain tells the formula
-which choices are allowed.</p>
+      <p>The formula gives a value for every input.  The domain says which inputs are possible choices.</p>
   </note>
+  </paragraphs>
+
+  <exercise xml:id="checkpoint-7-2-domain-is-part-of-problem">
+    <title>A small workshop with the same profit formula</title>
+    <statement>
+      <p>
+        A small workshop has the same profit model, <m>P(q)=-q^2+40q-300</m>, but it can make at most <m>15</m> units: <m>0\le q\le15</m>. Which production level gives the largest profit?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice>
+        <statement><p><m>q=20</m></p></statement>
+        <feedback><p>This is where <m>P'(q)=0</m>. The workshop cannot make <m>20</m> units, so this point leaves the comparison.</p></feedback>
+      </choice>
+      <choice correct="yes">
+        <statement><p><m>q=15</m></p></statement>
+        <feedback><p>Yes. On <m>[0,15]</m> we have <m>P'(q)=40-2q\ge10</m>, so profit rises all the way to the right endpoint, where <m>P(15)=75</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>q=7.5</m>, the middle of the allowed interval</p></statement>
+        <feedback><p><m>P(7.5)=-56.25</m>, a loss. The middle of the interval has no special role unless <m>P</m> is symmetric about it. Check the sign of <m>P'</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p>There is no best level, because no critical number is allowed.</p></statement>
+        <feedback><p>A continuous function on a closed interval always has a maximum. With no critical number inside, the maximum is at an endpoint.</p></feedback>
+      </choice>
+    </choices>
+    <hint>
+      <p>
+        Find the sign of <m>P'(q)=-2q+40</m> on the allowed interval.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>q=15</m>. Profit is increasing on <m>[0,15]</m>, so the right endpoint wins with <m>P(15)=-225+600-300=75</m>. With the contract <m>30\le q\le50</m> the winner was the left endpoint. The formula is the same in both problems, and the domain decides the answer.
+      </p>
+    </answer>
+  </exercise>
 
   <p>Related rates asked how fast quantities change together.  Optimization asked which choice
 is best.  Both depended on building a model and then reading a derivative.</p>
 
-  <p>But real measurements are rarely exact.  A radius may be <m>3</m> cm only to the nearest
-millimeter.  A length may have a small error.  The next question is not the best exact
-choice, but how sensitive an answer is to small changes.</p>
-  </paragraphs>
-
-  <exercise xml:id="checkpoint-7-2-domain-is-part-of-problem">
-        <title>Why is the domain part of the problem, not an afterthought?</title>
-        <statement>
-          <p>
-            A critical number may give a max, a min, neither, or a value that is not physically allowed. In your own words, why must we check endpoints and feasibility, and why can the derivative find the best point for the wrong domain?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            A formula alone does not know what choices are possible. Endpoints can win, and a critical point outside the allowed interval is irrelevant.
-          </p>
-        </hint>
-      </exercise>
+  <p>The numbers that go into such models come from measurements, and measurements carry small errors.  A radius of <m>3</m> cm may be known only to the nearest
+millimeter.  The next section asks how sensitive an answer is to small changes in its inputs.</p>
 
   </subsection>
 

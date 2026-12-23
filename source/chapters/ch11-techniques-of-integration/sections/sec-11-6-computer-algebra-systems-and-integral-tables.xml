@@ -2,7 +2,7 @@
   <title>Computer algebra systems and integral tables</title>
 
   <introduction><p>Integral tables and computer algebra systems can suggest antiderivatives and simplify expressions. Check a proposed answer by differentiating it on the relevant domain. Pay particular attention to absolute values, branch choices, singularities, and assumptions that may be implicit in the output.</p></introduction><subsection xml:id="subsec-checking-without-surrendering-thought">
-    <title>Checking without surrendering thought</title>
+    <title>Checking an answer by differentiation</title>
 
   <p>The simplest way to check an antiderivative is to differentiate it.</p>
 
@@ -14,25 +14,12 @@
 
   <p><me>F'(x)=f(x).</me></p>
 
-  <p>This works no matter how complicated <m>F</m> looks.</p>
+  <p>This works however complicated <m>F</m> looks, because being an antiderivative of <m>f</m> means having
+derivative <m>f</m>.</p>
 
-
-  <exercise xml:id="checkpoint-11-6-differentiate-check">
-        <title>How does differentiation check an antiderivative?</title>
-        <statement>
-          <p>
-            A table or computer may return a complicated formula. In your own words, why does checking whether <m>F'(x)=f(x)</m> work no matter how complicated <m>F</m> looks, and why should a good tool answer make the structure more visible after you inspect it?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            An antiderivative is defined by its derivative. The check restores the integrand and often reveals the substitution or identity that created the formula.
-          </p>
-        </hint>
-      </exercise>
 
   <example xml:id="ex-sec-11-6-computer-algebra-systems-and-integral-tables-1">
-    <title>Example</title>
+    <title>Checking a formula and recovering the substitution</title>
     <p>Suppose a table or computer gives</p>
 
   <p><me>\int x\cos(x^2)\,dx=\frac12\sin(x^2)+C.</me></p>
@@ -47,17 +34,17 @@ x\cos(x^2).</me></p>
 
   <p>The derivative matches the integrand, so the answer is correct.</p>
 
-  <p>Notice what the check also teaches.  The integral came from substitution:</p>
+  <p>The chain rule step in the check also shows which substitution produced the formula:</p>
 
   <p><me>u=x^2,
 \qquad
 du=2x\,dx.</me></p>
 
-  <p>A good tool answer should make the structure more visible after we inspect it.</p>
+  <p>A formula that you have checked this way can be derived again without the tool.</p>
     </example>
 
   <example xml:id="ex-sec-11-6-computer-algebra-systems-and-integral-tables-2">
-    <title>checking a table formula</title>
+    <title>A table formula for <m>e^{2x}\cos(3x)</m></title>
     <p>For real constants <m>a,b</m> with <m>a^2+b^2&gt;0</m>, a table may list</p>
 
   <p><me>\int e^{ax}\cos(bx)\,dx
@@ -88,7 +75,7 @@ b=3.</me></p>
 \frac{e^{2x}}{13}\bigl(2\cos 3x+3\sin 3x\bigr)+C.
 </me></p>
 
-  <p>A table formula should still be checked.  Differentiate</p>
+  <p>Check the result.  Differentiate</p>
 
   <p><me>F(x)=\frac{e^{2x}}{13}\bigl(2\cos 3x+3\sin 3x\bigr).</me></p>
 
@@ -121,7 +108,7 @@ e^{2x}\cos 3x.</me></p>
   <note xml:id="note-sec-11-6-computer-algebra-systems-and-integral-tables-96">
     <title>How to use a table or CAS answer</title>
         <table xml:id="tab-sec-11-6-computer-algebra-systems-and-integral-tables-0">
-    <title>How to use a table or CAS answer</title><tabular halign="left" width="100%">
+    <title>Five questions for a returned formula</title><tabular halign="left" width="100%">
       <col width="50%"/><col width="50%"/><row bottom="minor">
         <cell><p><alert>Step</alert></p></cell>
         <cell><p><alert>Question</alert></p></cell>
@@ -154,14 +141,51 @@ e^{2x}\cos 3x.</me></p>
   </table>
   </note>
 
-  <p>The derivative check is powerful, but it does not answer every question.  Domains and
-branches still matter.</p>
+  <exercise xml:id="checkpoint-11-6-differentiate-check">
+        <title>Four candidates, one derivative</title>
+        <statement>
+          <p>
+            Four sources propose four different formulas for an antiderivative of <m>xe^{2x}</m>. Differentiate to decide which one is correct.
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>\frac12xe^{2x}-\frac14e^{2x}</m></p></statement>
+            <feedback><p>Yes. The derivative is <m>\frac12e^{2x}+xe^{2x}-\frac12e^{2x}=xe^{2x}</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\frac12xe^{2x}-\frac12e^{2x}</m></p></statement>
+            <feedback><p>The derivative is <m>\frac12e^{2x}+xe^{2x}-e^{2x}=xe^{2x}-\frac12e^{2x}</m>. The second integration of <m>e^{2x}</m> needs its own factor <m>\frac12</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\frac12x^2e^{2x}</m></p></statement>
+            <feedback><p>The derivative is <m>xe^{2x}+x^2e^{2x}</m>. The product rule adds a second term.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>2xe^{2x}-4e^{2x}</m></p></statement>
+            <feedback><p>The derivative is <m>2e^{2x}+4xe^{2x}-8e^{2x}=4xe^{2x}-6e^{2x}</m>. Integrating <m>e^{2x}</m> divides by <m>2</m>, and this formula multiplied by it.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Every candidate contains a product, so each derivative has a product rule term.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>\frac12xe^{2x}-\frac14e^{2x}</m>. Its derivative is <m>xe^{2x}</m> exactly, and the derivatives of the other three differ from <m>xe^{2x}</m>.
+          </p>
+        </answer>
+      </exercise>
+
+  <p>The derivative check answers the first question.  The other four concern the form of the answer,
+its domain, and its branches.</p>
     </subsection>
 
   <subsection xml:id="subsec-equivalent-antiderivatives">
     <title>Equivalent antiderivatives can look different</title>
 
-  <p>Two correct antiderivatives of the same function may look different.  If they differ only
+  <p>Two correct antiderivatives of the same function may have different forms.  If they differ
 by a constant on an interval, they represent the same family of antiderivatives.</p>
 
   <p><me>F'(x)=G'(x)
@@ -171,22 +195,8 @@ F(x)-G(x)=\text{constant}</me></p>
   <p>on any interval where both functions are differentiable.</p>
 
 
-  <exercise xml:id="checkpoint-11-6-look-different">
-        <title>Why can two correct antiderivatives look different?</title>
-        <statement>
-          <p>
-            One method gives <m>\int\tan x\,dx=-\ln|\cos x|+C</m> and another gives <m>\ln|\sec x|+C</m>. In your own words, why can both be right, and what must be true of their difference on an interval?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            If two functions have the same derivative on an interval, they differ by a constant there. Algebra can hide that constant inside logarithms or inverse trigonometric identities.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-11-6-computer-algebra-systems-and-integral-tables-3">
-    <title>two forms for <m>\int \tan x\,dx</m></title>
+    <title>Two forms of <m>\int \tan x\,dx</m></title>
     <p>One method gives</p>
 
   <p><me>\int \tan x\,dx
@@ -223,7 +233,7 @@ F(x)-G(x)=\text{constant}</me></p>
     </example>
 
   <example xml:id="ex-sec-11-6-computer-algebra-systems-and-integral-tables-4">
-    <title>partial fractions can be written in one logarithm</title>
+    <title>Two logarithms combined into one</title>
     <p>From partial fractions,</p>
 
   <p><me>\int \frac{dx}{x^2-1}
@@ -244,12 +254,12 @@ F(x)-G(x)=\text{constant}</me></p>
 \frac12\ln\left|\frac{x-1}{x+1}\right|+C.
 </me></p>
 
-  <p>A computer may give either form.  A table may give another equivalent form.  The
-right response is not to panic, but to differentiate or simplify.</p>
+  <p>A computer may give either form, and a table may give a third.  To compare two forms, simplify
+one of them or differentiate both.</p>
     </example>
 
   <example xml:id="ex-sec-11-6-computer-algebra-systems-and-integral-tables-5">
-    <title>inverse trigonometric forms can differ</title>
+    <title>An arcsine and an arccosine with the same derivative</title>
     <p>Consider</p>
 
   <p><me>\int \frac{dx}{\sqrt{1-x^2}}.</me></p>
@@ -274,7 +284,7 @@ right response is not to panic, but to differentiate or simplify.</p>
 =
 \frac1{\sqrt{1-x^2}}.</me></p>
 
-  <p>In fact,</p>
+  <p>The two inverse functions satisfy</p>
 
   <p><me>\arcsin x+\arccos x=\frac{\pi}{2}</me></p>
 
@@ -284,7 +294,7 @@ right response is not to panic, but to differentiate or simplify.</p>
 =
 -\arccos x+\frac{\pi}{2}.</me></p>
 
-  <p>The same derivative can wear different costumes.</p>
+  <p>The constant <m>\frac\pi2</m> is absorbed into <m>C</m>.</p>
 
   </example>
   <note xml:id="note-sec-11-6-computer-algebra-systems-and-integral-tables-97">
@@ -293,33 +303,38 @@ right response is not to panic, but to differentiate or simplify.</p>
         <p><me>\text{simplifying, using identities, or differentiating their difference.}</me></p>
       <p>If the difference is constant on the interval, both answers are correct.</p>
   </note>
+
+  <exercise xml:id="checkpoint-11-6-look-different">
+        <title>Three answers to one integral</title>
+        <statement>
+          <p>
+            For <m>\int\sin x\cos x\,dx</m>, one student finds <m>\frac12\sin^2x+C</m>, a second finds <m>-\frac12\cos^2x+C</m>, and a computer returns <m>-\frac14\cos2x</m>. Find the constant by which each of the last two functions differs from <m>\frac12\sin^2x</m>. Then compute <m>\int_0^{\pi/2}\sin x\cos x\,dx</m> with all three.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Subtract, and use <m>\sin^2x+\cos^2x=1</m> and <m>\cos2x=1-2\sin^2x</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>\frac12\sin^2x-\left(-\frac12\cos^2x\right)=\frac12</m>, and <m>\frac12\sin^2x-\left(-\frac14\cos2x\right)=\frac12\sin^2x+\frac14-\frac12\sin^2x=\frac14</m>. The differences are constant, so all three are correct. Each gives <m>\frac12</m> for the definite integral: <m>\frac12-0</m>, <m>0-\left(-\frac12\right)</m>, and <m>\frac14-\left(-\frac14\right)</m>.
+          </p>
+        </answer>
+      </exercise>
     </subsection>
 
   <subsection xml:id="subsec-branch-domain-issues">
     <title>Branch and domain issues</title>
 
-  <p>An indefinite integral is not a global object on every part of the real line at once.  It is
-usually a family of antiderivatives on intervals where the integrand is defined.</p>
+  <p>An indefinite integral describes the antiderivatives on an interval where the integrand is
+defined.  When the domain consists of several intervals, each interval has its own constant.</p>
 
   <p>This matters most for logarithms, square roots, and inverse trigonometric functions.</p>
 
 
-  <exercise xml:id="checkpoint-11-6-domain">
-        <title>Why is an indefinite integral not a global object on the whole line?</title>
-        <statement>
-          <p>
-            A computer might return <m>\ln x</m> for <m>\int(1/x)\,dx</m>, which is correct only on <m>(0,\infty)</m>. In your own words, why do logarithms, square roots, and inverse trigonometric functions force you to check the interval, and why does an absolute value still not glue two separate intervals into one antiderivative?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            An antiderivative lives on an interval where the integrand is defined. The point <m>x=0</m> still splits the domain of <m>1/x</m> into two pieces, each with its own constant.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-11-6-computer-algebra-systems-and-integral-tables-6">
-    <title>the missing absolute value</title>
+    <title>The missing absolute value in <m>\int\frac{dx}x</m></title>
     <p>A computer system might return</p>
 
   <p><me>\ln x</me></p>
@@ -332,7 +347,7 @@ usually a family of antiderivatives on intervals where the integrand is defined.
 
   <p><me>(0,\infty).</me></p>
 
-  <p>But in real calculus, the function <m>1/x</m> is also defined on</p>
+  <p>The function <m>1/x</m> is also defined on</p>
 
   <p><me>(-\infty,0).</me></p>
 
@@ -344,20 +359,37 @@ usually a family of antiderivatives on intervals where the integrand is defined.
 
   <p><me>\frac{d}{dx}\ln(-x)=\frac1{-x}\cdot(-1)=\frac1x.</me></p>
 
-  <p>The compact real formula is</p>
+  <p>One formula covers both intervals:</p>
 
   <p><me>
 \int \frac{dx}{x}=\ln|x|+C.
 </me></p>
 
-  <p>The absolute value combines the two intervals into one notation.</p>
-
-  <p>But the domain is still split.  The integrand is not defined at <m>x=0</m>, and no
-antiderivative crosses through <m>0</m>.</p>
+  <p>The domain is still split at <m>x=0</m>, where the integrand is undefined.  The constant on
+<m>(-\infty,0)</m> and the constant on <m>(0,\infty)</m> can be chosen independently.</p>
     </example>
 
+  <exercise xml:id="checkpoint-11-6-domain">
+        <title>One derivative, two constants</title>
+        <statement>
+          <p>
+            A function <m>f</m> satisfies <m>f'(x)=\frac1x</m> for every <m>x\ne0</m>, with <m>f(1)=0</m> and <m>f(-1)=5</m>. Find <m>f(e)</m> and <m>f(-e)</m>.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Write <m>f</m> separately on <m>(0,\infty)</m> and on <m>(-\infty,0)</m>, and give each interval its own constant.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            On <m>(0,\infty)</m>, <m>f(x)=\ln x+C_1</m> with <m>C_1=0</m>, so <m>f(e)=1</m>. On <m>(-\infty,0)</m>, <m>f(x)=\ln(-x)+C_2</m> with <m>C_2=5</m>, so <m>f(-e)=6</m>. The single formula <m>\ln|x|+C</m> cannot describe this <m>f</m>, because the constant changes from one interval to the other.
+          </p>
+        </answer>
+      </exercise>
+
   <example xml:id="ex-sec-11-6-computer-algebra-systems-and-integral-tables-7">
-    <title>logarithms from substitution</title>
+    <title>An absolute value on the middle interval</title>
     <p>Find</p>
 
   <p><me>\int \frac{x}{x^2-1}\,dx.</me></p>
@@ -398,7 +430,7 @@ du=2x\,dx.</me></p>
 \qquad\text{or}\qquad
 x&gt;1.</me></p>
 
-  <p>But the original integrand is also defined on</p>
+  <p>The original integrand is also defined on</p>
 
   <p><me>(-1,1),</me></p>
 
@@ -410,12 +442,13 @@ x&gt;1.</me></p>
 
   <p><me>\ln|x^2-1|.</me></p>
 
-  <p>The absolute value is not decoration.  It preserves the real antiderivative on every
-interval where the integrand is defined.</p>
+  <p>The absolute value extends the formula to every interval where the integrand is defined.  For
+instance, <m>\int_0^{1/2}\frac{x}{x^2-1}\,dx=\frac12\ln\frac34\approx-0.144</m>, an integral that the version
+without absolute values cannot evaluate in real numbers.</p>
     </example>
 
   <example xml:id="ex-sec-11-6-computer-algebra-systems-and-integral-tables-8">
-    <title>square-root domains</title>
+    <title>The interval and the branch behind <m>\arcsin x</m></title>
     <p>The antiderivative</p>
 
   <p><me>\int \frac{dx}{\sqrt{1-x^2}}
@@ -448,10 +481,78 @@ interval where the integrand is defined.</p>
 
   <p><me>-\frac{\pi}{2}&lt;\arctan x&lt;\frac{\pi}{2}.</me></p>
 
-  <p>Those choices make inverse trigonometric functions into genuine functions.  They also
-control the signs that appear when returning from a trigonometric substitution.</p>
+  <p>Each choice assigns one value to each input.  It also controls the signs that appear when
+returning from a trigonometric substitution.</p>
 
   </example>
+
+  <example xml:id="ex-11-6-jumping-antiderivative">
+    <title>A correct formula that jumps</title>
+    <p>For the integral</p>
+
+  <p><me>\int_0^{2\pi}\frac{dx}{2+\cos x},</me></p>
+
+  <p>a computer algebra system may use the antiderivative</p>
+
+  <p><me>F(x)=\frac2{\sqrt3}\arctan\left(\frac{\tan(x/2)}{\sqrt3}\right).</me></p>
+
+  <p>It passes the derivative check wherever <m>\tan(x/2)</m> is defined.  With
+<m>\sec^2\frac x2=1+\tan^2\frac x2</m>,</p>
+
+  <p><md>
+    <mrow>F'(x) \amp= \frac{2}{\sqrt3}\cdot\frac{1}{1+\frac13\tan^2\frac x2}\cdot\frac{1}{2\sqrt3}\sec^2\frac x2</mrow>
+    <mrow> \amp= \frac{\sec^2\frac x2}{3+\tan^2\frac x2} = \frac{1}{3\cos^2\frac x2+\sin^2\frac x2} = \frac1{2+\cos x}.</mrow>
+  </md></p>
+
+  <p>The last step uses <m>\cos^2\frac x2=\frac{1+\cos x}2</m> and <m>\sin^2\frac x2=\frac{1-\cos x}2</m>.  Now
+substitute the limits.  Since <m>\tan0=\tan\pi=0</m>,</p>
+
+  <p><me>F(2\pi)-F(0)=0.</me></p>
+
+  <p>The integrand lies between <m>\frac13</m> and <m>1</m>, so the integral must lie between <m>\frac{2\pi}3</m> and
+<m>2\pi</m>.  The value <m>0</m> is impossible.</p>
+
+  <p>The trouble is at <m>x=\pi</m>, where <m>\tan(x/2)</m> is undefined.  As <m>x\to\pi^-</m> the tangent tends to
+<m>\infty</m>, and as <m>x\to\pi^+</m> it tends to <m>-\infty</m>.  So</p>
+
+  <p><me>\lim_{x\to\pi^-}F(x)=\frac2{\sqrt3}\cdot\frac\pi2=\frac{\pi}{\sqrt3},
+\qquad
+\lim_{x\to\pi^+}F(x)=-\frac{\pi}{\sqrt3}.</me></p>
+
+  <p>Use <m>F</m> on each side of the jump separately:</p>
+
+  <p><me>\int_0^{2\pi}\frac{dx}{2+\cos x}
+=
+\left(\frac{\pi}{\sqrt3}-0\right)+\left(0-\left(-\frac{\pi}{\sqrt3}\right)\right)
+=
+\frac{2\pi}{\sqrt3}\approx3.63.</me></p>
+
+  <p>This lies between <m>\frac{2\pi}3\approx2.09</m> and <m>2\pi\approx6.28</m>.  The evaluation part of the
+Fundamental Theorem needs an antiderivative that is continuous on the whole interval.</p>
+    </example>
+  <exercise xml:id="checkpoint-11-6-continuous-formula">
+        <title>A negative value for a positive integrand</title>
+        <statement correct="no">
+          <p>
+            True or false: since <m>F(x)=-\arctan\frac1x</m> satisfies <m>F'(x)=\frac1{1+x^2}</m> for every <m>x\ne0</m>, we have <m>\displaystyle\int_{-1}^1\frac{dx}{1+x^2}=F(1)-F(-1)</m>.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Compute <m>F(1)-F(-1)</m> and compare its sign with the sign of the integrand.
+          </p>
+        </feedback>
+        <hint>
+          <p>
+            Find the limits of <m>F(x)</m> as <m>x\to0^-</m> and as <m>x\to0^+</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            False. The derivative is correct, and <m>F(1)-F(-1)=-\frac\pi4-\frac\pi4=-\frac\pi2</m>, which is impossible for a positive integrand. At <m>x=0</m> the function <m>F</m> jumps from <m>\frac\pi2</m> down to <m>-\frac\pi2</m>. The continuous antiderivative <m>\arctan x</m> gives the correct value <m>\frac\pi4-\left(-\frac\pi4\right)=\frac\pi2</m>.
+          </p>
+        </answer>
+      </exercise>
   <warning xml:id="warn-sec-11-6-computer-algebra-systems-and-integral-tables-98">
     <title>Domain warning</title>
       <p>A symbolic answer may be correct only on part of the domain.  For real-valued calculus,
@@ -464,8 +565,8 @@ always check</p>
   <subsection xml:id="subsec-integral-tables">
     <title>Integral tables</title>
 
-  <p>Before computer algebra systems, students and scientists used integral tables.  A table is
-not only a list of answers.  It is a catalog of patterns.</p>
+  <p>Before computer algebra systems, students and scientists used integral tables.  A table is a
+catalog of patterns.</p>
 
   <p>For example, a table may list</p>
 
@@ -474,10 +575,10 @@ not only a list of answers.  It is a catalog of patterns.</p>
 \frac1a\arctan\left(\frac{u}{a}\right)+C,
 \qquad a&gt;0.</me></p>
 
-  <p>To use the table, we must match the pattern.</p>
+  <p>To use an entry, match the integrand to its pattern, including the differential.</p>
 
   <example xml:id="ex-sec-11-6-computer-algebra-systems-and-integral-tables-9">
-    <title>Example</title>
+    <title>Matching the arctangent entry</title>
     <p>Find</p>
 
   <p><me>\int \frac{dx}{9+(2x-1)^2}.</me></p>
@@ -520,11 +621,34 @@ u=2x-1.</me></p>
 \frac16\arctan\left(\frac{2x-1}{3}\right)+C.
 </me></p>
 
-  <p>The table did not replace substitution.  It worked together with substitution.</p>
+  <p>The substitution supplied the factor <m>\frac12</m>, and the table supplied the antiderivative.</p>
     </example>
 
+  <exercise xml:id="checkpoint-11-6-table-match">
+        <title>Bring the denominator to the form in the table</title>
+        <statement>
+          <p>
+            Use the arctangent entry above to find <m>\displaystyle\int\frac{dx}{4x^2+12x+25}</m>. State your <m>u</m> and your <m>a</m>, and check the result by differentiating.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Complete the square with <m>(2x+3)^2=4x^2+12x+9</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            The denominator is <m>(2x+3)^2+16</m>, so <m>u=2x+3</m>, <m>a=4</m>, and <m>dx=\frac12\,du</m>:
+          </p>
+          <p><me>\int\frac{dx}{4x^2+12x+25}=\frac12\cdot\frac14\arctan\frac{2x+3}4+C=\frac18\arctan\frac{2x+3}4+C.</me></p>
+          <p>
+            Check: the derivative is <m>\frac18\cdot\dfrac{1}{1+\frac{(2x+3)^2}{16}}\cdot\frac12=\dfrac1{16+(2x+3)^2}</m>.
+          </p>
+        </answer>
+      </exercise>
+
   <example xml:id="ex-sec-11-6-computer-algebra-systems-and-integral-tables-10">
-    <title>a table formula with a square root</title>
+    <title>Matching a square-root entry, with an area as a check</title>
     <p>For <m>a&gt;0</m> and <m>|u|&lt;a</m>, a table may list</p>
 
   <p><me>\int \sqrt{a^2-u^2}\,du
@@ -584,24 +708,25 @@ dx=\frac12\,du.</me></p>
 +C.
 </me></p>
 
-  <p>The factor <m>1/2</m> from <m>du=2\,dx</m> is the kind of detail that tables do not manage for
-us.  We must manage the change of variable.</p>
+  <p>An area checks the factor <m>\frac12</m> that came from <m>dx=\frac12\,du</m>.  The graph of
+<m>y=\sqrt{25-4x^2}</m> for <m>0\le x\le\frac52</m> bounds a quarter of an ellipse with semi-axes <m>\frac52</m> and
+<m>5</m>, whose area is <m>\frac14\pi\cdot\frac52\cdot5=\frac{25\pi}8</m>.  The formula gives
+<m>\frac{25}4\arcsin1=\frac{25\pi}8</m> as well.</p>
     </example>
   </subsection>
 
   <subsection xml:id="subsec-special-functions-born-from-integrals">
     <title>Special functions born from integrals</title>
 
-  <p>When an elementary antiderivative does not exist, we do not abandon the integral.
-We define a new function by accumulation.</p>
+  <p>When no elementary antiderivative exists, we can define a new function by accumulation.</p>
 
   <p>This has already happened in ordinary calculus.  The natural logarithm can be defined by</p>
 
   <p><me>\ln x=\int_1^x \frac{dt}{t},
 \qquad x&gt;0.</me></p>
 
-  <p>So a function born from an integral is not strange.  It is one of the oldest ideas in the
-subject.</p>
+  <p>This definition gives <m>\ln1=0</m> and, by the Fundamental Theorem, the derivative <m>\frac1x</m>.  Other
+integrals define other functions in the same way.</p>
 
   <paragraphs>
     <title>The error function</title>
@@ -610,7 +735,7 @@ subject.</p>
 
   <p><me>e^{-x^2}</me></p>
 
-  <p>has no elementary antiderivative.  But the accumulation</p>
+  <p>has no elementary antiderivative.  The accumulation</p>
 
   <p><me>\int_0^x e^{-t^2}\,dt</me></p>
 
@@ -626,7 +751,7 @@ subject.</p>
 =
 \frac{2}{\sqrt{\pi}}e^{-x^2}.</me></p>
 
-  <p>So the derivative is completely clear, even though the function is not elementary.</p>
+  <p>The factor <m>\frac2{\sqrt\pi}</m> is chosen so that <m>\operatorname{erf}(x)\to1</m> as <m>x\to\infty</m>.</p>
   </paragraphs>
 
   <paragraphs>
@@ -653,8 +778,8 @@ makes sense.</p>
 
   <p><me>\operatorname{Si}'(0)=1.</me></p>
 
-  <p>Special functions are not failures.  They are named accumulations that occur often
-enough to deserve their own notation.</p>
+  <p>Special functions are named accumulations that occur often enough to have their own
+notation.</p>
 
   <note xml:id="note-sec-11-6-computer-algebra-systems-and-integral-tables-99">
     <title>Defining a function by an integral</title>
@@ -665,18 +790,60 @@ graphed, approximated, differentiated, tabulated, and used in models.</p>
   </note>
   </paragraphs>
 
+  <aside xml:id="aside-11-6-liouville">
+    <title>How a proof can rule out every elementary formula</title>
+    <p>
+      In the 1830s Joseph Liouville found a test that decides some integrals completely. Suppose <m>f</m> and <m>g</m> are rational functions and <m>g</m> is not constant. If <m>\int f(x)e^{g(x)}\,dx</m> is elementary, then it has the form <m>R(x)e^{g(x)}+C</m> with <m>R</m> rational. Differentiate that form, and the question becomes algebra: find a rational <m>R</m> with
+    </p>
+    <p><me>R'+Rg'=f.</me></p>
+    <p>
+      For <m>\int xe^{-x^2}\,dx</m> the equation is <m>R'-2xR=x</m>, and <m>R=-\frac12</m> solves it. For <m>\int e^{-x^2}\,dx</m> the equation is
+    </p>
+    <p><me>R'-2xR=1.</me></p>
+    <p>
+      Try a nonzero polynomial <m>R</m> of degree <m>n</m>. The term <m>2xR</m> has degree <m>n+1</m> and <m>R'</m> has smaller degree, so the left side has degree <m>n+1\ge1</m> and cannot equal <m>1</m>. A rational <m>R</m> whose denominator is zero at some number <m>c</m>, real or complex, fails too. Near <m>c</m> the derivative <m>R'</m> grows faster than <m>R</m>, so the left side is unbounded there. No <m>R</m> exists, and <m>\int e^{-x^2}\,dx</m> is not elementary.
+    </p>
+    <p>
+      In the late 1960s Robert Risch extended this idea to a procedure for a large class of elementary integrands. Computer algebra systems use parts of it, which is why some of them can report that no elementary antiderivative exists.
+    </p>
+  </aside>
+
   <exercise xml:id="checkpoint-11-6-special-function">
-        <title>Why is a special function born from an integral still an answer?</title>
-        <statement>
+        <title>Reading the sine integral</title>
+        <introduction>
           <p>
-            The error function is a scaled accumulation of <m>e^{-t^2}</m>. In your own words, why is defining a function by an integral not a strange last resort, and why is the derivative of such a function often clearer than a closed-form expression would be?
+            Use <m>\operatorname{Si}(x)=\int_0^x\frac{\sin t}t\,dt</m> and the values <m>\operatorname{Si}(\pi)\approx1.852</m> and <m>\operatorname{Si}(2\pi)\approx1.418</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            The natural logarithm can itself be defined as <m>\int_1^x(1/t)\,dt</m>. Part I still gives the derivative of an accumulation function, even when we invent a name for it.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              For <m>x&gt;0</m>, where does <m>\operatorname{Si}(x)</m> first reach a local maximum?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Look at the sign of <m>\operatorname{Si}'(x)=\frac{\sin x}x</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              At <m>x=\pi</m>. For <m>0&lt;x&lt;\pi</m> the derivative is positive, and for <m>\pi&lt;x&lt;2\pi</m> it is negative.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Estimate <m>\int_\pi^{2\pi}\frac{\sin t}t\,dt</m>, and explain its sign.
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>\operatorname{Si}(2\pi)-\operatorname{Si}(\pi)\approx1.418-1.852=-0.434</m>. It is negative because <m>\sin t&lt;0</m> between <m>\pi</m> and <m>2\pi</m>.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -684,8 +851,7 @@ graphed, approximated, differentiated, tabulated, and used in models.</p>
   <subsection xml:id="subsec-definite-integrals-symbolic-answers">
     <title>Definite integrals and symbolic answers</title>
 
-  <p>A computer algebra system may return a special function for a definite integral.  That is
-not necessarily less useful than a decimal.</p>
+  <p>A computer algebra system may return a special function for a definite integral.</p>
 
   <p>For example,</p>
 
@@ -703,7 +869,7 @@ also useful:</p>
   <p>The exact form and the decimal form answer different needs.</p>
 
   <table xml:id="tab-sec-11-6-computer-algebra-systems-and-integral-tables-1">
-    <title>Definite integrals and symbolic answers</title><tabular halign="left" width="100%">
+    <title>Three forms of an answer</title><tabular halign="left" width="100%">
       <col width="50%"/><col width="50%"/><row bottom="minor">
         <cell><p><alert>Form</alert></p></cell>
         <cell><p><alert>What it is good for</alert></p></cell>
@@ -725,8 +891,27 @@ Decimal approximation</p></cell>
     </tabular>
   </table>
 
-  <p>The important question is not always “Can we find an elementary antiderivative?”  Often
-the better question is:</p>
+  <exercise xml:id="checkpoint-11-6-erf-value">
+        <title>A rescaled bell curve</title>
+        <statement>
+          <p>
+            Write <m>\displaystyle\int_0^2e^{-x^2/4}\,dx</m> exactly in terms of <m>\operatorname{erf}</m>, and find a decimal value from <m>\operatorname{erf}(1)\approx0.8427</m>.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Substitute <m>u=\frac x2</m> so that the exponent becomes <m>-u^2</m>, and change the limits.
+          </p>
+        </hint>
+        <answer>
+          <p><me>\int_0^2e^{-x^2/4}\,dx=2\int_0^1e^{-u^2}\,du=2\cdot\frac{\sqrt\pi}2\operatorname{erf}(1)=\sqrt\pi\,\operatorname{erf}(1)\approx1.494.</me></p>
+          <p>
+            The integrand falls from <m>1</m> to <m>e^{-1}\approx0.37</m> on an interval of length <m>2</m>, so the value should lie between <m>0.74</m> and <m>2</m>, and it does.
+          </p>
+        </answer>
+      </exercise>
+
+  <p>In applications the most useful question is often</p>
 
   <p><me>\text{How accurately do we need the accumulated amount?}</me></p>
 
@@ -734,14 +919,14 @@ the better question is:</p>
   </subsection>
 
   <subsection xml:id="subsec-responsible-workflow-tools">
-    <title>A responsible workflow with tools</title>
+    <title>A workflow for tables and software</title>
 
   <p>When using a table or computer algebra system, work in this order.</p>
 
   <note xml:id="note-sec-11-6-computer-algebra-systems-and-integral-tables-100">
-    <title>Responsible use of symbolic integration</title>
+    <title>From the integrand to a checked answer</title>
         <table xml:id="tab-sec-11-6-computer-algebra-systems-and-integral-tables-2">
-    <title>Responsible use of symbolic integration</title><tabular halign="left" width="100%">
+    <title>Seven steps for symbolic integration</title><tabular halign="left" width="100%">
       <col width="50%"/><col width="50%"/><row bottom="minor">
         <cell><p><alert>Step</alert></p></cell>
         <cell><p><alert>Action</alert></p></cell>
@@ -784,10 +969,10 @@ the better question is:</p>
   </table>
   </note>
 
-  <p>The last endpoint check points toward the next section.  A definite integral over a finite
-interval with a continuous integrand is safe.  But many important integrals are not of that
-kind.  The interval may be infinite.  The integrand may blow up.  A formal antiderivative
-may exist while the accumulated amount is not finite.</p>
+  <p>Step 6 points toward the next section.  When the integrand is continuous on a finite closed
+interval, the Fundamental Theorem applies directly.  Many important integrals fall outside that case.
+The interval may be infinite, or the integrand may be unbounded.  Then a formula for an antiderivative
+may exist while the accumulated amount is infinite.</p>
 
   <p>For example,</p>
 
@@ -797,15 +982,15 @@ may exist while the accumulated amount is not finite.</p>
 
   <p><me>\ln x,</me></p>
 
-  <p>but the accumulated area grows without bound.</p>
+  <p>and the accumulated area <m>\ln t</m> from <m>1</m> to <m>t</m> grows without bound as <m>t\to\infty</m>.</p>
 
-  <p>So the next question is not how to find an antiderivative.  It is more basic:</p>
+  <p>The next question is therefore</p>
 
   <p><me>
 \text{When does an infinite or singular accumulation have a finite value?}
 </me></p>
 
-  <p>That is the problem of improper integrals.</p>
+  <p>This is the question of improper integrals.</p>
   </subsection>
 
 

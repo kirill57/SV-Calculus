@@ -16,8 +16,7 @@
 
   <p><me>e\approx \frac83\approx2.6667.</me></p>
 
-  <p>This is a reasonable first approximation, but the important question is not whether it
-looks reasonable.  The important question is:</p>
+  <p>To rely on this value, we need the answer to one question:</p>
 
   <p><me>\text{How large can the error be?}</me></p>
 
@@ -29,18 +28,17 @@ looks reasonable.  The important question is:</p>
 
   <p><me>e=T_3(1)+R_3(1).</me></p>
 
-  <p>The polynomial gives the part we can compute easily.  The remainder tells how much
-we may be missing.</p>
+  <p>The polynomial is the part we can compute by hand.  The remainder is the part that is missing.</p>
 
   <figure xml:id="fig-taylor-remainder-gap">
-    <caption>The remainder is the vertical gap between the function and its Taylor polynomial at the chosen input.</caption>
+    <caption>The remainder is the vertical gap between the function and its Taylor polynomial at the chosen input. For the tangent line <m>T_1(x)=1+x</m> of <m>e^x</m>, the gap at <m>x=1</m> is <m>R_1(1)=e-2\approx0.72</m>. For the cubic <m>T_3</m> it is about <m>0.05</m>, too small to see at this scale.</caption>
     <image width="75%">
-      <description><p>The remainder is the vertical gap between the function and its Taylor polynomial at the chosen input.</p></description><latex-image>
+      <description><p>The graph of <m>e^x</m> as a solid curve and its tangent line <m>T_1(x)=1+x</m> at <m>x=0</m> as a dashed line. They touch at <m>(0,1)</m>, and the curve lies above the line on both sides. At <m>x=1</m> one dot marks the height <m>e</m> on the curve and another marks the height <m>T_1(1)=2</m> on the line. A vertical double arrow between the dots is labeled <m>R_1(1)</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
     height=0.50\textwidth,
-    xmin=-1.15, xmax=1.25,
+    xmin=-1.15, xmax=1.45,
     ymin=0, ymax=3.25,
     axis lines=left,
     xlabel={\(x\)},
@@ -54,12 +52,12 @@ we may be missing.</p>
 \addplot[very thick, domain=-1.05:1.15, samples=200] {exp(x)};
 \addlegendentry{\(e^x\)}
 
-\addplot[thick, dashed, domain=-1.05:1.15, samples=200] {1+x+x^2/2+x^3/6};
-\addlegendentry{\(T_3(x)\)}
+\addplot[thick, dashed, domain=-1:1.15, samples=2] {1+x};
+\addlegendentry{\(T_1(x)=1+x\)}
 
-\draw[&lt;-&gt;, thick] (axis cs:1,2.6666667) -- (axis cs:1,2.7182818);
-\node[anchor=west] at (axis cs:1.03,2.69) {\(R_3(1)\)};
-\addplot[only marks, mark=*] coordinates {(1,2.7182818) (1,2.6666667)};
+\addplot[only marks, mark=*, forget plot] coordinates {(1,2.7182818) (1,2) (0,1)};
+\draw[&lt;-&gt;, thick, shorten &lt;=3pt, shorten &gt;=3pt] (axis cs:1,2) -- (axis cs:1,2.7182818);
+\node[anchor=west] at (axis cs:1.04,2.36) {\(R_1(1)\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -98,32 +96,38 @@ f(x)=T_n(x)+R_n(x).
   <p>The rest of this section is about estimating <m>R_n(x)</m>.</p>
 
   <exercise xml:id="checkpoint-16-5-error-term-matters">
-        <title>Why is approximation without a remainder only a hope?</title>
-        <statement>
-          <p>
-            A Taylor polynomial gives a computable piece of a function. The remainder is the part not yet captured. In your own words, why is <q>the approximation looks reasonable</q> not yet a mathematical statement, and what question does the remainder force you to answer?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Looking nearby is not a bound. The remainder asks how large the gap can be, which is the only way an approximation gets a scale.
-          </p>
-        </hint>
-      </exercise>
+    <title>Measure two remainders</title>
+    <statement>
+      <p>
+        Let <m>f(x)=e^x</m> and <m>T_2(x)=1+x+\frac{x^2}2</m>. Use <m>e\approx2.71828</m> and <m>e^{1/2}\approx1.64872</m> to compute <m>R_2(1)</m> and <m>R_2\left(\frac12\right)</m>. By about what factor does the remainder shrink when the distance to the center is halved? Which power of <m>x</m> does this suggest?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        <m>R_2(x)=e^x-T_2(x)</m>. Halving <m>x</m> divides <m>x^2</m> by <m>4</m>, <m>x^3</m> by <m>8</m>, and <m>x^4</m> by <m>16</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>R_2(1)=2.71828-2.5=0.21828</m> and <m>R_2\left(\frac12\right)=1.64872-1.625=0.02372</m>. The ratio is about <m>9.2</m>, close to <m>8</m>, which suggests a remainder that behaves like a multiple of <m>x^3</m>, one power beyond the degree of <m>T_2</m>.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-lagrange-remainder">
     <title>Lagrange form of the remainder</title>
 
-  <p>The first useful form of the remainder looks surprisingly like the next Taylor term.</p>
+  <p>The first useful form of the remainder looks like the next Taylor term.</p>
 
   <p>For a degree <m>n</m> Taylor polynomial, the next possible power is</p>
 
   <p><me>(x-a)^{n+1}.</me></p>
 
-  <p>Taylor’s theorem says that the error is exactly this power multiplied by the
-<m>(n+1)</m>-st derivative at some point between <m>a</m> and <m>x</m>.</p>
+  <p>Taylor’s theorem says that the error is exactly this power, divided by <m>(n+1)!</m> and multiplied by the
+<m>(n+1)</m>-st derivative at some point between <m>a</m> and <m>x</m>.  The next Taylor term has the same form,
+with that derivative evaluated at <m>a</m>.</p>
 
   <theorem xml:id="thm-sec-16-5-taylor-s-theorem-and-remainders-89">
     <title>Taylor’s Theorem with Lagrange remainder</title>
@@ -147,8 +151,8 @@ R_n(x)=
     </statement>
   </theorem>
 
-  <p>The theorem does not usually tell us the exact value of <m>c</m>.  That is fine.  For error
-bounds, we usually do not need <m>c</m>.  We only need a bound on the derivative.</p>
+  <p>The theorem guarantees that such a <m>c</m> exists and leaves its value unspecified.  An error
+bound needs only a bound on the derivative that covers every possible <m>c</m>.</p>
 
   <p>If</p>
 
@@ -165,7 +169,7 @@ bounds, we usually do not need <m>c</m>.  We only need a bound on the derivative
   <p>This is the main practical form.</p>
 
   <example xml:id="ex-sec-16-5-taylor-s-theorem-and-remainders-1">
-    <title>bounding the error in <m>e</m></title>
+    <title>Estimating <m>e</m> with a guaranteed error</title>
     <p>Use the degree <m>7</m> Maclaurin polynomial for <m>e^x</m> to approximate <m>e</m>.</p>
 
   <p>The polynomial is</p>
@@ -214,11 +218,33 @@ remainder is</p>
 e\approx2.718254 \quad \text{with error less than }0.000075.
 </me></p>
 
-  <p>The approximation is not just a decimal.  It comes with a guarantee.</p>
+  <p>The guarantee rests on one crude fact, <m>e&lt;3</m>.  Comparing with <m>e=2.7182818\ldots</m> shows that the
+true error is about <m>0.000028</m>, inside the bound.</p>
     </example>
 
+  <aside xml:id="aside-16-5-e-is-irrational">
+    <title>Why <m>e</m> is irrational</title>
+    <p>
+      The remainder that estimates <m>e</m> also proves that no fraction equals <m>e</m>. The plan is to trap a whole number between <m>0</m> and <m>1</m>.
+    </p>
+    <p>
+      Suppose <m>e=\frac pq</m> with whole numbers <m>p</m> and <m>q</m>. Doubling both if necessary, we may assume <m>q\ge2</m>. Use the Maclaurin polynomial of <m>e^x</m> of degree <m>q</m> at <m>x=1</m>:
+    </p>
+    <p><me>\frac pq=1+1+\frac1{2!}+\cdots+\frac1{q!}+R,\qquad R=\frac{e^c}{(q+1)!},\quad 0&lt;c&lt;1.</me></p>
+    <p>
+      Multiply by <m>q!</m>. The left side becomes <m>p\,(q-1)!</m>, a whole number. Each fraction <m>\frac{q!}{k!}</m> with <m>k\le q</m> is a whole number too, because <m>k!</m> divides <m>q!</m>. So the remaining piece <m>q!\,R</m> is a difference of whole numbers. But <m>0&lt;e^c&lt;3</m>, and therefore
+    </p>
+    <p><me>0&lt;q!\,R=\frac{e^c}{q+1}&lt;\frac3{q+1}\le1.</me></p>
+    <p>
+      No whole number lies strictly between <m>0</m> and <m>1</m>, so the fraction <m>\frac pq</m> cannot exist.
+    </p>
+    <p>
+      Euler proved the irrationality of <m>e</m> in 1737 with continued fractions. This shorter argument is credited to Joseph Fourier, around 1815. It works because factorials grow so fast that the tail of the series is small even after multiplication by <m>q!</m>. Where does the same argument break down for the series <m>1+\frac12+\frac14+\cdots=2</m>?
+    </p>
+  </aside>
+
   <example xml:id="ex-sec-16-5-taylor-s-theorem-and-remainders-2">
-    <title>a sine approximation</title>
+    <title>Two terms for <m>\sin(0.5)</m>, with a bound</title>
     <p>Approximate</p>
 
   <p><me>\sin(0.5)</me></p>
@@ -227,12 +253,11 @@ e\approx2.718254 \quad \text{with error less than }0.000075.
 
   <p><me>\sin x\approx x-\frac{x^3}{3!}.</me></p>
 
-  <p>This is the fourth-degree Maclaurin polynomial too, because the <m>x^4</m> coefficient is
-zero:</p>
+  <p>The <m>x^4</m> coefficient of the sine series is zero, so this cubic is also the Maclaurin polynomial of order <m>4</m>:</p>
 
   <p><me>T_4(x)=x-\frac{x^3}{3!}.</me></p>
 
-  <p>Taylor’s theorem gives</p>
+  <p>Reading it as <m>T_4</m> brings a fifth power into the bound.  Taylor’s theorem gives</p>
 
   <p><me>R_4(x)=\frac{f^{(5)}(c)}{5!}x^5</me></p>
 
@@ -312,7 +337,7 @@ zero:</p>
 
   <p>is small.  If <m>x</m> is far from <m>a</m>, the same polynomial may lose accuracy.</p>
     <paragraphs>
-    <title>A local warning</title>
+    <title>One function at two distances</title>
 
   <p>For</p>
 
@@ -334,30 +359,74 @@ zero:</p>
 
   <p><me>\frac1{1-2}=-1.</me></p>
 
-  <p>The problem is not the function.  The function is defined at <m>x=2</m>.  The problem is
-that the power series centered at <m>0</m> has radius <m>1</m>.  A Taylor polynomial is built
-from local information.  It should not be trusted far from its center without an error
-estimate.</p>
+  <p>The function is defined at <m>x=2</m>, and the power series centered at <m>0</m> has radius <m>1</m>, so
+<m>x=2</m> lies outside its reach.  A Taylor polynomial is built from local information.  Away from the
+center, its accuracy has to come from an error estimate.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-16-5-what-controls-error">
-        <title>What controls the size of a Taylor error?</title>
-        <statement>
-          <p>
-            The Lagrange remainder bound involves a bound <m>M</m> on the next derivative, the distance <m>|x-a|^{n+1}</m>, and a factorial <m>(n+1)!</m>. In your own words, why do those three ingredients explain both why Taylor polynomials are local and why higher degree can still help?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Far from the center, the power of distance grows. Close to the center, that power is small, and dividing by a factorial makes higher-degree leftovers even smaller if the next derivative is not too wild.
-          </p>
-        </hint>
-      </exercise>
+    <title>The degree needed at two distances</title>
+    <statement>
+      <p>
+        For <m>\cos x</m> centered at <m>0</m>, every derivative is bounded by <m>1</m>, so <m>|R_n(x)|\le\dfrac{|x|^{n+1}}{(n+1)!}</m>. Find the smallest <m>n</m> for which this bound is below <m>0.0001</m> at <m>x=\frac12</m>, and the smallest <m>n</m> at <m>x=2</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Tabulate the bound for successive values of <m>n+1</m>. Each step multiplies it by <m>\frac{|x|}{n+2}</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        At <m>x=\frac12</m>: <m>\frac{(1/2)^5}{5!}\approx0.00026</m> and <m>\frac{(1/2)^6}{6!}\approx0.000022</m>, so <m>n=5</m>.
+      </p>
+      <p>
+        At <m>x=2</m>: <m>\frac{2^{10}}{10!}\approx0.00028</m> and <m>\frac{2^{11}}{11!}\approx0.000051</m>, so <m>n=10</m>. The larger distance needs a higher degree, and the factorial still wins.
+      </p>
+    </answer>
+  </exercise>
+
+  <exercise xml:id="checkpoint-16-5-choose-the-bound">
+    <title>Which <m>M</m> is safe?</title>
+    <statement>
+      <p>
+        You estimate <m>\sqrt5</m> with the tangent line of <m>f(x)=\sqrt x</m> at <m>a=4</m>, so <m>|R_1(5)|\le\frac M{2!}\,|5-4|^2</m>, where <m>M</m> bounds <m>|f''(x)|=\dfrac1{4x^{3/2}}</m>. Which is the smallest valid choice of <m>M</m>?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement><p><m>\frac1{32}</m>, the value of <m>|f''|</m> at <m>x=4</m></p></statement>
+        <feedback><p>Yes. On <m>[4,5]</m> the function <m>\frac1{4x^{3/2}}</m> decreases, so its largest value is at the left end, <m>\frac1{4\cdot8}</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>\frac1{4\cdot5^{3/2}}\approx0.0224</m>, the value of <m>|f''|</m> at <m>x=5</m></p></statement>
+        <feedback><p>This is the smallest value of <m>|f''|</m> on <m>[4,5]</m>. The unknown <m>c</m> may lie closer to <m>4</m>, where <m>|f''|</m> is larger.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>\frac1{64}</m>, half of the value of <m>|f''|</m> at <m>x=4</m></p></statement>
+        <feedback><p>The factor <m>\frac1{2!}</m> is already in the formula. Using it inside <m>M</m> counts it twice.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p>None can be chosen until <m>c</m> is known</p></statement>
+        <feedback><p>A bound that holds for every number between <m>4</m> and <m>5</m> covers <m>c</m>, wherever it is.</p></feedback>
+      </choice>
+    </choices>
+    <hint>
+      <p>
+        <m>M</m> must be at least as large as <m>|f''(t)|</m> for every <m>t</m> between <m>4</m> and <m>5</m>. Where on that interval is <m>|f''|</m> largest?
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>M=\frac1{32}</m>, the maximum of <m>|f''|</m> on <m>[4,5]</m>. The bound is <m>\frac1{64}\approx0.0156</m>. The tangent line gives <m>2.25</m>, and <m>\sqrt5=2.23606\ldots</m>, so the true error is about <m>0.0139</m>.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-proof-idea-taylor-theorem">
-    <title>Proof idea for Taylor’s theorem</title>
+    <title>Proof of Taylor’s theorem</title>
 
   <p>Taylor’s theorem is a higher-order version of the Mean Value Theorem.</p>
 
@@ -367,12 +436,10 @@ estimate.</p>
 
   <p>for some <m>c</m> between <m>a</m> and <m>x</m>.  This is exactly the Mean Value Theorem.</p>
 
-  <p>For larger <m>n</m>, the idea is to subtract off a polynomial that matches <m>f</m> at <m>a</m> as
-closely as possible, then apply Rolle’s Theorem repeatedly.</p>
+  <p>For larger <m>n</m>, the proof subtracts a polynomial that matches <m>f</m> at <m>a</m> as
+closely as possible, then applies Rolle’s Theorem repeatedly.</p>
 
-  <p>Here is the proof.</p>
-
-  <p>Assume <m>x\neq a</m>, and let</p>
+  <p>If <m>x=a</m>, both sides of the formula equal <m>f(a)</m>.  Assume <m>x\neq a</m>, and let</p>
 
   <p><me>T_n(t)=
 \sum_{k=0}^{n}
@@ -394,18 +461,19 @@ closely as possible, then apply Rolle’s Theorem repeatedly.</p>
 
   <p><me>\Phi(a)=0.</me></p>
 
-  <p>Even more is true.  Since <m>T_n</m> matches <m>f</m> and its first <m>n</m> derivatives at <m>a</m>,</p>
+  <p>At <m>a</m> many derivatives vanish as well.  Since <m>T_n</m> matches <m>f</m> and its first <m>n</m> derivatives at <m>a</m>,</p>
 
   <p><me>\Phi(a)=\Phi'(a)=\Phi''(a)=\cdots=\Phi^{(n)}(a)=0.</me></p>
 
   <p>The function <m>\Phi</m> has zeros at <m>a</m> and <m>x</m>.  By Rolle’s Theorem, <m>\Phi'</m> has a
-zero between <m>a</m> and <m>x</m>.  Since <m>\Phi'(a)=0</m>, Rolle’s Theorem can be applied
-again to <m>\Phi'</m>.  Repeating this idea <m>n+1</m> times gives a point <m>c</m> between <m>a</m>
+zero <m>c_1</m> strictly between <m>a</m> and <m>x</m>.  If <m>n\ge1</m>, then <m>\Phi'(a)=0</m> too, so Rolle’s Theorem applied
+to <m>\Phi'</m> between <m>a</m> and <m>c_1</m> gives a zero <m>c_2</m> of <m>\Phi''</m>.  Each step uses the zero
+at <m>a</m> and the newest zero to find a zero of the next derivative.  After <m>n+1</m> steps we reach a point <m>c</m> between <m>a</m>
 and <m>x</m> such that</p>
 
   <p><me>\Phi^{(n+1)}(c)=0.</me></p>
 
-  <p>Now compute <m>\Phi^{(n+1)}</m>.  The polynomial <m>T_n</m> has degree <m>n</m>, so its
+  <p>Now compute <m>\Phi^{(n+1)}</m>.  The polynomial <m>T_n</m> has degree at most <m>n</m>, so its
 <m>(n+1)</m>-st derivative is <m>0</m>.  Also,</p>
 
   <p><me>\frac{d^{\,n+1}}{dt^{n+1}}(t-a)^{n+1}=(n+1)!.</me></p>
@@ -434,36 +502,63 @@ and <m>x</m> such that</p>
 
   <p>This is the Lagrange remainder.</p>
 
-  <theorem xml:id="thm-sec-16-5-taylor-s-theorem-and-remainders-91">
+  <note xml:id="thm-sec-16-5-taylor-s-theorem-and-remainders-91">
     <title>Why Rolle’s Theorem appears</title>
-    <statement>
-      <p>The Taylor polynomial makes the function and polynomial agree at <m>a</m> through many
-derivatives.  After subtracting them, we get many zeros at <m>a</m>.  Rolle’s Theorem turns
-many zeros into information about a higher derivative.</p>
-    </statement>
-  </theorem>
+      <p>The function and its Taylor polynomial agree at <m>a</m> through <m>n</m>
+derivatives, so <m>\Phi</m> and its first <m>n</m> derivatives are all zero at <m>a</m>.  Together with the zero of <m>\Phi</m> at <m>x</m>, these
+zeros let Rolle’s Theorem work <m>n+1</m> times and reach the derivative of order <m>n+1</m>.</p>
+  </note>
 
   <exercise xml:id="checkpoint-16-5-higher-mean-value">
-        <title>Why is Taylor’s theorem a higher-order Mean Value Theorem?</title>
-        <statement>
-          <p>
-            After subtracting a Taylor polynomial, the function and the polynomial agree through many derivatives at the center. In your own words, why do those many zeros invite Rolle’s Theorem, and why does a higher derivative then appear in the remainder?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Many zeros at one point, together with one extra zero of the error at <m>x</m>, produce an intermediate point where a higher derivative vanishes or is forced to a definite value. That is the Mean Value Theorem in a higher-order costume.
-          </p>
-        </hint>
-      </exercise>
+    <title>Watch Rolle’s Theorem find <m>c</m></title>
+    <introduction>
+      <p>
+        Run the proof for <m>f(t)=t^3</m> with <m>a=0</m>, <m>n=1</m>, and <m>x=1</m>. Here <m>T_1(t)=0</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Compute <m>K</m>, write <m>\Phi(t)</m>, and find a zero <m>c_1</m> of <m>\Phi'</m> strictly between <m>0</m> and <m>1</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          <m>K=\dfrac{f(1)-T_1(1)}{(1-0)^2}</m> and <m>\Phi(t)=f(t)-T_1(t)-Kt^2</m>.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          <m>K=1</m> and <m>\Phi(t)=t^3-t^2</m>, with zeros at <m>0</m> and <m>1</m>. Then <m>\Phi'(t)=3t^2-2t=t(3t-2)</m>, so <m>c_1=\frac23</m>.
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Find the zero <m>c</m> of <m>\Phi''</m> between <m>0</m> and <m>c_1</m>. Check that <m>\dfrac{f''(c)}{2!}(1-0)^2</m> equals the remainder <m>R_1(1)</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          <m>\Phi'</m> vanishes at both <m>0</m> and <m>c_1</m>, so Rolle’s Theorem promises such a <m>c</m>. Here you can solve for it.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          <m>\Phi''(t)=6t-2</m> gives <m>c=\frac13</m>, which lies between <m>0</m> and <m>\frac23</m>. The remainder is <m>R_1(1)=1-0=1</m>, and <m>\frac{f''(1/3)}2=\frac{6\cdot\frac13}2=1</m>.
+        </p>
+      </answer>
+    </task>
+  </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-integral-form-remainder">
     <title>Integral form of the remainder</title>
 
-  <p>The Lagrange form is excellent for error bounds.  There is another form that shows the
-accumulation structure more clearly.</p>
+  <p>The Lagrange form is well suited to error bounds.  A second form writes the remainder as an
+accumulation.</p>
 
   <note xml:id="note-sec-16-5-taylor-s-theorem-and-remainders-92">
     <title>Integral form of the Taylor remainder</title>
@@ -487,14 +582,14 @@ R_n(x)=
 
   <p><me>R_0(x)=f(x)-f(a),</me></p>
 
-  <p>this is just the Fundamental Theorem:</p>
+  <p>this is the Fundamental Theorem:</p>
 
   <p><me>f(x)-f(a)=\int_a^x f'(t)\,dt.</me></p>
 
   <p>So the integral remainder is a higher-order version of the same accumulation idea.</p>
 
   <example xml:id="ex-sec-16-5-taylor-s-theorem-and-remainders-4">
-    <title>the first few cases</title>
+    <title>The integral remainder for <m>n=1</m> and <m>n=2</m></title>
     <p>For <m>n=1</m>,</p>
 
   <p><me>f(x)=f(a)+f'(a)(x-a)+\int_a^x f''(t)(x-t)\,dt.</me></p>
@@ -515,35 +610,51 @@ The remainder accumulates the next derivative over the interval.</p>
 
   <p><me>f(x)-f(a)=\int_a^x f'(t)\,dt.</me></p>
 
-  <p>To obtain the first remainder identity below, integrate <m>f''(t)(x-t)</m> by parts with <m>u=x-t</m> and <m>dv=f''(t)\,dt</m>.</p>
+  <p>This is the case <m>n=0</m>.  Each integration by parts pulls out one Taylor
+term at <m>a</m> and leaves an integral involving one higher derivative.</p>
 
-  <p>A more useful repeated version is this: each integration by parts pulls out one Taylor
-term at <m>a</m>, and leaves an integral involving one higher derivative.</p>
-
-  <p>For example,</p>
+  <p>For the first step, integrate <m>f''(t)(x-t)</m> by parts with <m>u=x-t</m> and <m>dv=f''(t)\,dt</m>, so that <m>du=-dt</m> and <m>v=f'(t)</m>:</p>
 
   <p><me>\int_a^x f''(t)(x-t)\,dt
 =
-f(x)-f(a)-f'(a)(x-a).</me></p>
+\Bigl[f'(t)(x-t)\Bigr]_a^x+\int_a^x f'(t)\,dt
+=
+-f'(a)(x-a)+f(x)-f(a).</me></p>
 
   <p>Rearranging gives</p>
 
   <p><me>f(x)=f(a)+f'(a)(x-a)+\int_a^x f''(t)(x-t)\,dt.</me></p>
 
-  <p>Repeating the same step gives the general formula.</p>
+  <p>The general step is the same.  For <m>n\ge1</m>, take <m>u=\frac{(x-t)^n}{n!}</m> and <m>dv=f^{(n+1)}(t)\,dt</m>:</p>
 
-  <p>The integral remainder expresses the error as an integral involving a higher derivative. It provides another way to estimate that error.</p>
+  <p><me>\int_a^x\frac{f^{(n+1)}(t)}{n!}(x-t)^n\,dt
+=
+-\frac{f^{(n)}(a)}{n!}(x-a)^n+\int_a^x\frac{f^{(n)}(t)}{(n-1)!}(x-t)^{n-1}\,dt.</me></p>
+
+  <p>If the last integral equals <m>R_{n-1}(x)</m>, then the right side is <m>R_{n-1}(x)</m> minus the <m>n</m>-th Taylor term, which
+is <m>R_n(x)</m>.  Starting from <m>n=0</m>, this proves the formula for every <m>n</m>.</p>
+
+  <p>The integral remainder is an exact expression for the error, and it provides another way to estimate it.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-16-5-two-error-languages">
-        <title>Why are there two useful languages for Taylor error?</title>
-        <statement>
-          <p>
-            The Lagrange form bounds the next derivative. The integral form writes the remainder as accumulated next-derivative information. Alternating estimates apply when Taylor terms bounce and shrink. In your own words, why do these views complement one another rather than compete?
-          </p>
-        </statement>
-        <hint><p>The Lagrange form gives a derivative-based worst-case bound. The integral form expresses the remainder as accumulated derivative information. Under the alternating-series hypotheses, the first omitted term supplies an error bound rather than necessarily the exact error.</p></hint>
-      </exercise>
+    <title>One remainder, computed three ways</title>
+    <statement>
+      <p>
+        Let <m>f(x)=x^3</m>, <m>a=1</m>, and <m>n=1</m>. Compute <m>R_1(2)</m> directly as <m>f(2)-T_1(2)</m>. Then compute the integral form <m>\displaystyle\int_1^2f''(t)(2-t)\,dt</m>. Finally, find the number <m>c</m> in the Lagrange form <m>\frac{f''(c)}{2!}(2-1)^2</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        <m>T_1(x)=1+3(x-1)</m> and <m>f''(t)=6t</m>. All three calculations must give the same remainder.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        Directly, <m>R_1(2)=8-4=4</m>. The integral is <m>\displaystyle\int_1^2(12t-6t^2)\,dt=\Bigl[6t^2-2t^3\Bigr]_1^2=8-4=4</m>. The Lagrange form gives <m>3c=4</m>, so <m>c=\frac43</m>, which lies between <m>1</m> and <m>2</m>. The integral form uses <m>f''</m> on the whole interval, and the Lagrange form replaces it by one well-chosen value.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 
@@ -551,7 +662,7 @@ f(x)-f(a)-f'(a)(x-a).</me></p>
     <title>Alternating-series remainders as a special case</title>
 
   <p>Some Taylor series are alternating series.  When the term sizes decrease to <m>0</m>, the
-Alternating Series Estimation Theorem gives a very simple error bound:</p>
+Alternating Series Estimation Theorem gives a short error bound:</p>
 
   <p><me>
 \text{error} \le \text{first omitted term in absolute value}.
@@ -575,7 +686,7 @@ x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots,
   <p><me>\frac{x^7}{7}.</me></p>
 
   <example xml:id="ex-sec-16-5-taylor-s-theorem-and-remainders-6">
-    <title>estimating <m>\arctan(1/2)</m></title>
+    <title>Estimating <m>\arctan\frac12</m> with three terms</title>
     <p>Use</p>
 
   <p><me>\arctan x
@@ -614,11 +725,11 @@ x-\frac{x^3}{3}+\frac{x^5}{5}.</me></p>
 </me></p>
 
   <p>Since the first omitted term is negative, the true value is slightly less than the
-partial sum.</p>
+partial sum.  A calculator gives <m>\arctan\frac12=0.463647\ldots</m>, which is <m>0.00094</m> below it.</p>
     </example>
 
   <example xml:id="ex-sec-16-5-taylor-s-theorem-and-remainders-7">
-    <title>estimating <m>\ln(1.1)</m></title>
+    <title>Estimating <m>\ln(1.1)</m> with four terms</title>
     <p>From <xref ref="subsec-series-for-log-one-plus-x" text="title"/>,</p>
 
   <p><me>\ln(1+x)
@@ -648,7 +759,8 @@ x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots</me></p>
 \le 0.000002.
 </me></p>
 
-  <p>The input <m>0.1</m> is small, so the powers shrink quickly.</p>
+  <p>The four terms add to <m>0.0953083\ldots</m>, and a calculator gives <m>\ln(1.1)=0.0953101\ldots</m>.  The input <m>0.1</m> is
+small, so the powers shrink quickly.</p>
 
   </example>
   <note xml:id="note-sec-16-5-taylor-s-theorem-and-remainders-93">
@@ -671,6 +783,30 @@ Alternating estimate</p></cell>
     </tabular>
   </table>
   </note>
+
+  <exercise xml:id="checkpoint-16-5-first-omitted-term">
+    <title>When is the first omitted term a bound?</title>
+    <statement correct="no">
+      <p>
+        True or false: if you stop the Maclaurin series of <m>e^x</m> at <m>x=0.5</m> after the <m>x^3</m> term, the error is at most the first omitted term, <m>\frac{0.5^4}{4!}</m>.
+      </p>
+    </statement>
+    <feedback>
+      <p>
+        Write out the signs of the terms at <m>x=0.5</m>. The alternating estimate needs terms that alternate in sign.
+      </p>
+    </feedback>
+    <hint>
+      <p>
+        Everything omitted here is positive: <m>\frac{0.5^4}{4!}+\frac{0.5^5}{5!}+\cdots</m>. Compare this whole tail with its first term.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        False. At <m>x=0.5</m> all the terms are positive, so the tail is larger than its first term. The numbers confirm it: <m>e^{0.5}-T_3(0.5)\approx0.00289</m>, and <m>\frac{0.5^4}{4!}\approx0.00260</m>. The Lagrange bound applies here, with <m>e^c&lt;e^{0.5}&lt;2</m>, and gives <m>0.0053</m>. At <m>x=-0.5</m> the terms alternate and decrease, and then the first omitted term is a valid bound.
+      </p>
+    </answer>
+  </exercise>
 
   <p>Taylor’s theorem gives finite approximations with controlled error.  The next step is to
 let the degree grow without bound.  If the remainders tend to <m>0</m>, the Taylor

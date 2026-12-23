@@ -32,7 +32,7 @@
 
   <p><me>\Delta x_i=\Delta x=\frac{b-a}{n}.</me></p>
 
-  <p>But equal widths are not required.</p>
+  <p>Unequal widths are allowed as well.</p>
 
   <p>The largest width is called the <em>mesh</em> of the partition:</p>
 
@@ -61,7 +61,7 @@
   <figure xml:id="fig-partition-sample-points">
     <caption>A partition divides the interval. A sample point in each subinterval determines the rectangle height.</caption>
     <image width="75%">
-      <description><p>A partition divides the interval. A sample point in each subinterval determines the rectangle height.</p></description><latex-image>
+      <description><p>A rising curve over an interval cut at <m>x_0,x_1,x_2,x_3,x_4</m> into four pieces of different widths. On each piece a rectangle meets the curve at one marked sample point, which sets its height.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -88,7 +88,7 @@
     \temp
 }
 \addplot[very thick, domain=0:3, samples=150] {1+0.25*x+0.35*x^2};
-\node[anchor=west] at (axis cs:1.7,3.65) {\(y=f(x)\)};
+\node[anchor=west] at (axis cs:1.35,3.65) {\(y=f(x)\)};
 \node[anchor=west] at (axis cs:0.15,0.45) {sample-point rectangles};
 \end{axis}
 \end{tikzpicture}
@@ -109,21 +109,26 @@
   <p><me>x_i^*=\frac{x_{i-1}+x_i}{2}.</me></p>
 
   <p>Or it may be some other point in the subinterval.  The definition of the integral will
-ask whether all reasonable choices are forced toward the same number as the partition
-becomes fine.</p>
+ask whether all choices are forced toward the same number as the partition becomes fine.</p>
 
   <exercise xml:id="checkpoint-8-4-partitions-and-samples">
-        <title>Why do we need partitions and sample points?</title>
+        <title>Four rectangles of unequal width</title>
         <statement>
           <p>
-            A partition cuts <m>[a,b]</m> into subintervals; a sample point chooses a height on each piece. In your own words, why is a Riemann sum more general than equal-width left or right sums, and why are equal widths a convenience rather than a requirement?
+            Let <m>f(x)=x^2</m> on <m>[0,4]</m>. Use the partition <m>0&lt;1&lt;1.5&lt;3&lt;4</m> with the sample points <m>0.5,\ 1,\ 2,\ 4</m>, in that order. Check that each sample point is allowed, find the mesh of the partition, and add the four rectangle areas <m>f(x_i^*)\Delta x_i</m>.
           </p>
         </statement>
         <hint>
           <p>
-            The integral should belong to the function and the interval, not to one particular way of chopping. Unequal widths are allowed as long as every piece becomes thin.
+            The widths are <m>1</m>, <m>0.5</m>, <m>1.5</m>, and <m>1</m>. An endpoint of a subinterval is a legal sample point.
           </p>
         </hint>
+        <answer>
+          <p>
+            Each sample point lies in its own subinterval: <m>0.5\in[0,1]</m>, <m>1\in[1,1.5]</m>, <m>2\in[1.5,3]</m>, <m>4\in[3,4]</m>. The mesh is the largest width, <m>1.5</m>. The sum is
+          </p>
+          <p><me>0.25(1)+1(0.5)+4(1.5)+16(1)=22.75.</me></p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -159,11 +164,11 @@ becomes fine.</p>
 
   <p>If <m>f(x)\ge0</m>, this sum approximates area under the graph.</p>
 
-  <p>If <m>f</m> can be negative, the sum still makes sense.  Terms below the axis contribute
-negatively.  That signed interpretation will become central in the next section.</p>
+  <p>If <m>f</m> takes negative values, the same formula applies, and terms below the axis
+contribute negatively.  The next section studies this signed interpretation.</p>
 
   <example xml:id="ex-sec-8-4-the-definite-integral-1">
-    <title>Example</title>
+    <title>A right endpoint Riemann sum for <m>1+x^2</m></title>
     <p>Let</p>
 
   <p><me>f(x)=1+x^2</me></p>
@@ -217,8 +222,9 @@ f\left(\frac12\right)+f(1)+f\left(\frac32\right)+f(2)
 
   <p><me>\frac{23}{4}=5.75.</me></p>
 
-  <p>It is one approximation.  The integral is what these approximations approach as the
-subintervals become thin.</p>
+  <p>It is one approximation, and an overestimate, because <m>1+x^2</m> increases on <m>[0,2]</m>
+and each right endpoint gives the largest height on its piece.  The integral is what these
+approximations approach as the subintervals become thin.</p>
     </example>
   </subsection>
 
@@ -244,23 +250,23 @@ subintervals become thin.</p>
 </me></p>
   </note>
 
-  <p>The notation is full of memory.</p>
+  <p>Each part of the notation recalls a part of the sum.</p>
 
   <p><me>\int</me></p>
 
-  <p>is an elongated <m>S</m>, reminding us of a sum.</p>
+  <p>is an elongated <m>S</m>, for sum.</p>
 
   <p>The expression</p>
 
   <p><me>f(x)</me></p>
 
-  <p>reminds us of the rectangle height.</p>
+  <p>stands for the rectangle height.</p>
 
   <p>The symbol</p>
 
   <p><me>dx</me></p>
 
-  <p>reminds us of the small horizontal width, the limiting descendant of <m>\Delta x_i</m>.</p>
+  <p>stands for the small horizontal width, the limiting descendant of <m>\Delta x_i</m>.</p>
 
   <p>So</p>
 
@@ -270,9 +276,9 @@ subintervals become thin.</p>
 
   <p><me>\text{accumulate \(f(x)\) along the interval from \(a\) to \(b\).}</me></p>
 
-  <p>The <m>dx</m> is not decoration.  It tells us which variable is being accumulated and
-points to the small step in the input.  Later, when we reverse direction along the
-interval, that orientation will matter:</p>
+  <p>The <m>dx</m> tells us which variable runs along the interval and points to the small step in
+the input.  Later, when we reverse direction along the interval, the orientation of that step will
+matter:</p>
 
   <p><me>\int_b^a f(x)\,dx=-\int_a^b f(x)\,dx.</me></p>
 
@@ -296,22 +302,83 @@ index in a finite sum is a placeholder:</p>
 =
 \sum_{k=1}^{n} k^2.</me></p>
 
-  <p>The bounds <m>a</m> and <m>b</m> are not temporary.  They determine the interval of
+  <p>The bounds <m>a</m> and <m>b</m> are part of the value: they determine the interval of
 accumulation.</p>
   </paragraphs>
 
-  <exercise xml:id="checkpoint-8-4-common-limit">
-        <title>Why is the definite integral the common limit of all fine Riemann sums?</title>
+  <exercise xml:id="checkpoint-8-4-same-integral">
+        <title>Which expression is the same number?</title>
         <statement>
           <p>
-            The definition asks that the sums approach one number as the mesh of the partition goes to zero, no matter how partitions and sample points are chosen. In your own words, why is that stronger than the convergence of one special sum, and what do the symbols <m>\int</m>, <m>f(x)</m>, and <m>dx</m> remember from the rectangles?
+            Which expression has the same value as <m>\displaystyle\int_1^4\sqrt x\,dx</m>?
           </p>
         </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>\displaystyle\int_1^4\sqrt t\,dt</m></p></statement>
+            <feedback><p>Yes. The height rule and the bounds are unchanged. Only the name of the running variable is new.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\displaystyle\int_1^4\sqrt t\,dx</m></p></statement>
+            <feedback><p>Here the running variable is <m>x</m>, so <m>\sqrt t</m> is a constant height and the integral is <m>3\sqrt t</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\displaystyle\int_0^3\sqrt x\,dx</m></p></statement>
+            <feedback><p>The interval moved and the function stayed. Heights on <m>[0,3]</m> are smaller than the matching heights on <m>[1,4]</m>. To move the interval, shift the function too: <m>\int_0^3\sqrt{x+1}\,dx</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}\sqrt{\frac{3i}n}\cdot\frac3n</m></p></statement>
+            <feedback><p>These sample points run from <m>0</m> to <m>3</m>. Right endpoints for <m>[1,4]</m> are <m>1+\frac{3i}n</m>.</p></feedback>
+          </choice>
+        </choices>
         <hint>
           <p>
-            <m>\int</m> is an elongated S for sum, <m>f(x)</m> is the height, and <m>dx</m> is the descendant of the small width. The integral is what those approximations approach.
+            For each choice, ask what the running variable is, which interval it covers, and which height it assigns.
           </p>
         </hint>
+        <answer>
+          <p>
+            <m>\int_1^4\sqrt t\,dt</m>. The variable of integration is a placeholder, so renaming it everywhere, in the rule and in the differential, leaves the number unchanged.
+          </p>
+        </answer>
+      </exercise>
+
+  <exercise xml:id="checkpoint-8-4-common-limit">
+        <title>More and more rectangles, and the wrong limit</title>
+        <introduction>
+          <p>
+            Let <m>f(x)=x</m> on <m>[0,1]</m>, so the area is <m>\frac12</m>. Cut <m>\left[0,\frac12\right]</m> into <m>n</m> equal pieces and leave <m>\left[\frac12,1\right]</m> as one piece. Use right endpoints on all <m>n+1</m> pieces.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find the limit of these Riemann sums as <m>n\to\infty</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              On <m>\left[0,\frac12\right]</m> the sums approach the area of a triangle. The last rectangle is the same for every <m>n</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The first <m>n</m> rectangles approach the area under <m>y=x</m> on <m>\left[0,\frac12\right]</m>, which is <m>\frac18</m>. The last rectangle has height <m>f(1)=1</m> and width <m>\frac12</m>. The limit is <m>\frac18+\frac12=\frac58</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              The number of rectangles grows without bound, and the limit is <m>\frac58</m> in place of <m>\frac12</m>. Which condition in the definition of the integral do these partitions violate?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              The mesh must tend to <m>0</m>. Here the widest piece always has width <m>\frac12</m>, so <m>\lVert P\rVert=\frac12</m> for every <m>n</m>. The definition asks every piece to become thin, and a large number of pieces does not guarantee that.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -344,9 +411,9 @@ pieces, then</p>
 \Delta x=\frac{b-a}{n}.
 </me></p>
 
-  <p>This formula is not the definition in its full strength, because it uses only equal
-widths and right endpoints.  But for integrable functions, it is often the most convenient
-way to compute from the definition.</p>
+  <p>This formula uses one family of partitions and one choice of sample points, while the
+definition covers all of them.  For a function known to be integrable, one family is enough to
+find the value, and this one is often the most convenient.</p>
   </subsection>
 
   <subsection xml:id="subsec-computing-integral-definition">
@@ -356,8 +423,9 @@ way to compute from the definition.</p>
 
   <p><me>y=x^2</me></p>
 
-  <p>from <m>0</m> to <m>2</m> was estimated in the previous section.  Now we compute its exact
-integral from Riemann sums.</p>
+  <p>from <m>0</m> to <m>2</m> appeared in the last two sections.  We now carry out the calculation
+as an integral, starting from the definition.  The function is continuous, and a theorem at the end
+of this section says that continuous functions are integrable, so right endpoint sums are enough.</p>
 
   <p>Let</p>
 
@@ -445,7 +513,7 @@ f(x_i)\Delta x.</me></p>
   <figure xml:id="fig-riemann-x-squared-right">
     <caption>The exact area under <m>y=x^2</m> on <m>[0,2]</m> is the limit of these rectangular sums: <m>\int_0^2 x^2\,dx=8/3</m>.</caption>
     <image width="75%">
-      <description><p>The exact area under <m>y=x^2</m> on <m>[0,2]</m> is the limit of these rectangular sums: <m>\int_0^2 x^2\,dx=8/3</m>.</p></description><latex-image>
+      <description><p>The curve <m>y=x^2</m> from 0 to 2 with eight right endpoint rectangles of width 0.25. The top right corner of each rectangle lies on the curve, so the rectangles reach above it.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -467,38 +535,79 @@ f(x_i)\Delta x.</me></p>
 }
 \addplot[very thick, domain=0:2, samples=150] {x^2};
 \node[anchor=west] at (axis cs:0.9,3.55) {\(y=x^2\)};
-\node[anchor=west] at (axis cs:0.15,1.2) {right Riemann rectangles};
+\node[anchor=west] at (axis cs:0.08,2.3) {right Riemann rectangles};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
     </image>
   </figure>
 
-  <p>This calculation is the first exact curved area in the chapter.  It came from three
-ingredients:</p>
+  <p>The calculation used three ingredients:</p>
 
   <p><me>\text{partition},
 \qquad
 \text{Riemann sum},
 \qquad
 \text{limit}.</me></p>
+
+  <exercise xml:id="checkpoint-8-4-cube-from-definition">
+        <title>The area under a cubic</title>
+        <statement>
+          <p>
+            Use right endpoints and the formula <m>\sum_{i=1}^{n}i^3=\left(\frac{n(n+1)}2\right)^2</m> to compute <m>\displaystyle\int_0^1x^3\,dx</m>. Then compare your answer with the area of the triangle under <m>y=x</m> on <m>[0,1]</m>. Is the order what you expect?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Here <m>\Delta x=\frac1n</m> and <m>x_i=\frac in</m>, so each term is <m>\frac{i^3}{n^3}\cdot\frac1n</m>.
+          </p>
+        </hint>
+        <answer>
+          <p><me>R_n=\frac1{n^4}\sum_{i=1}^{n}i^3=\frac1{n^4}\cdot\frac{n^2(n+1)^2}{4}=\frac14\left(1+\frac1n\right)^2\to\frac14.</me></p>
+          <p>
+            So <m>\int_0^1x^3\,dx=\frac14</m>. The triangle has area <m>\frac12</m>. On <m>[0,1]</m> we have <m>x^3\le x</m>, so the smaller value is expected.
+          </p>
+        </answer>
+      </exercise>
+
+  <aside xml:id="aside-8-4-fermat-partition">
+    <title>Fermat's clever partition</title>
+    <p>
+      Let <m>p</m> be a positive whole number. Computing <m>\int_0^1x^p\,dx</m> with equal widths requires a formula for <m>\sum i^p</m>. In the middle of the seventeenth century Pierre de Fermat replaced that formula by a geometric sum, using unequal widths. Choose a number <m>r</m> with <m>0&lt;r&lt;1</m> and cut at
+    </p>
+    <p><me>1,\quad r,\quad r^2,\quad r^3,\quad\ldots,\quad r^n.</me></p>
+    <p>
+      The piece from <m>r^{k+1}</m> to <m>r^k</m> has width <m>r^k(1-r)</m> and, at its right end, height <m>(r^k)^p</m>. Its rectangle has area <m>(1-r)\,(r^{p+1})^k</m>. These areas form a geometric sum:
+    </p>
+    <p><me>(1-r)\sum_{k=0}^{n-1}\left(r^{p+1}\right)^k=(1-r)\,\frac{1-r^{n(p+1)}}{1-r^{p+1}}.</me></p>
+    <p>
+      One piece remains, from <m>0</m> to <m>r^n</m>, and its rectangle has area <m>r^{n(p+1)}</m>. Let <m>n\to\infty</m>. That last piece vanishes, and the total becomes
+    </p>
+    <p><me>\frac{1-r}{1-r^{p+1}}=\frac{1}{1+r+r^2+\cdots+r^p}.</me></p>
+    <p>
+      Now let <m>r\to1</m>, so that every width shrinks. Each of the <m>p+1</m> terms in the denominator tends to <m>1</m>, and
+    </p>
+    <p><me>\int_0^1x^p\,dx=\frac1{p+1}.</me></p>
+    <p>
+      For <m>p=2</m>, the value <m>r=0.9</m> gives <m>\frac1{2.71}\approx0.369</m> and <m>r=0.99</m> gives <m>\frac1{2.9701}\approx0.337</m>, on the way to <m>\frac13</m>. One calculation covers every power.
+    </p>
+    <p>
+      The same cuts handle <m>\sqrt x</m>. Put <m>p=\frac12</m> and <m>r=s^2</m>, simplify <m>\dfrac{1-s^2}{1-s^3}</m>, and let <m>s\to1</m>. Do you find <m>\frac23</m>?
+    </p>
+  </aside>
   </subsection>
 
   <subsection xml:id="subsec-why-sample-point-should-not-matter">
-    <title>Why the sample point should not matter</title>
+    <title>Why every choice of sample points gives the same limit</title>
 
-  <p>The definition of the integral asks for more than the convergence of one special sum.
-It asks that all sufficiently fine Riemann sums approach the same number.</p>
+  <p>The definition of the integral requires that all sufficiently fine Riemann sums approach the
+same number.  This strong requirement makes the integral a property of the function and the
+interval, whatever sample points we happen to choose.</p>
 
-  <p>Why such a strong requirement?</p>
-
-  <p>Because the integral should belong to the function and the interval, not to our particular
-choice of sample points.</p>
-
-  <p>For a smooth graph, this is natural.  If a subinterval is very narrow, the values of <m>f</m>
+  <p>For a continuous graph, this is natural.  If a subinterval is narrow, the values of <m>f</m>
 inside it are close to one another.  A left endpoint, a right endpoint, and a midpoint give
-nearly the same height.  The rectangle heights may differ a little, but the differences
-become negligible as the widths shrink.</p>
+nearly the same height.  The differences between the heights shrink with the widths, while the
+widths always add up to <m>b-a</m>, so the total effect of the choices tends to zero.</p>
 
   <p>For <m>f(x)=x^2</m> on <m>[0,2]</m>, the left and right sums have the same limit.  The right
 sum is</p>
@@ -517,29 +626,61 @@ sum is</p>
 \left(\frac{2i}{n}\right)^2
 \left(\frac{2}{n}\right).</me></p>
 
-  <p>Using the same sum-of-squares formula, one finds</p>
+  <p>The two sums share all their terms except the last one of <m>R_n</m>, which is
+<m>2^2\cdot\frac2n=\frac8n</m>, and the first one of <m>L_n</m>, which is <m>0</m>.  Hence
+<m>L_n=R_n-\frac8n</m>, and</p>
 
   <p><me>L_n\to\frac83.</me></p>
 
-  <p>The upper and lower sums also squeeze toward the same number.  That is why the
-integral exists and equals</p>
+  <p>Since <m>x^2</m> increases on <m>[0,2]</m>, <m>L_n</m> and <m>R_n</m> are the lower and upper
+sums.  Every other choice of sample points on the same partition gives a sum between them, so it is
+squeezed to the same limit</p>
 
   <p><me>\frac83.</me></p>
 
   <p><em>When all fine rectangular sums are forced toward one number, that number is the integral.</em></p>
 
   <exercise xml:id="checkpoint-8-4-sample-should-not-matter">
-        <title>Why should the sample point not matter for a well-behaved function?</title>
-        <statement>
+        <title>Three programs, one integral</title>
+        <introduction>
           <p>
-            On a very narrow subinterval, the values of a continuous function stay close together. In your own words, why do left, right, and midpoint heights then become interchangeable, and why does that force all fine rectangular sums toward one number?
+            Three programs estimate <m>\int_0^4\sqrt x\,dx</m> with <m>n</m> equal subintervals. The first uses left endpoints, the second uses right endpoints, and the third picks a random point in each subinterval.
           </p>
-        </statement>
-        <hint>
-          <p>
-            When all fine rectangular sums are forced toward one number, that number is the integral. The sample choice is a finite-sum detail that the limit is trying to erase.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              For <m>n=4</m>, compute the results of the first two programs to two decimal places. What can you say about the third?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The heights come from <m>0</m>, <m>1</m>, <m>\sqrt2</m>, <m>\sqrt3</m>, and <m>2</m>. The function increases.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>L_4=0+1+\sqrt2+\sqrt3\approx4.15</m> and <m>R_4=1+\sqrt2+\sqrt3+2\approx6.15</m>. On each piece the random height lies between the left and right heights, so the third result lies between <m>4.15</m> and <m>6.15</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Find the largest possible difference between any two of the programs for <m>n=1000</m>. What does this say about the limit?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The right sum minus the left sum is <m>\Delta x\,(f(4)-f(0))</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>R_n-L_n=\frac4n(2-0)=\frac8n</m>, which is <m>0.008</m> for <m>n=1000</m>. All three results lie in a window of that width. The window closes as <m>n\to\infty</m>, so the three programs have the same limit, whatever the random choices are.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -551,21 +692,21 @@ integral exists and equals</p>
 
   <p><me>\text{all fine Riemann sums must approach one common value.}</me></p>
 
-  <p>This is a strong condition, but most functions we meet in first-year calculus satisfy it.</p>
+  <p>Most functions in first-year calculus satisfy this condition.</p>
 
   <theorem xml:id="thm-sec-8-4-the-definite-integral-72">
-    <title>Working theorem</title>
+    <title>Continuous functions are integrable</title>
     <statement>
       <p>If <m>f</m> is continuous on <m>[a,b]</m>, then <m>f</m> is integrable on <m>[a,b]</m>.</p>
     </statement>
   </theorem>
 
-  <p>We will discuss this more carefully later.  The intuition is that a continuous function
-cannot jump wildly inside tiny intervals.  When the subintervals are small, the function
-values inside each subinterval are forced to stay close together.</p>
+  <p>The proof is in <xref ref="sec-8-7-existence-of-integrals"/>.  The idea is the one above: when
+the subintervals are small, continuity forces the function values inside each subinterval to stay
+close together.</p>
 
-  <p>Continuity is not required, though.  A function with a finite number of jump
-discontinuities can still be integrable.</p>
+  <p>Integrability reaches further than continuity.  A bounded function with a finite number of jump
+discontinuities is also integrable.</p>
 
   <p>For example, the step function</p>
 
@@ -575,15 +716,15 @@ discontinuities can still be integrable.</p>
 1, \amp 1\le x\le2
 \end{cases}</me></p>
 
-  <p>is integrable on <m>[0,2]</m>.  The jump at <m>x=1</m> affects only one point.  Riemann sums
-still settle down to the total area:</p>
+  <p>is integrable on <m>[0,2]</m>.  The jump at <m>x=1</m> can affect the heights on at most two
+subintervals, and their total width tends to zero.  Riemann sums settle down to the total area:</p>
 
   <p><me>1.</me></p>
 
-  <p>But not every bounded function is integrable.</p>
+  <p>Some bounded functions are not integrable.  The standard example oscillates on every scale.</p>
 
   <paragraphs>
-    <title>Warning example: too much oscillation</title>
+    <title>A bounded function that oscillates too much</title>
 
   <p>Define a function <m>D</m> on <m>[0,1]</m> by</p>
 
@@ -611,37 +752,49 @@ choose an irrational sample point and get height <m>0</m>.</p>
 =
 0.</me></p>
 
-  <p>These two outcomes do not approach one common number.  They remain separated by
-<m>1</m>, no matter how fine the partition is.</p>
+  <p>These two outcomes remain separated by <m>1</m>, no matter how fine the partition is, so
+Riemann sums for <m>D</m> have no common limit.</p>
 
   <p>Therefore <m>D</m> is not Riemann integrable on <m>[0,1]</m>.</p>
 
   <note xml:id="note-sec-8-4-the-definite-integral-73">
-    <title>Moral</title>
-      <p>The definite integral is not just any limit of convenient sums.  It exists only when
-fine Riemann sums are forced toward the same value, regardless of the sample points.</p>
+    <title>What existence requires</title>
+      <p>The definite integral exists exactly when all fine Riemann sums are forced toward the same
+value, whatever the sample points.</p>
   </note>
 
-  <p>Boundedness alone does not imply Riemann integrability. Continuous functions and bounded piecewise-continuous functions on a closed finite interval are integrable, but a bounded function can fail to have convergent Riemann sums.</p>
+  <p>Continuous functions and bounded piecewise-continuous functions on a closed finite interval are integrable. Boundedness alone is too weak a condition, as the function <m>D</m> shows.</p>
 
   <p>We now have the central object of integral calculus:</p>
 
   <p><me>\int_a^b f(x)\,dx.</me></p>
 
-  <p>When <m>f\ge0</m>, it is area under the graph.  But the original motivation came from
+  <p>When <m>f\ge0</m>, it is area under the graph.  The original motivation came from
 velocity, and velocity can be negative.  The next step is to understand the integral as
 <em>signed</em> accumulation: area above the axis counts positively, area below the axis
 counts negatively.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-8-4-integrability-is-strong">
-        <title>Why can a bounded function fail to be integrable?</title>
+        <title>Choose the samples and choose the sum</title>
         <statement>
           <p>
-            Continuity on a closed interval is enough for integrability, and a finite number of jumps can still be all right. In your own words, why is boundedness not enough by itself, and what goes wrong if a function oscillates too violently at every scale?
+            Let <m>g(x)=3</m> when <m>x</m> is rational and <m>g(x)=1</m> when <m>x</m> is irrational. Take a partition of <m>[0,2]</m> into <m>2k</m> equal pieces. What are the largest and smallest possible Riemann sums for <m>g</m>? Show how to choose sample points so that the sum is exactly <m>4</m>. What do these three sums say about <m>\int_0^2g(x)\,dx</m>?
           </p>
         </statement>
-        <hint><p>Integrability requires all sufficiently fine Riemann sums to approach one value. For the function that is one on rationals and zero on irrationals, every subinterval allows either sample height, so the sums can stay a full interval length apart.</p></hint>
+        <hint>
+          <p>
+            Every piece contains rational and irrational points, so on each piece you may choose height <m>3</m> or height <m>1</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            All rational samples give <m>3\cdot2=6</m>, and all irrational samples give <m>1\cdot2=2</m>. With rational samples on <m>k</m> of the pieces and irrational samples on the other <m>k</m>, each kind covers total width <m>1</m>, and the sum is <m>3(1)+1(1)=4</m>.
+          </p>
+          <p>
+            All three sums are available for every <m>k</m>, so making the partition finer never forces them together. The function <m>g</m> is bounded, and its integral does not exist.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>

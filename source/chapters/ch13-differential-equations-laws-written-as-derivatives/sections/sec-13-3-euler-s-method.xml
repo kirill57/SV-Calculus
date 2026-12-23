@@ -1,7 +1,7 @@
 <section xml:id="sec-13-3-euler-s-method">
   <title>Euler’s method</title>
 
-  <introduction><p>Euler's method approximates a solution of <m>y\prime=F(t,y)</m> by repeated tangent-line steps. With step size <m>h</m>, it uses <m>y_{n+1}=y_n+hF(t_n,y_n)</m>. We will compute these steps and examine how the step size affects accuracy.</p></introduction><subsection xml:id="subsec-following-slope-field-step-by-step">
+  <introduction><p>Euler's method approximates a solution of <m>y'=F(t,y)</m> by repeated tangent-line steps. With step size <m>h</m>, it uses <m>y_{n+1}=y_n+hF(t_n,y_n)</m>. We will compute these steps and examine how the step size affects accuracy.</p></introduction><subsection xml:id="subsec-following-slope-field-step-by-step">
     <title>Following the slope field step by step</title>
 
   <p>Start with the initial value problem</p>
@@ -13,8 +13,8 @@ y(0)=0.</me></p>
   <p>We already know the direction field.  Below the line <m>y=1</m>, slopes are positive, so
 solutions rise.  Above <m>y=1</m>, slopes are negative, so solutions fall.</p>
 
-  <p>Suppose we want an approximate value of <m>y(2)</m>, but we pretend for the moment that
-we do not know the exact formula for the solution.</p>
+  <p>Suppose we want an approximate value of <m>y(2)</m> from the differential equation alone,
+without using the exact formula for the solution.</p>
 
   <p>Choose a step size</p>
 
@@ -113,7 +113,7 @@ y(2)\approx0.9375.
   <figure xml:id="fig-euler-y-prime-one-minus-y">
     <caption>Euler’s method follows the slope field by taking one tangent-line step at a time.</caption>
     <image width="75%">
-      <description><p>Euler’s method follows the slope field by taking one tangent-line step at a time.</p></description><latex-image>
+      <description><p>A direction field with a solid curve rising from the origin toward the dotted line <m>y=1</m>. A dashed broken line with dots at every half unit starts at the same point and stays above the curve. The gap is widest near <m>x=1</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.86\textwidth,
@@ -218,17 +218,59 @@ y_{k+1}=y_k+hF(x_k,y_k).
 That simplicity is also its weakness.</p>
 
   <exercise xml:id="checkpoint-13-3-follow-the-field">
-        <title>What local idea is Euler’s method repeating?</title>
+        <title>Two steps by hand</title>
         <statement>
           <p>
-            The derivative gives <m>y(x+h)\approx y(x)+y'(x)h</m>. In your own words, why does substituting the differential equation <m>y'=F(x,y)</m> turn that approximation into a step-by-step method, and why is using only the slope at the beginning of each step both a strength and a weakness?
+            Use Euler's method with <m>h=0.5</m> to approximate <m>y(1)</m> for <m>y'=x-y</m>, <m>y(0)=1</m>. The exact solution is <m>y=x-1+2e^{-x}</m>. Compute the error at <m>x=1</m>, then use <m>y''</m> to explain why Euler's value falls on the side it does.
           </p>
         </statement>
         <hint>
           <p>
-            The new value is the old value plus slope times step. The method is simple because it uses one slope; it is crude because that slope may change during the step.
+            Compute the slope afresh at each point: first at <m>(0,1)</m>, then at the point where the first step lands. For the explanation, ask whether tangent lines run above or below the curve.
           </p>
         </hint>
+        <answer>
+          <p>
+            The first slope is <m>0-1=-1</m>, so <m>y_1=1+0.5(-1)=0.5</m>. At <m>(0.5,0.5)</m> the slope is <m>0</m>, so <m>y_2=0.5</m>. The exact value is <m>2e^{-1}\approx0.7358</m>, and Euler is low by about <m>0.236</m>. Since <m>y''=2e^{-x}&gt;0</m>, the solution is concave up, tangent steps run below it, and Euler underestimates.
+          </p>
+        </answer>
+      </exercise>
+
+  <exercise xml:id="checkpoint-13-3-second-step">
+        <title>The second step</title>
+        <statement>
+          <p>
+            For <m>y'=x+y</m>, <m>y(0)=1</m>, and <m>h=0.1</m>, the first Euler step gives <m>y_1=1.1</m>. Which expression gives <m>y_2</m>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>1.1+0.1(0.1+1.1)</m></p></statement>
+            <feedback><p>Yes. Start from the current height <m>1.1</m> and use the slope at the current point <m>(0.1,1.1)</m>. The result is <m>1.22</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>1.1+0.1(0+1)</m></p></statement>
+            <feedback><p>This reuses the slope from <m>(0,1)</m>. The method reads a new slope at <m>(0.1,1.1)</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>1+0.1(0.1+1.1)</m></p></statement>
+            <feedback><p>The slope is correct. The step should start from the current height, which is <m>y_1</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>1.1+(0.1+1.1)</m></p></statement>
+            <feedback><p>This adds a slope to a height. Multiply the slope by the step <m>h=0.1</m> to turn it into a change in height.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Each step has the form: current height, plus step size times the slope at the current point.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>y_2=1.1+0.1(0.1+1.1)=1.22</m>, using the height and the slope at the current point <m>(0.1,1.1)</m>.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -237,8 +279,8 @@ That simplicity is also its weakness.</p>
     <title>Step size and accumulated error</title>
 
   <p>Euler’s method makes a small error at each step.  Then it uses the approximate point
-from that step to compute the next slope.  So errors do not merely appear; they can
-accumulate.</p>
+from that step to compute the next slope, so every step inherits the errors made before it.
+The errors can accumulate.</p>
 
   <p>For the same problem,</p>
 
@@ -294,6 +336,12 @@ y(0)=0,</me></p>
   <p>The smaller step sizes give better approximations here.  This is what we hope for:
 more, shorter tangent-line steps should trace the solution curve more faithfully.</p>
 
+  <p>The table shows a pattern as well.  Halving the step from <m>0.5</m> to <m>0.25</m> changes the
+error from <m>0.0728</m> to <m>0.0352</m>, and halving it from <m>0.1</m> to <m>0.05</m> changes the
+error from <m>0.0138</m> to <m>0.0068</m>.  Each time the error is roughly halved.  Over a fixed
+interval, the error of Euler’s method is approximately proportional to <m>h</m> when <m>h</m> is
+small.</p>
+
   <p>But there is a cost.  Smaller steps require more computation.</p>
 
   <p><me>h=0.5
@@ -310,7 +358,48 @@ more, shorter tangent-line steps should trace the solution curve more faithfully
 
   <p><em>smaller step size <m>\Longrightarrow</m> usually smaller error, but more work.</em></p>
 
-  <p>Accuracy improves under the convergence hypotheses as the step shrinks. A large step can instead produce behavior inconsistent with the exact solution.</p>
+  <p>When <m>F</m> is smooth and the exact solution exists on the whole interval, the Euler values converge to that solution as the step shrinks. A step that is too large can produce behavior that contradicts the exact solution.</p>
+
+  <exercise xml:id="checkpoint-13-3-predict-next-row">
+        <title>Predict the next row of the table</title>
+        <statement>
+          <p>
+            In <xref ref="tab-sec-13-3-euler-s-method-2"/>, the step <m>h=0.05</m> gives an error of about <m>0.0068</m>. Without running the method, estimate the error for <m>h=0.01</m>. About how many steps would bring the error down to <m>0.0001</m>?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            The error is roughly proportional to <m>h</m>. How many times smaller is the new step? The interval has length <m>2</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            The step is <m>5</m> times smaller, so the error should be near <m>0.0068/5\approx0.0014</m>. (Running the <m>200</m> steps gives <m>0.00136</m>.) To reach <m>0.0001</m> the error must shrink by a factor of about <m>68</m>, so <m>h\approx0.05/68\approx0.0007</m>, which means roughly <m>2700</m> steps. Each extra decimal digit costs ten times the work.
+          </p>
+        </answer>
+      </exercise>
+
+  <aside xml:id="aside-13-3-euler-finds-e">
+    <title>Euler's method discovers <m>e</m></title>
+    <p>
+      A generous bank pays <m>100\%</m> interest per year. One dollar becomes two dollars after a year. If the bank pays half the interest at midyear and half at the end, the dollar becomes <m>\left(1+\frac12\right)^2=2.25</m>. What happens when the interest is paid more and more often?
+    </p>
+    <p>
+      The ideal account, paid continuously, satisfies <m>y'=y</m> with <m>y(0)=1</m>. Apply Euler's method with step <m>h=1/n</m>:
+    </p>
+    <p><me>y_{k+1}=y_k+\frac1n\,y_k=\left(1+\frac1n\right)y_k.</me></p>
+    <p>
+      After <m>n</m> steps we arrive at <m>x=1</m> with
+    </p>
+    <p><me>y_n=\left(1+\frac1n\right)^n.</me></p>
+    <p>
+      This is the bank's rule for <m>n</m> payments. Compound interest is Euler's method, carried out by accountants. The values for <m>n=1,2,10,100,1000</m> are
+    </p>
+    <p><me>2,\quad 2.25,\quad 2.5937,\quad 2.7048,\quad 2.7169.</me></p>
+    <p>
+      The exact solution is <m>y=e^x</m>, so as the step shrinks these numbers must approach <m>y(1)=e=2.71828\ldots</m> The errors for the last three are <m>0.1245</m>, <m>0.0135</m>, and <m>0.00136</m>: ten times the steps, about one tenth of the error, as the table for <m>y'=1-y</m> suggested.
+    </p>
+  </aside>
 
   <paragraphs>
     <title>A large-step warning</title>
@@ -343,10 +432,10 @@ y(0)=1.</me></p>
 
   <p><me>1,\ -3,\ 9,\ -27,\ldots</me></p>
 
-  <p>They alternate signs and grow in size.  That is the opposite of the true solution.</p>
+  <p>They alternate signs and grow in size, while the true solution stays positive and decays.</p>
 
   <p>The differential equation describes stable decay.  The numerical method, with a large
-step, creates fake instability.</p>
+step, creates an instability of its own.</p>
 
   <warning xml:id="warn-sec-13-3-euler-s-method-63">
     <title>Numerical warning</title>
@@ -358,13 +447,41 @@ have one behavior, while a poor step size in the method can produce another.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-13-3-error-accumulates">
-        <title>Why can a large Euler step invent false behavior?</title>
-        <statement>
-          <p>For <m>y\prime=-4y</m>, a large Euler step can produce growing oscillations although the exact solution decays. Explain how the numerical update produces this discrepancy.</p>
-        </statement>
-        <hint>
-          <p>Each Euler value is approximate, and the next slope is evaluated at that value. A large step may therefore lead to behavior inconsistent with the direction field.</p>
-        </hint>
+        <title>The borderline step</title>
+        <introduction>
+          <p>
+            Apply Euler's method to <m>y'=-4y</m>, <m>y(0)=1</m>, whose exact solution decays to <m>0</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              List the values <m>y_0</m> to <m>y_3</m> for <m>h=0.1</m> and for <m>h=0.5</m>. Which list behaves like the exact solution?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Each step multiplies the current value by <m>1-4h</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              For <m>h=0.1</m> the multiplier is <m>0.6</m>: <m>1,\ 0.6,\ 0.36,\ 0.216</m>, positive and decaying like the exact solution. For <m>h=0.5</m> the multiplier is <m>-1</m>: <m>1,\ -1,\ 1,\ -1</m>, which oscillates forever without decaying.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Draw the tangent line to the solution at <m>(0,1)</m>. Where does it meet the <m>x</m>-axis? Use this to explain why any step longer than <m>0.25</m> jumps past zero.
+            </p>
+          </statement>
+          <answer>
+            <p>
+              The slope at <m>(0,1)</m> is <m>-4</m>, so the tangent line <m>y=1-4x</m> reaches zero at <m>x=0.25</m>. Euler follows this line for the whole step, so a longer step lands below the axis. The curve itself flattens out as it falls; the method keeps the starting slope and misses the flattening.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -427,27 +544,15 @@ y_{k+1}=y_k+\frac{h}{2}(k_1+k_2).
 </me></p>
   </note>
 
-  <p>This method is also called Heun’s method.  It is not the most powerful numerical method
-for differential equations, but it fixes one clear defect of Euler’s method: it does not rely
-only on the starting slope.</p>
+  <p>This method is also called Heun’s method.  It repairs a clear defect of Euler’s method by
+taking account of the slope at the far end of the step as well as the slope at the start.
+Methods that sample even more slopes per step appear in
+<xref ref="sec-additional-runge-kutta"/>.</p>
 
 
-  <exercise xml:id="checkpoint-13-3-improved-euler">
-        <title>What extra information does improved Euler use?</title>
-        <statement>
-          <p>
-            Improved Euler averages a beginning slope with an estimated ending slope. In your own words, why should that be a better representative of the whole step, and what computational price does the improvement pay?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            If the slope changes during the interval, the starting slope alone is biased. Averaging uses two evaluations of <m>F</m> per step instead of one.
-          </p>
-        </hint>
-      </exercise>
 
   <example xml:id="ex-sec-13-3-euler-s-method-2">
-    <title>Example</title>
+    <title>Improved Euler for <m>y'=1-y</m> with <m>h=0.5</m></title>
     <p>Use improved Euler with <m>h=0.5</m> for</p>
 
   <p><me>y'=1-y,
@@ -457,7 +562,7 @@ y(0)=0.</me></p>
   <p>The computations are:</p>
 
   <table xml:id="tab-sec-13-3-euler-s-method-3">
-    <title>Example</title><tabular halign="left" width="100%">
+    <title>Improved Euler steps for <m>y'=1-y</m></title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><alert>step</alert></cell>
         <cell><m>x_k</m></cell>
@@ -513,35 +618,53 @@ y(0)=0.</me></p>
 
   <p><me>0.937500.</me></p>
 
-  <p>In this example, improved Euler is much closer.</p>
+  <p>The errors are <m>0.0173</m> for improved Euler and <m>0.0728</m> for Euler, so averaging two
+slopes cut the error to about one quarter.</p>
 
   <p>The price is also clear.  Ordinary Euler evaluates <m>F</m> once per step.  Improved Euler
 evaluates <m>F</m> twice per step.  Better information usually costs more computation.</p>
     </example>
+
+  <exercise xml:id="checkpoint-13-3-improved-euler">
+        <title>Spend two slope evaluations wisely</title>
+        <statement>
+          <p>
+            For <m>y'=y</m>, <m>y(0)=1</m>, approximate <m>y(0.2)</m> in two ways that each evaluate the slope twice: two Euler steps with <m>h=0.1</m>, and one improved Euler step with <m>h=0.2</m>. The exact value is <m>e^{0.2}\approx1.2214</m>. Which method used its two evaluations better?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            For improved Euler, <m>k_1=1</m> is the slope at the start. Predict <m>\widetilde y=1+0.2k_1</m>, take <m>k_2</m> to be the slope there, and average.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            Two Euler steps give <m>(1.1)^2=1.21</m>, with error about <m>0.0114</m>. Improved Euler has <m>k_1=1</m>, <m>\widetilde y=1.2</m>, <m>k_2=1.2</m>, so <m>y_1=1+0.1(1+1.2)=1.22</m>, with error about <m>0.0014</m>. For the same work, improved Euler is about eight times more accurate here.
+          </p>
+        </answer>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-numerical-solutions-approximate-functions">
     <title>Numerical solutions as approximate functions</title>
 
-  <p>Euler’s method does not produce a formula like</p>
+  <p>The exact solution of our example is a formula,</p>
 
   <p><me>y=1-e^{-x}.</me></p>
 
-  <p>It produces a list of points:</p>
+  <p>Euler’s method produces a list of points:</p>
 
   <p><me>(x_0,y_0),\ (x_1,y_1),\ (x_2,y_2),\ldots.</me></p>
 
   <p>If we connect those points by straight line segments, we get a piecewise linear
-approximation to the solution curve.  So Euler’s method approximates not only one
-number, but a whole function.</p>
-
-  <p>This distinction matters.</p>
+approximation to the solution curve.  So Euler’s method approximates a whole function,
+one point at a time.</p>
 
   <p>A numerical answer such as</p>
 
   <p><me>y(2)\approx0.9375</me></p>
 
-  <p>is not complete unless we know how it was produced.  We should report:</p>
+  <p>becomes useful to a reader when it says how it was produced.  We should report:</p>
 
   <p><em>the method, the step size, the interval, and any available error information.</em></p>
 
@@ -560,25 +683,71 @@ into a path by repeating one simple idea:</p>
         <p><me>\text{new value}=\text{old value}+\text{slope}\cdot\text{step}.</me></p>
   </note>
 
-  <p>This is enough when no exact formula is available.  But sometimes the equation itself
-contains a hidden integral.  In those cases, we can do better than following short
-tangent steps.  We can solve the equation exactly.</p>
+  <p>This is enough when no exact formula is available.  Sometimes the equation itself contains
+a hidden integral, and then we can solve it exactly.</p>
 
   <p>The first such equations are separable.</p>
 
   <exercise xml:id="checkpoint-13-3-approximate-function">
-        <title>Why is an Euler table an approximate function, not only a number?</title>
-        <statement>
+        <title>Read between the points</title>
+        <introduction>
           <p>
-            Euler’s method produces a list of points rather than a formula such as <m>y=1-e^{-x}</m>. In your own words, why should a report of <m>y(2)\approx0.9375</m> name the method and the step size, and what object is being approximated besides a single value?
+            The Euler table for <m>y'=1-y</m>, <m>y(0)=0</m>, with <m>h=0.5</m> contains the points <m>(0.5,0.5)</m> and <m>(1,0.75)</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Connecting the points gives a piecewise linear path. The output is an approximate solution curve, so the method, step size, and interval belong in the answer.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Join these two points by a segment and use it to estimate <m>y(0.75)</m>. Compare with the exact value <m>1-e^{-0.75}\approx0.5276</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The input <m>0.75</m> is halfway between <m>0.5</m> and <m>1</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The midpoint of the segment has height <m>\frac12(0.5+0.75)=0.625</m>. The error is about <m>0.097</m>. The list of points defines an approximate function on the whole interval, and its values between the points carry the errors of the points themselves.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              A lab report says only "<m>y(0.75)\approx0.625</m>." Rewrite it as one sentence that would let another student reproduce the number.
+            </p>
+          </statement>
+          <answer>
+            <p>
+              For example: "Euler's method for <m>y'=1-y</m>, <m>y(0)=0</m>, with step <m>h=0.5</m> on <m>[0,1]</m> and linear interpolation between steps gives <m>y(0.75)\approx0.625</m>, an overestimate by about <m>0.097</m>." It names the equation, the starting value, the method, the step, and the error.
+            </p>
+          </answer>
+        </task>
       </exercise>
+
+  <aside xml:id="aside-13-3-hidden-figures">
+    <title>Hidden figures</title>
+    <p>
+      In 1962 electronic computers calculated the path of John Glenn's orbital flight. Before launch, Glenn asked that Katherine Johnson, a mathematician at NASA's Langley center, check the numbers by hand. She worked through the equations on a mechanical desk calculator and confirmed them. In the film <em>Hidden Figures</em> (2016), her character reaches for Euler's method at the blackboard.
+    </p>
+    <p>
+      One Euler step already explains why an orbit takes about an hour and a half. The capsule <em>Friendship 7</em> flew at about <m>v=7840</m> meters per second, at a height where gravity gives an acceleration of about <m>9.2</m> meters per second squared. Take a step of <m>1</m> second:
+    </p>
+    <p><me>\text{change in velocity}\approx9.2\text{ m/s},
+\text{ directed toward the center of the Earth.}</me></p>
+    <p>
+      This push is perpendicular to the motion, so it turns the velocity through an angle of about
+    </p>
+    <p><me>\frac{9.2}{7840}\approx0.001173\text{ radian}</me></p>
+    <p>
+      and leaves the speed nearly unchanged. Every second the same rule applies again, at the new position and with the new direction. A full turn of <m>2\pi</m> radians therefore takes
+    </p>
+    <p><me>\frac{2\pi}{0.001173}\approx5350\text{ seconds}\approx89\text{ minutes}.</me></p>
+    <p>
+      NASA lists the orbital period of the flight as <m>88</m> minutes and <m>29</m> seconds.
+    </p>
+  </aside>
 
   </subsection>
 

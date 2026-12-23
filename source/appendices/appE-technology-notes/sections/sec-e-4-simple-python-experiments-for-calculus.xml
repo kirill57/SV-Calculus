@@ -1,7 +1,7 @@
 <section xml:id="sec-e-4-simple-python-experiments-for-calculus">
   <title>Simple Python experiments for calculus</title>
 
-  <introduction><p>These short Python examples implement numerical calculations from the book. Some use the built-in <c>math</c> module. Check their results against the known formulas and error estimates; plotting examples appear in the next section.</p></introduction><subsection xml:id="appsubsec-python-difference-quotients">
+  <introduction><p>These short Python examples implement numerical calculations from the book. Some use the built-in <c>math</c> module. Run the blocks of one experiment in order, because later blocks use functions defined in earlier ones. Check the results against the known formulas and error estimates. Plotting examples appear in the next section.</p></introduction><subsection xml:id="appsubsec-python-difference-quotients">
     <title>Experiment 1: difference quotients</title>
 
   <p>The derivative</p>
@@ -37,17 +37,39 @@ for h in [1, 0.1, 0.01, 0.001, 0.0001]:
 
   <p><me>\frac{(2+h)^2-2^2}{h}=4+h,</me></p>
 
-  <p>so the output is exactly</p>
+  <p>so in exact arithmetic the output is</p>
 
-  <p><me>5,\quad 4.1,\quad 4.01,\quad 4.001,\quad 4.0001</me></p>
+  <p><me>5,\quad 4.1,\quad 4.01,\quad 4.001,\quad 4.0001.</me></p>
 
-  <p>apart from floating-point representation.</p>
+  <p>Python prints</p>
+
+  <pre>
+1 5.0
+0.1 4.100000000000001
+0.01 4.009999999999891
+0.001 4.000999999999699
+0.0001 4.0001000000078335
+  </pre>
+
+  <p>The stray digits at the end are roundoff.  They grow as <m>h</m> shrinks, because the subtraction <m>f(a+h)-f(a)</m> cancels more and more digits.</p>
 
   <note xml:id="note-sec-e-4-simple-python-experiments-for-calculus-36">
     <title>Experiment habit</title>
       <p>Before running code, predict what should happen mathematically.</p>
       <p>After running code, compare the output with the prediction.</p>
   </note>
+
+  <aside xml:id="aside-e-4-tenths-in-binary">
+    <title>What Python says about <m>0.1+0.2</m></title>
+    <p>Ask Python for <c>0.1 + 0.2</c>, and it prints <c>0.30000000000000004</c>. Ask whether <c>0.1 + 0.2 == 0.3</c>, and it answers <c>False</c>.</p>
+    <p>The computer works in base two. A finite binary fraction has a power of <m>2</m> in its denominator. The denominator of <m>\frac1{10}</m> contains the factor <m>5</m>, so its binary digits go on forever, as the decimal digits of <m>\frac13</m> do:</p>
+    <p><me>\frac1{10}=0.0001\,1001\,1001\ldots_{\text{two}}
+=\left(\frac1{16}+\frac1{32}\right)+\left(\frac1{256}+\frac1{512}\right)+\cdots.</me></p>
+    <p>To check the pattern, add it up. The first pair is <m>\frac3{32}</m>, and each later pair is <m>\frac1{16}</m> of the one before. This is a geometric series, with sum</p>
+    <p><me>\frac{3/32}{1-1/16}=\frac3{32}\cdot\frac{16}{15}=\frac1{10}.</me></p>
+    <p>Python keeps <m>53</m> binary digits and rounds to the nearest number of that length. The stored values of <m>0.1</m> and <m>0.2</m> are both slightly too large, and the stored value of <m>0.3</m> is slightly too small. The mismatch shows up in the seventeenth digit.</p>
+    <p>For this reason, programs compare computed numbers with a tolerance, as in <c>abs(a - b) &lt; 1e-9</c>. Sums such as <c>0.5 + 0.25</c> come out exactly. Which of the numbers <m>0.6</m>, <m>0.75</m>, and <m>0.8</m> can Python store without error?</p>
+  </aside>
   </subsection>
 
   <subsection xml:id="appsubsec-python-bisection">
@@ -63,6 +85,8 @@ there is a root inside.  Bisection turns that theorem into an algorithm.</p>
   <p>in</p>
 
   <p><me>[1,2].</me></p>
+
+  <p>The endpoint values have opposite signs:</p>
 
   <p><me>f(1)=-1,
 \qquad
@@ -95,8 +119,7 @@ for step in range(20):
 
   <p><me>\frac1{2^{N+1}}.</me></p>
 
-  <p>The code is not only producing decimals.  It is carrying out the proof idea from
-Bolzano’s Theorem.</p>
+  <p>The code carries out the proof of Bolzano’s Theorem, one halving per step.  After <m>20</m> steps the midpoint is <m>1.3247180</m>, and the error bound is <m>\frac1{2^{21}}\approx4.8\times10^{-7}</m>.  The root is <m>1.32471796\ldots</m>, well inside the bound.</p>
   </subsection>
 
   <subsection xml:id="appsubsec-python-midpoint-rule">
@@ -140,7 +163,7 @@ for n in [4, 8, 16, 32, 64, 128]:
 
   <p><me>\pi.</me></p>
 
-  <p>A useful extension is to print the error:</p>
+  <p>A useful extension is to print the error</p>
 
   <p><me>|M_n-\pi|.</me></p>
 
@@ -156,7 +179,9 @@ for n in [4, 8, 16, 32, 64, 128]:
     print(n, approx, error)
   </pre>
 
-  <p>This experiment connects three chapters:</p>
+  <p>The errors for <m>n=4</m>, <m>8</m>, and <m>16</m> are about <m>0.00521</m>, <m>0.00130</m>, and <m>0.00033</m>.  Each doubling of <m>n</m> divides the error by about <m>4</m>, the pattern of an error proportional to <m>\frac1{n^2}</m>.</p>
+
+  <p>This experiment connects three topics:</p>
 
   <p><me>\text{definite integrals},
 \qquad
@@ -194,10 +219,12 @@ def euler(h, steps):
     return t, y
 
 for h in [0.5, 0.25, 0.1, 0.05]:
-    steps = int(2 / h)
+    steps = round(2 / h)
     t, y = euler(h, steps)
     print(h, t, y)
   </pre>
+
+  <p>The number of steps must be a whole number, and <c>round</c> turns the computed quotient <c>2 / h</c> into the nearest one.</p>
 
   <p>The values approximate the solution at</p>
 
@@ -215,13 +242,28 @@ import math
 exact = 1 - math.exp(-2)
 
 for h in [0.5, 0.25, 0.1, 0.05]:
-    steps = int(2 / h)
+    steps = round(2 / h)
     t, y = euler(h, steps)
     print(h, y, abs(y - exact))
   </pre>
 
-  <p>Smaller step sizes usually improve the approximation, but at the cost of more steps.
+  <p>The error is about <m>0.0138</m> for <m>h=0.1</m> and <m>0.0068</m> for <m>h=0.05</m>.  Halving the step size roughly halves the error and doubles the number of steps.
 The same tradeoff appeared in numerical integration.</p>
+
+  <exercise xml:id="checkpoint-e-4-missing-euler-step">
+    <title>The missing Euler step</title>
+    <introduction><p>To approximate the solution of <m>y'=1-y</m>, <m>y(0)=0</m> at <m>t=0.3</m> with <m>h=0.1</m>, a student changes one line of the program to <c>steps = int(0.3 / 0.1)</c>. The program returns <m>t=0.2</m>.</p></introduction>
+    <task>
+      <statement><p>Python evaluates <c>0.3 / 0.1</c> as <c>2.9999999999999996</c>, and <c>int</c> keeps only the digits before the decimal point. How many steps does the program take? Compute by hand the value of <m>y</m> that it returns, and the value it should have returned.</p></statement>
+      <hint><p>One Euler step is <m>y\to y+0.1(1-y)</m>. Starting from <m>y=0</m>, the first step gives <m>0.1</m>.</p></hint>
+      <answer><p>It takes <m>2</m> steps. The values are <m>0.1</m>, then <m>0.1+0.1(0.9)=0.19</m>, then <m>0.19+0.1(0.81)=0.271</m>. The program returns <m>0.19</m>, and the third step would have given <m>0.271</m>. For comparison, the exact value is <m>1-e^{-0.3}\approx0.259</m>.</p></answer>
+    </task>
+    <task>
+      <statement><p>Repair the line. How could the printed output have revealed the bug?</p></statement>
+      <hint><p>The program returns two numbers. Which of them has a known correct value?</p></hint>
+      <answer><p>Use <c>steps = round(0.3 / 0.1)</c>, which gives <m>3</m>. The returned <m>t</m> should agree with the requested time <m>0.3</m>, up to roundoff. The output <m>t=0.2</m> shows that a step is missing.</p></answer>
+    </task>
+  </exercise>
   </subsection>
 
   <subsection xml:id="appsubsec-python-newtons-method">
@@ -260,6 +302,8 @@ for n in range(8):
 
   <p><me>1.3247.</me></p>
 
+  <p>From the fifth step on, the printed residual stays at about <m>2\times10^{-16}</m>.  The iteration has reached the roundoff level, and further steps bring no improvement.</p>
+
   <p>A safer version checks whether the derivative is too close to zero:</p>
 
   <pre>
@@ -270,12 +314,12 @@ def newton_step(x):
     return x - f(x) / derivative
   </pre>
 
-  <p>The derivative guard prevents division by a very small derivative in this example. It does not guarantee convergence, and its numerical threshold depends on the scale of the equation.</p>
+  <p>The guard stops the computation before a division by a tiny derivative. Convergence still depends on the starting value, and a suitable threshold depends on the scale of the equation.</p>
 
   <p>Newton’s method can converge quickly from a suitable starting value. Bisection maintains a root bracket when a continuous function has opposite signs at its endpoints.</p>
 
   <table xml:id="tab-sec-e-4-simple-python-experiments-for-calculus-0">
-    <title>Experiment 5: Newton’s method</title><tabular halign="left" width="100%">
+    <title>Bisection and Newton’s method compared</title><tabular halign="left" width="100%">
       <col width="33.3%"/><col width="33.3%"/><col width="33.4%"/><row header="yes" bottom="medium">
         <cell><p><alert>method</alert></p></cell>
         <cell><p><alert>strength</alert></p></cell>
@@ -288,8 +332,8 @@ def newton_step(x):
       </row>
       <row>
         <cell><p>Newton</p></cell>
-        <cell><p>often very fast</p></cell>
-        <cell><p>can fail with bad starting points or small derivatives</p></cell>
+        <cell><p>often fast near a root</p></cell>
+        <cell><p>may diverge from a poor starting point or after a small derivative</p></cell>
       </row>
     </tabular>
   </table>

@@ -14,8 +14,8 @@
 
   <p>We add the values and divide by the number of values.</p>
 
-  <p>For a function, there are infinitely many values on an interval.  We cannot add them one
-by one.  But we can imitate the finite average with a Riemann sum.</p>
+  <p>A function has infinitely many values on an interval.  A Riemann sum lets us imitate the
+finite average.</p>
 
   <p>Let <m>f</m> be continuous on <m>[a,b]</m>, with <m>a&lt;b</m>.  Divide the interval into <m>n</m> equal pieces.  Then</p>
 
@@ -61,25 +61,11 @@ f_{\text{avg}}
 </me></p>
 
   <p>So the average value is the height of a rectangle whose area matches the signed area
-under the graph.</p>
-
-
-  <exercise xml:id="checkpoint-10-7-attained">
-        <title>Why does a continuous function reach its average value?</title>
-        <statement>
-          <p>
-            The average value theorem says there is some <m>c</m> in <m>[a,b]</m> with <m>f(c)=f_{\text{avg}}</m>. In your own words, why is continuity needed for that guarantee, and what would go wrong if the graph were allowed to jump over its average height?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            A continuous function on a closed interval attains its min and max, so its average is trapped between them. The Intermediate Value Theorem then supplies a height equal to that average.
-          </p>
-        </hint>
-      </exercise>
+under the graph.  This is the same number that appeared in <xref ref="sec-8-6-properties-of-the-integral"/>.  The computation
+above shows that it is also the limit of ordinary averages of sampled values.</p>
 
   <example xml:id="ex-sec-10-7-average-value-and-probability-1">
-    <title>average value of <m>x^2</m></title>
+    <title>The average value of <m>x^2</m> on <m>[0,3]</m></title>
     <p>Find the average value of</p>
 
   <p><me>f(x)=x^2</me></p>
@@ -106,17 +92,18 @@ under the graph.</p>
 
   <p>So the average value of <m>x^2</m> on <m>[0,3]</m> is <m>3</m>.</p>
 
-  <p>This does not mean that <m>x^2=3</m> at the midpoint <m>x=1.5</m>.  In fact,</p>
+  <p>The value at the midpoint <m>x=1.5</m> is smaller:</p>
 
   <p><me>(1.5)^2=2.25.</me></p>
 
-  <p>The average value is not usually the value at the midpoint.  It is the height that gives
-the same accumulated area.</p>
+  <p>The average value is the height that gives the same accumulated area.  The graph of <m>x^2</m>
+climbs faster toward the right end, and the large values there pull the average above the value at
+the midpoint.</p>
 
   <figure xml:id="fig-average-value-x-squared">
     <caption>The average value is the height of a rectangle with the same area as the region under the graph.</caption>
     <image width="75%">
-      <description><p>The average value is the height of a rectangle with the same area as the region under the graph.</p></description><latex-image>
+      <description><p>The region under <m>y=x^2</m> from <m>x=0</m> to <m>x=3</m> is shaded, and a rectangle of height <m>3</m> over the same interval is drawn on top of it. The curve lies below the dashed top of the rectangle on the left part and rises to height <m>9</m> at the right end.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -141,7 +128,7 @@ the same accumulated area.</p>
 \addplot[very thick, domain=0:3.1, samples=120] {x^2};
 \addplot[thick, dashed, domain=0:3, samples=2] {3};
 
-\node[anchor=west] at (axis cs:1.95,3.35) {\(f_{\text{avg}}=3\)};
+\node[anchor=south west] at (axis cs:0.1,3.05) {\(f_{\text{avg}}=3\)};
 \node[anchor=east] at (axis cs:2.35,6.1) {\(y=x^2\)};
 \end{axis}
 \end{tikzpicture}
@@ -151,7 +138,7 @@ the same accumulated area.</p>
     </example>
 
   <example xml:id="ex-sec-10-7-average-value-and-probability-2">
-    <title>average velocity</title>
+    <title>Average velocity as an average value</title>
     <p>If <m>s(t)</m> is position, then velocity is</p>
 
   <p><me>v(t)=s'(t).</me></p>
@@ -173,7 +160,7 @@ the same accumulated area.</p>
 \frac{s(b)-s(a)}{b-a}.</me></p>
 
   <p>This is the average velocity we used at the beginning of the book.  The integral formula
-has brought us back to the same idea:</p>
+leads back to the same idea:</p>
 
   <p><me>
 \text{average velocity}
@@ -183,7 +170,7 @@ has brought us back to the same idea:</p>
     </example>
 
   <example xml:id="ex-sec-10-7-average-value-and-probability-3">
-    <title>average temperature</title>
+    <title>Average temperature over twelve hours</title>
     <p>Suppose the temperature during a <m>12</m>-hour period is modeled by</p>
 
   <p><me>T(t)=60+10\sin\left(\frac{\pi t}{12}\right),
@@ -241,8 +228,68 @@ has brought us back to the same idea:</p>
   <p><me>T_{\text{avg}}\approx 66.37.</me></p>
 
   <p>The average is above <m>60</m> because this <m>12</m>-hour interval covers the positive half of
-the sine wave.</p>
+the sine wave.  It is below the maximum <m>70</m>, as an average must be.</p>
     </example>
+
+  <exercise xml:id="checkpoint-10-7-average-value">
+        <title>Averages of three samples, then six</title>
+        <introduction>
+          <p>
+            The average value of <m>f(x)=x^2</m> on <m>[0,3]</m> is <m>3</m>. Approach it with ordinary averages.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Average the values of <m>f</m> at the three points <m>1,2,3</m>, and then at the six points <m>0.5,1,1.5,2,2.5,3</m>.
+            </p>
+          </statement>
+          <answer>
+            <p>
+              Three points: <m>\frac{1+4+9}{3}=\frac{14}{3}\approx4.67</m>. Six points: <m>\frac{0.25+1+2.25+4+6.25+9}{6}=\frac{22.75}{6}\approx3.79</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Why are both averages larger than <m>3</m>? What will happen to them as the number of points grows?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The samples are taken at the right ends of the subintervals, and <m>f</m> is increasing.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              In each subinterval the right end has the largest value, so each sample is too large. With more points the averages decrease toward <m>3</m>, because the average of <m>n</m> samples equals <m>\frac{1}{3}\sum f(x_i)\,\Delta x</m>, a Riemann sum for <m>\frac13\int_0^3x^2\,dx</m>.
+            </p>
+          </answer>
+        </task>
+      </exercise>
+
+  <aside xml:id="aside-10-7-waiting-for-the-bus">
+    <title>Why the wait is longer than you expect</title>
+    <p>
+      Six buses an hour stop at a corner, so the average gap between buses is <m>10</m> minutes. If the gaps were all equal, a person who arrives at a random moment would wait <m>5</m> minutes on average. Suppose the gaps alternate between <m>5</m> and <m>15</m> minutes. What is the average wait now?
+    </p>
+    <p>
+      Look at one cycle of <m>20</m> minutes, and let <m>w(t)</m> be the wait of a person who arrives at time <m>t</m>. During the short gap <m>w</m> falls from <m>5</m> to <m>0</m>. During the long gap it falls from <m>15</m> to <m>0</m>. Its average value is
+    </p>
+    <p><me>\frac1{20}\left(\int_0^5(5-t)\,dt+\int_0^{15}(15-t)\,dt\right)
+=\frac1{20}\left(\frac{25}{2}+\frac{225}{2}\right)=6.25\text{ minutes}.</me></p>
+    <p>
+      The number of buses is the same, and the average wait has grown by a quarter. A random arrival is three times as likely to fall into a long gap as into a short one, so long gaps are counted more often.
+    </p>
+    <p>
+      The same effect appears in schools. A college with one class of <m>20</m> students and one class of <m>180</m> reports an average class size of <m>100</m>. Ask the <m>200</m> students instead, and their average answer is
+    </p>
+    <p><me>\frac{20\cdot20+180\cdot180}{200}=164.</me></p>
+    <p>
+      Both averages are correct. They weight the classes differently, and a density in the next part of this section is a weight of the same kind.
+    </p>
+  </aside>
   </subsection>
 
   <subsection xml:id="subsec-average-value-theorem-integrals">
@@ -256,9 +303,9 @@ the sine wave.</p>
 
   <p><me>x=\sqrt3,</me></p>
 
-  <p>the graph actually reaches its average height.</p>
+  <p>the graph reaches its average height.</p>
 
-  <p>That is guaranteed for continuous functions.</p>
+  <p>Every continuous function does the same.</p>
 
   <theorem xml:id="thm-sec-10-7-average-value-and-probability-84">
     <title>Average value theorem for integrals</title>
@@ -305,8 +352,8 @@ continuous, the Intermediate Value Theorem says that <m>f</m> takes every value 
   <paragraphs>
     <title>Why continuity matters</title>
 
-  <p>The average value can exist even when the function is not continuous.  But without
-continuity, the function may not actually equal its average anywhere.</p>
+  <p>The average value also makes sense for many discontinuous functions.  Such a function can
+jump over its average value without ever taking it.</p>
 
   <p>Define</p>
 
@@ -328,29 +375,53 @@ continuity, the function may not actually equal its average anywhere.</p>
 =
 \frac12.</me></p>
 
-  <p>But <m>f(x)</m> is only <m>0</m> or <m>1</m>.  It is never equal to <m>\frac12</m>.</p>
+  <p>The only values of <m>f</m> are <m>0</m> and <m>1</m>, so <m>f</m> never equals <m>\frac12</m>.</p>
 
   <note xml:id="note-sec-10-7-average-value-and-probability-85">
-    <title>Moral</title>
+    <title>What continuity adds</title>
       <p>The formula</p>
         <p><me>f_{\text{avg}}=\frac1{b-a}\int_a^b f(x)\,dx</me></p>
-      <p>can make sense for many integrable functions.  But the guarantee that the function
-actually reaches its average value uses continuity.</p>
+      <p>makes sense for every integrable function.  The guarantee that the function
+reaches its average value uses continuity.</p>
   </note>
   </paragraphs>
 
-  <exercise xml:id="checkpoint-10-7-average-value">
-        <title>Why is the average value of a function an integral divided by a length?</title>
-        <statement>
-          <p>
-            A finite average adds values and divides by how many there are. In your own words, why does a continuous function on <m>[a,b]</m> need <m>\frac{1}{b-a}\int_a^b f(x)\,dx</m> instead, and what is being added in the numerator?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            There are infinitely many values, so we imitate the finite average with a Riemann sum. The integral accumulates the values; dividing by the length of the interval turns that total into an average height.
-          </p>
-        </hint>
+  <exercise xml:id="checkpoint-10-7-attained">
+        <title>Two averages, one guarantee</title>
+        <task>
+          <statement>
+            <p>
+              The temperature <m>T(t)=60+10\sin\left(\frac{\pi t}{12}\right)</m>, <m>0\le t\le12</m>, has average value <m>60+\frac{20}{\pi}</m>. Why must the temperature equal its average at some time? Find all such times, to two decimal places.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Reduce the equation to <m>\sin\left(\frac{\pi t}{12}\right)=\frac2\pi</m>. The sine takes this value twice in the interval.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>T</m> is continuous, so the average value theorem guarantees such a time. The solutions are <m>t=\frac{12}{\pi}\arcsin\frac2\pi\approx2.64</m> hours and, by symmetry about <m>t=6</m>, <m>t\approx9.36</m> hours.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              During one hour a bus carries <m>12</m> passengers for the first <m>40</m> minutes and <m>30</m> passengers for the last <m>20</m> minutes. Find the average number of passengers over the hour. Was there a moment with that many passengers on board? Which hypothesis of the theorem decides the matter?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The number of passengers is a function with one jump. Integrate it over <m>60</m> minutes.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The average is <m>\frac{12\cdot40+30\cdot20}{60}=18</m>, and at no moment were there <m>18</m> passengers. The function jumps from <m>12</m> to <m>30</m>. It is discontinuous, so the theorem does not apply.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -382,13 +453,13 @@ length of that interval:</p>
 
   <note xml:id="note-sec-10-7-average-value-and-probability-86">
     <title>Probability density on an interval</title>
-      <p>A function <m>p(x)</m> is a probability density on <m>[a,b]</m> if</p>
+      <p>An integrable function <m>p(x)</m> is a probability density on <m>[a,b]</m> if</p>
         <p><me>p(x)\ge0</me></p>
-      <p>and</p>
+      <p>for every <m>x</m> in <m>[a,b]</m>, and</p>
         <p><me>
 \int_a^b p(x)\,dx=1.
 </me></p>
-      <p>Then the probability that the outcome <m>X</m> lies between <m>c</m> and <m>d</m>, where
+      <p>If an outcome <m>X</m> has this density, then the probability that <m>X</m> lies between <m>c</m> and <m>d</m>, where
 <m>a\le c\le d\le b</m>, is</p>
         <p><me>
 P(c\le X\le d)=\int_c^d p(x)\,dx.
@@ -398,7 +469,7 @@ P(c\le X\le d)=\int_c^d p(x)\,dx.
   <p>The total area under a probability density is <m>1</m>, because total probability is <m>1</m>.</p>
 
   <example xml:id="ex-sec-10-7-average-value-and-probability-6">
-    <title>a triangular density</title>
+    <title>A density that favors the right half</title>
     <p>Let</p>
 
   <p><me>p(x)=2x,
@@ -445,7 +516,7 @@ x^2\Big|_0^{1/2}
   <figure xml:id="fig-triangular-density">
     <caption>For the density <m>p(x)=2x</m>, probability is area under the density curve.</caption>
     <image width="75%">
-      <description><p>For the density <m>p(x)=2x</m>, probability is area under the density curve.</p></description><latex-image>
+      <description><p>The line <m>p(x)=2x</m> rises from <m>0</m> at <m>x=0</m> to <m>2</m> at <m>x=1</m>. The triangle under the line from <m>x=0</m> to <m>x=\frac12</m> is shaded and labeled with its area <m>\frac14</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.76\textwidth,
@@ -474,9 +545,9 @@ x^2\Big|_0^{1/2}
     </example>
 
   <paragraphs>
-    <title>Density is not probability</title>
+    <title>Density and probability</title>
 
-  <p>A probability is between <m>0</m> and <m>1</m>.  A density does not have to be.</p>
+  <p>A probability lies between <m>0</m> and <m>1</m>.  A density can be larger than <m>1</m>.</p>
 
   <p>For example, define</p>
 
@@ -487,8 +558,8 @@ x^2\Big|_0^{1/2}
 
   <p><me>\int_0^{1/4}4\,dx=1,</me></p>
 
-  <p>so this is a probability density on <m>[0,\frac14]</m>.  The density value <m>4</m> is bigger
-than <m>1</m>, and that is not a problem.</p>
+  <p>so this is a probability density on <m>[0,\frac14]</m>.  The density value <m>4</m> is larger
+than <m>1</m>, while every probability computed from it is an area of at most <m>1</m>.</p>
 
   <p>The probability of an interval is area:</p>
 
@@ -500,26 +571,90 @@ than <m>1</m>, and that is not a problem.</p>
 =
 0.4.</me></p>
 
+  <p>A single point has no width, so it has probability <m>P(X=c)=\int_c^cp(x)\,dx=0</m>, whatever the
+density is there.</p>
+
   <warning xml:id="warn-sec-10-7-average-value-and-probability-87">
-    <title>Warning</title>
-      <p>A density value is not a probability.  A density measures probability per unit length.
-Only an integral of density over an interval gives probability.</p>
+    <title>Integrate a density to get a probability</title>
+      <p>A density measures probability per unit length.  Its integral over an interval is a
+probability.  Its value at a point is a rate.</p>
   </warning>
   </paragraphs>
 
   <exercise xml:id="checkpoint-10-7-density-not-probability">
-        <title>Why is a density value not a probability?</title>
+        <title>Reading the number <m>p(1)=3</m></title>
         <statement>
           <p>
-            A probability density can be larger than <m>1</m>, even though a probability cannot. In your own words, why does <m>p(x)</m> measure probability per unit length, and why is only an integral of density over an interval a probability?
+            The function <m>p(x)=3x^2</m> is a probability density on <m>[0,1]</m>, and <m>p(1)=3</m>. What does this value say?
           </p>
         </statement>
+        <choices randomize="yes">
+          <choice>
+            <statement><p>The probability that <m>X=1</m> is <m>3</m>.</p></statement>
+            <feedback><p>A probability is at most <m>1</m>, and a single point has probability <m>0</m>. The value of a density has units of probability per length.</p></feedback>
+          </choice>
+          <choice correct="yes">
+            <statement><p>A short interval at the right end, of length <m>0.01</m>, has probability close to <m>0.03</m>.</p></statement>
+            <feedback><p>Yes. Density times a short length approximates probability: <m>3(0.01)=0.03</m>. The exact value is <m>1-(0.99)^3\approx0.0297</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>Every value of <m>X</m> near <m>1</m> is three times as likely as every other value.</p></statement>
+            <feedback><p>The density changes from point to point. To compare two locations, compare the densities there: near <m>x=\frac12</m> the density is <m>\frac34</m>, so short intervals near <m>1</m> are four times as likely as equally short intervals near <m>\frac12</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>A mistake was made, because a density stays below <m>1</m>.</p></statement>
+            <feedback><p>The total area must be <m>1</m>, and here <m>\int_0^13x^2\,dx=1</m>. The height of a density may exceed <m>1</m>.</p></feedback>
+          </choice>
+        </choices>
         <hint>
           <p>
-            Units matter: density times length gives probability. A tall spike on a short interval can still enclose area less than <m>1</m>.
+            What is the area of a thin strip under the graph with height about <m>3</m> and width <m>0.01</m>?
           </p>
         </hint>
+        <answer>
+          <p>
+            A short interval of length <m>0.01</m> at the right end has probability close to <m>0.03</m>. A density multiplied by a small length gives a small probability, <m>dP=p(x)\,dx</m>.
+          </p>
+        </answer>
       </exercise>
+
+  <aside xml:id="aside-10-7-buffon-needles">
+    <title>Finding <m>\pi</m> by dropping needles</title>
+    <p>
+      Rule a floor with parallel lines one unit apart and drop a needle one unit long. How often does it land across a line? The Comte de Buffon asked and answered this question in the eighteenth century, and the answer contains <m>\pi</m>.
+    </p>
+    <image width="62%">
+      <description><p>Three horizontal lines one unit apart with several needles of length one scattered over them. One needle, drawn in red, crosses the middle line at an angle theta. A dashed right triangle shows that its vertical extent is the sine of theta.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=1.55, every node/.style={font=\small}]
+\foreach \y in {0,1,2} {\draw[gray, thick] (-0.1,\y) -- (6.2,\y);}
+\draw[very thick, NavyBlue] (0.23,0.329) -- (1.17,0.671);
+\draw[very thick, NavyBlue] (1.771,0.63) -- (1.429,1.57);
+\draw[very thick, NavyBlue] (2.09,1.887) -- (2.91,1.313);
+\draw[very thick, NavyBlue] (0.517,1.871) -- (1.283,1.229);
+\draw[very thick, NavyBlue] (5.45,1.467) -- (5.95,2.333);
+\draw[very thick, BrickRed] (3.6,0.5) -- (4.243,1.266);
+\draw[dashed] (3.6,0.5) -- (4.243,0.5) -- (4.243,1.266);
+\draw (3.82,0.5) arc[start angle=0, end angle=50, radius=0.22];
+\node[anchor=west] at (3.8,0.62) {\(\theta\)};
+\node[anchor=west] at (4.27,0.75) {\(\sin\theta\)};
+\draw[&lt;-&gt;] (6.05,0) -- (6.05,1);
+\node[left] at (6.05,0.5) {\(1\)};
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      Let <m>\theta</m> be the angle between the needle and the lines. All angles from <m>0</m> to <m>\pi</m> are equally likely, and so are all positions of the needle between the lines. Across the lines, the needle extends a distance <m>\sin\theta</m>. The lines are one unit apart, so a needle with that extent meets a line with probability <m>\sin\theta</m>. The overall probability is the average value of <m>\sin\theta</m>:
+    </p>
+    <p><me>\frac1\pi\int_0^\pi\sin\theta\,d\theta=\frac2\pi\approx0.637.</me></p>
+    <p>
+      Read backward, this is an experiment that measures <m>\pi</m>. If <m>N</m> drops give <m>C</m> crossings, then <m>\frac CN\approx\frac2\pi</m>, and
+    </p>
+    <p><me>\pi\approx\frac{2N}{C}.</me></p>
+    <p>
+      For instance, <m>637</m> crossings in <m>1000</m> drops give <m>3.14</m>. What probability do you get if the needle is only half a unit long?
+    </p>
+  </aside>
 
   </subsection>
 
@@ -558,22 +693,8 @@ E[X]=\int_a^b x\,p(x)\,dx.
 probability version of center of mass.</p>
 
 
-  <exercise xml:id="checkpoint-10-7-expected-value">
-        <title>Why is expected value the probability version of center of mass?</title>
-        <statement>
-          <p>
-            The expected value is <m>E[X]=\int_a^b x\,p(x)\,dx</m>. In your own words, why is <m>x\,p(x)\,dx</m> a small contribution to an average outcome, and why is this the same averaging idea as weighting position by mass?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            The small probability near <m>x</m> is about <m>p(x)\,dx</m>. Multiplying by the outcome <m>x</m> and adding produces a balance point of the distribution.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-10-7-average-value-and-probability-8">
-    <title>expected value of a uniform density</title>
+    <title>Expected value of a uniform density</title>
     <p>Let</p>
 
   <p><me>p(x)=\frac1{b-a},
@@ -607,7 +728,7 @@ probability version of center of mass.</p>
     </example>
 
   <example xml:id="ex-sec-10-7-average-value-and-probability-9">
-    <title>expected value for the triangular density</title>
+    <title>Expected value for the density <m>2x</m></title>
     <p>For</p>
 
   <p><me>p(x)=2x,
@@ -639,6 +760,44 @@ heavier near <m>1</m>.</p>
         <p><me>\int_a^b p(x)\,dx=1.</me></p>
       <p>Probability density is mass density with total mass normalized to <m>1</m>.</p>
   </note>
+
+  <exercise xml:id="checkpoint-10-7-expected-value">
+        <title>Balance points of two densities</title>
+        <task>
+          <statement>
+            <p>
+              Verify that <m>p(x)=\frac34x(2-x)</m> is a probability density on <m>[0,2]</m>. Then find its expected value without computing another integral.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The graph of <m>x(2-x)</m> is a parabola that is symmetric about the line <m>x=1</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>p\ge0</m> on <m>[0,2]</m>, and <m>\displaystyle\frac34\int_0^2(2x-x^2)\,dx=\frac34\left(4-\frac83\right)=1</m>. By symmetry the density balances at <m>E[X]=1</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              For the density <m>q(x)=\frac x2</m> on <m>[0,2]</m>, compute <m>E[X]</m>. Then find the probability that <m>X</m> is smaller than <m>E[X]</m>. Is it <m>\frac12</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Think of a rod with density <m>\frac x2</m>. The expected value is its center of mass.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>\displaystyle E[X]=\int_0^2x\cdot\frac x2\,dx=\frac43</m>, and <m>\displaystyle P\left(X\lt\tfrac43\right)=\int_0^{4/3}\frac x2\,dx=\frac49</m>. This is less than <m>\frac12</m>. A balance point equalizes the moments on its two sides, and the probabilities on the two sides may differ.
+            </p>
+          </answer>
+        </task>
+      </exercise>
     </subsection>
 
   <subsection xml:id="subsec-normal-distribution-preview">
@@ -669,7 +828,7 @@ e^{-\frac{(x-\mu)^2}{2\sigma^2}}.</me></p>
   <figure xml:id="fig-standard-normal-density">
     <caption>For a normal density, probabilities are areas under the bell-shaped curve.</caption>
     <image width="75%">
-      <description><p>For a normal density, probabilities are areas under the bell-shaped curve.</p></description><latex-image>
+      <description><p>The bell-shaped graph of the standard normal density from <m>x=-4</m> to <m>x=4</m>, highest at <m>x=0</m>, where its value is about <m>0.4</m>. The region between <m>x=-1</m> and <m>x=1</m> is shaded and labeled as the probability <m>P(-1\le X\le1)</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -705,24 +864,25 @@ e^{-\frac{(x-\mu)^2}{2\sigma^2}}.</me></p>
 \int_{-1}^{1}
 \frac1{\sqrt{2\pi}}e^{-x^2/2}\,dx.</me></p>
 
-  <p>This integral has a perfectly clear meaning: it is an area, and therefore a probability.</p>
+  <p>This integral is an area, and therefore a probability.  Numerical integration gives the
+value <m>0.6827</m>, to four decimal places.</p>
 
-  <p>However, the function</p>
+  <p>The Fundamental Theorem gives no elementary formula for this number.  The function</p>
 
   <p><me>e^{-x^2/2}</me></p>
 
-  <p>does not have an elementary antiderivative.  That means no combination of the usual
-functions from algebra, trigonometry, exponentials, and logarithms gives an exact
-antiderivative.</p>
+  <p>has no elementary antiderivative: no finite combination of the usual functions from algebra,
+trigonometry, exponentials, and logarithms has it as a derivative.</p>
 
-  <p>So probability leads naturally to integrals that are meaningful but not elementary.</p>
+  <p>So probability leads naturally to integrals that have a clear meaning and need numerical
+values.</p>
 
   <p>For the standard normal distribution, we define the accumulation function</p>
 
   <p><me>\Phi(z)=\int_{-\infty}^{z}
 \frac1{\sqrt{2\pi}}e^{-x^2/2}\,dx.</me></p>
 
-  <p>The infinite endpoint will be made precise later when we study improper integrals.
+  <p>The infinite endpoint will be made precise in <xref ref="sec-11-7-improper-integrals"/>.
 For now, the meaning is this: <m>\Phi(z)</m> is the probability that a standard normal
 variable is at most <m>z</m>.</p>
 
@@ -738,9 +898,64 @@ variable is at most <m>z</m>.</p>
 exists.  The integral can define a new function.</p>
   </note>
 
+  <exercise xml:id="checkpoint-10-7-one-standard-deviation">
+        <title>One number for every bell curve</title>
+        <introduction>
+          <p>
+            For a standard normal variable, <m>P(-1\le X\le1)\approx0.683</m>, and the total area under the density is <m>1</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Use symmetry to estimate <m>P(X\ge1)</m> and <m>\Phi(1)</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The area outside the interval from <m>-1</m> to <m>1</m> splits into two equal tails.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>P(X\ge1)\approx\frac{1-0.683}{2}\approx0.159</m>, and <m>\Phi(1)=1-P(X\ge1)\approx0.841</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Now let <m>X</m> be normal with mean <m>\mu</m> and standard deviation <m>\sigma</m>. Substitute <m>x=\mu+\sigma z</m> to show that <m>P(\mu-\sigma\le X\le\mu+\sigma)</m> is the same number <m>0.683</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Here <m>dx=\sigma\,dz</m>. Change the limits as well.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The limits become <m>z=-1</m> and <m>z=1</m>, the exponent becomes <m>-z^2/2</m>, and the factor <m>\sigma</m> from <m>dx</m> cancels the <m>\sigma</m> in the denominator:
+            </p>
+            <p><me>\int_{\mu-\sigma}^{\mu+\sigma}\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\,dx=\int_{-1}^{1}\frac1{\sqrt{2\pi}}e^{-z^2/2}\,dz\approx0.683.</me></p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Scores on a test are modeled by a normal density with mean <m>500</m> and standard deviation <m>100</m>. About what fraction of the scores exceeds <m>600</m>?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              The score <m>600</m> is one standard deviation above the mean, so the fraction is <m>P(X\ge1)</m> for a standard normal variable, about <m>0.159</m>, or <m>16</m> percent.
+            </p>
+          </answer>
+        </task>
+      </exercise>
+
   <p>Average value and probability both use integrals to summarize spread-out information.
-The next section changes the geometry again.  Instead of adding vertical strips, slices,
-or forces, we add tiny pieces of a curve itself.</p>
+The next section returns to geometry.  There the small piece is a tiny piece of a curve itself.</p>
   </subsection>
 
 

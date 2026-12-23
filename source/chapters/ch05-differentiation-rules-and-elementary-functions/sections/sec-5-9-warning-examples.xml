@@ -2,15 +2,13 @@
   <title>Warning examples</title>
 
   <introduction><p>Sums, products, quotients, compositions, and inverses require different differentiation rules. These examples show common errors in choosing a rule, applying the chain rule, and ignoring a function's domain.</p></introduction><subsection xml:id="subsec-product-rule-not-product-of-derivatives">
-    <title>The product rule is not <m>(fg)'=f'g'</m></title>
+    <title>Testing the guess <m>(fg)'=f'g'</m></title>
 
   <p>A common mistake is to guess that the derivative of a product is the product of the derivatives:</p>
 
   <p><me>(fg)' \stackrel{\text{wrong}}{=} f'g'.</me></p>
 
-  <p>This is false.</p>
-
-  <p>Take the simplest possible example:</p>
+  <p>One example shows that this guess is false.  Take</p>
 
   <p><me>f(x)=x,
 \qquad
@@ -24,11 +22,11 @@ g(x)=x.</me></p>
 
   <p><me>(fg)'(x)=2x.</me></p>
 
-  <p>But</p>
+  <p>The guess gives</p>
 
   <p><me>f'(x)g'(x)=1\cdot1=1.</me></p>
 
-  <p>These are not the same.  For example, at <m>x=3</m>,</p>
+  <p>At <m>x=3</m>, for example, the two values are far apart:</p>
 
   <p><me>(fg)'(3)=6,
 \qquad
@@ -50,12 +48,12 @@ f'(3)g'(3)=1.</me></p>
 \qquad\text{and}\qquad
 f(x)g'(x)\Delta x.</me></p>
 
-  <p>That is why two terms appear.</p>
+  <p>Two strips give two terms.</p>
 
   <figure xml:id="fig-product-rule-warning-strips">
-    <caption>A changing product has two first-order contributions, not one.</caption>
+    <caption>A changing product has two first-order contributions, one from each factor.</caption>
     <image width="75%">
-      <description><p>A changing product has two first-order contributions, not one.</p></description><latex-image>
+      <description><p>A rectangle with sides f and g. A tall strip on its right edge is labeled g df, a wide strip along its top edge is labeled f dg, and a small rectangle in the upper right corner is labeled df dg.</p></description><latex-image>
 \begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
   % original rectangle
   \draw[thick] (0,0) rectangle (4.5,2.8);
@@ -101,7 +99,7 @@ f(x)g'(x)\Delta x.</me></p>
 
   <p><me>(fg)'=fg'+gf'.</me></p>
 
-  <p>The false rule <m>f'g'</m> forgets the original sizes <m>f</m> and <m>g</m>.  But the original sizes matter.  A small change in the width of a large rectangle adds more area than the same change in the width of a small rectangle.</p>
+  <p>The false rule <m>f'g'</m> leaves out the original sizes <m>f</m> and <m>g</m>.  Those sizes set the scale: the same small change in width adds more area to a tall rectangle than to a short one.</p>
 
   <paragraphs>
     <title>Another quick test</title>
@@ -116,15 +114,15 @@ g(x)=\sin x.</me></p>
 
   <p><me>(fg)'=2x\sin x+x^2\cos x.</me></p>
 
-  <p>But</p>
+  <p>The false rule gives</p>
 
   <p><me>f'g'=(2x)(\cos x)=2x\cos x.</me></p>
 
-  <p>The false rule loses the term <m>2x\sin x</m> and changes the other term.  It is not a small error.  It is a different derivative.</p>
+  <p>It loses the term <m>2x\sin x</m> and changes the other term.  At <m>x=\pi</m> the derivative is <m>-\pi^2\approx-9.87</m>, and the false rule gives <m>-2\pi\approx-6.28</m>.</p>
 
   <warning xml:id="warn-sec-5-9-warning-examples-55">
-    <title>Product warning</title>
-      <p>Do not multiply derivatives.  Differentiate the product by letting each factor change once:</p>
+    <title>A product needs two terms</title>
+      <p>Let each factor change once while the other keeps its size:</p>
         <p><me>
 (fg)'=f'g+fg'.
 </me></p>
@@ -132,17 +130,41 @@ g(x)=\sin x.</me></p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-5-9-not-product-of-derivatives">
-        <title>Why is the derivative of a product not the product of the derivatives?</title>
-        <statement>
+        <title>A growing field</title>
+        <introduction>
           <p>
-            The false rule <m>(fg)'=f'g'</m> forgets the original sizes of the factors. In your own words, why do those sizes matter, and what do the two first-order strips record that the false rule throws away?
+            A rectangular field is <m>100</m> meters long and <m>50</m> meters wide. The length grows at <m>2</m> meters per day and the width at <m>3</m> meters per day.
           </p>
-        </statement>
-        <hint>
-          <p>
-            A small change in the width of a large rectangle adds more area than the same change in a small rectangle. Each factor must change once, weighted by the other factor.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find the rate of growth of the area with the product rule. What does the false rule <m>f'g'</m> give? Which answer agrees with the actual change of area during the first day, when the field grows to <m>102</m> by <m>53</m> meters?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The area starts at <m>5000</m> square meters. Compare it with <m>102\cdot53</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The product rule gives <m>2\cdot50+100\cdot3=400</m> square meters per day. The false rule gives <m>6</m>. The actual change is <m>5406-5000=406</m> square meters. The extra <m>6</m> is the small corner, which is all that the false rule sees.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Repeat the calculation for a field that is <m>200</m> meters long, with every other number the same.
+            </p>
+          </statement>
+          <answer>
+            <p>
+              The product rule gives <m>2\cdot50+200\cdot3=700</m> square meters per day. The false rule still gives <m>6</m>, because it takes no account of the size of the field.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -166,12 +188,12 @@ g(x)=x^2.</me></p>
 
   <p><me>g(f(x))=(\sin x)^2.</me></p>
 
-  <p>They use the same two functions, but in different orders.</p>
+  <p>They use the same two functions in different orders.</p>
 
   <figure xml:id="fig-chain-rule-order-warning">
     <caption>The same two functions in different orders produce different chains.</caption>
     <image width="75%">
-      <description><p>The same two functions in different orders produce different chains.</p></description><latex-image>
+      <description><p>Two flow diagrams. In the upper one x is squared first and then the sine is taken, giving sine of x squared. In the lower one the sine is taken first and the result is squared, giving the square of sine x.</p></description><latex-image>
 \begin{tikzpicture}[every node/.style={font=\small}, node distance=2.6cm]
   % first chain
   \node (x1) at (0,1.3) {\(\boxed{x}\)};
@@ -218,7 +240,7 @@ g(x)=x^2.</me></p>
 \frac{d}{dx}(\sin x)^2=2\sin x\cos x.
 </me></p>
 
-  <p>These are not the same derivative because the original functions are not the same function.</p>
+  <p>The derivatives differ because the original functions differ.</p>
 
   <p>The chain rule says</p>
 
@@ -226,7 +248,7 @@ g(x)=x^2.</me></p>
 \frac{d}{dx}f(g(x))=f'(g(x))g'(x).
 </me></p>
 
-  <p>The outside derivative is evaluated at the inside value.  That detail is easy to miss.</p>
+  <p>The outside derivative is evaluated at the inside value.</p>
 
   <p>For</p>
 
@@ -257,7 +279,7 @@ g(x)=x^2.</me></p>
   <p><me>2x\cos(x^2).</me></p>
 
   <paragraphs>
-    <title>A wrong answer and why it is wrong</title>
+    <title>The right derivative of a different function</title>
 
   <p>For</p>
 
@@ -267,19 +289,15 @@ g(x)=x^2.</me></p>
 
   <p><me>2\sin x\cos x.</me></p>
 
-  <p>But that is the derivative of</p>
+  <p>This is a correct derivative, and it belongs to</p>
 
-  <p><me>(\sin x)^2,</me></p>
-
-  <p>not of</p>
-
-  <p><me>\sin(x^2).</me></p>
+  <p><me>(\sin x)^2.</me></p>
 
   <p>The mistake changed the order of construction.</p>
 
   <warning xml:id="warn-sec-5-9-warning-examples-56">
-    <title>Chain warning</title>
-      <p>Differentiate from the outside inward, but keep the layers in their original order.</p>
+    <title>Keep the layers in order</title>
+      <p>Differentiate from the outside inward, and keep the layers in their original order.</p>
         <p><me>\text{outside derivative at the inside value}
 \quad \times \quad
 \text{inside derivative}.</me></p>
@@ -287,23 +305,46 @@ g(x)=x^2.</me></p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-5-9-keep-the-layers">
-        <title>Why does mixing composition order produce the wrong derivative?</title>
+        <title>Whose derivative is this?</title>
         <statement>
           <p>
-            The functions <m>\sin(x^2)</m> and <m>(\sin x)^2</m> use the same pieces in different orders, so their derivatives are different. In your own words, why must the outside derivative be evaluated at the inside value, and what common wrong answer comes from swapping the layers?
+            Which function has the derivative <m>3\sin^2x\,\cos x</m>?
           </p>
         </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>(\sin x)^3</m></p></statement>
+            <feedback><p>Yes. The cube is the outside layer, so its derivative <m>3u^2</m> is evaluated at <m>u=\sin x</m> and multiplied by <m>\cos x</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\sin(x^3)</m></p></statement>
+            <feedback><p>Here the sine is outside, and the derivative is <m>3x^2\cos(x^3)</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\sin(3x)</m></p></statement>
+            <feedback><p>The inside function <m>3x</m> has rate <m>3</m>, so the derivative is <m>3\cos(3x)</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>(\cos x)^3</m></p></statement>
+            <feedback><p>The order of the layers is right, and the inside function is different. The derivative is <m>-3\cos^2x\,\sin x</m>.</p></feedback>
+          </choice>
+        </choices>
         <hint>
           <p>
-            Differentiate from the outside inward, but keep the original construction. The wrong answer <m>2\sin x\cos x</m> belongs to a different function.
+            Read the expression as (outside derivative at the inside value) times (inside derivative). Which factor is the inside derivative?
           </p>
         </hint>
+        <answer>
+          <p>
+            <m>(\sin x)^3</m>.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-inverse-can-fail-differentiable-warning">
-    <title>An inverse can fail to be differentiable</title>
+    <title>When the inverse has a vertical tangent</title>
 
   <p>The inverse derivative formula says:</p>
 
@@ -311,11 +352,11 @@ g(x)=x^2.</me></p>
 \qquad
 \text{when } b=f(a).</me></p>
 
-  <p>But this formula has a condition:</p>
+  <p>The formula has a condition:</p>
 
   <p><me>f'(a)\neq0.</me></p>
 
-  <p>The condition matters.</p>
+  <p>An example shows what can happen when <m>f'(a)=0</m>.</p>
 
   <p>Let</p>
 
@@ -337,9 +378,7 @@ g(x)=x^2.</me></p>
 
   <p><me>f'(0)=0.</me></p>
 
-  <p>The inverse derivative formula would require division by zero.  That is already a warning.</p>
-
-  <p>Check directly.  Let</p>
+  <p>The inverse derivative formula would require division by zero, so we return to the definition of the derivative.  Let</p>
 
   <p><me>g(x)=\sqrt[3]{x}.</me></p>
 
@@ -363,37 +402,61 @@ g(x)=x^2.</me></p>
 
   <p><me>h\to0,</me></p>
 
-  <p>this quotient becomes unbounded.  It does not approach a finite number.  Therefore</p>
+  <p>this quotient becomes unbounded.  Therefore</p>
 
   <p><me>g'(0)</me></p>
 
-  <p>does not exist as a finite derivative.</p>
+  <p>does not exist.</p>
 
-  <p>The geometry explains the algebra.  The graph of <m>y=x^3</m> has a horizontal tangent at the origin.  Reflecting across the line <m>y=x</m> turns that horizontal tangent into a vertical tangent.  A vertical tangent does not have a finite slope as a function <m>y=g(x)</m>.</p>
+  <p>The geometry explains the algebra.  The graph of <m>y=x^3</m> has a horizontal tangent at the origin.  Reflecting across the line <m>y=x</m> turns that horizontal tangent into a vertical tangent, and a vertical line has no finite slope.</p>
 
   <warning xml:id="warn-sec-5-9-warning-examples-57">
-    <title>Inverse warning</title>
-      <p>An inverse may exist even when the inverse derivative formula cannot be used.  If the original tangent is horizontal, the inverse tangent may be vertical.</p>
+    <title>Check the original slope first</title>
+      <p>A strictly increasing function has an inverse even if <m>f'(a)=0</m> at some point.  At the matching point <m>b=f(a)</m> the inverse has a vertical tangent and no finite derivative, so the formula applies only where <m>f'(a)\ne0</m>.</p>
   </warning>
 
   <p>The condition</p>
 
   <p><me>f'(a)\neq0</me></p>
 
-  <p>does not say that <m>f</m> must be steep.  It says that, to first order, <m>f</m> must actually change.  If the original function flattens completely at a point, reversing it may create an infinite slope.</p>
+  <p>allows <m>f</m> to be as gentle as we like, as long as its slope is different from zero.  A slope of <m>1/1000</m> gives the inverse a slope of <m>1000</m>.  A slope of <m>0</m> gives the inverse a vertical tangent.</p>
 
   <exercise xml:id="checkpoint-5-9-inverse-may-be-vertical">
-        <title>Why can an inverse exist without a finite inverse derivative?</title>
-        <statement>
+        <title>The fifth root at two points</title>
+        <introduction>
           <p>
-            The cube function has an inverse, but the inverse derivative formula would divide by <m>f'(0)=0</m>. In your own words, why is that condition not decorative, and what does a flattened original tangent become after reflection?
+            Let <m>f(x)=x^5</m>, with inverse <m>f^{-1}(x)=\sqrt[5]x</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            If the original function does not change to first order, reversing it may create an infinite slope. A horizontal tangent reflects into a vertical tangent.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find <m>(f^{-1})'(32)</m> with the inverse derivative formula.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Which input of <m>f</m> gives the output <m>32</m>?
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>f(2)=32</m> and <m>f'(2)=5\cdot16=80</m>, so <m>(f^{-1})'(32)=\tfrac1{80}</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Write the difference quotient of <m>\sqrt[5]x</m> at <m>0</m> as a power of <m>h</m>, and evaluate it at <m>h=10^{-5}</m>. What does the result say about the tangent line at the origin?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>\dfrac{h^{1/5}}h=h^{-4/5}</m>, which is <m>10^4</m> at <m>h=10^{-5}</m>. The secant slopes grow without bound, so the tangent line is vertical. It is the reflection of the horizontal tangent of <m>x^5</m>.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -401,7 +464,7 @@ g(x)=x^2.</me></p>
   <subsection xml:id="subsec-derivative-rule-checklist">
     <title>A rule checklist</title>
 
-  <p>When a derivative gets complicated, do not start by writing symbols quickly.  Start by reading the structure.</p>
+  <p>When a derivative looks complicated, start by reading the structure.</p>
 
   <p><me>\begin{array}{c|c|c}
 \textbf{structure} \amp \textbf{example} \amp \textbf{rule to use}\\
@@ -419,7 +482,63 @@ g(x)=x^2.</me></p>
 
   <p><ol><li><p>Is this built by addition, multiplication, division, or composition?</p></li><li><p>If it is a composition, what is the inside function?</p></li><li><p>If it is a product or quotient, have all factors been differentiated correctly?</p></li><li><p>If it is an inverse or logarithm, are the domain conditions satisfied?</p></li><li><p>Does the final answer have the right rough behavior and units?</p></li></ol></p>
 
-  <p>A derivative formula is not only an answer.  It is a record of how the function was built.</p>
+  <p>A derivative formula is a record of how the function was built.</p>
+
+  <exercise xml:id="checkpoint-5-9-first-moves">
+        <title>Four expressions, four first moves</title>
+        <statement>
+          <p>
+            For each function, say what you would do first, and then find the derivative. Two of them become easier if you rewrite them before differentiating.
+          </p>
+          <p>
+            <ol>
+              <li><p><m>e^x\sin(x^2)</m></p></li>
+              <li><p><m>\sin(x^2e^x)</m></p></li>
+              <li><p><m>\ln\left(\dfrac{x^2}{e^x}\right)</m>, <m>x\ne0</m></p></li>
+              <li><p><m>(e^x)^{\sin x}</m></p></li>
+            </ol>
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Ask which operation would be performed last if you computed the value for a given <m>x</m>. In the third and fourth, use a rule for logarithms and a rule for exponents.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <ol>
+              <li><p>Product rule: <m>e^x\sin(x^2)+2xe^x\cos(x^2)</m>.</p></li>
+              <li><p>Chain rule, with a product inside: <m>\cos(x^2e^x)\cdot e^x(x^2+2x)</m>.</p></li>
+              <li><p>Rewrite as <m>2\ln|x|-x</m>. The derivative is <m>\dfrac2x-1</m>.</p></li>
+              <li><p>Rewrite as <m>e^{x\sin x}</m>. The derivative is <m>e^{x\sin x}(\sin x+x\cos x)</m>.</p></li>
+            </ol>
+          </p>
+        </answer>
+      </exercise>
+
+  <exercise xml:id="checkpoint-5-9-same-formula-same-domain">
+        <title>True or false: two logarithms</title>
+        <statement correct="no">
+          <p>
+            The functions <m>\ln(x^2)</m> and <m>2\ln x</m> are the same function, so either one can replace the other in any derivative calculation.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Try to evaluate both at <m>x=-3</m>.
+          </p>
+        </feedback>
+        <hint>
+          <p>
+            Compare the domains before comparing the formulas.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            False. The two agree for <m>x&gt;0</m>. For <m>x&lt;0</m>, <m>\ln(x^2)</m> is defined and has derivative <m>\dfrac{2x}{x^2}=\dfrac2x</m>, while <m>2\ln x</m> is undefined. The identity valid for every <m>x\ne0</m> is <m>\ln(x^2)=2\ln|x|</m>.
+          </p>
+        </answer>
+      </exercise>
   </subsection>
 
 

@@ -27,8 +27,9 @@ differential, and then use an identity to rewrite everything else.</p>
 
   <p>where <m>m</m> and <m>n</m> are nonnegative integers.</p>
 
-  <p>The key is to look for an odd power.  An odd power lets us save one factor for the
-differential.</p>
+  <p>First look for an odd power.  Saving one factor of an odd power for the differential leaves
+an even power behind, and the identity <m>\sin^2x+\cos^2x=1</m> converts even powers of one function
+into the other.</p>
 
   <paragraphs><title>An odd power of cosine</title><p>Consider</p>
 
@@ -74,8 +75,8 @@ du=\cos x\,dx.</me></p>
 \frac{\sin^5 x}{5}-\frac{\sin^7 x}{7}+C.
 </me></p>
 
-  <p>The method worked because one <m>\cos x\,dx</m> became <m>du</m>, and all remaining
-cosines were converted into sines.</p>
+  <p>One factor <m>\cos x\,dx</m> became <m>du</m>, and the remaining cosines were converted into
+sines.</p>
 
   </paragraphs><paragraphs><title>An odd power of sine</title><p>Now consider</p>
 
@@ -123,30 +124,52 @@ du=-\sin x\,dx.</me></p>
 
   <p><me>d(\cos x)=-\sin x\,dx.</me></p>
 
-  </paragraphs><paragraphs><title>Both powers even</title><p>If both powers are even, no single sine or cosine factor is available for substitution.
-Then half-angle identities are the usual tool:</p>
+  <exercise xml:id="checkpoint-11-2-save-differential">
+        <title>Which factor becomes <m>du</m>?</title>
+        <statement>
+          <p>
+            To find <m>\int\sin^4x\cos^5x\,dx</m> by substitution, you must save one factor for <m>du</m> and rewrite everything else as a polynomial in the new variable. Which factor should you save?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>\cos x\,dx</m>, with <m>u=\sin x</m></p></statement>
+            <feedback><p>Yes. The remaining <m>\cos^4x=(1-\sin^2x)^2</m> is a polynomial in <m>u</m>, and the integral becomes <m>\int u^4(1-u^2)^2\,du</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\sin x\,dx</m>, with <m>u=\cos x</m></p></statement>
+            <feedback><p>This leaves <m>\sin^3x</m>, an odd power. In terms of <m>u</m> it is <m>\pm(1-u^2)^{3/2}</m>, so a square root appears in place of a polynomial.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\cos^2x\,dx</m>, with <m>u=\sin x</m></p></statement>
+            <feedback><p>The differential <m>du=\cos x\,dx</m> contains exactly one cosine. Return the extra one to the integrand, and the leftover power becomes <m>\cos^4x</m>, which is even.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\sin^4x\,dx</m>, with <m>u=\cos x</m></p></statement>
+            <feedback><p>The differential <m>du=-\sin x\,dx</m> contains exactly one sine, so four of them together do not form a multiple of <m>du</m>.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            After one factor is saved, look at the power that is left. Which powers can <m>\sin^2x+\cos^2x=1</m> convert without a square root?
+          </p>
+        </hint>
+        <answer>
+          <p>
+            Save <m>\cos x\,dx</m>, because the cosine has the odd power. The integral becomes <m>\int(u^4-2u^6+u^8)\,du</m>, which gives <m>\frac{\sin^5x}5-\frac{2\sin^7x}7+\frac{\sin^9x}9+C</m>.
+          </p>
+        </answer>
+      </exercise>
+  </paragraphs><paragraphs><title>Both powers even</title><p>If both powers are even, saving one factor leaves an odd power of that function, and
+converting an odd power would introduce a square root.  Half-angle identities lower the powers
+instead:</p>
 
   <p><me>\sin^2 x=\frac{1-\cos 2x}{2},
 \qquad
 \cos^2 x=\frac{1+\cos 2x}{2}.</me></p>
 
-
-  <exercise xml:id="checkpoint-11-2-save-differential">
-        <title>Why do trigonometric integrals begin by saving a differential?</title>
-        <statement>
-          <p>
-            For powers of sine and cosine, the book saves one factor that becomes <m>du</m> and rewrites the rest with an identity. In your own words, why is the saved piece the one that matches the derivative of the other trigonometric function, rather than a factor chosen at random?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Substitution needs <m>du</m> to appear. The derivative of <m>\sin x</m> is <m>\cos x</m>, and the derivative of <m>\cos x</m> is <m>-\sin x</m>, so those factors are the natural differentials.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-11-2-trigonometric-integrals-1">
-    <title>Example</title>
+    <title>Half-angle identities for <m>\sin^2x\cos^2x</m></title>
     <p>Find</p>
 
   <p><me>\int \sin^2 x\cos^2 x\,dx.</me></p>
@@ -185,11 +208,53 @@ Then half-angle identities are the usual tool:</p>
 \frac{x}{8}-\frac{\sin 4x}{32}+C.
 </me></p>
 
+  <p>The derivative of the answer is <m>\frac18-\frac18\cos4x</m>, which is the reduced form of the
+integrand found above.</p>
+
   </example>
+
+  <exercise xml:id="checkpoint-11-2-odd-even">
+        <title>A single squared sine</title>
+        <introduction>
+          <p>
+            Consider <m>\int_0^\pi\sin^2x\,dx</m>, where the power is even.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Try the odd-power method: save <m>\sin x\,dx</m> and set <m>u=\cos x</m>. Write the remaining factor <m>\sin x</m> in terms of <m>u</m> for <m>0\le x\le\pi</m>. Which feature of the new integrand blocks a term-by-term integration?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              On <m>[0,\pi]</m> the sine is nonnegative, so <m>\sin x=\sqrt{1-\cos^2x}</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The remaining factor is <m>\sqrt{1-u^2}</m>, and the integral becomes <m>\int_{-1}^1\sqrt{1-u^2}\,du</m>. The square root replaces the polynomial that the method needs.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Evaluate the integral with a half-angle identity. Then check your value by reading the new integral of the first part as an area.
+            </p>
+          </statement>
+          <answer>
+            <p><me>\int_0^\pi\frac{1-\cos2x}2\,dx=\left[\frac x2-\frac{\sin2x}4\right]_0^\pi=\frac\pi2.</me></p>
+            <p>
+              The integral <m>\int_{-1}^1\sqrt{1-u^2}\,du</m> is the area of a half disk of radius <m>1</m>, which is also <m>\frac\pi2</m>.
+            </p>
+          </answer>
+        </task>
+      </exercise>
   <note xml:id="note-sec-11-2-trigonometric-integrals-93">
     <title>Powers of sine and cosine</title>
         <table xml:id="tab-sec-11-2-trigonometric-integrals-0">
-    <title>Powers of sine and cosine</title><tabular halign="left" width="100%">
+    <title>First moves for <m>\sin^mx\cos^nx</m></title><tabular halign="left" width="100%">
       <col width="50.0%"/><col width="50.0%"/><row bottom="minor">
         <cell><p><alert>Situation</alert></p></cell>
         <cell><p><alert>First move</alert></p></cell>
@@ -212,8 +277,9 @@ Both powers are even</p></cell>
   </table>
   </note>
 
-  <p>The point is not the table.  The point is the saved differential.  We save the piece that
-matches the derivative of the other trigonometric function.</p>
+  <p>The first two rows rest on one idea: save the factor that is the derivative of the other
+function, up to sign, and write everything else in terms of that other function.  The third row
+covers the case in which no factor can be saved.</p>
     </paragraphs></subsection>
 
   <subsection xml:id="subsec-powers-tangent-secant">
@@ -245,22 +311,8 @@ matches the derivative of the other trigonometric function.</p>
 remaining powers of secant into tangent.</p>
 
 
-  <exercise xml:id="checkpoint-11-2-tan-sec">
-        <title>What derivative pairs guide tangent-secant integrals?</title>
-        <statement>
-          <p>
-            The useful pairs are <m>\frac{d}{dx}\tan x=\sec^2 x</m> and <m>\frac{d}{dx}\sec x=\sec x\tan x</m>. In your own words, why do you look for <m>\sec^2 x\,dx</m> or <m>\sec x\tan x\,dx</m> as a saved differential, and how does <m>\sec^2 x=1+\tan^2 x</m> finish the rewrite?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Same habit as sine and cosine: save the factor that is a derivative, then use the Pythagorean identity to express what remains in the substitution variable.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-11-2-trigonometric-integrals-2">
-    <title>Example</title>
+    <title>Saving <m>\sec^2x\,dx</m> in <m>\tan^3x\sec^4x</m></title>
     <p>Find</p>
 
   <p><me>\int \tan^3 x\sec^4 x\,dx.</me></p>
@@ -299,7 +351,8 @@ du=\sec^2 x\,dx.</me></p>
 \frac{\tan^4 x}{4}+\frac{\tan^6 x}{6}+C.
 </me></p>
 
-  <p><alert>An odd power of tangent</alert></p><p>If the power of <m>\tan x</m> is odd and at least one factor of <m>\sec x</m> is present, save</p>
+    </example>
+  </paragraphs><paragraphs><title>An odd power of tangent</title><p>If the power of <m>\tan x</m> is odd and at least one factor of <m>\sec x</m> is present, save</p>
 
   <p><me>\sec x\tan x\,dx.</me></p>
 
@@ -307,11 +360,11 @@ du=\sec^2 x\,dx.</me></p>
 
   <p><me>\tan^2 x=\sec^2 x-1</me></p>
 
-  <p>to rewrite the remaining tangent powers in terms of secant.</p>
-    </example>
+  <p>to rewrite the remaining tangent powers in terms of secant.  After one tangent is saved, an
+even power of tangent is left, and that is the kind of power the identity converts.</p>
 
   <example xml:id="ex-sec-11-2-trigonometric-integrals-3">
-    <title>Example</title>
+    <title>Saving <m>\sec x\tan x\,dx</m> in <m>\sec^5x\tan^3x</m></title>
     <p>Find</p>
 
   <p><me>\int \sec^5 x\tan^3 x\,dx.</me></p>
@@ -350,7 +403,27 @@ du=\sec x\tan x\,dx.</me></p>
 \frac{\sec^7 x}{7}-\frac{\sec^5 x}{5}+C.
 </me></p>
 
-  <p><alert>A small special case</alert></p><p>Sometimes the identity alone is enough.</p>
+    </example>
+
+  <exercise xml:id="checkpoint-11-2-tan-sec">
+        <title>Two correct substitutions, two different answers</title>
+        <statement>
+          <p>
+            Find <m>\int\sec^2x\tan x\,dx</m> twice: first save <m>\sec^2x\,dx</m> and use <m>u=\tan x</m>, and then save <m>\sec x\tan x\,dx</m> and use <m>u=\sec x</m>. The two answers look different. Explain why both are correct.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            In the second method the leftover factor is <m>\sec x</m>, which is <m>u</m> itself. To compare the answers, subtract one from the other.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            The first method gives <m>\frac12\tan^2x+C</m> and the second gives <m>\frac12\sec^2x+C</m>. Since <m>\sec^2x-\tan^2x=1</m>, the two functions differ by the constant <m>\frac12</m>, which the arbitrary constant absorbs.
+          </p>
+        </answer>
+      </exercise>
+  </paragraphs><paragraphs><title>Powers of tangent alone</title><p>For <m>\tan^2x</m> the identity alone is enough:</p>
 
   <p><me>\int \tan^2 x\,dx
 =
@@ -362,11 +435,32 @@ du=\sec x\tan x\,dx.</me></p>
 \int \tan^2 x\,dx=\tan x-x+C.
 </me></p>
 
-  <p>This is a good example of strategy over memorization.  We do not need a new formula
-for <m>\int \tan^2 x\,dx</m>.  We use the identity that connects <m>\tan x</m> to a derivative
-we already know.</p>
+  <p>The identity rewrites <m>\tan^2x</m> as <m>\sec^2x</m>, the derivative of <m>\tan x</m>, minus a
+constant.  Higher powers of tangent work the same way: split off <m>\tan^2x=\sec^2x-1</m>, integrate the
+part that contains <m>\sec^2x\,dx</m>, and repeat with the lower power that remains.  An even power
+ends as above, and an odd power ends at <m>\int\tan x\,dx=-\ln|\cos x|+C</m>, which comes from writing
+<m>\tan x=\frac{\sin x}{\cos x}</m> and substituting <m>u=\cos x</m>.</p>
 
-  <p><alert>When integration by parts returns</alert></p><p>Some tangent-secant integrals need integration by parts.  A famous example is</p>
+  <exercise xml:id="checkpoint-11-2-tan-fourth">
+        <title>Peel off one square at a time</title>
+        <statement>
+          <p>
+            Find <m>\int\tan^4x\,dx</m>, and check your answer by differentiating.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Write <m>\tan^4x=\tan^2x(\sec^2x-1)</m>. One of the two terms suits <m>u=\tan x</m>, and the other is an integral found above.
+          </p>
+        </hint>
+        <answer>
+          <p><me>\int\tan^4x\,dx=\int\tan^2x\sec^2x\,dx-\int\tan^2x\,dx=\frac{\tan^3x}3-\tan x+x+C.</me></p>
+          <p>
+            The derivative is <m>\tan^2x\sec^2x-\sec^2x+1=\tan^2x\sec^2x-\tan^2x=\tan^4x</m>.
+          </p>
+        </answer>
+      </exercise>
+  </paragraphs><paragraphs><title>The integrals of <m>\sec x</m> and <m>\sec^3x</m></title><p>Some tangent-secant integrals need integration by parts.  One that appears in arc lengths, such as the length of a parabola, is</p>
 
   <p><me>\int \sec^3 x\,dx.</me></p>
 
@@ -420,7 +514,7 @@ v=\tan x.</me></p>
 
   <p><me>\int \sec x\,dx.</me></p>
 
-  <p>Multiply by a clever form of <m>1</m>:</p>
+  <p>Multiply by a form of <m>1</m> that puts a derivative in the numerator:</p>
 
   <p><me>\int \sec x\,dx
 =
@@ -430,11 +524,11 @@ v=\tan x.</me></p>
 
   <p><me>\sec^2 x+\sec x\tan x,</me></p>
 
-  <p>which is the derivative of</p>
+  <p>which is the derivative of the denominator</p>
 
   <p><me>\sec x+\tan x.</me></p>
 
-  <p>Therefore</p>
+  <p>Therefore, with <m>u=\sec x+\tan x</m>,</p>
 
   <p><me>\int \sec x\,dx
 =
@@ -452,8 +546,52 @@ v=\tan x.</me></p>
 \frac12\sec x\tan x+\frac12\ln|\sec x+\tan x|+C.
 </me></p>
 
-  <p>This example combines the methods: identity, integration by parts, and substitution.</p>
-    </example>
+  <p>This calculation used an identity, integration by parts, an integral that returned, and a
+substitution.  It also opens the remaining case, an even power of tangent with an odd power of
+secant.  The identity <m>\tan^2x=\sec^2x-1</m> turns such an integrand into odd powers of secant, and
+integration by parts lowers each of those powers by two.  For example,
+<m>\sec x\tan^2x=\sec^3x-\sec x</m>, a difference of two integrands we can now handle.</p>
+
+  <aside xml:id="aside-11-2-mercator">
+    <title>The integral that drew the world</title>
+    <p>
+      On a globe of radius <m>1</m>, the parallel at latitude <m>\theta</m> is a circle of radius <m>\cos\theta</m>. Gerardus Mercator's world map of 1569 gives every parallel the same width as the equator, so it stretches the parallel at latitude <m>\theta</m> by the factor <m>\frac1{\cos\theta}=\sec\theta</m>. To keep shapes and compass directions true, the map must stretch each small step to the north by the same factor. A step <m>d\theta</m> on the globe becomes <m>\sec\theta\,d\theta</m> on the map, and latitude <m>\varphi</m> is drawn at height
+    </p>
+    <p><me>y(\varphi)=\int_0^\varphi\sec\theta\,d\theta=\ln(\sec\varphi+\tan\varphi),\qquad 0\le\varphi&lt;\frac\pi2.</me></p>
+    <p>
+      At latitude <m>60^\circ</m> lengths are doubled and areas are multiplied by <m>4</m>. In the middle of Greenland, near <m>72^\circ</m>, the factor is <m>\sec72^\circ\approx3.2</m>, so areas are magnified about ten times. As <m>\varphi\to\frac\pi2</m> the height grows without bound, and the map never reaches the pole.
+    </p>
+    <p>
+      In 1599 Edward Wright published a table of these heights, found by adding secants over many small steps of latitude: a Riemann sum, decades before calculus. In the 1640s Henry Bond noticed that the table matched a table of logarithms of tangents, which suggested
+    </p>
+    <p><me>y(\varphi)=\ln\tan\left(\frac\varphi2+\frac\pi4\right).</me></p>
+    <p>
+      James Gregory proved this in 1668. Test it against our formula at <m>\varphi=\frac\pi3</m>: both <m>\tan\frac{5\pi}{12}</m> and <m>\sec\frac\pi3+\tan\frac\pi3</m> equal <m>2+\sqrt3</m>.
+    </p>
+  </aside>
+
+  <exercise xml:id="checkpoint-11-2-arc-length">
+        <title>The length of the curve <m>y=\ln(\sec x)</m></title>
+        <statement>
+          <p>
+            Use <m>L=\int_a^b\sqrt{1+(y')^2}\,dx</m> to find the length of <m>y=\ln(\sec x)</m> for <m>0\le x\le\frac\pi4</m>. Compare it with the straight-line distance between the endpoints, which is about <m>0.858</m>.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            First show that <m>y'=\tan x</m>. A Pythagorean identity then removes the square root.
+          </p>
+        </hint>
+        <answer>
+          <p><md>
+            <mrow>L \amp= \int_0^{\pi/4}\sqrt{1+\tan^2x}\,dx=\int_0^{\pi/4}\sec x\,dx</mrow>
+            <mrow> \amp= \bigl[\ln|\sec x+\tan x|\bigr]_0^{\pi/4}=\ln(1+\sqrt2)\approx0.881.</mrow>
+          </md></p>
+          <p>
+            On this interval <m>\sec x&gt;0</m>, so <m>\sqrt{\sec^2x}=\sec x</m>. The curve is slightly longer than the straight segment, as it should be.
+          </p>
+        </answer>
+      </exercise>
   </paragraphs></subsection>
 
   <subsection xml:id="subsec-product-to-sum-identities">
@@ -463,8 +601,8 @@ v=\tan x.</me></p>
 
   <p><me>\sin(5x)\cos(2x)</me></p>
 
-  <p>do not fit the power patterns above.  The angles are different.  In this case,
-product-to-sum identities turn products into sums, and sums are easier to integrate.</p>
+  <p>mix two different angles, so the power patterns above do not apply.  Product-to-sum identities
+turn such products into sums, and sums are easier to integrate.</p>
 
   <p>The main identities are</p>
 
@@ -482,23 +620,17 @@ product-to-sum identities turn products into sums, and sums are easier to integr
 =
 \frac12\bigl(\cos(A-B)-\cos(A+B)\bigr).</me></p>
 
+  <p>Each one comes from adding or subtracting two addition formulas.  For the first,</p>
 
-  <exercise xml:id="checkpoint-11-2-product-to-sum">
-        <title>Why do different angles want product-to-sum identities?</title>
-        <statement>
-          <p>
-            A product such as <m>\sin(5x)\cos(2x)</m> does not fit the power patterns. In your own words, why do identities that turn products into sums make the integral easier, and why is that still a structural response rather than a new kind of calculus?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Sums of sines and cosines integrate term by term. The identities are algebra that reveals those sums; the integration step is then ordinary.
-          </p>
-        </hint>
-      </exercise>
+  <p><md>
+    <mrow>\sin(A+B)\amp=\sin A\cos B+\cos A\sin B,</mrow>
+    <mrow>\sin(A-B)\amp=\sin A\cos B-\cos A\sin B,</mrow>
+  </md></p>
+
+  <p>and the sum of the two lines is <m>2\sin A\cos B</m>.</p>
 
   <example xml:id="ex-sec-11-2-trigonometric-integrals-4">
-    <title>Example</title>
+    <title>Splitting <m>\sin(5x)\cos(2x)</m> into two waves</title>
     <p>Find</p>
 
   <p><me>\int \sin(5x)\cos(2x)\,dx.</me></p>
@@ -535,21 +667,57 @@ B=2x.</me></p>
 -\frac{\cos(7x)}{14}-\frac{\cos(3x)}{6}+C.
 </me></p>
 
-  <p>The identity did the hard work.  Once the product became a sum, the integral was
-routine.</p>
+  <p>Once the product became a sum, each term was a standard integral.</p>
     </example>
+
+  <exercise xml:id="checkpoint-11-2-product-to-sum">
+        <title>Waves that cancel over a full period</title>
+        <introduction>
+          <p>
+            Use <m>\sin A\sin B=\frac12\bigl(\cos(A-B)-\cos(A+B)\bigr)</m> in both parts.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Evaluate <m>\int_0^{2\pi}\sin3x\sin5x\,dx</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              For a nonzero whole number <m>k</m>, what is <m>\int_0^{2\pi}\cos kx\,dx</m>?
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The integrand is <m>\frac12(\cos2x-\cos8x)</m>. Each cosine completes whole periods on <m>[0,2\pi]</m>, so each integral is <m>0</m> and the answer is <m>0</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Evaluate <m>\int_0^{2\pi}\sin3x\sin3x\,dx</m>. What is different when the two angles agree?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              Now <m>A-B=0</m>, and the integrand is <m>\frac12(1-\cos6x)</m>. The constant <m>\frac12</m> survives and the answer is <m>\pi</m>. This difference between <m>0</m> and <m>\pi</m> is what lets <xref ref="sec-17-3-fourier-series-preview"/> separate a sound into its pure tones.
+            </p>
+          </answer>
+        </task>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-trig-integral-strategy">
-    <title>Strategy over memorization</title>
+    <title>A few questions in place of many formulas</title>
 
-  <p>Trigonometric integrals can look like a long list of cases.  But the cases are guided by
-a few questions.</p>
+  <p>The cases in this section all come from a few questions about the integrand.</p>
 
   <note xml:id="note-sec-11-2-trigonometric-integrals-94">
     <title>Questions to ask</title>
         <table xml:id="tab-sec-11-2-trigonometric-integrals-1">
-    <title>Questions to ask</title><tabular halign="left" width="100%">
+    <title>What to look for and what to try</title><tabular halign="left" width="100%">
       <col width="50%"/><col width="50%"/><row bottom="minor">
         <cell><p><alert>What do you see?</alert></p></cell>
         <cell><p><alert>What should you try?</alert></p></cell>
@@ -582,14 +750,14 @@ A case that returns the original integral</p></cell>
   </table>
   </note>
 
-  <p>The method uses this choice of factors:</p>
+  <p>The power rules share one method:</p>
 
   <p><me>
 \text{Save a differential, then use identities to rewrite everything else.}
 </me></p>
 
-  <p>That habit is the same one we used in substitution.  The difference is that
-trigonometric identities give us the algebra needed to make substitution possible.</p>
+  <p>This is substitution again, with trigonometric identities supplying the algebra that makes it
+possible.</p>
 
   <paragraphs>
     <title>A final mixed example</title>
@@ -646,11 +814,11 @@ du=-\sin x\,dx.</me></p>
 +C.
 </me></p>
 
-  <p>The computation looks long, but the idea is short.  Save <m>\sin x\,dx</m>, rewrite the
-rest in terms of <m>\cos x</m>, and substitute.</p>
+  <p>The whole computation has three steps: save <m>\sin x\,dx</m>, rewrite the rest in terms of
+<m>\cos x</m>, and substitute.</p>
 
   <p>Trigonometric identities help with powers of trigonometric functions.  In the next
-section, they will do something more surprising: they will remove square roots such as</p>
+section they will remove square roots such as</p>
 
   <p><me>\sqrt{9-x^2},
 \qquad
@@ -658,7 +826,7 @@ section, they will do something more surprising: they will remove square roots s
 \qquad
 \sqrt{x^2-1}.</me></p>
 
-  <p>That happens because the identities</p>
+  <p>This works because the identities</p>
 
   <p><me>1-\sin^2\theta=\cos^2\theta,
 \qquad
@@ -669,15 +837,6 @@ section, they will do something more surprising: they will remove square roots s
   <p>are also identities about right triangles.  This leads to trigonometric substitution.</p>
   </paragraphs>
 
-  <exercise xml:id="checkpoint-11-2-odd-even">
-        <title>Why is an odd power more helpful than two even powers?</title>
-        <statement>
-          <p>
-            An odd power of cosine lets you save <m>\cos x\,dx</m> and convert the rest by <m>\cos^2 x=1-\sin^2 x</m>. In your own words, why does that strategy fail when both powers are even, and why do half-angle identities appear in that case?
-          </p>
-        </statement>
-        <hint><p>If a sine or cosine power is odd, saving one factor leaves an even power of that same function, which the Pythagorean identity converts into the other function. If both powers are even, half-angle identities lower the powers instead.</p></hint>
-      </exercise>
 
   </subsection>
 

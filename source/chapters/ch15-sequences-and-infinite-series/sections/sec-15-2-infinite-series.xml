@@ -46,11 +46,10 @@ a_1+a_2+a_3+\cdots.</me></p>
       <p>If the partial sums do not converge, the series <em>diverges</em>.</p>
   </note>
 
-  <p>This definition is the key.  The series is not judged by the individual terms alone.  It is
-judged by the accumulated sums.</p>
+  <p>The definition judges a series by its accumulated sums.</p>
 
   <example xml:id="ex-sec-15-2-infinite-series-1">
-    <title>adding halves</title>
+    <title>Adding half of what remains</title>
     <p>Consider</p>
 
   <p><me>\frac12+\frac14+\frac18+\frac1{16}+\cdots.</me></p>
@@ -67,7 +66,7 @@ judged by the accumulated sums.</p>
 
   <p><me>S_4=\frac{15}{16}.</me></p>
 
-  <p>The pattern is</p>
+  <p>Each new term is half of the distance that remains to <m>1</m>, so the pattern is</p>
 
   <p><me>S_n=1-\frac1{2^n}.</me></p>
 
@@ -88,7 +87,7 @@ judged by the accumulated sums.</p>
   <figure xml:id="fig-partial-sums-halves">
     <caption>The partial sums <m>S_n=\frac12+\frac14+\cdots+\frac1{2^n}</m> approach <m>1</m>.</caption>
     <image width="75%">
-      <description><p>The partial sums <m>S_n=\frac12+\frac14+\cdots+\frac1{2^n}</m> approach <m>1</m>.</p></description><latex-image>
+      <description><p>Six dots for n from 1 to 6 at heights 0.5, 0.75, 0.875, 0.9375, 0.969, and 0.984. They climb toward a dashed horizontal line at height 1, and each step covers half of the remaining gap.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -137,10 +136,10 @@ process is understood through a sequence of finite approximations.</p>
   <p><me>S_n=a_1+a_2+\cdots+a_n
 \quad\text{converges}.</me></p>
 
-  <p>So when we test a series, we are really testing the behavior of its partial sums.</p>
+  <p>So every test of a series is a test of the behavior of its partial sums.</p>
 
   <example xml:id="ex-sec-15-2-infinite-series-2">
-    <title>a divergent series</title>
+    <title>Adding <m>1</m> forever</title>
     <p>Consider</p>
 
   <p><me>1+1+1+1+\cdots.</me></p>
@@ -167,7 +166,7 @@ S_n=n.</me></p>
     </example>
 
   <example xml:id="ex-sec-15-2-infinite-series-3">
-    <title>partial sums can oscillate</title>
+    <title>Partial sums that oscillate</title>
     <p>Consider</p>
 
   <p><me>1-1+1-1+1-1+\cdots.</me></p>
@@ -186,23 +185,22 @@ S_4=0.</me></p>
 
   <p><me>1,\ 0,\ 1,\ 0,\ldots.</me></p>
 
-  <p>They do not approach a single number.  Therefore the series diverges.</p>
+  <p>They alternate between <m>1</m> and <m>0</m> forever.  Therefore the series diverges.</p>
 
   <p><me>
 1-1+1-1+\cdots \text{ diverges.}
 </me></p>
 
-  <p>This example is a useful warning.  Alternating signs may create cancellation, but
-cancellation alone does not guarantee convergence.</p>
+  <p>Each term cancels the one before it, and the totals still oscillate, because the canceling
+amounts stay the same size.  <xref ref="sec-15-5-alternating-series"/> shows that shrinking
+amounts change the outcome.</p>
     </example>
 
   <paragraphs>
     <title>A language point</title>
 
-  <p>It is common to say “the series <m>\sum a_k</m> converges.”  Strictly speaking, the
-sequence of partial sums converges.</p>
-
-  <p>The shorter phrase is harmless once the definition is understood.</p>
+  <p>The phrase “the series <m>\sum a_k</m> converges” is shorthand for a statement about a
+sequence:</p>
 
   <p><me>
 \text{A series converges exactly when its partial sums converge.}
@@ -210,17 +208,26 @@ sequence of partial sums converges.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-15-2-series-as-sequence">
-        <title>Why is an infinite series a sequence problem in disguise?</title>
+        <title>From the totals back to the terms</title>
         <statement>
           <p>
-            An infinite series is declared convergent when its sequence of partial sums converges. In your own words, why is that the right definition, and why is it not enough for the individual terms <m>a_n</m> to go to zero?
+            The partial sums of a series <m>\displaystyle\sum_{k=1}^\infty a_k</m> are <m>S_n=5-\dfrac2n</m> for <m>n\ge1</m>. Find <m>a_1</m>, <m>a_2</m>, and a formula for <m>a_n</m> when <m>n\ge2</m>. What is the limit of the terms, and what is the sum of the series?
           </p>
         </statement>
         <hint>
           <p>
-            Adding infinitely many numbers has to mean that the running totals settle. Terms going to zero is necessary but can still leave the running totals drifting without bound, as the harmonic series shows.
+            The first total is the first term: <m>a_1=S_1</m>. After that, each term is the change from one total to the next, <m>a_n=S_n-S_{n-1}</m>.
           </p>
         </hint>
+        <answer>
+          <p>
+            <m>a_1=S_1=3</m> and <m>a_2=S_2-S_1=4-3=1</m>. For <m>n\ge2</m>,
+          </p>
+          <p><me>a_n=\left(5-\frac2n\right)-\left(5-\frac2{n-1}\right)=\frac{2}{n-1}-\frac2n=\frac{2}{n(n-1)}.</me></p>
+          <p>
+            The terms tend to <m>0</m>, and the series has sum <m>5</m>, the limit of the totals. The two limits answer different questions.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -228,7 +235,8 @@ sequence of partial sums converges.</p>
   <subsection xml:id="subsec-geometric-series">
     <title>Geometric series</title>
 
-  <p>The most important first example of a series is the geometric series.</p>
+  <p>The geometric series is the most important first example.  It appears whenever a quantity
+is multiplied by the same factor again and again, and its sum has an exact formula.</p>
 
   <p>A geometric series has a constant ratio from one term to the next:</p>
 
@@ -363,8 +371,8 @@ a+ar+ar^2+\cdots</me></p>
 
   <p>and the partial sums oscillate.</p>
 
-  <p>If <m>|r|&gt;1</m>, then the terms do not even approach <m>0</m>.  The partial sums cannot
-settle.</p>
+  <p>If <m>|r|&gt;1</m>, then the terms grow in size.  Consecutive partial sums differ by larger and
+larger amounts, so the partial sums diverge.</p>
 
   <p><me>
 \text{A nonzero geometric series converges exactly when \(|r|&lt;1\).}
@@ -373,17 +381,26 @@ settle.</p>
 
 
   <exercise xml:id="checkpoint-15-2-geometric-ratio">
-        <title>Why does <m>|r|&lt;1</m> decide a geometric series?</title>
+        <title>One first term, three negative ratios</title>
         <statement>
           <p>
-            A geometric series converges exactly when <m>|r|&lt;1</m> (unless the first term is zero). In your own words, why do the powers <m>r^n</m> have to shrink, and what goes wrong when <m>|r|=1</m> or <m>|r|&gt;1</m>?
+            Take the first term <m>a=6</m>. For each ratio <m>r=-\frac12</m>, <m>r=-1</m>, and <m>r=-\frac32</m>, compute the partial sums after one, two, three, and four terms. Which of the three series converges, and to what number? Describe how the other two fail.
           </p>
         </statement>
-        <hint><p>For a nonzero first term, the finite-sum formula contains a leftover power of the ratio. It vanishes when <m>|r|&lt;1</m>. When <m>|r|\ge1</m>, the terms do not tend to zero. If the first term is zero, every term and every partial sum is zero for any ratio.</p></hint>
+        <hint>
+          <p>
+            Write the terms first: for <m>r=-\frac32</m> they are <m>6,\ -9,\ 13.5,\ -20.25</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            For <m>r=-\frac12</m> the totals are <m>6,\ 3,\ 4.5,\ 3.75</m>, closing in on <m>\dfrac{6}{1+\frac12}=4</m> from alternate sides. For <m>r=-1</m> they are <m>6,\ 0,\ 6,\ 0</m>, which repeats forever. For <m>r=-\frac32</m> they are <m>6,\ -3,\ 10.5,\ -9.75</m>, with swings that grow. The deciding quantity is the leftover power <m>r^{n+1}</m> in the finite sum: it dies out only when <m>|r|&lt;1</m>.
+          </p>
+        </answer>
       </exercise>
 
   <example xml:id="ex-sec-15-2-infinite-series-9">
-    <title>Example</title>
+    <title>Reading off <m>a</m> and <m>r</m></title>
     <p>Evaluate</p>
 
   <p><me>\sum_{k=0}^{\infty}3\left(\frac14\right)^k.</me></p>
@@ -407,7 +424,48 @@ r=\frac14.</me></p>
 \frac{3}{\frac34}
 =
 4.</me></p>
+
+  <p>The first three terms already give <m>3+0.75+0.1875=3.9375</m>, in agreement with the
+result.</p>
     </example>
+
+  <exercise xml:id="checkpoint-15-2-starting-index">
+        <title>Watch the starting index</title>
+        <statement>
+          <p>
+            Find the sum
+          </p>
+          <p><me>\sum_{k=1}^{\infty}2\left(\frac34\right)^k.</me></p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>6</m></p></statement>
+            <feedback><p>Yes. The first term is the one with <m>k=1</m>, which is <m>\frac32</m>, and <m>\dfrac{3/2}{1-3/4}=6</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>8</m></p></statement>
+            <feedback><p>This is <m>\dfrac{2}{1-3/4}</m>, the sum starting at <m>k=0</m>. Here the sum starts at <m>k=1</m>, so the term <m>2</m> is missing.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\dfrac67</m></p></statement>
+            <feedback><p>This comes from dividing the first term by <m>1+r</m>. The formula has <m>1-r</m> in the denominator.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The series diverges.</p></statement>
+            <feedback><p>The ratio is <m>\frac34</m>, and <m>\left|\frac34\right|&lt;1</m>, so the series converges.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Write out the first three terms. What is the first one?
+          </p>
+        </hint>
+        <answer>
+          <p>
+            The sum is <m>6</m>. The first term is <m>2\cdot\frac34=\frac32</m> and the ratio is <m>\frac34</m>, so the sum is <m>\frac32\div\frac14=6</m>. In words: first term divided by one minus the ratio.
+          </p>
+        </answer>
+      </exercise>
 
   <paragraphs>
     <title>A useful tail formula</title>
@@ -428,7 +486,7 @@ r=\frac14.</me></p>
 \frac{ar^{n+1}}{1-r}.
 </me></p>
 
-  <p>This formula is the first clean example of a <em>remainder</em> or <em>tail</em>.  It tells us
+  <p>This formula is our first example of a <em>remainder</em> or <em>tail</em>.  It tells us
 exactly how much is left after a finite partial sum.</p>
 
   <p>For example,</p>
@@ -445,7 +503,7 @@ exactly how much is left after a finite partial sum.</p>
   </paragraphs>
 
   <example xml:id="ex-sec-15-2-infinite-series-11">
-    <title>a decimal as a series</title>
+    <title>The decimal <m>0.999\ldots</m> as a series</title>
     <p>The decimal</p>
 
   <p><me>0.999\ldots</me></p>
@@ -470,15 +528,17 @@ r=\frac1{10}.</me></p>
 =
 1.</me></p>
 
-  <p>This is not a trick.  The decimal is defined by the limit of its finite truncations:</p>
+  <p>The value follows from what the notation means.  The decimal is defined by the limit of its
+finite truncations:</p>
 
   <p><me>0.9,\quad 0.99,\quad 0.999,\quad\ldots.</me></p>
 
-  <p>Those truncations form a sequence whose limit is <m>1</m>.</p>
+  <p>Those truncations form a sequence whose limit is <m>1</m>.  The two symbols
+<m>0.999\ldots</m> and <m>1</m> name the same number.</p>
     </example>
 
   <example xml:id="ex-sec-15-2-infinite-series-12">
-    <title>a bouncing ball</title>
+    <title>The total path of a bouncing ball</title>
     <p>A ball is dropped from a height of <m>10</m> feet.  Each bounce rises to <m>60\%</m> of the
 previous height.  How far does the ball travel before coming to rest?</p>
 
@@ -521,8 +581,174 @@ previous height.  How far does the ball travel before coming to rest?</p>
   <p>feet.</p>
 
   <p>The model contains infinitely many smaller and smaller bounces.  A geometric series
-gives their total distance.</p>
+gives their total distance.  As a check, the first fall and the first two bounces already cover
+<m>10+12+7.2=29.2</m> feet, below the total, as they should be.</p>
     </example>
+
+  <example xml:id="ex-15-2-daily-pill">
+    <title>How much medicine builds up from a daily pill</title>
+    <p>A patient takes a <m>100</m> mg pill at the same time every day.  During one day the
+body eliminates <m>75\%</m> of the drug it holds, so <m>25\%</m> remains when the next pill arrives.
+Assume that each pill is absorbed at once.  What level does the patient approach?</p>
+
+  <p>Let <m>A_n</m> be the amount in the body, in milligrams, right after the <m>n</m>-th pill.  Each
+pill leaves a trail: today's pill counts fully, yesterday's counts one quarter, and so on.  So</p>
+
+  <p><me>A_n=100+100(0.25)+100(0.25)^2+\cdots+100(0.25)^{n-1}.</me></p>
+
+  <p>The first four values are</p>
+
+  <p><me>A_1=100,\qquad A_2=125,\qquad A_3=131.25,\qquad A_4=132.8125.</me></p>
+
+  <p>These are the partial sums of a geometric series with <m>a=100</m> and <m>r=0.25</m>.
+Therefore</p>
+
+  <p><me>A_n\to\frac{100}{1-0.25}=\frac{400}{3}\approx133.3\text{ mg}.</me></p>
+
+  <p>The level right after a pill settles near <m>133.3</m> mg, and the level right before the next
+pill settles near one quarter of that, <m>33.3</m> mg.</p>
+
+  <p>Check the balance: from peak to trough the body removes
+<m>133.3-33.3=100</m> mg per day, exactly one pill.  At the long-run level, intake and
+elimination match.  In general, a dose <m>D</m> with a fraction <m>r</m> remaining each day leads to the
+peak level <m>\frac{D}{1-r}</m>, so a drug that leaves slowly (<m>r</m> near <m>1</m>) builds up to many
+times its daily dose.</p>
+    </example>
+
+  <exercise xml:id="checkpoint-15-2-fly-between-trains">
+        <title>Adding up the legs of the fly</title>
+        <introduction>
+          <p>
+            In <xref ref="sec-1-3-forward-backward-and-signed-motion"/> a fly shuttles at <m>75</m> km/h between two trains that start <m>100</m> km apart and approach each other, each at <m>50</m> km/h. The first leg is <m>60</m> km long. At the end of each leg the gap between the trains is one fifth of what it was at the start of that leg.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Write the lengths of the first four legs, and use a geometric series to find the total distance that the fly covers.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Each leg is proportional to the gap at its start, so the lengths shrink by the same factor <m>\frac15</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The legs are <m>60,\ 12,\ 2.4,\ 0.48</m> km, and the total is <m>\dfrac{60}{1-\frac15}=75</m> km. This agrees with the short way: the trains meet after one hour, and the fly is in the air for that hour at <m>75</m> km/h.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Count every second leg as negative, since the fly is then moving back toward its start. What is the displacement of the fly?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The ratio becomes negative.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>60-12+2.4-0.48+\cdots=\dfrac{60}{1+\frac15}=50</m> km. The trains meet at the midpoint, <m>50</m> km from the start, so the answer is right.
+            </p>
+          </answer>
+        </task>
+      </exercise>
+
+  <aside xml:id="aside-15-2-koch-snowflake">
+    <title>A finite island with an infinite shore</title>
+    <p>
+      Start with an equilateral triangle of area <m>A</m>. On the middle third of each side build a smaller equilateral triangle pointing outward. Repeat with every side of the new outline, forever. The limiting shape is called the Koch snowflake, because its sides are copies of a curve that Helge von Koch described in 1904.
+    </p>
+    <image width="42%">
+      <description><p>A gray equilateral triangle with three blue triangles, each one third as wide, on the middles of its sides. Twelve red triangles, one third as wide again, sit on the sides of that star, and forty-eight tiny black triangles decorate the sides of the result. The outline looks like a snowflake.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=1.35]
+\fill[gray!30] (0.000,0.000) -- (3.000,0.000) -- (1.500,2.598) -- cycle;
+\fill[NavyBlue!45]
+  (1.000,0.000) -- (1.500,-0.866) -- (2.000,0.000) -- cycle
+  (2.500,0.866) -- (3.000,1.732) -- (2.000,1.732) -- cycle
+  (1.000,1.732) -- (0.000,1.732) -- (0.500,0.866) -- cycle;
+\fill[BrickRed!50]
+  (0.333,0.000) -- (0.500,-0.289) -- (0.667,0.000) -- cycle
+  (1.167,-0.289) -- (1.000,-0.577) -- (1.333,-0.577) -- cycle
+  (1.667,-0.577) -- (2.000,-0.577) -- (1.833,-0.289) -- cycle
+  (2.333,0.000) -- (2.500,-0.289) -- (2.667,0.000) -- cycle
+  (2.833,0.289) -- (3.000,0.577) -- (2.667,0.577) -- cycle
+  (2.667,1.155) -- (3.000,1.155) -- (2.833,1.443) -- cycle
+  (2.667,1.732) -- (2.500,2.021) -- (2.333,1.732) -- cycle
+  (1.833,2.021) -- (2.000,2.309) -- (1.667,2.309) -- cycle
+  (1.333,2.309) -- (1.000,2.309) -- (1.167,2.021) -- cycle
+  (0.667,1.732) -- (0.500,2.021) -- (0.333,1.732) -- cycle
+  (0.167,1.443) -- (0.000,1.155) -- (0.333,1.155) -- cycle
+  (0.333,0.577) -- (0.000,0.577) -- (0.167,0.289) -- cycle;
+\fill[black!70]
+  (0.111,0.000) -- (0.167,-0.096) -- (0.222,0.000) -- cycle
+  (0.389,-0.096) -- (0.333,-0.192) -- (0.444,-0.192) -- cycle
+  (0.556,-0.192) -- (0.667,-0.192) -- (0.611,-0.096) -- cycle
+  (0.778,0.000) -- (0.833,-0.096) -- (0.889,0.000) -- cycle
+  (1.056,-0.096) -- (1.000,-0.192) -- (1.111,-0.192) -- cycle
+  (1.111,-0.385) -- (1.000,-0.385) -- (1.056,-0.481) -- cycle
+  (1.111,-0.577) -- (1.167,-0.674) -- (1.222,-0.577) -- cycle
+  (1.389,-0.674) -- (1.333,-0.770) -- (1.444,-0.770) -- cycle
+  (1.556,-0.770) -- (1.667,-0.770) -- (1.611,-0.674) -- cycle
+  (1.778,-0.577) -- (1.833,-0.674) -- (1.889,-0.577) -- cycle
+  (1.944,-0.481) -- (2.000,-0.385) -- (1.889,-0.385) -- cycle
+  (1.889,-0.192) -- (2.000,-0.192) -- (1.944,-0.096) -- cycle
+  (2.111,0.000) -- (2.167,-0.096) -- (2.222,0.000) -- cycle
+  (2.389,-0.096) -- (2.333,-0.192) -- (2.444,-0.192) -- cycle
+  (2.556,-0.192) -- (2.667,-0.192) -- (2.611,-0.096) -- cycle
+  (2.778,0.000) -- (2.833,-0.096) -- (2.889,0.000) -- cycle
+  (2.944,0.096) -- (3.000,0.192) -- (2.889,0.192) -- cycle
+  (2.889,0.385) -- (3.000,0.385) -- (2.944,0.481) -- cycle
+  (2.889,0.577) -- (2.833,0.674) -- (2.778,0.577) -- cycle
+  (2.611,0.674) -- (2.667,0.770) -- (2.556,0.770) -- cycle
+  (2.556,0.962) -- (2.667,0.962) -- (2.611,1.058) -- cycle
+  (2.778,1.155) -- (2.833,1.058) -- (2.889,1.155) -- cycle
+  (2.944,1.251) -- (3.000,1.347) -- (2.889,1.347) -- cycle
+  (2.889,1.540) -- (3.000,1.540) -- (2.944,1.636) -- cycle
+  (2.889,1.732) -- (2.833,1.828) -- (2.778,1.732) -- cycle
+  (2.611,1.828) -- (2.667,1.925) -- (2.556,1.925) -- cycle
+  (2.444,1.925) -- (2.333,1.925) -- (2.389,1.828) -- cycle
+  (2.222,1.732) -- (2.167,1.828) -- (2.111,1.732) -- cycle
+  (1.944,1.828) -- (2.000,1.925) -- (1.889,1.925) -- cycle
+  (1.889,2.117) -- (2.000,2.117) -- (1.944,2.213) -- cycle
+  (1.889,2.309) -- (1.833,2.406) -- (1.778,2.309) -- cycle
+  (1.611,2.406) -- (1.667,2.502) -- (1.556,2.502) -- cycle
+  (1.444,2.502) -- (1.333,2.502) -- (1.389,2.406) -- cycle
+  (1.222,2.309) -- (1.167,2.406) -- (1.111,2.309) -- cycle
+  (1.056,2.213) -- (1.000,2.117) -- (1.111,2.117) -- cycle
+  (1.111,1.925) -- (1.000,1.925) -- (1.056,1.828) -- cycle
+  (0.889,1.732) -- (0.833,1.828) -- (0.778,1.732) -- cycle
+  (0.611,1.828) -- (0.667,1.925) -- (0.556,1.925) -- cycle
+  (0.444,1.925) -- (0.333,1.925) -- (0.389,1.828) -- cycle
+  (0.222,1.732) -- (0.167,1.828) -- (0.111,1.732) -- cycle
+  (0.056,1.636) -- (0.000,1.540) -- (0.111,1.540) -- cycle
+  (0.111,1.347) -- (0.000,1.347) -- (0.056,1.251) -- cycle
+  (0.111,1.155) -- (0.167,1.058) -- (0.222,1.155) -- cycle
+  (0.389,1.058) -- (0.333,0.962) -- (0.444,0.962) -- cycle
+  (0.444,0.770) -- (0.333,0.770) -- (0.389,0.674) -- cycle
+  (0.222,0.577) -- (0.167,0.674) -- (0.111,0.577) -- cycle
+  (0.056,0.481) -- (0.000,0.385) -- (0.111,0.385) -- cycle
+  (0.111,0.192) -- (0.000,0.192) -- (0.056,0.096) -- cycle;
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      How much area does each stage add? A triangle on one third of a side has one ninth of the area. Stage 1 adds <m>3</m> triangles of area <m>\frac A9</m>. Each stage replaces every side by <m>4</m> shorter ones, so stage 2 adds <m>12</m> triangles of area <m>\frac A{81}</m>, stage 3 adds <m>48</m>, and so on. The added areas are
+    </p>
+    <p><me>\frac{3A}{9}+\frac{12A}{81}+\frac{48A}{729}+\cdots,</me></p>
+    <p>
+      a geometric series with first term <m>\frac A3</m> and ratio <m>\frac49</m>. The whole island has area
+    </p>
+    <p><me>A+\frac{A/3}{1-\frac49}=A+\frac{3A}5=\frac85A.</me></p>
+    <p>
+      The shoreline behaves differently. Every stage replaces a segment by four segments of one third its length, so the total length is multiplied by <m>\frac43</m>. After <m>n</m> stages it is <m>\left(\frac43\right)^n</m> times the original perimeter, which grows without bound. You could paint the island with a finite amount of paint, and a rope around its shore would never be long enough. How many stages does it take to make the shoreline ten times as long as at the start?
+    </p>
+  </aside>
   </subsection>
 
   <subsection xml:id="subsec-telescoping-series">
@@ -581,23 +807,8 @@ gives their total distance.</p>
     </ol></p>
   </note>
 
-
-  <exercise xml:id="checkpoint-15-2-telescoping-not-enough">
-        <title>Why is cancellation not enough for a telescoping series?</title>
-        <statement>
-          <p>
-            In a telescoping series, most terms cancel in the partial sums. In your own words, why is seeing that cancellation only the first step, and why can a series still diverge after a genuine collapse?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Cancellation produces a simplified formula for <m>S_n</m>. The series converges only if that simplified leftover still has a limit.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-15-2-infinite-series-13">
-    <title>partial fractions create telescoping</title>
+    <title>Partial fractions reveal a telescope</title>
     <p>Evaluate</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac1{k(k+1)}.</me></p>
@@ -619,10 +830,13 @@ gives their total distance.</p>
   <p><me>
 \sum_{k=1}^{\infty}\frac1{k(k+1)}=1.
 </me></p>
+
+  <p>For comparison, the first four terms give <m>\frac12+\frac16+\frac1{12}+\frac1{20}=\frac45</m>,
+which matches <m>S_4=1-\frac15</m>.</p>
     </example>
 
   <example xml:id="ex-sec-15-2-infinite-series-14">
-    <title>cancellation does not always mean convergence</title>
+    <title>A telescope whose last piece grows</title>
     <p>Consider</p>
 
   <p><me>\sum_{k=1}^{\infty}\left(\sqrt{k+1}-\sqrt{k}\right).</me></p>
@@ -654,14 +868,53 @@ gives their total distance.</p>
 \text{ diverges.}
 </me></p>
 
-  <p>The cancellation was real, but the leftover endpoint still grew without bound.</p>
+  <p>The middle terms canceled, and the leftover endpoint <m>\sqrt{n+1}</m> still grew without
+bound.</p>
 
   </example>
   <warning xml:id="warn-sec-15-2-infinite-series-101">
-    <title>Warning</title>
-      <p>For a telescoping series, cancellation is only the first step.  The simplified partial sums
-must still have a limit.</p>
+    <title>Take the limit after the cancellation</title>
+      <p>Cancellation simplifies the partial sums of a telescoping series.  The series converges
+exactly when the simplified partial sums have a limit.</p>
   </warning>
+
+  <exercise xml:id="checkpoint-15-2-telescoping-not-enough">
+        <title>Two telescopes, two outcomes</title>
+        <task>
+          <statement>
+            <p>
+              Find the <m>n</m>-th partial sum of <m>\displaystyle\sum_{k=1}^{\infty}\left(\frac1{\sqrt k}-\frac1{\sqrt{k+1}}\right)</m>, and decide whether the series converges.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Write out the first three brackets and cancel. Which pieces have no partner?
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>S_n=1-\dfrac1{\sqrt{n+1}}\to1</m>. The series converges, and its sum is <m>1</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Do the same for <m>\displaystyle\sum_{k=1}^{\infty}\ln\left(\frac{k+1}k\right)</m>. What is the limit of its terms?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              A logarithm turns a quotient into a difference: <m>\ln\frac{k+1}k=\ln(k+1)-\ln k</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>S_n=\ln(n+1)-\ln1=\ln(n+1)\to\infty</m>, so the series diverges. Its terms tend to <m>\ln1=0</m>. Both sums collapse to two pieces; the difference lies in what the last piece does as <m>n\to\infty</m>.
+            </p>
+          </answer>
+        </task>
+      </exercise>
     </subsection>
 
   <subsection xml:id="subsec-what-series-add-to-calculus">
@@ -685,26 +938,36 @@ S_n=a\,\frac{1-r^{n+1}}{1-r},</me></p>
 
   <p>For many series there is no useful explicit formula for <m>S_n</m>. Convergence tests determine whether the partial sums converge without such a formula.</p>
 
-  <p>The first warning is close at hand.</p>
-
-  <p>For a series to converge, its terms must get small.  But small terms are not enough.</p>
-
-  <p>The next section begins with the series</p>
+  <p>For a series to converge, its terms must tend to zero.  The next section proves this and
+shows that the condition alone is too weak to guarantee convergence.  It begins with the
+series</p>
 
   <p><me>1+\frac12+\frac13+\frac14+\cdots.</me></p>
 
   <p>Its terms tend to zero, but its partial sums grow without bound.</p>
 
   <exercise xml:id="checkpoint-15-2-series-as-calculus">
-        <title>Why is an infinite series calculus rather than arithmetic?</title>
-        <statement>
+        <title>True or false: all totals below <m>1</m></title>
+        <statement correct="no">
           <p>
-            A finite sum is ordinary addition. An infinite series is defined by <m>\sum a_k=\lim S_n</m>. In your own words, why does that limit make infinite addition a calculus idea, and why will most later series need tests instead of exact formulas for <m>S_n</m>?
+            Every partial sum of <m>\dfrac23+\dfrac29+\dfrac2{27}+\cdots</m> is less than <m>1</m>. Therefore the sum of the series is less than <m>1</m>.
           </p>
         </statement>
+        <feedback>
+          <p>
+            The sum is the limit of the partial sums, and a limit can equal a bound that no term of the sequence reaches. Compute <m>\dfrac{2/3}{1-1/3}</m>.
+          </p>
+        </feedback>
         <hint>
-          <p>Geometric and telescoping partial sums simplify explicitly. For other series, a convergence test may be needed instead.</p>
+          <p>
+            Find the sum with the geometric formula. Then compare the statement with the sequence <m>1-\frac1n</m> and its limit.
+          </p>
         </hint>
+        <answer>
+          <p>
+            False. The partial sums are <m>S_n=1-\frac1{3^n}</m>, each less than <m>1</m>, and the sum of the series is their limit, exactly <m>1</m>. An infinite sum is defined by a limit, and strict inequalities may become equalities in the limit.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -715,8 +978,20 @@ S_n=a\,\frac{1-r^{n+1}}{1-r},</me></p>
     <title>The Cauchy criterion for series</title>
     <p>Apply <xref ref="thm-cauchy-sequences"/> to the partial sums <m>S_n=\sum_{k=1}^n a_k</m>, with <m>S_0=0</m>. The difference of two partial sums is a finite tail.</p>
     <theorem xml:id="thm-cauchy-series"><title>Cauchy criterion for real series</title><statement><p>The series <m>\sum_{k=1}^\infty a_k</m> converges if and only if, for every <m>\varepsilon&gt;0</m>, there is an integer <m>N</m> such that</p><p><me>\left|\sum_{k=p}^q a_k\right|&lt;\varepsilon\qquad\text{whenever }q\ge p\ge N.</me></p></statement><proof><p>Use <m>\sum_{k=p}^q a_k=S_q-S_{p-1}</m>. The Cauchy condition for <m>(S_n)</m> implies the displayed condition after increasing the starting index by one. Conversely, if two partial-sum indices are sufficiently large, their difference is either zero or a tail of this form. Thus <m>(S_n)</m> is Cauchy and converges.</p></proof></theorem>
-    <p>Taking <m>q=p</m> shows that convergence requires <m>a_p\to0</m>. But the criterion controls tails of <em>every length</em>. For <m>a_k=1/k</m>,</p><p><me>\sum_{k=p}^{2p-1}\frac1k\ge\frac{p}{2p}=\frac12.</me></p><p>So this series fails the criterion even though each term tends to zero. For a geometric series with <m>|r|&lt;1</m>, on the other hand, <m>|\sum_{k=p}^q r^k|\le |r|^p/(1-|r|)</m>, which proves convergence directly.</p>
-    <exercise xml:id="exr-cauchy-series"><title>A bound that proves convergence</title><statement><p>Suppose <m>|\sum_{k=p}^q a_k|\le 3/p</m> for every <m>q\ge p\ge1</m>. Prove convergence. Then explain why the weaker information <m>|a_p|\le3/p</m> does not prove convergence.</p></statement><hint><p>Choose <m>N&gt;3/\varepsilon</m> for the tail bound. The harmonic series satisfies the term bound and still diverges.</p></hint></exercise>
+    <p>Taking <m>q=p</m> shows that convergence requires <m>a_p\to0</m>. The criterion asks for more: it controls blocks of terms of <em>every length</em>. For <m>a_k=1/k</m>,</p><p><me>\sum_{k=p}^{2p-1}\frac1k\ge\frac{p}{2p}=\frac12.</me></p><p>So this series fails the criterion even though each term tends to zero. For a geometric series with <m>|r|&lt;1</m>, on the other hand, <m>|\sum_{k=p}^q r^k|\le |r|^p/(1-|r|)</m>, which proves convergence directly.</p>
+    <exercise xml:id="exr-cauchy-series">
+      <title>A bound on blocks and a bound on terms</title>
+      <task>
+        <statement><p>Suppose that <m>\displaystyle\left|\sum_{k=p}^q a_k\right|\le\frac3p</m> for all <m>q\ge p\ge1</m>. Prove that <m>\sum a_k</m> converges.</p></statement>
+        <hint><p>Given <m>\varepsilon&gt;0</m>, how large must <m>N</m> be so that <m>\frac3p&lt;\varepsilon</m> for every <m>p\ge N</m>?</p></hint>
+        <answer><p>Choose an integer <m>N&gt;\frac3\varepsilon</m>. For <m>q\ge p\ge N</m> the block is at most <m>\frac3p\le\frac3N&lt;\varepsilon</m> in absolute value. This is the Cauchy criterion, so the series converges.</p></answer>
+      </task>
+      <task>
+        <statement><p>Suppose we know only that <m>|a_p|\le\frac3p</m> for every <m>p\ge1</m>. Find a divergent series that satisfies this bound.</p></statement>
+        <hint><p>Use the calculation just before this exercise.</p></hint>
+        <answer><p>The series <m>\sum\frac1k</m> satisfies the bound and diverges, since the block from <m>p</m> to <m>2p-1</m> is always at least <m>\frac12</m>. A bound on single terms allows long blocks to add up to a large amount.</p></answer>
+      </task>
+    </exercise>
   </subsection>
 
   </section>

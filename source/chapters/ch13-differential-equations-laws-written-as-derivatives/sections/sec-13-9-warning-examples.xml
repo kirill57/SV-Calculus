@@ -48,9 +48,9 @@ y=\frac{1}{C-t}.
 y(t)=\frac{1}{1-t}.
 </me></p>
 
-  <p>This solution increases and becomes unbounded as <m>t\to1^{-}</m>.  The differential
-equation predicts faster growth when <m>y</m> is larger, and that feedback becomes
-violent.</p>
+  <p>This solution increases and becomes unbounded as <m>t\to1^{-}</m>.  A larger <m>y</m> grows
+faster, which makes <m>y</m> larger still, and this feedback carries the solution to infinity in
+finite time.</p>
 
   <p>But the separation step divided by <m>y^2</m>.  It excluded the case</p>
 
@@ -83,7 +83,7 @@ y(t)=0
   <figure xml:id="fig-yprime-y-squared-lost-solution">
     <caption>The separated family <m>y=1/(C-t)</m> misses the equilibrium solution <m>y=0</m>.</caption>
     <image width="75%">
-      <description><p>The separated family <m>y=1/(C-t)</m> misses the equilibrium solution <m>y=0</m>.</p></description><latex-image>
+      <description><p>Three solutions. The solid curve lies above the horizontal axis and shoots upward as <m>t</m> approaches <m>1</m> from the left, where a dashed vertical line is drawn. The dashed curve lies below the axis and rises toward it. The dotted line <m>y=0</m> separates them.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -106,7 +106,7 @@ y(t)=0
 \addplot[thick, dotted, domain=-2:2, samples=2] {0};
 \addlegendentry{\(y=0\)}
 \draw[dashed] (axis cs:1,-3.2) -- (axis cs:1,3.2);
-\node[anchor=west] at (axis cs:1.05,2.4) {\(t=1\)};
+\node[anchor=west] at (axis cs:1.05,-2.4) {\(t=1\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -142,22 +142,49 @@ P\neq K.</me></p>
       <p>Those values are candidates for equilibrium solutions.</p>
   </note>
 
-  <p>This is not only a technical warning.  In models, equilibrium solutions often carry the
-main interpretation.  Extinction, carrying capacity, room temperature, and chemical
-balance all appear as constant solutions.</p>
-
-  <p>Discarding these solutions would omit the model's equilibria.</p>
+  <p>In models, equilibrium solutions often carry the main interpretation.  Extinction, carrying
+capacity, room temperature, and chemical balance all appear as constant solutions, and a
+solution that loses them loses the meaning of the model.</p>
 
   <exercise xml:id="checkpoint-13-9-lost-by-division">
-        <title>Why can algebra lose the most important solutions?</title>
-        <statement>
-          <p>When separation divides by an expression in <m>y</m>, its zeros are candidates for equilibrium solutions. Explain how to test them and why discarding them can omit important model behavior.</p>
-        </statement>
-        <hint>
+        <title>The missing solution everyone is heading for</title>
+        <introduction>
           <p>
-            Extinction, carrying capacity, and room temperature appear as constant solutions. Check those candidates before dividing them away.
+            Separating <m>y'=y^2-1</m> and integrating with partial fractions leads to
           </p>
-        </hint>
+          <p><me>\frac{y-1}{y+1}=Ce^{2t},
+\qquad
+y=\frac{1+Ce^{2t}}{1-Ce^{2t}}.</me></p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              The division by <m>y^2-1</m> excluded two constant functions. Name them and check that each is a solution. Which one comes back for a particular value of <m>C</m>, and which one is missing from the family?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Try <m>C=0</m>. Then ask whether <m>\frac{1+u}{1-u}</m> can ever equal <m>-1</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>y=1</m> and <m>y=-1</m>; for each, <m>y'=0</m> and <m>y^2-1=0</m>. The value <m>C=0</m> gives <m>y=1</m>. The equation <m>\frac{1+u}{1-u}=-1</m> would require <m>1+u=u-1</m>, which is impossible, so <m>y=-1</m> is missing for every <m>C</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Find <m>C</m> for <m>y(0)=0</m> and compute the limit of this solution as <m>t\to\infty</m>. Why would it be a serious mistake to forget the missing solution?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>C=-1</m>, so <m>y=\dfrac{1-e^{2t}}{1+e^{2t}}\to-1</m>. The solution approaches exactly the equilibrium that the division lost. On the phase line, <m>-1</m> is stable and <m>1</m> is unstable, so the missing solution is the one that nearby solutions approach.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -165,13 +192,13 @@ balance all appear as constant solutions.</p>
   <subsection xml:id="subsec-euler-wrong-behavior-large-step">
     <title>Euler’s method follows the wrong behavior with a large step</title>
 
-  <p>Euler’s method follows local slopes one step at a time:</p>
+  <p>Euler’s method follows local slopes, one step at a time:</p>
 
   <p><me>y_{k+1}=y_k+hF(x_k,y_k).</me></p>
 
-  <p>The method is built from local linear approximation.  That is its strength.  It is also its
-weakness.  If the step is too large, the tangent-line instruction may no longer represent
-the curve.</p>
+  <p>The method is built from local linear approximation, which is accurate close to the point of
+tangency.  A step that is too large follows the tangent line into a region where it has stopped
+representing the curve.</p>
 
   <p>Consider the initial value problem</p>
 
@@ -262,12 +289,12 @@ neither.</p>
   </table>
 
   <p>The equation says decay.  Euler’s method, with this step size, says explosive
-oscillation.  The method is lying.</p>
+oscillation.</p>
 
   <figure xml:id="fig-euler-large-step-false-behavior">
     <caption>With a large step, Euler’s method can invent behavior opposite to the true solution.</caption>
     <image width="75%">
-      <description><p>With a large step, Euler’s method can invent behavior opposite to the true solution.</p></description><latex-image>
+      <description><p>A solid curve falls from height <m>1</m> to nearly <m>0</m> and stays there. A dashed broken line starts at the same point and jumps from one side of zero to the other, farther away at each step.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.84\textwidth,
@@ -324,7 +351,7 @@ decay in size, we need</p>
 
   <warning xml:id="warn-sec-13-9-warning-examples-70">
     <title>Numerical warning</title>
-      <p>A numerical method has its own behavior.  It is not the same object as the
+      <p>A numerical method has its own behavior, which can differ from the behavior of the
 differential equation.</p>
       <p>Before trusting a numerical solution, check whether it agrees with the qualitative
 behavior of the equation.</p>
@@ -343,20 +370,50 @@ y&lt;0 \Longrightarrow y'&gt;0.</me></p>
   <p>So solutions are pushed toward <m>0</m>.  A numerical solution that shoots away from
 <m>0</m> is suspect.</p>
 
-  <p>A direction field can reveal numerical values inconsistent with the equation's slopes, even when it cannot provide exact solution values.</p>
+  <p>A direction field is a good lie detector for numerical work: it shows at a glance when computed values move against the slopes of the equation.</p>
 
   <exercise xml:id="checkpoint-13-9-false-numerical-behavior">
-        <title>Why can Euler’s method contradict the exact solution?</title>
-        <statement>
+        <title>Spot the impossible entry</title>
+        <introduction>
           <p>
-            A differential equation may describe stable decay while a large Euler step produces growing oscillations. In your own words, why is the numerical method not the same object as the equation, and how can a direction field catch the false behavior?
+            A program applies Euler's method with <m>h=0.5</m> to <m>y'=-5(y-2)</m>, <m>y(0)=1</m>, and prints
           </p>
-        </statement>
-        <hint>
-          <p>
-            The method has its own dynamics. Before trusting a table of values, ask whether they agree with the qualitative arrows of the field.
-          </p>
-        </hint>
+          <p><me>1,\quad 3.5,\quad -0.25,\quad 5.375,\ \ldots</me></p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Use the sign of <m>y'</m> to describe the true solution. Which printed value is the first one that must be wrong, and how do you know without solving the equation?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Which height is an equilibrium? Can a solution that starts below it get above it?
+            </p>
+          </hint>
+          <answer>
+            <p>
+              Below <m>y=2</m> the rate is positive and at <m>y=2</m> it is zero, so the true solution rises from <m>1</m> toward <m>2</m> and stays below it. The value <m>3.5</m> lies above the equilibrium, so it is already wrong.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Let <m>z_k=y_k-2</m>. Show that each step multiplies <m>z_k</m> by <m>1-5h</m>. For which steps do the values approach <m>2</m>, and for which do they approach it without jumping across?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The values approach <m>2</m> when <m>|1-5h|&lt;1</m>. They stay on one side when <m>1-5h&gt;0</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>y_{k+1}-2=y_k-2-5h(y_k-2)=(1-5h)(y_k-2)</m>. With <m>h=0.5</m> the multiplier is <m>-1.5</m>, which explains the growing jumps. The values approach <m>2</m> for <m>0&lt;h&lt;0.4</m>, and they do so from one side for <m>0&lt;h&lt;0.2</m>. At <m>h=0.2</m> the first step lands exactly on <m>2</m>.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -364,7 +421,7 @@ y&lt;0 \Longrightarrow y'&gt;0.</me></p>
   <subsection xml:id="subsec-same-de-different-initial-conditions">
     <title>Same differential equation, different initial conditions</title>
 
-  <p>A differential equation gives a law of change.  It does not usually give a single history.</p>
+  <p>A differential equation gives a law of change, and one law usually allows many histories.</p>
 
   <p>For example,</p>
 
@@ -440,7 +497,7 @@ happens.</p>
   <figure xml:id="fig-same-de-different-initial-conditions">
     <caption>The equation <m>y'=1-y</m> gives a family.  The initial condition selects one solution.</caption>
     <image width="75%">
-      <description><p>The equation <m>y'=1-y</m> gives a family.  The initial condition selects one solution.</p></description><latex-image>
+      <description><p>Three solutions starting on the vertical axis at heights <m>0</m>, <m>1</m>, and <m>2</m>, each start marked by a dot. The lowest rises toward height <m>1</m>, the highest falls toward it, and the middle one is the horizontal line <m>y=1</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.84\textwidth,
@@ -470,7 +527,7 @@ happens.</p>
   </figure>
 
   <p>For a first-order equation, one initial condition usually chooses one solution curve.
-For a second-order equation, one initial condition is usually not enough.</p>
+A second-order equation usually needs two.</p>
 
   <p>Consider the oscillator equation</p>
 
@@ -520,23 +577,73 @@ state.</p>
 usually needs two: position and velocity.</p>
   </note>
 
-  <p>This is why a spring cannot be described by its position alone.  If the mass is at
-equilibrium, it may stay there, or it may be passing through with high speed.  The
-position is the same.  The future is not.</p>
+  <p>This is why the state of a spring includes its velocity.  A mass at equilibrium may stay
+there, or it may be passing through with high speed.  The position is the same, and the futures
+are different.</p>
 
   <exercise xml:id="checkpoint-13-9-family-until-initial-data">
-        <title>Why is a differential equation incomplete without enough starting information?</title>
-        <statement>
+        <title>Two conditions at two times</title>
+        <introduction>
           <p>
-            The same first-order equation can describe many histories, and a second-order spring needs both position and velocity. In your own words, what does the differential equation determine, what do initial conditions determine, and why can two masses at the same place have different futures?
+            Every solution of <m>y''+y=0</m> has the form <m>y=C_1\cos t+C_2\sin t</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            The equation is the rule of motion. Initial data choose the starting state. A first-order law usually needs one starting value; a second-order law usually needs two.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              List all solutions with <m>y(0)=0</m>. Then find the one that also has <m>y'(0)=3</m> and the one that also has <m>y'(0)=0</m>. Describe the two motions.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The condition <m>y(0)=0</m> fixes one constant and leaves the other free.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>y(0)=0</m> gives <m>C_1=0</m>, so the solutions are <m>y=C_2\sin t</m>. With <m>y'(0)=3</m>, <m>y=3\sin t</m>, a mass passing through equilibrium at speed <m>3</m>. With <m>y'(0)=0</m>, <m>y=0</m>, a mass that stays at rest.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Now replace the velocity by a second position. How many solutions satisfy <m>y(0)=0</m> and <m>y(\pi)=0</m>? How many satisfy <m>y(0)=0</m> and <m>y(\pi)=1</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Put <m>t=\pi</m> into <m>y=C_2\sin t</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              Since <m>\sin\pi=0</m>, every <m>C_2</m> satisfies the first pair, so there are infinitely many solutions, and no <m>C_2</m> satisfies the second pair, so there are none. Position and velocity at one instant always select exactly one motion. Two positions at different instants may select many or none.
+            </p>
+          </answer>
+        </task>
       </exercise>
+
+  <aside xml:id="aside-13-9-six-digits-or-three">
+    <title>Six digits or three</title>
+    <p>
+      In the winter of 1961 the meteorologist Edward Lorenz was running a system of twelve differential equations, a toy model of the weather, on an early office computer. To repeat part of a run, he typed in numbers from an old printout. The computer worked with <m>0.506127</m>. The printout, to save space, showed <m>0.506</m>. He went for coffee, and when he returned an hour later the new weather had nothing in common with the old.
+    </p>
+    <p>
+      Lorenz reported that the two runs separated steadily, with the difference doubling about every four days of simulated time. That is exponential growth, and we can check his story. The starting difference was
+    </p>
+    <p><me>0.506127-0.506=0.000127.</me></p>
+    <p>
+      The number of doublings needed to reach size <m>1</m> is
+    </p>
+    <p><me>\log_2\frac{1}{0.000127}\approx12.9,</me></p>
+    <p>
+      and at four days each this takes about <m>52</m> days. Lorenz recalled that the resemblance disappeared "somewhere in the second month."
+    </p>
+    <p>
+      The same calculation shows why long forecasts are hard. Suppose the starting state of this model were known a thousand times more accurately. Since <m>2^{10}\approx1000</m>, this buys ten more doublings, or forty days, and another forty days cost another factor of a thousand. For <m>y'=1-y</m>, two nearby solutions draw together as <m>e^{-t}</m>. For Lorenz's equations they fly apart, and the initial condition matters down to its last digit.
+    </p>
+  </aside>
 
   </subsection>
 
@@ -563,14 +670,14 @@ Is a numerical step size too large?</p></cell>
       <row>
         <cell><p>
 Have we supplied enough initial information?</p></cell>
-        <cell><p>The differential equation may describe a family, not one solution.</p></cell>
+        <cell><p>The differential equation may describe a whole family of solutions.</p></cell>
       </row>
     </tabular>
   </table>
 
-  <p>Differential equations are powerful because they describe change locally.  That same
-local nature makes them sensitive to algebraic assumptions, numerical choices, and
-initial data.</p>
+  <p>Differential equations describe change locally.  That is the source of their power, and it
+is also why their solutions depend on algebraic assumptions, numerical choices, and initial
+data.</p>
 
   <p>The chapter ends by gathering the main methods and putting them back to work in
 applications.</p>

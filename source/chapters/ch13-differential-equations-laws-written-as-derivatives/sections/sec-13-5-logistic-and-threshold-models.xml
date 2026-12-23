@@ -1,7 +1,7 @@
 <section xml:id="sec-13-5-logistic-and-threshold-models">
   <title>Logistic and threshold models</title>
 
-  <introduction><p>For an autonomous equation <m>y\prime=f(y)</m>, zeros of <m>f</m> give equilibria and its sign determines whether solutions increase or decrease. A phase line organizes this information without requiring an explicit formula. We will apply it to logistic and threshold population models.</p></introduction><subsection xml:id="subsec-carrying-capacity">
+  <introduction><p>For an autonomous equation <m>y'=f(y)</m>, zeros of <m>f</m> give equilibria and its sign determines whether solutions increase or decrease. A phase line organizes this information without requiring an explicit formula. We will apply it to logistic and threshold population models.</p></introduction><subsection xml:id="subsec-carrying-capacity">
     <title>Carrying capacity</title>
 
   <p>Pure exponential growth says</p>
@@ -10,10 +10,11 @@
 \qquad r&gt;0.</me></p>
 
   <p>The rate is proportional to the current population.  That can describe early growth, when
-resources are plentiful.  It cannot describe growth forever.</p>
+resources are plentiful.</p>
 
-  <p>A population in a fixed environment has limited food, space, or available hosts.  The
-model should slow down as the population approaches a maximum sustainable size.</p>
+  <p>A population in a fixed environment has limited food, space, or available hosts, so its
+growth must eventually slow.  The model should slow down as the population approaches a
+maximum sustainable size.</p>
 
   <p>Let</p>
 
@@ -149,27 +150,15 @@ P(t)=\frac{K}{1+\left(\frac{K-P_0}{P_0}\right)e^{-rt}}.
 
   <p><me>P(t)=K.</me></p>
 
-  <p>The solution <m>P(t)=0</m> is also an equilibrium solution, but it was lost when we divided
-by <m>P</m>.  This is the same warning we saw in separable equations: division can erase
-constant solutions.</p>
+  <p>The solution <m>P(t)=0</m> is also an equilibrium solution.  It was lost when we divided
+by <m>P</m>, as happened with separable equations in the previous section.</p>
   </paragraphs>
 
 
-  <exercise xml:id="checkpoint-13-5-carrying-capacity">
-        <title>Why does logistic growth slow as it approaches a carrying capacity?</title>
-        <statement>
-          <p>Explain the roles of <m>rP</m> and <m>1-P/K</m> in the logistic equation. Why does the exponential model approximate early growth when <m>P\ll K</m> but fail to model a fixed carrying capacity?</p>
-        </statement>
-        <hint>
-          <p>
-            When <m>P</m> is much smaller than <m>K</m>, the slowing factor is near <m>1</m>. When <m>P=K</m>, growth stops because remaining capacity is gone.
-          </p>
-        </hint>
-      </exercise>
 
   <example xml:id="ex-sec-13-5-logistic-and-threshold-models-2">
-    <title>Example</title>
-    <p>A population grows according to</p>
+    <title>From 100 to 500 on the way to 1000</title>
+    <p>With <m>t</m> in years, a population grows according to</p>
 
   <p><me>P'=0.4P\left(1-\frac{P}{1000}\right),
 \qquad
@@ -225,12 +214,14 @@ P(t)=\frac{1000}{1+9e^{-0.4t}}.
 t=\frac{\ln9}{0.4}\approx5.49.
 </me></p>
 
-  <p>The population reaches <m>500</m> after about <m>5.49</m> time units.</p>
+  <p>The population reaches <m>500</m> after about <m>5.49</m> years.  Pure exponential growth at the
+same rate, <m>100e^{0.4t}</m>, would reach <m>500</m> sooner, after <m>\frac{\ln5}{0.4}\approx4.02</m>
+years, so limited capacity costs about a year and a half.</p>
 
   <figure xml:id="fig-logistic-solutions-ch13">
     <caption>Logistic solutions move toward the carrying capacity.  From below they rise toward <m>K</m>; from above they fall toward <m>K</m>.</caption>
     <image width="75%">
-      <description><p>Logistic solutions move toward the carrying capacity.  From below they rise toward <m>K</m>; from above they fall toward <m>K</m>.</p></description><latex-image>
+      <description><p>Two curves approach a dotted horizontal line at height <m>1000</m>. The solid curve starts at <m>100</m>, rises in an S shape, and is steepest at a dot at height <m>500</m>. The dashed curve starts at <m>1200</m> and falls.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.84\textwidth,
@@ -279,6 +270,44 @@ P'&lt;0.</me></p>
 
   <p>So the equation pushes positive solutions toward <m>K</m>.</p>
     </example>
+
+  <exercise xml:id="checkpoint-13-5-carrying-capacity">
+        <title>Two growth laws at four sizes</title>
+        <statement>
+          <p>
+            For <m>r=0.4</m> per year and <m>K=1000</m>, compute the exponential rate <m>rP</m> and the logistic rate <m>rP\left(1-\frac PK\right)</m> at <m>P=10</m>, <m>P=100</m>, <m>P=500</m>, and <m>P=900</m>. What percentage of the exponential rate survives at each size? At which sizes would you accept the simpler model?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            The ratio of the two rates is the factor <m>1-\frac PK</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            The exponential rates are <m>4,\ 40,\ 200,\ 360</m> per year, and the logistic rates are <m>3.96,\ 36,\ 100,\ 36</m>. The surviving percentages are <m>99\%,\ 90\%,\ 50\%,\ 10\%</m>, the values of <m>1-\frac PK</m>. The exponential model is within <m>1\%</m> at <m>P=10</m> and is off by a factor of ten at <m>P=900</m>. The populations <m>100</m> and <m>900</m> grow at the same logistic rate, one held back by few parents and the other by little room.
+          </p>
+        </answer>
+      </exercise>
+
+  <exercise xml:id="checkpoint-13-5-above-capacity">
+        <title>An overcrowded pond</title>
+        <statement>
+          <p>
+            A pond holds <m>1500</m> fish, and <m>P'=0.4P\left(1-\frac{P}{1000}\right)</m> with <m>t</m> in years. Find <m>P(t)</m> and the time at which the population has fallen to <m>1100</m>.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Use <m>P=\dfrac{K}{1+Be^{-rt}}</m> with <m>B=\dfrac{K-P_0}{P_0}</m>. Expect a negative <m>B</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>B=\frac{1000-1500}{1500}=-\frac13</m>, so <m>P=\dfrac{1000}{1-\frac13e^{-0.4t}}</m>. Setting <m>P=1100</m> gives <m>1-\frac13e^{-0.4t}=\frac{10}{11}</m>, so <m>e^{-0.4t}=\frac3{11}</m> and <m>t=\dfrac{\ln(11/3)}{0.4}\approx3.25</m> years. The denominator stays between <m>\frac23</m> and <m>1</m>, so <m>P</m> decreases toward <m>1000</m> from above.
+          </p>
+        </answer>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-phase-line">
@@ -328,7 +357,7 @@ P'&lt;0.</me></p>
   <figure xml:id="fig-logistic-phase-line-ch13">
     <caption>The logistic phase line shows how the equation pushes solutions along the <m>P</m>-axis.</caption>
     <image width="38%">
-      <description><p>The logistic phase line shows how the equation pushes solutions along the <m>P</m>-axis.</p></description><latex-image>
+      <description><p>A vertical <m>P</m>-axis with marks at <m>0</m> and <m>K</m>. Arrows point down below <m>0</m>, up between <m>0</m> and <m>K</m>, and down above <m>K</m>. The mark <m>0</m> is labeled unstable, and <m>K</m> is labeled stable.</p></description><latex-image>
 \begin{tikzpicture}[xscale=1.25, yscale=1.2, every node/.style={font=\small}]
   \draw[-&gt;, thick] (0,-1.0) -- (0,3.0);
   \node[above] at (0,3.0) {\(P\)};
@@ -384,8 +413,8 @@ P'&lt;0.</me></p>
 
   <p><me>P\ge0.</me></p>
 
-  <p>The mathematical equation also has behavior for <m>P&lt;0</m>, but negative population is
-not part of the model’s interpretation.</p>
+  <p>The equation also defines motion for <m>P&lt;0</m>, and the population model uses only the part
+with <m>P\ge0</m>.</p>
 
   <note xml:id="note-sec-13-5-logistic-and-threshold-models-103">
     <title>Phase line</title>
@@ -401,10 +430,10 @@ the whole plane can be summarized on one vertical axis.</p>
   <paragraphs>
     <title>A threshold model</title>
 
-  <p>The logistic equation says that any small positive population grows.  Some populations
-do not behave that way.  If the population is too small, individuals may have trouble
-finding mates, protecting each other, or maintaining enough genetic variety.  Below a
-threshold, the population may decline.</p>
+  <p>The logistic equation says that any small positive population grows.  Some species need
+company to thrive.  If the population is too small, individuals may have trouble finding mates,
+protecting each other, or maintaining enough genetic variety.  Below a threshold, the
+population declines.</p>
 
   <p>Let</p>
 
@@ -446,7 +475,7 @@ P'&lt;0.</me></p>
   <figure xml:id="fig-threshold-phase-line">
     <caption>In a threshold model, the population must start above <m>A</m> to move toward the carrying capacity <m>K</m>.</caption>
     <image width="75%">
-      <description><p>In a threshold model, the population must start above <m>A</m> to move toward the carrying capacity <m>K</m>.</p></description><latex-image>
+      <description><p>A vertical <m>P</m>-axis with marks at <m>0</m>, <m>A</m>, and <m>K</m>, from bottom to top. Arrows point down between <m>0</m> and <m>A</m>, up between <m>A</m> and <m>K</m>, and down above <m>K</m>. The mark <m>A</m> is labeled unstable threshold.</p></description><latex-image>
 \begin{tikzpicture}[xscale=1.25, yscale=1.05, every node/.style={font=\small}]
   \draw[-&gt;, thick] (0,-0.5) -- (0,3.3);
   \node[above] at (0,3.3) {\(P\)};
@@ -475,7 +504,7 @@ P'&lt;0.</me></p>
     </image>
   </figure>
 
-  <p>The threshold model has different equilibria and sign intervals from the logistic model.</p>
+  <p>Each starting interval has its own future.</p>
 
   <p>If</p>
 
@@ -495,22 +524,86 @@ P'&lt;0.</me></p>
 
   <p>the population decreases toward <m>K</m>.</p>
 
-  <p>The value <m>A</m> is a tipping threshold.  Starting just above it and starting just below it
-lead to opposite long-term outcomes.</p>
+  <p>The value <m>A</m> is a tipping threshold.  Starting slightly above it and starting slightly
+below it lead to opposite long-term outcomes.</p>
   </paragraphs>
 
-  <exercise xml:id="checkpoint-13-5-phase-line">
-        <title>What information is compressed into a phase line?</title>
+  <aside xml:id="aside-13-5-passenger-pigeon">
+    <title>From billions to one bird named Martha</title>
+    <p>
+      The Smithsonian estimates that <m>3</m> to <m>5</m> billion passenger pigeons lived in North America when Europeans arrived. The last one known, Martha, died in the Cincinnati Zoo on September 1, 1914. Hunting and the clearing of forests destroyed the great flocks, and the scattered survivors kept declining. Passenger pigeons nested in enormous colonies, and small groups seem to have bred poorly.
+    </p>
+    <p>
+      Ecologists call this pattern the Allee effect, after Warder Allee, who studied how animals benefit from crowds. The clearest way to see it is to compute the growth rate per individual, <m>P'/P</m>. In the logistic model it is
+    </p>
+    <p><me>\frac{P'}{P}=r\left(1-\frac PK\right),</me></p>
+    <p>
+      which is largest when <m>P</m> is near zero: the fewer neighbors, the better. In the threshold model it is
+    </p>
+    <p><me>\frac{P'}{P}=r\left(1-\frac PK\right)\left(\frac PA-1\right),</me></p>
+    <p>
+      a parabola that opens downward with zeros at <m>P=A</m> and <m>P=K</m>. Its maximum is halfway between them, at
+    </p>
+    <p><me>P=\frac{A+K}{2}.</me></p>
+    <p>
+      Individuals do best in a crowd of medium size, and below <m>A</m> the growth rate per individual is negative. With <m>K=10000</m> and <m>A=1000</m>, a flock of <m>5500</m> has <m>P'/P=2.025\,r</m>, while a flock of <m>500</m> has <m>P'/P=-0.475\,r</m>. For such a species, a population of several hundred is already in trouble even when food is plentiful and hunting has stopped.
+    </p>
+  </aside>
+
+  <exercise xml:id="checkpoint-13-5-below-the-threshold">
+        <title>Seventy birds on an island</title>
         <statement>
           <p>
-            For an autonomous equation <m>y'=f(y)</m>, a phase line marks equilibria and uses arrows to show rise or fall. In your own words, why can one vertical axis summarize the whole direction field, and what does that picture tell you before any formula is found?
+            A bird population on an island obeys <m>P'=0.5P\left(1-\dfrac{P}{500}\right)\left(\dfrac{P}{80}-1\right)</m>, and a storm leaves <m>70</m> birds. What does the model predict?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p>The population declines toward <m>0</m>.</p></statement>
+            <feedback><p>Yes. At <m>P=70</m> the last factor is <m>\frac{70}{80}-1&lt;0</m> and the others are positive, so <m>P'&lt;0</m>, and it stays negative all the way down.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The population grows toward <m>500</m>.</p></statement>
+            <feedback><p>That is the logistic model's prediction for any small population. Here the extra factor <m>\frac P{80}-1</m> changes the sign below <m>80</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The population rises to <m>80</m> and settles there.</p></statement>
+            <feedback><p>The value <m>80</m> is an equilibrium. Compute the sign of <m>P'</m> at <m>P=70</m> to see whether solutions move toward it or away from it.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The population stays at <m>70</m>.</p></statement>
+            <feedback><p>A population stays constant only where <m>P'=0</m>, which happens at <m>0</m>, <m>80</m>, and <m>500</m>.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Find the sign of each of the three factors at <m>P=70</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            It declines toward <m>0</m>. The starting value <m>70</m> lies below the threshold <m>80</m>, where <m>P'&lt;0</m>. Bringing in more than ten additional birds would reverse the prediction.
+          </p>
+        </answer>
+      </exercise>
+
+  <exercise xml:id="checkpoint-13-5-phase-line">
+        <title>When the sign does not change</title>
+        <statement>
+          <p>
+            Draw the phase line of <m>y'=y^2(3-y)</m>. Then predict the long-term behavior of the solutions with <m>y(0)=-1</m>, <m>y(0)=0.5</m>, and <m>y(0)=5</m>. What is unusual about the equilibrium <m>y=0</m>?
           </p>
         </statement>
         <hint>
           <p>
-            If the slope depends only on <m>y</m>, every horizontal row of the plane looks the same. The arrows already predict long-term approach or departure.
+            Test one number in each interval between equilibria. The factor <m>y^2</m> has the same sign on both sides of zero.
           </p>
         </hint>
+        <answer>
+          <p>
+            The equilibria are <m>0</m> and <m>3</m>. The rate is positive for <m>y&lt;0</m>, positive for <m>0&lt;y&lt;3</m>, and negative for <m>y&gt;3</m>. So <m>y(0)=-1</m> rises toward <m>0</m>, <m>y(0)=0.5</m> rises toward <m>3</m>, and <m>y(0)=5</m> falls toward <m>3</m>. The equilibrium <m>0</m> attracts solutions from below and lets go of solutions above, so it is unstable. The signs on a phase line alternate only when the factors change sign.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -518,8 +611,7 @@ lead to opposite long-term outcomes.</p>
   <subsection xml:id="subsec-stable-unstable-equilibria">
     <title>Stable and unstable equilibria</title>
 
-  <p>An equilibrium solution is a constant solution.  But not all equilibria behave the same
-way.</p>
+  <p>An equilibrium solution is a constant solution.  Equilibria differ in what happens nearby.</p>
 
   <p>For</p>
 
@@ -564,8 +656,7 @@ P(t)\to K,</me></p>
 \quad\Longrightarrow\quad
 P(t)\to0.</me></p>
 
-  <p>The threshold <m>A</m> is not a resting place that attracts the population.  It is a dividing
-line.</p>
+  <p>The threshold <m>A</m> is a dividing line between two futures.</p>
 
   <note xml:id="note-sec-13-5-logistic-and-threshold-models-105">
     <title>What stability means in a model</title>
@@ -573,21 +664,50 @@ line.</p>
       <p>Near an unstable equilibrium, some arbitrarily small changes in the starting value give solutions that leave a fixed neighborhood of it.</p>
   </note>
 
-  <p>This matters in applications.  A population near a stable carrying capacity can recover
-from small disturbances.  A population near an unstable threshold may not.</p>
+  <p>This matters in applications.  A population near a stable carrying capacity recovers from
+small disturbances.  A population near an unstable threshold can be sent to extinction by one.</p>
 
   <exercise xml:id="checkpoint-13-5-stable-versus-unstable">
-        <title>What is the difference between a stable equilibrium and a threshold?</title>
-        <statement>
+        <title>A derivative test for stability</title>
+        <introduction>
           <p>
-            In the logistic model, <m>P=K</m> attracts nearby solutions, while <m>P=0</m> does not. In a threshold model, starting just above or just below <m>A</m> leads to opposite futures. In your own words, what does stability mean for a model, and why is an unstable threshold a dividing line rather than a resting place?
+            Let <m>f(c)=0</m>, and let <m>z=y-c</m> be the small distance from the equilibrium of <m>y'=f(y)</m>. Local linear approximation gives <m>z'=f(y)\approx f'(c)\,z</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            The carrying capacity is asymptotically stable: sufficiently nearby populations return toward it. At an unstable threshold, arbitrarily close starting populations can move away and have different long-term outcomes.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Solve <m>z'=f'(c)z</m>. What does the sign of <m>f'(c)</m> say about nearby solutions?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              This is the growth and decay equation with constant <m>k=f'(c)</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>z=z(0)e^{f'(c)t}</m>. If <m>f'(c)&lt;0</m>, small distances decay and <m>c</m> is stable. If <m>f'(c)&gt;0</m>, small distances grow and <m>c</m> is unstable. If <m>f'(c)=0</m>, the linear approximation leaves the question open.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Apply the test to all three equilibria of the threshold model <m>P'=P\left(1-\frac{P}{4}\right)(P-1)</m>, where <m>A=1</m> and <m>K=4</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Expand first: <m>f(P)=-P+\frac54P^2-\frac14P^3</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>f'(P)=-1+\frac52P-\frac34P^2</m>. Then <m>f'(0)=-1</m>, <m>f'(1)=\frac34</m>, and <m>f'(4)=-3</m>. So <m>0</m> and <m>4</m> are stable, and the threshold <m>1</m> is unstable, in agreement with the phase line.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -644,7 +764,7 @@ h_{\max}=\frac{rK}{4}.
   <figure xml:id="fig-harvesting-growth-curve">
     <caption>A constant harvest is sustainable only if the harvest line meets the natural growth curve.</caption>
     <image width="75%">
-      <description><p>A constant harvest is sustainable only if the harvest line meets the natural growth curve.</p></description><latex-image>
+      <description><p>An arch-shaped growth curve that is zero at <m>P=0</m> and <m>P=1000</m> and reaches its top, <m>150</m>, at <m>P=500</m>. Three horizontal harvest lines are drawn. The line at height <m>96</m> crosses the arch at <m>P=200</m> and <m>P=800</m>, the line at <m>150</m> touches its top, and the line at <m>180</m> passes above it.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -681,8 +801,8 @@ h_{\max}=\frac{rK}{4}.
   </figure>
 
   <example xml:id="ex-sec-13-5-logistic-and-threshold-models-4">
-    <title>Example</title>
-    <p>Suppose</p>
+    <title>Two equilibria under a harvest of 96</title>
+    <p>With <m>P</m> in fish and <m>t</m> in years, suppose</p>
 
   <p><me>r=0.6,
 \qquad
@@ -777,7 +897,7 @@ toward <m>800</m>.</p>
     </tabular>
   </table>
 
-  <p>The middle case is delicate.  If</p>
+  <p>The middle case sits on the boundary between the other two.  If</p>
 
   <p><me>h=\frac{rK}{4},</me></p>
 
@@ -805,30 +925,56 @@ from <m>500</m> toward extinction.</p>
     <title>Model warning</title>
       <p>The equation</p>
         <p><me>P'=rP\left(1-\frac{P}{K}\right)-h</me></p>
-      <p>continues mathematically below <m>P=0</m>, but the population model does not.</p>
-      <p>If the population reaches extinction, harvesting cannot continue at the same constant
-rate.  The physical domain <m>P\ge0</m> is part of the model.</p>
+      <p>continues mathematically below <m>P=0</m>, while the population model ends there.</p>
+      <p>At extinction the constant harvest must stop.  The physical domain <m>P\ge0</m> is part of
+the model.</p>
   </warning>
 
-  <p>The logistic and threshold models show why a differential equation is more than a
-formula to solve.  It is a field of tendencies.  It tells what the system tries to do from
-each starting value.</p>
+  <p>The logistic and threshold models show how much a differential equation says before it is
+solved.  From each starting value it tells which way the system moves and where the motion
+leads.</p>
 
   <p>The next class of equations has a different structure.  It may include an outside input,
-such as salt entering a tank or money deposited into an account.  The equation is not
-always separable, but the product rule gives it a way forward.</p>
+such as salt entering a tank or money deposited into an account.  Many of these equations
+resist separation, and the product rule solves them.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-13-5-harvesting-tipping">
-        <title>Why can a constant harvest create a tipping point?</title>
-        <statement>
-          <p>For <m>P\prime=rP(1-P/K)-h</m>, equilibria occur where logistic growth equals the harvest rate. Explain why the maximum of the growth term gives the largest sustainable constant harvest and what happens when <m>h</m> exceeds it.</p>
-        </statement>
-        <hint>
+        <title>A quota and one bad year</title>
+        <introduction>
           <p>
-            The growth parabola has a maximum. If the harvest line misses that curve, there is no positive equilibrium, and harvesting exceeds natural growth. The model also stops making sense at extinction.
+            A fishery follows <m>P'=0.8P\left(1-\dfrac{P}{5000}\right)-h</m>, with <m>P</m> in tons and <m>t</m> in years.
           </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find the largest sustainable constant harvest. Then find the equilibria for the quota <m>h=840</m> and say which one is stable.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The growth term is largest at <m>P=K/2</m>. For the equilibria, simplify to a quadratic equation in <m>P</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>h_{\max}=\frac{0.8(5000)}{4}=1000</m> tons per year. For <m>h=840</m> the equation becomes <m>P^2-5000P+5250000=0</m>, with roots <m>P=1500</m> and <m>P=3500</m>. Growth exceeds the harvest between them, so <m>3500</m> is stable and <m>1500</m> is an unstable threshold.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              The stock sits at <m>3500</m> when an algal bloom cuts it to <m>1400</m>. Compute <m>P'</m> with the quota kept at <m>840</m> and with fishing suspended. What should the managers do?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              Natural growth at <m>1400</m> is <m>0.8(1400)(0.72)=806.4</m>. With the quota, <m>P'=806.4-840=-33.6</m>, so the stock shrinks, and it shrinks faster as it falls. Without fishing, <m>P'=806.4</m> tons per year. Fishing should stop until the stock is well above <m>1500</m>. The quota was safe before the bloom and causes a collapse after it.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>

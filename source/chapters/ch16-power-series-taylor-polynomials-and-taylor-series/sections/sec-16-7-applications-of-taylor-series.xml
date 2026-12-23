@@ -7,14 +7,14 @@
   <p>A calculator gives decimal values quickly.  Taylor series explain where those decimals can
 come from.</p>
 
-  <p>The basic idea is simple:</p>
+  <p>The basic idea is to</p>
 
   <p><me>\text{replace the function by a polynomial near the center.}</me></p>
 
   <p>The error estimate tells how many terms are needed.</p>
 
   <example xml:id="ex-sec-16-7-applications-of-taylor-series-1">
-    <title>estimating <m>e^{0.2}</m></title>
+    <title>Estimating <m>e^{0.2}</m> and trapping the exact value</title>
     <p>Use the Maclaurin series</p>
 
   <p><me>e^x=
@@ -64,12 +64,13 @@ e^{0.2}\approx1.2214
 
   <p>with error less than <m>0.000006</m>.</p>
 
-  <p>The decimal is not just a guess.  It has a guarantee.</p>
+  <p>The remainder is also positive, so the exact value is trapped: <m>1.2214&lt;e^{0.2}&lt;1.221406</m>.</p>
     </example>
 
   <example xml:id="ex-sec-16-7-applications-of-taylor-series-2">
-    <title>estimating <m>\sin(0.5)</m> to six decimal places</title>
-    <p>The sine series is</p>
+    <title>Estimating <m>\sin(0.5)</m> to six decimal places</title>
+    <p>In <xref ref="sec-16-5-taylor-s-theorem-and-remainders"/> two terms gave <m>\sin(0.5)</m> with an error below <m>0.0003</m>.  Now we ask how many terms
+determine six decimal places, without help from a calculator.  The sine series is</p>
 
   <p><me>\sin x=
 x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots.</me></p>
@@ -113,7 +114,7 @@ x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots.</me></p>
 \sin(0.5)\approx0.479426
 </me></p>
 
-  <p>to six decimal places. Indeed, the degree-seven sum is greater than <m>0.479425533</m> and less than <m>0.479425534</m>. The first omitted term is positive and less than <m>0.000000006</m>, so <m>0.479425533&lt;\sin(0.5)&lt;0.479425540</m>. Both bounds round to <m>0.479426</m>.</p>
+  <p>to six decimal places. The rounding is justified as follows. The degree-seven sum is greater than <m>0.479425533</m> and less than <m>0.479425534</m>. The first omitted term is positive and less than <m>0.000000006</m>, so <m>0.479425533&lt;\sin(0.5)&lt;0.479425540</m>. Both bounds round to <m>0.479426</m>.</p>
 
   </example>
 
@@ -121,7 +122,7 @@ x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots.</me></p>
     <title>Radian warning</title>
       <p>The Taylor series for <m>\sin x</m> and <m>\cos x</m> use radians.  The approximation</p>
         <p><me>\sin x\approx x</me></p>
-      <p>near <m>0</m> is true when <m>x</m> is measured in radians, not degrees.</p>
+      <p>near <m>0</m> holds when <m>x</m> is measured in radians.  For <m>x</m> degrees, the angle is <m>\frac{\pi x}{180}</m> radians, so the sine is close to <m>\frac{\pi x}{180}</m>.</p>
   </warning>
     <paragraphs>
     <title>Choosing the center</title>
@@ -132,8 +133,8 @@ x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots.</me></p>
 
   <p><me>e^{3.02},</me></p>
 
-  <p>the Maclaurin series for <m>e^x</m> would converge, but the input <m>3.02</m> is not small.
-A better idea is to write</p>
+  <p>the Maclaurin series for <m>e^x</m> converges, and it needs many terms, because the terms <m>\frac{3.02^n}{n!}</m> grow until
+<m>n=3</m> before they begin to shrink.  A better idea is to write</p>
 
   <p><me>e^{3.02}=e^3e^{0.02}.</me></p>
 
@@ -141,7 +142,7 @@ A better idea is to write</p>
 
   <p><me>e^{0.02},</me></p>
 
-  <p>where the powers of <m>0.02</m> shrink very quickly.</p>
+  <p>where the powers of <m>0.02</m> shrink quickly.</p>
 
   <p>This is a general strategy:</p>
 
@@ -186,22 +187,46 @@ angle.</p>
     </tabular>
   </table>
 
-  <p>A Taylor series is local information.  A good computation respects that locality.</p>
+  <p>Each row keeps the input close to the center, where the terms shrink fastest.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-16-7-choose-the-center">
-        <title>Why should a Taylor computation respect locality?</title>
-        <statement>
-          <p>
-            To estimate <m>e^{3.02}</m>, it is better to use a known value of <m>e^3</m> and expand only <m>e^{0.02}</m>. In your own words, why do Taylor series work best near their center, and what strategy does that suggest for logarithms and trigonometric functions as well?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Powers of a small remainder shrink quickly, and the remainder bound is controlled by distance from the center. Move the hard part into a known value; let Taylor work on a nearby leftover. Use radians for sine and cosine.
-          </p>
-        </hint>
-      </exercise>
+    <title>Make the input small first</title>
+    <task>
+      <statement>
+        <p>
+          Rewrite each number as a known value combined with a Taylor series at a small input: <m>\sqrt{17}</m>, <m>\ln(10.2)</m>, and <m>\sin3</m> (radians). Take <m>\sqrt{16}</m>, <m>\ln10</m>, and <m>\pi</m> as known.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Factor <m>16</m> out of <m>17</m> and <m>10</m> out of <m>10.2</m>. For the sine, use <m>\sin3=\sin(\pi-3)</m>.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          <m>\sqrt{17}=4\left(1+\frac1{16}\right)^{1/2}</m>, with input <m>\frac1{16}</m>. <m>\ln(10.2)=\ln10+\ln(1+0.02)</m>, with input <m>0.02</m>. <m>\sin3=\sin(\pi-3)</m>, with input <m>\pi-3\approx0.1416</m>.
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Estimate <m>\sqrt{17}</m> with <m>\sqrt{1+x}\approx1+\frac x2-\frac{x^2}8</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Put <m>x=\frac1{16}</m>, and multiply by <m>4</m> at the end.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          <m>\sqrt{17}\approx4\left(1+\frac1{32}-\frac1{2048}\right)=4.123046875</m>. A calculator gives <m>4.123105\ldots</m>, so three terms give an error of about <m>0.00006</m>.
+        </p>
+      </answer>
+    </task>
+  </exercise>
 
   </subsection>
 
@@ -214,21 +239,8 @@ angle.</p>
 
   <p>They reveal which terms cancel and which term survives.</p>
 
-
-  <exercise xml:id="checkpoint-16-7-limits-by-cancellation">
-        <title>Why can Taylor series evaluate a limit that looks like cancellation?</title>
-        <statement>
-          <p>When Taylor expansions cancel in a limit, retain enough terms to identify the first nonzero difference and control the remainder. Explain how the first differing derivative determines that leading term.</p>
-        </statement>
-        <hint>
-          <p>
-            Matching initial derivatives makes the first few terms cancel. The first unmatched term is the first local difference, which is exactly what a higher derivative measures.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-16-7-applications-of-taylor-series-4">
-    <title>Example</title>
+    <title>Leading behavior of <m>1-\cos x</m></title>
     <p>Evaluate</p>
 
   <p><me>\lim_{x\to0}\frac{1-\cos x}{x^2}.</me></p>
@@ -262,7 +274,7 @@ angle.</p>
 \lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12.
 </me></p>
 
-  <p>The series showed the true leading behavior:</p>
+  <p>The series shows the leading behavior:</p>
 
   <p><me>1-\cos x\approx \frac{x^2}{2}</me></p>
 
@@ -270,7 +282,7 @@ angle.</p>
     </example>
 
   <example xml:id="ex-sec-16-7-applications-of-taylor-series-5">
-    <title>Example</title>
+    <title>The first surviving term of <m>e^x-1-x</m></title>
     <p>Evaluate</p>
 
   <p><me>\lim_{x\to0}\frac{e^x-1-x}{x^2}.</me></p>
@@ -302,7 +314,7 @@ angle.</p>
     </example>
 
   <example xml:id="ex-sec-16-7-applications-of-taylor-series-6">
-    <title>keep enough terms</title>
+    <title>Keeping terms through <m>x^3</m> in a logarithm limit</title>
     <p>Evaluate</p>
 
   <p><me>\lim_{x\to0}
@@ -334,8 +346,8 @@ x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots.</me></p>
 \frac13.
 </me></p>
 
-  <p>Here the first two nonzero Taylor terms of <m>\ln(1+x)</m> were not enough.  They canceled
-with the expression in the numerator.  We had to keep the first term that survived.</p>
+  <p>The first two nonzero Taylor terms of <m>\ln(1+x)</m> cancel with the rest of the numerator.  The cubic term is
+the first to survive, and it decides the limit.</p>
 
   </example>
   <note xml:id="note-sec-16-7-applications-of-taylor-series-116">
@@ -356,6 +368,43 @@ with the expression in the numerator.  We had to keep the first term that surviv
       </li>
     </ol></p>
   </note>
+
+  <exercise xml:id="checkpoint-16-7-limits-by-cancellation">
+    <title>How many terms does this limit need?</title>
+    <statement>
+      <p>
+        Evaluate <m>\displaystyle\lim_{x\to0}\frac{x\cos x-\sin x}{x^3}</m>.
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement><p><m>-\frac13</m></p></statement>
+        <feedback><p>Yes. Through <m>x^3</m>, the numerator is <m>\left(x-\frac{x^3}2\right)-\left(x-\frac{x^3}6\right)=-\frac{x^3}3</m>, and the omitted terms start at <m>x^5</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>0</m></p></statement>
+        <feedback><p>This uses <m>\cos x\approx1</m> and <m>\sin x\approx x</m>. Both drop terms that contribute <m>x^3</m> to the numerator, the same size as the denominator.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>-\frac12</m></p></statement>
+        <feedback><p>This keeps the cubic term from <m>x\cos x</m> and drops the one from <m>\sin x</m>. Expand both functions through the same total power.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>\frac16</m></p></statement>
+        <feedback><p>This keeps the cubic term from <m>\sin x</m> and replaces <m>\cos x</m> by <m>1</m>. The product <m>x\cos x</m> also contains <m>-\frac{x^3}2</m>.</p></feedback>
+      </choice>
+    </choices>
+    <hint>
+      <p>
+        The denominator is <m>x^3</m>, so collect every term of the numerator through <m>x^3</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        The limit is <m>-\frac12+\frac16=-\frac13</m>. The terms in <m>x</m> cancel, and the cubic term is the first to survive.
+      </p>
+    </answer>
+  </exercise>
 
   <p>Taylor coefficients are derivatives at the expansion point. After cancellation, the first differing coefficient often determines the leading behavior in the limit.</p>
     </subsection>
@@ -389,7 +438,7 @@ antiderivative.  Power series give another route.</p>
 1-x^2+\frac{x^4}{2!}-\frac{x^6}{3!}
 +\frac{x^8}{4!}-\frac{x^{10}}{5!}+\cdots.</me></p>
 
-  <p>Now integrate term by term from <m>0</m> to <m>1</m>:</p>
+  <p>This series converges for every real <m>x</m>, so it may be integrated term by term from <m>0</m> to <m>1</m>:</p>
 
   <p><me>\int_0^1 e^{-x^2}\,dx
 =
@@ -439,7 +488,7 @@ antiderivative.  Power series give another route.</p>
   <figure xml:id="fig-gaussian-taylor-approx">
     <caption>On <m>[0,1]</m>, a Taylor polynomial gives a close approximation to <m>e^{-x^2}</m>, and integrating the polynomial gives an approximation to the area.</caption>
     <image width="75%">
-      <description><p>On <m>[0,1]</m>, a Taylor polynomial gives a close approximation to <m>e^{-x^2}</m>, and integrating the polynomial gives an approximation to the area.</p></description><latex-image>
+      <description><p>The curve <m>y=e^{-x^2}</m> falls from <m>1</m> at <m>x=0</m> to about <m>0.37</m> at <m>x=1</m>. The dashed graph of its degree <m>10</m> Maclaurin polynomial lies on top of the curve at this scale.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -471,13 +520,13 @@ antiderivative, but its Taylor series may integrate term by term into a useful n
 answer.</p>
 
   <paragraphs>
-    <title>Another short example</title>
+    <title>The integral of <m>\frac{\sin x}x</m> from <m>0</m> to <m>0.2</m></title>
 
   <p>Approximate</p>
 
   <p><me>\int_0^{0.2}\frac{\sin x}{x}\,dx.</me></p>
 
-  <p>The integrand is not defined by the formula at <m>x=0</m>, but the limit exists.  Since</p>
+  <p>At <m>x=0</m> the formula gives <m>0/0</m>, and the limit there exists.  Since</p>
 
   <p><me>\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots,</me></p>
 
@@ -523,24 +572,31 @@ answer.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-16-7-integrals-without-antiderivatives">
-        <title>Why can a series approximate an integral with no elementary antiderivative?</title>
-        <statement>
-          <p>
-            The integrand <m>e^{-x^2}</m> has no elementary antiderivative, yet its Taylor series can be integrated term by term. In your own words, why does replacing a function by a polynomial near the center turn a hard integral into arithmetic, and why must the remainder still be watched?
-          </p>
-        </statement>
-        <hint>
-          <p>Uniform convergence on the integration interval justifies term-by-term integration. A bound on the remaining series then bounds the integral error.</p>
-        </hint>
-      </exercise>
+    <title>Integrate <m>\sin(x^2)</m> from <m>0</m> to <m>1</m></title>
+    <statement>
+      <p>
+        The integral <m>\displaystyle\int_0^1\sin(x^2)\,dx</m> appears in the optics of shadows, and the integrand has no elementary antiderivative. Write its value as a series of numbers, add the first two terms, and bound the error.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Substitute <m>x^2</m> into the sine series and integrate each power from <m>0</m> to <m>1</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>\displaystyle\int_0^1\left(x^2-\frac{x^6}{3!}+\frac{x^{10}}{5!}-\cdots\right)dx=\frac13-\frac1{7\cdot3!}+\frac1{11\cdot5!}-\cdots</m>. Two terms give <m>\frac13-\frac1{42}\approx0.30952</m>. The series alternates and its terms decrease, so the error is at most <m>\frac1{1320}&lt;0.0008</m>. A numerical integrator gives <m>0.31027</m>.
+      </p>
+    </answer>
+  </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-solving-differential-equations-series">
     <title>Solving differential equations by series</title>
 
-  <p>A differential equation gives a law for an unknown function.  Sometimes the solution is
-one of the familiar functions.  Sometimes it is not.</p>
+  <p>A differential equation gives a law for an unknown function.  The solution may be
+one of the familiar functions, or it may be a new function that only the equation describes.</p>
 
   <p>Power series give a way to build a solution from its coefficients.</p>
 
@@ -550,23 +606,8 @@ one of the familiar functions.  Sometimes it is not.</p>
 
   <p>substitute into the differential equation, and match coefficients.</p>
 
-
-  <exercise xml:id="checkpoint-16-7-series-as-unknown-function">
-        <title>Why can a differential equation be solved by matching coefficients?</title>
-        <statement>
-          <p>
-            Assuming <m>y=\sum a_n x^n</m> and substituting into a differential equation produces relations among the coefficients. In your own words, why is that a way to build a solution from local data, and why must an application still report an error bound rather than a polynomial alone?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            A differential equation is a law for derivatives. A power series stores those derivatives as coefficients. The resulting algorithm is trustworthy only when the leftover terms are controlled.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-16-7-applications-of-taylor-series-8">
-    <title>the sine function from a differential equation</title>
+    <title>The sine function from <m>y''+y=0</m></title>
     <p>Solve</p>
 
   <p><me>y''+y=0,
@@ -600,7 +641,7 @@ y'(0)=1</me></p>
   <p><me>\sum_{n=0}^{\infty}
 \bigl((n+2)(n+1)a_{n+2}+a_n\bigr)x^n=0.</me></p>
 
-  <p>For this power series to be zero for all <m>x</m> near <m>0</m>, each coefficient must be zero:</p>
+  <p>A function has only one power series centered at <m>0</m>, and the series of the zero function has all coefficients equal to <m>0</m>.  So each coefficient here must be zero:</p>
 
   <p><me>(n+2)(n+1)a_{n+2}+a_n=0.</me></p>
 
@@ -649,13 +690,13 @@ a_9=\frac1{9!},
 
   <p><me>y=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots.</me></p>
 
-  <p>Therefore</p>
+  <p>This series converges for every real <m>x</m>, which justifies the term-by-term derivatives.  We recognize the sine series.  Therefore</p>
 
   <p><me>
 y=\sin x.
 </me></p>
 
-  <p>The sine function is not just a triangle ratio.  It is also the solution of the differential
+  <p>The sine function, first met as a ratio in a right triangle, is also the solution of the differential
 equation</p>
 
   <p><me>y''+y=0</me></p>
@@ -670,7 +711,7 @@ y'(0)=1.</me></p>
     </example>
 
   <example xml:id="ex-sec-16-7-applications-of-taylor-series-9">
-    <title>a series solution that is not elementary</title>
+    <title>Airy’s equation: a series defines a new function</title>
     <p>Consider</p>
 
   <p><me>y''=xy,
@@ -730,9 +771,36 @@ a_1=0.</me></p>
 y=1+\frac{x^3}{6}+\frac{x^6}{180}+\cdots.
 </me></p>
 
-  <p>This differential equation leads to functions beyond the usual elementary list.  The
-series is not a trick for re-discovering old functions; it is a way to create new ones.</p>
+  <p>This differential equation leads to functions beyond the usual elementary list.  Here the series
+defines a new function, and its partial sums compute it: at <m>x=1</m> the three terms shown give
+<m>1.17222\ldots</m>, and the next term, <m>\frac{x^9}{12960}</m>, is already below <m>0.0001</m>.</p>
+
+  <p>The equation <m>y''=xy</m> is called Airy’s equation.  One of its solutions, the Airy function, describes how the
+brightness of light varies near the edge of a rainbow, a problem George Airy studied in 1838.</p>
     </example>
+
+  <exercise xml:id="checkpoint-16-7-series-as-unknown-function">
+    <title>Match coefficients in <m>y'=x+y</m></title>
+    <statement>
+      <p>
+        Let <m>y=a_0+a_1x+a_2x^2+a_3x^3+\cdots</m> satisfy <m>y'=x+y</m> and <m>y(0)=0</m>. Find <m>a_0</m> through <m>a_4</m>. Then recognize the function and check it in the equation.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Compare <m>a_1+2a_2x+3a_3x^2+4a_4x^3+\cdots</m> with <m>a_0+(1+a_1)x+a_2x^2+a_3x^3+\cdots</m>, one power at a time.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>a_0=0</m>, <m>a_1=a_0=0</m>, <m>2a_2=1+a_1</m> gives <m>a_2=\frac12</m>, <m>3a_3=a_2</m> gives <m>a_3=\frac16</m>, and <m>4a_4=a_3</m> gives <m>a_4=\frac1{24}</m>.
+      </p>
+      <p>
+        So <m>y=\frac{x^2}{2!}+\frac{x^3}{3!}+\frac{x^4}{4!}+\cdots=e^x-1-x</m>. Check: <m>y'=e^x-1</m> and <m>x+y=x+e^x-1-x=e^x-1</m>.
+      </p>
+    </answer>
+  </exercise>
+
   </subsection>
 
   <subsection xml:id="subsec-error-bounds-applications-taylor">
@@ -744,7 +812,7 @@ series is not a trick for re-discovering old functions; it is a way to create ne
 same Taylor series, but they may require different numbers of terms.</p>
 
   <example xml:id="ex-sec-16-7-applications-of-taylor-series-10">
-    <title>the small-angle approximation</title>
+    <title>A guaranteed error for <m>\sin\theta\approx\theta</m></title>
     <p>For small angles, in radians,</p>
 
   <p><me>\sin \theta\approx \theta.</me></p>
@@ -755,11 +823,11 @@ same Taylor series, but they may require different numbers of terms.</p>
 =
 \theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}-\cdots,</me></p>
 
-  <p>the first omitted term after using <m>\sin\theta\approx\theta</m> is approximately</p>
+  <p>the first omitted term after using <m>\sin\theta\approx\theta</m> has size</p>
 
-  <p><me>\frac{\theta^3}{6}.</me></p>
+  <p><me>\frac{|\theta|^3}{6}.</me></p>
 
-  <p>More rigorously, Taylor’s theorem gives</p>
+  <p>Taylor’s theorem turns this estimate into a bound:</p>
 
   <p><me>\sin\theta
 =
@@ -803,6 +871,121 @@ has absolute error less than <m>0.00017</m>.</p>
 
   <p>The approximation is good because the angle is small in radians.</p>
     </example>
+
+  <exercise xml:id="checkpoint-16-7-small-angle-range">
+    <title>How far does the small-angle rule reach?</title>
+    <statement>
+      <p>
+        Use <m>|\sin\theta-\theta|\le\frac{|\theta|^3}6</m> to find a range of angles for which replacing <m>\sin\theta</m> by <m>\theta</m> makes an error of at most <m>1</m> percent of <m>\theta</m>. Give the answer in radians and in degrees.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Divide the bound by <m>|\theta|</m> and require the result to be at most <m>0.01</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>\frac{\theta^2}6\le0.01</m> gives <m>|\theta|\le\sqrt{0.06}\approx0.245</m> radian, about <m>14^\circ</m>.
+      </p>
+    </answer>
+  </exercise>
+
+  <aside xml:id="aside-16-7-pendulum-wide-swing">
+    <title>The clock that runs slow on a wide swing</title>
+    <p>
+      The familiar period <m>2\pi\sqrt{L/g}</m> of a pendulum of length <m>L</m> comes from replacing <m>\sin\theta</m> by <m>\theta</m>. How wrong is it for a wide swing? For a swing with largest angle <m>\theta_0</m>, conservation of energy leads to the exact period
+    </p>
+    <p><me>T=4\sqrt{\frac Lg}\int_0^{\pi/2}\frac{d\varphi}{\sqrt{1-k^2\sin^2\varphi}},\qquad k=\sin\frac{\theta_0}2.</me></p>
+    <p>
+      This integral has no elementary antiderivative. Expand the integrand with <m>(1-u)^{-1/2}\approx1+\frac u2</m>, and use <m>\int_0^{\pi/2}\sin^2\varphi\,d\varphi=\frac\pi4</m>:
+    </p>
+    <p><me>\int_0^{\pi/2}\left(1+\frac{k^2}2\sin^2\varphi\right)d\varphi=\frac\pi2+\frac{k^2}2\cdot\frac\pi4=\frac\pi2\left(1+\frac{k^2}4\right).</me></p>
+    <p>
+      For moderate angles <m>k\approx\frac{\theta_0}2</m>, so
+    </p>
+    <p><me>T\approx2\pi\sqrt{\frac Lg}\left(1+\frac{\theta_0^2}{16}\right).</me></p>
+    <p>
+      A <m>20^\circ</m> swing has <m>\theta_0=\frac\pi9\approx0.349</m>, and <m>\frac{\theta_0^2}{16}\approx0.0076</m>. A clock adjusted for tiny swings would lose about <m>11</m> minutes a day. At <m>4^\circ</m> the loss is about <m>26</m> seconds a day, which is one reason why good pendulum clocks use small swings.
+    </p>
+    <p>
+      How small must <m>\theta_0</m> be for a loss of at most one second a day?
+    </p>
+  </aside>
+
+  <example xml:id="ex-16-7-distance-to-the-horizon">
+    <title>How far away is the horizon?</title>
+    <p>
+      You stand on a beach with your eyes <m>h=1.7</m> m above a calm sea. The Earth’s radius is about <m>R=6{,}371{,}000</m> m. How far away is the horizon?
+    </p>
+    <p>
+      Your line of sight touches the sea at the horizon point, where it is perpendicular to the radius. Let <m>\theta</m> be the angle at the center of the Earth between you and that point.
+    </p>
+    <image width="46%">
+      <description><p>An arc of the Earth with center O. A vertical segment from O passes through the surface to an observer at height h above it. A line of sight from the observer touches the arc at the horizon point, where it makes a right angle with the radius R. The angle at O is theta, and the arc from below the observer to the horizon point is labeled d.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=1.25, every node/.style={font=\small}]
+  \fill[NavyBlue!10] (0,0) -- (25:2.4) arc (25:155:2.4) -- cycle;
+  \draw[thick, NavyBlue] (25:2.4) arc (25:155:2.4);
+  \draw[line width=1.6pt, BrickRed] (50:2.4) arc (50:90:2.4);
+  \draw[thick] (0,0) -- (0,3.133);
+  \draw[thick] (0,0) -- (50:2.4);
+  \draw[thick, dashed] (0,3.133) -- (50:2.4);
+  \draw ($(50:2.4)!0.16cm!(0,0)$) -- ++(140:0.16) -- ++(50:0.16);
+  \draw (90:0.6) arc (90:50:0.6);
+  \node at (70:0.82) {\(\theta\)};
+  \fill (0,0) circle (1.3pt) node[below] {\(O\)};
+  \fill (0,3.133) circle (1.3pt);
+  \fill (50:2.4) circle (1.3pt);
+  \node[left] at (0,1.3) {\(R\)};
+  \node[left] at (0,2.77) {\(h\)};
+  \node at (41:1.35) {\(R\)};
+  \node at (69:2.17) {\(d\)};
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      The right triangle and the arc length give
+    </p>
+    <p><me>\cos\theta=\frac R{R+h},\qquad d=R\theta.</me></p>
+    <p>
+      Both sides of the first equation are extremely close to <m>1</m>, so keep the first Taylor term that differs from <m>1</m> on each side:
+    </p>
+    <p><me>\cos\theta\approx1-\frac{\theta^2}2,\qquad \frac R{R+h}=\frac1{1+\frac hR}\approx1-\frac hR.</me></p>
+    <p>
+      Hence <m>\frac{\theta^2}2\approx\frac hR</m>, and
+    </p>
+    <p><me>d=R\theta\approx R\sqrt{\frac{2h}R}=\sqrt{2Rh}.</me></p>
+    <p>
+      For your eyes,
+    </p>
+    <p><me>d\approx\sqrt{2(6{,}371{,}000)(1.7)}\approx4650\text{ m}.</me></p>
+    <p>
+      The horizon is less than <m>5</m> km away. The units check, since <m>\sqrt{\text{m}\cdot\text{m}}=\text{m}</m>. The dropped terms are tiny. Here <m>\theta\approx0.0007</m>, and the next cosine term, <m>\frac{\theta^4}{24}</m>, is smaller than <m>\frac{\theta^2}2</m> by the factor <m>\frac{\theta^2}{12}\approx4\times10^{-8}</m>. On the other side, <m>\frac{h^2}{R^2}</m> is smaller than <m>\frac hR</m> by the factor <m>\frac hR\approx3\times10^{-7}</m>. The bending of light in the air matters more, and it usually extends the view by several percent.
+    </p>
+    <p>
+      In convenient units the rule is <m>d\approx3.57\sqrt h</m>, with <m>h</m> in meters and <m>d</m> in kilometers. The square root makes height a slow investment: to see twice as far, climb four times as high.
+    </p>
+  </example>
+
+  <exercise xml:id="checkpoint-16-7-lighthouse">
+    <title>When does the lighthouse appear?</title>
+    <statement>
+      <p>
+        A lighthouse lamp stands <m>50</m> m above the sea. A sailor’s eyes are <m>4</m> m above the sea. Use <m>d\approx3.57\sqrt h</m> (<m>h</m> in meters, <m>d</m> in kilometers) to estimate the distance at which the lamp first rises above the horizon.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        At that moment one straight line of sight touches the sea at a single point. Add the horizon distance of the lamp and the horizon distance of the sailor.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        The lamp sees its horizon at <m>3.57\sqrt{50}\approx25.2</m> km, and the sailor at <m>3.57\sqrt4=7.14</m> km. The lamp appears at about <m>25.2+7.1\approx32</m> km. Adding the heights first would give <m>3.57\sqrt{54}\approx26</m> km, which is too small, because the square root of a sum is smaller than the sum of the square roots.
+      </p>
+    </answer>
+  </exercise>
 
   <paragraphs>
     <title>Choosing enough terms from a tolerance</title>
@@ -880,9 +1063,9 @@ has absolute error less than <m>0.00017</m>.</p>
     </ol></p>
   </note>
 
-  <p>Taylor series turn functions into algorithms.  But the algorithms work because their
-errors can be bounded.  The next section explains, in a preview form, why power series
-allow such safe term-by-term work inside their radius of convergence.</p>
+  <p>Taylor series turn functions into algorithms, and the error bounds make the algorithms
+reliable.  The next section previews why power series allow term-by-term work inside their radius
+of convergence.</p>
   </paragraphs>
   </subsection>
 

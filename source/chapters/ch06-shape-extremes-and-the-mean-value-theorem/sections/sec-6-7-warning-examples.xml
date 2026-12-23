@@ -2,13 +2,13 @@
   <title>Warning examples</title>
 
   <introduction><p>The conclusions of Rolle's Theorem, the Mean Value Theorem, derivative tests for extrema, and l'Hospital's Rule depend on their hypotheses. The examples below show failures caused by missing continuity, differentiability, endpoint conditions, or sign conditions.</p></introduction><subsection xml:id="subsec-fermat-endpoint-warning">
-    <title>Fermat’s theorem fails at an endpoint</title>
+    <title>Fermat’s theorem is about interior points</title>
 
-  <p>Fermat’s theorem said:</p>
+  <p>Fermat’s theorem says:</p>
 
   <p><em>differentiable local extremum at an interior point <m>\Longrightarrow</m> f'(c)=0.</em></p>
 
-  <p>The phrase <em>interior point</em> matters.</p>
+  <p>The next example keeps the extremum and drops the phrase <em>interior point</em>.</p>
 
   <p>Let</p>
 
@@ -26,16 +26,16 @@
 
   <p><me>x=1.</me></p>
 
-  <p>But the derivative is</p>
+  <p>The derivative is</p>
 
-  <p><me>f'(x)=1.</me></p>
+  <p><me>f'(x)=1</me></p>
 
-  <p>There is no horizontal tangent.</p>
+  <p>everywhere, so no tangent is horizontal.</p>
 
   <figure xml:id="fig-fermat-endpoint-warning">
-    <caption>An endpoint can be highest or lowest simply because the interval stops.</caption>
+    <caption>Both extrema occur at endpoints, where the interval stops.  The slope is <m>1</m> everywhere.</caption>
     <image width="75%">
-      <description><p>An endpoint can be highest or lowest simply because the interval stops.</p></description><latex-image>
+      <description><p>The line segment from (0, 0) to (1, 1). The left endpoint is labeled absolute min, the right endpoint is labeled absolute max, and the segment is labeled slope 1.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.62\textwidth,
@@ -54,50 +54,56 @@
 \addplot[only marks, mark=*] coordinates {(0,0) (1,1)};
 \node[anchor=west] at (axis cs:0,0) {absolute min};
 \node[anchor=west] at (axis cs:1,1) {absolute max};
-\node[fill=white, inner sep=1pt, anchor=south] at (axis cs:0.55,0.62) {slope \(1\)};
+\node[anchor=south east] at (axis cs:0.52,0.52) {slope \(1\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
     </image>
   </figure>
 
-  <p>There is no contradiction.  Fermat’s theorem applies to interior points.  At an endpoint,
-the graph only has to be compared with points on one side.  It can be best or worst
-without flattening out.</p>
+  <p>Fermat’s theorem speaks about interior points, so it agrees with this example.  At an endpoint
+the graph has neighbors on one side only, and it can be highest or lowest without flattening out.</p>
 
   <p><me>
-\text{Endpoint extrema do not have to satisfy } f'(c)=0.
+\text{An endpoint extremum can occur where the slope is different from } 0.
 </me></p>
 
-  <p>That is why the closed interval method always checks endpoints separately.</p>
+  <p>For this reason the closed interval method checks the endpoints separately.</p>
 
   <exercise xml:id="checkpoint-6-7-endpoint-extrema">
-        <title>Why can an endpoint extremum fail to have a horizontal tangent?</title>
+        <title>Half of Fermat’s proof survives at an endpoint</title>
         <statement>
           <p>
-            On <m>[0,1]</m>, the function <m>f(x)=x</m> attains its max and min, but <m>f'</m> is never zero. In your own words, why is that compatible with Fermat’s theorem, and why does the closed interval method therefore check endpoints separately?
+            Suppose <m>f</m> has its absolute maximum on <m>[a,b]</m> at the right endpoint <m>b</m>, and suppose the one-sided derivative
+          </p>
+          <p><me>f'_-(b)=\lim_{h\to0^-}\frac{f(b+h)-f(b)}{h}</me></p>
+          <p>
+            exists. What signs can it have? Give one example in which it is positive and one in which it is zero.
           </p>
         </statement>
         <hint>
           <p>
-            Fermat’s theorem applies to interior points. At an endpoint the graph is compared with only one side, so it can be best or worst without flattening.
+            Here <m>h</m> is negative. What is the sign of <m>f(b+h)-f(b)</m>, and what is the sign of the quotient?
           </p>
         </hint>
+        <answer>
+          <p>
+            It is positive or zero. The numerator satisfies <m>f(b+h)-f(b)\le0</m> and <m>h&lt;0</m>, so each quotient is at least <m>0</m>, and so is the limit. On <m>[0,1]</m>, <m>f(x)=x</m> has slope <m>1</m> at its maximum, and <m>f(x)=2x-x^2</m> has slope <m>0</m> there. Fermat’s theorem gets the opposite inequality from the other side of the point, and at an endpoint there is no other side.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-mvt-continuity-warning">
-    <title>The Mean Value Theorem fails without continuity</title>
+    <title>The Mean Value Theorem needs continuity</title>
 
-  <p>The Mean Value Theorem said that if <m>f</m> is continuous on <m>[a,b]</m> and differentiable
+  <p>The Mean Value Theorem says that if <m>f</m> is continuous on <m>[a,b]</m> and differentiable
 on <m>(a,b)</m>, then some <m>c\in(a,b)</m> satisfies</p>
 
   <p><me>f'(c)=\frac{f(b)-f(a)}{b-a}.</me></p>
 
-  <p>Continuity on the whole closed interval matters.</p>
-
-  <p>Define</p>
+  <p>The next function is differentiable on the open interval and loses continuity at a single endpoint.  Define</p>
 
   <p><me>f(x)=
 \begin{cases}
@@ -117,7 +123,7 @@ f(1)=0.</me></p>
 
   <p><me>\frac{f(1)-f(0)}{1-0}=0.</me></p>
 
-  <p>But on the open interval <m>(0,1)</m>,</p>
+  <p>On the open interval <m>(0,1)</m>,</p>
 
   <p><me>f(x)=x,</me></p>
 
@@ -130,9 +136,9 @@ f(1)=0.</me></p>
   <p><me>f'(c)=0.</me></p>
 
   <figure xml:id="fig-mvt-continuity-warning">
-    <caption>Without continuity, the endpoint secant slope may not appear as any tangent slope.</caption>
+    <caption>The secant line through the endpoints has slope <m>0</m>, and every tangent slope is <m>1</m>.</caption>
     <image width="75%">
-      <description><p>Without continuity, the endpoint secant slope may not appear as any tangent slope.</p></description><latex-image>
+      <description><p>A segment of slope 1 rises from (0, 0) toward an open circle at (1, 1). The function value at x = 1 is a filled dot at height 0. A dashed horizontal secant line joins (0, 0) to (1, 0), and the gap between the open circle and the dot is labeled jump.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.62\textwidth,
@@ -151,7 +157,7 @@ f(1)=0.</me></p>
 \addplot[only marks, mark=*, mark options={fill=white}, mark size=3pt, thick] coordinates {(1,1)};
 \addplot[only marks, mark=*] coordinates {(0,0) (1,0)};
 \addplot[dashed, domain=0:1, samples=2] {0};
-\node[anchor=west] at (axis cs:0.45,0.58) {slope \(1\)};
+\node[anchor=south east] at (axis cs:0.52,0.52) {slope \(1\)};
 \node[anchor=west] at (axis cs:0.35,0.08) {secant slope \(0\)};
 \node[anchor=west] at (axis cs:1.02,0.5) {jump};
 \end{axis}
@@ -160,33 +166,18 @@ f(1)=0.</me></p>
     </image>
   </figure>
 
-  <p>The graph climbs toward <m>1</m>, then jumps down at the endpoint.  The jump hides the
-climb from the endpoint calculation.</p>
+  <p>The graph climbs toward <m>1</m>, then jumps down at the endpoint.  The secant slope uses only the two endpoint values, and the jump erases the climb from them.</p>
 
   <p><me>
 \text{The Mean Value Theorem needs continuity on }[a,b].
 </me></p>
 
-  <exercise xml:id="checkpoint-6-7-mvt-needs-hypotheses">
-        <title>Why can the Mean Value Theorem fail without continuity or differentiability?</title>
-        <statement>
-          <p>
-            A jump on the closed interval, or a corner inside, can keep every existing tangent slope away from the secant slope. In your own words, why are continuity on <m>[a,b]</m> and differentiability on <m>(a,b)</m> not decorations, and what kind of <q>escape</q> does each hypothesis block?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Continuity keeps the graph from leaping over the needed height. Differentiability keeps a turn from happening at a corner instead of at a tangent.
-          </p>
-        </hint>
-      </exercise>
-
   </subsection>
 
   <subsection xml:id="subsec-mvt-differentiability-warning">
-    <title>The Mean Value Theorem fails without differentiability</title>
+    <title>The Mean Value Theorem needs differentiability</title>
 
-  <p>The Mean Value Theorem also needs differentiability on the open interval.</p>
+  <p>Now keep continuity on the closed interval and lose differentiability at one interior point.</p>
 
   <p>Let</p>
 
@@ -214,7 +205,7 @@ f(1)=1.</me></p>
 
   <p><me>f'(c)=0.</me></p>
 
-  <p>But</p>
+  <p>The slopes are</p>
 
   <p><me>f'(x)=-1
 \quad\text{for }x&lt;0,</me></p>
@@ -227,9 +218,9 @@ f(1)=1.</me></p>
   <p>At <m>x=0</m>, the derivative does not exist.  The graph turns at a corner.</p>
 
   <figure xml:id="fig-mvt-differentiability-warning">
-    <caption>A corner can create a turn without any horizontal tangent.</caption>
+    <caption>At a corner, a graph can turn around without a horizontal tangent.</caption>
     <image width="75%">
-      <description><p>A corner can create a turn without any horizontal tangent.</p></description><latex-image>
+      <description><p>The V-shaped graph of the absolute value of x. A dashed horizontal secant line at height 1 joins (-1, 1) to (1, 1). The graph turns at a corner at the origin.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.62\textwidth,
@@ -248,25 +239,75 @@ f(1)=1.</me></p>
 \addplot[thick, domain=0:1.15, samples=2] {x};
 \addplot[dashed, domain=-1:1, samples=2] {1};
 \addplot[only marks, mark=*] coordinates {(-1,1) (0,0) (1,1)};
-\node[anchor=south] at (axis cs:0,0.05) {corner};
-\node[anchor=south] at (axis cs:0,1.03) {secant slope \(0\)};
+\node[anchor=west] at (axis cs:0.22,0.1) {corner};
+\node[anchor=south] at (axis cs:0.5,1.01) {secant slope \(0\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
     </image>
   </figure>
 
-  <p>The endpoint values agree, but the function has a corner. Rolle's Theorem does not apply because differentiability fails at an interior point.</p>
+  <p>The endpoint values agree, and one hypothesis fails: <m>f</m> has a corner at an interior point.  So neither Rolle’s Theorem nor the Mean Value Theorem applies.</p>
 
   <p><me>
 \text{The Mean Value Theorem needs differentiability on }(a,b).
 </me></p>
+
+  <exercise xml:id="checkpoint-6-7-mvt-needs-hypotheses">
+        <title>A parking garage and a corner</title>
+        <introduction>
+          <p>
+            In both situations below, no tangent slope equals the average rate of change.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              A garage charges <m>4</m> dollars for each hour or part of an hour. Let <m>C(t)</m> be the cost of parking for <m>t</m> hours. Compute the average rate of change of <m>C</m> from <m>t=0.5</m> to <m>t=3.5</m>, and compare it with the values of <m>C'(t)</m>. Which hypothesis of the Mean Value Theorem fails, and where?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Parking for half an hour costs <m>4</m> dollars, and parking for three and a half hours costs <m>16</m>. Sketch the steps of the graph.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The average rate is <m>\dfrac{16-4}{3}=4</m> dollars per hour. The graph consists of flat steps, so <m>C'(t)=0</m> wherever the derivative exists. Continuity fails at <m>t=1,2,3</m>, where the cost jumps by <m>4</m> dollars.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Let <m>g(x)=|x-1|</m> on <m>[0,4]</m>. Compute the average rate of change and compare it with the slopes of <m>g</m>. Which hypothesis fails?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              The average rate is <m>\dfrac{3-1}{4}=\dfrac12</m>, and the only slopes are <m>-1</m> and <m>1</m>. The function is continuous, and differentiability fails at the interior point <m>x=1</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Does the Mean Value Theorem apply to the same function <m>g</m> on <m>[1,4]</m>?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              Yes. On <m>[1,4]</m>, <m>g(x)=x-1</m> is continuous, and it is differentiable on the open interval <m>(1,4)</m>. The corner now sits at an endpoint, where the theorem asks only for continuity. The average rate is <m>1</m>, and every <m>c</m> in <m>(1,4)</m> works.
+            </p>
+          </answer>
+        </task>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-second-derivative-inconclusive-warning">
     <title>The second derivative test can be inconclusive</title>
 
-  <p>The second derivative test said:</p>
+  <p>The second derivative test says:</p>
 
   <p><me>f'(c)=0,\quad f''(c)&gt;0
 \quad\Longrightarrow\quad
@@ -278,13 +319,11 @@ f(1)=1.</me></p>
 \quad\Longrightarrow\quad
 \text{local maximum at }c.</me></p>
 
-  <p>But when</p>
+  <p>When</p>
 
   <p><me>f''(c)=0,</me></p>
 
-  <p>the test says nothing.</p>
-
-  <p>Three different outcomes are possible.</p>
+  <p>the test gives no conclusion, and three different outcomes are possible.</p>
 
   <paragraphs>
     <title>A local minimum</title>
@@ -305,7 +344,7 @@ f''(x)=12x^2.</me></p>
 \qquad
 f''(0)=0.</me></p>
 
-  <p>The second derivative test gives no conclusion.  But</p>
+  <p>The second derivative test gives no conclusion.  A direct comparison does:</p>
 
   <p><me>x^4\ge0</me></p>
 
@@ -331,7 +370,7 @@ g''(x)=-12x^2.</me></p>
 \qquad
 g''(0)=0.</me></p>
 
-  <p>The test again gives no conclusion.  But</p>
+  <p>The test again gives no conclusion.  Here</p>
 
   <p><me>-x^4\le0</me></p>
 
@@ -357,12 +396,12 @@ h''(x)=6x.</me></p>
 \qquad
 h''(0)=0.</me></p>
 
-  <p>But <m>x^3</m> is increasing through <m>0</m>.  There is no local maximum or local minimum.</p>
+  <p>Since <m>x^3</m> is increasing through <m>0</m>, there is no local maximum or local minimum.</p>
 
   <figure xml:id="fig-second-derivative-test-silent">
     <caption>When <m>f'(0)=0</m> and <m>f''(0)=0</m>, the second derivative test is silent.</caption>
     <image width="75%">
-      <description><p>When <m>f'(0)=0</m> and <m>f''(0)=0</m>, the second derivative test is silent.</p></description><latex-image>
+      <description><p>Three graphs through the origin, all with a horizontal tangent there. The solid graph of x to the fourth lies above the axis, the dashed graph of minus x to the fourth lies below it, and the dotted graph of x cubed passes from below to above.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -391,34 +430,38 @@ h''(0)=0.</me></p>
     </image>
   </figure>
 
-  <p>The moral is short:</p>
+  <p>In short:</p>
 
   <p><me>
 f''(c)=0 \text{ means ``try another test.''}
 </me></p>
 
-  <p>Most often, we return to the first derivative test or to the definition of local maximum
-and local minimum.</p>
+  <p>The first derivative test usually settles the question.  Another way is to compare <m>f(x)</m> with <m>f(c)</m> directly, as we did for <m>x^4</m> and <m>-x^4</m>.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-6-7-second-test-inconclusive">
-        <title>Why can the second derivative test stay silent?</title>
+        <title>Settle a case that the second derivative test leaves open</title>
         <statement>
           <p>
-            If <m>f'(c)=0</m> and <m>f''(c)=0</m>, the test gives no conclusion. In your own words, why can that same pair of facts describe a local min, a local max, or no extremum at all, and what extra evidence do we then need?
+            Let <m>f(x)=\cos x+\dfrac{x^2}{2}</m>. Show that <m>f'(0)=0</m> and <m>f''(0)=0</m>. Then decide whether <m>f</m> has a local maximum, a local minimum, or neither at <m>0</m>.
           </p>
         </statement>
         <hint>
           <p>
-            Look at the sign of <m>f'</m> on both sides, or compare the graphs of <m>x^4</m>, <m>-x^4</m>, and <m>x^3</m> at the origin.
+            <m>f'(x)=x-\sin x</m>. For its sign on each side of <m>0</m>, use the inequality <m>\sin x&lt;x</m> for <m>x>0</m> from <xref ref="checkpoint-6-1-sine-below-its-input"/>, and the fact that <m>x-\sin x</m> is odd.
           </p>
         </hint>
+        <answer>
+          <p>
+            <m>f'(0)=0-\sin0=0</m> and <m>f''(0)=1-\cos0=0</m>, so the second derivative test is silent. For <m>x>0</m>, <m>f'(x)=x-\sin x>0</m>. Since <m>f'</m> is odd, <m>f'(x)&lt;0</m> for <m>x&lt;0</m>. The sign changes from <m>-</m> to <m>+</m>, so <m>f</m> has a local minimum at <m>0</m>, with value <m>1</m>.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-lhospital-every-quotient-warning">
-    <title>l’Hospital’s Rule cannot be used on every quotient</title>
+    <title>l’Hospital’s Rule needs an indeterminate form</title>
 
   <p>l’Hospital’s Rule is a rule for the indeterminate forms</p>
 
@@ -431,7 +474,7 @@ and local minimum.</p>
   <p><me>\text{What form does direct substitution produce?}</me></p>
 
   <paragraphs>
-    <title>A quotient that is not indeterminate</title>
+    <title>A quotient with an ordinary limit</title>
 
   <p>Consider</p>
 
@@ -445,7 +488,7 @@ and local minimum.</p>
 
   <p><me>1.</me></p>
 
-  <p>This is not a <m>0/0</m> form and not an <m>\infty/\infty</m> form.</p>
+  <p>The denominator approaches <m>1</m>, so the quotient law for limits is all we need.</p>
 
   <p>If we incorrectly differentiate numerator and denominator, we get</p>
 
@@ -453,13 +496,13 @@ and local minimum.</p>
 
   <p>which is wrong.</p>
 
-  <p><em>Do not use l'Hospital's Rule when direct substitution already gives an ordinary number.</em></p>
+  <p><em>When the numerator and denominator are continuous and the denominator is nonzero at the point, direct substitution gives the limit.</em></p>
   </paragraphs>
 
   <paragraphs>
     <title>A derivative quotient with no limit</title>
 
-  <p>Sometimes the original quotient has a limit, but the quotient of derivatives does not.</p>
+  <p>Sometimes the original quotient has a limit and the quotient of derivatives has none.</p>
 
   <p>Consider</p>
 
@@ -483,32 +526,52 @@ and local minimum.</p>
 
   <p><me>\lim_{x\to\infty}\frac{x+\sin x}{x}=1.</me></p>
 
-  <p>But the quotient of derivatives is</p>
+  <p>The quotient of derivatives is</p>
 
   <p><me>\frac{1+\cos x}{1}=1+\cos x,</me></p>
 
   <p>which has no limit as <m>x\to\infty</m>.</p>
 
-  <p>There is no contradiction.  l’Hospital’s Rule says that if the original quotient has the
-right indeterminate form and the derivative quotient has a limit, then the original limit
-has that same value.  It does not say that the derivative quotient must always have a
-limit.</p>
+  <p>l’Hospital’s Rule points in one direction.  If the original quotient has the
+right indeterminate form and the derivative quotient has a limit, then the original quotient
+has that same limit.  From a derivative quotient with no limit, nothing follows about the original.</p>
 
-  <p><em>If the derivative quotient does not settle, l'Hospital's Rule gives no conclusion.</em></p>
+  <p><em>If the derivative quotient has no limit, l'Hospital's Rule gives no conclusion.</em></p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-6-7-lhospital-not-every-quotient">
-        <title>Why is l’Hospital’s Rule not a license for every quotient?</title>
-        <statement>
+        <title>Two limits where the rule leads astray</title>
+        <introduction>
           <p>
-            The rule applies only to certain indeterminate quotients, and only when the derivative quotient has a limit. In your own words, why can blindly differentiating a well-behaved quotient give the wrong answer, and why can a derivative quotient that refuses to settle leave the original limit still well-defined?
+            For each limit, state what the ratio of derivatives does. Then find the correct limit and say which condition of l’Hospital’s Rule fails.
           </p>
-        </statement>
-        <hint>
-          <p>
-            A theorem is a package: hypotheses imply a conclusion. Missing hypotheses mean the theorem is no longer the reason, even if luck later produces a true statement.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement><p><m>\displaystyle\lim_{x\to0^+}\frac{\cos x}{x}</m></p></statement>
+          <hint>
+            <p>
+              Substitute first. What does the numerator approach?
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The ratio of derivatives <m>\dfrac{-\sin x}{1}</m> approaches <m>0</m>. The correct limit is <m>+\infty</m>: the numerator approaches <m>1</m> while the denominator shrinks to <m>0</m> through positive values. The form is <m>1/0</m>, which the rule does not cover.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement><p><m>\displaystyle\lim_{x\to0}\frac{x^2\sin(1/x)}{\sin x}</m></p></statement>
+          <hint>
+            <p>
+              For the correct limit, write the quotient as <m>\dfrac{x}{\sin x}\cdot x\sin\dfrac1x</m> and squeeze the second factor.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The form is <m>0/0</m>. The ratio of derivatives is <m>\dfrac{2x\sin(1/x)-\cos(1/x)}{\cos x}</m>, which keeps oscillating because of <m>\cos(1/x)</m> and has no limit. Directly, <m>\dfrac{x}{\sin x}\to1</m> and <m>\left|x\sin\dfrac1x\right|\le|x|\to0</m>, so the limit is <m>0</m>. The condition that fails is the existence of a limit for the derivative quotient, and then the rule says nothing about the original quotient.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -516,7 +579,7 @@ limit.</p>
   <subsection xml:id="subsec-chapter-6-theorem-checklist">
     <title>A theorem-use checklist</title>
 
-  <p>The warnings can be compressed into a practical checklist.</p>
+  <p>The table collects the conditions in one place.</p>
 
   <table xml:id="tab-chapter-6-theorem-checklist">
     <title>A theorem-use checklist</title><tabular width="100%">
@@ -542,23 +605,21 @@ limit.</p>
       </row>
       <row>
         <cell><p>l'Hospital's Rule</p></cell>
-        <cell><p>Is the quotient really <m>0/0</m> or <m>\infty/\infty</m>? Are the functions differentiable on the punctured interval, with <m>g'\ne0</m>? Does the derivative quotient have a limit?</p></cell>
+        <cell><p>Does the quotient have the form <m>0/0</m> or <m>\infty/\infty</m>? Are the functions differentiable on the punctured interval, with <m>g'\ne0</m>? Does the derivative quotient have a limit?</p></cell>
       </row>
     </tabular>
   </table>
 
-  <p>A theorem is not only a conclusion.  It is a package:</p>
+  <p>A theorem joins its hypotheses to its conclusion:</p>
 
   <p><me>\text{hypotheses}
 \quad\Longrightarrow\quad
 \text{conclusion}.</me></p>
 
-  <p>If the hypotheses are missing, the conclusion may still be true by luck.  But the theorem
-is no longer the reason.</p>
+  <p>When a hypothesis is missing, the conclusion may still be true in a particular case.  It then needs an argument of its own.</p>
 
-  <p>These warnings prepare the chapter review.  We now gather the ideas into one working
-map: how to read shape from derivatives, how to prove global facts from the Mean Value
-Theorem, and how to tell when a tempting shortcut is legal.</p>
+  <p>The chapter review gathers these ideas: reading shape from derivatives, proving facts about whole intervals with the Mean Value
+Theorem, and checking the conditions of each rule before using it.</p>
   </subsection>
 
 

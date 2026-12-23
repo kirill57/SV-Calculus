@@ -1,7 +1,7 @@
 <section xml:id="sec-8-7-existence-of-integrals">
   <title>Existence of integrals</title>
 
-  <introduction><p>A bounded function has a Riemann integral when its upper and lower sums can be made arbitrarily close. This section uses that criterion to establish integrability for continuous functions, monotone functions, and bounded functions with finitely many discontinuities. Boundedness alone is insufficient.</p></introduction><subsection xml:id="subsec-upper-lower-test-integrability">
+  <introduction><p>A bounded function has a Riemann integral when its upper and lower sums can be made arbitrarily close. This section uses that criterion to establish integrability for continuous functions, monotone functions, and bounded functions with finitely many discontinuities. The last part presents a bounded function that has no Riemann integral.</p></introduction><subsection xml:id="subsec-upper-lower-test-integrability">
     <title>The upper-lower test</title>
 
   <p>Let <m>f</m> be bounded on <m>[a,b]</m>.  Choose a partition</p>
@@ -47,7 +47,7 @@ them:</p>
 
   <p>This gap measures the total uncertainty left by the partition.  If the graph does not
 vary much inside each subinterval, then <m>M_j-m_j</m> is small.  If the graph jumps
-or oscillates badly inside every subinterval, then the gap may refuse to shrink.</p>
+or oscillates strongly inside every subinterval, then the gap can stay large.</p>
 
   <note xml:id="note-sec-8-7-existence-of-integrals-55">
     <title>Upper-lower integrability test</title>
@@ -59,19 +59,52 @@ U(P,f)-L(P,f)&lt;\varepsilon.
       <p>In words: the upper and lower estimates can be made as close as we wish.</p>
   </note>
 
-  <p>This criterion is the cleanest way to understand which functions are integrable.  It says
-that the integral exists when the remaining uncertainty can be squeezed down to zero.</p>
+  <p>The criterion says that the integral exists when the remaining uncertainty can be squeezed
+down to zero.  It is equivalent to the definition by Riemann sums in
+<xref ref="sec-8-4-the-definite-integral"/>; the proof of the equivalence belongs to a course in
+analysis.</p>
 
   <exercise xml:id="checkpoint-8-7-upper-lower-test">
-        <title>Why is the upper-lower test the existence test for Riemann integrals?</title>
-        <statement>
+        <title>Shrink the gap where it is widest</title>
+        <introduction>
           <p>
-            A bounded function is integrable when upper sums and lower sums can be forced together. In your own words, why does that squeezing criterion decide existence, and why is it the same idea that first appeared as area trapped between overestimates and underestimates?
+            Let <m>f(x)=x^2</m> on <m>[-1,2]</m> with the partition <m>P:\ -1&lt;0&lt;1&lt;2</m>.
           </p>
-        </statement>
-        <hint>
-          <p>If upper and lower sums can be made arbitrarily close, their limiting values agree and determine a unique integral.</p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find <m>L(P,f)</m>, <m>U(P,f)</m>, and the gap. Which subinterval contributes most to the gap?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              On <m>[-1,0]</m> the smallest value is at the right end. Every width is <m>1</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The lower heights are <m>0,0,1</m> and the upper heights are <m>1,1,4</m>. So <m>L(P,f)=1</m>, <m>U(P,f)=6</m>, and the gap is <m>5</m>. The interval <m>[1,2]</m> contributes <m>3</m> of it.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Add the division point <m>\frac32</m> and recompute. By how much does the gap shrink?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Only the contribution of <m>[1,2]</m> changes. It now comes from two pieces of width <m>\frac12</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              On <m>\left[1,\frac32\right]</m> the heights are <m>1</m> and <m>2.25</m>, and on <m>\left[\frac32,2\right]</m> they are <m>2.25</m> and <m>4</m>. The new sums are <m>L=0+0+0.5+1.125=1.625</m> and <m>U=1+1+1.125+2=5.125</m>. The gap falls from <m>5</m> to <m>3.5</m>. The integrability test asks whether enough cuts can bring the gap below every positive number, and for <m>x^2</m> they can.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -79,10 +112,8 @@ that the integral exists when the remaining uncertainty can be squeezed down to 
   <subsection xml:id="subsec-continuous-functions-integrable">
     <title>Continuous functions are integrable</title>
 
-  <p>A continuous graph on a closed interval cannot jump.  If we look at a short enough
-piece of the graph, the output values stay close together.</p>
-
-  <p>That is exactly what the upper-lower test needs.</p>
+  <p>A continuous graph has no jumps.  On a short enough piece of a closed interval, its output
+values stay close together, which is what the upper-lower test needs.</p>
 
   <paragraphs>
     <title>A first example</title>
@@ -154,11 +185,11 @@ piece of the graph, the output values stay close together.</p>
   <p>Thus the upper and lower sums squeeze together, and <m>x^2</m> is integrable on
 <m>[0,1]</m>.</p>
 
-  <p>The same idea works for every continuous function, although the arithmetic may not
-telescope so neatly.</p>
+  <p>Every continuous function passes the test.  In general the gap does not telescope, and the
+proof uses closeness of nearby values in its place.</p>
 
   <theorem xml:id="thm-sec-8-7-existence-of-integrals-56">
-    <title>Theorem</title>
+    <title>Continuous functions</title>
     <statement>
       <p>If <m>f</m> is continuous on a closed interval <m>[a,b]</m>, then <m>f</m> is Riemann integrable
 on <m>[a,b]</m>.</p>
@@ -183,8 +214,9 @@ on <m>[a,b]</m>.</p>
 
   <p>for all <m>x,y\in[a,b]</m>.</p>
 
-  <p>Now choose a partition whose subinterval widths are all less than <m>\delta</m>.  Then on
-each subinterval,</p>
+  <p>Now choose a partition whose subinterval widths are all less than <m>\delta</m>.  On each closed
+subinterval, <m>f</m> attains its maximum <m>M_j</m> and its minimum <m>m_j</m>, at two points less
+than <m>\delta</m> apart.  Hence</p>
 
   <p><me>M_j-m_j&lt;\eta.</me></p>
 
@@ -196,7 +228,7 @@ each subinterval,</p>
 &lt;
 \sum_{j=1}^{n}\eta\,\Delta x_j.</me></p>
 
-  <p>But</p>
+  <p>The widths add up to the length of the interval:</p>
 
   <p><me>\sum_{j=1}^{n}\Delta x_j=b-a.</me></p>
 
@@ -222,30 +254,58 @@ each subinterval,</p>
 
   <p><me>f(x)=\frac1x</me></p>
 
-  <p>is continuous on <m>(0,1]</m>, but it is not bounded near <m>0</m>.  It is not an ordinary
-Riemann integrable function on <m>[0,1]</m>.</p>
+  <p>is continuous on <m>(0,1]</m> and unbounded near <m>0</m>.  Riemann integrability requires a
+bounded function, so <m>f</m> has no Riemann integral on <m>[0,1]</m>, whatever value we assign at
+<m>x=0</m>.  The expression</p>
 
-  <p>This does not mean we can never discuss</p>
+  <p><me>\int_0^1 \frac1x\,dx</me></p>
 
-  <p><me>\int_0^1 \frac1x\,dx.</me></p>
-
-  <p>It means that such a question is not an ordinary definite integral.  It belongs to the
-later topic of <em>improper integrals</em>, where unbounded behavior must be handled
-with a new limiting process.</p>
+  <p>belongs to the later topic of <em>improper integrals</em>
+(<xref ref="sec-11-7-improper-integrals"/>), where unbounded behavior is handled with a second
+limiting process.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-8-7-continuous-are-integrable">
-        <title>Why are continuous functions on a closed interval integrable?</title>
-        <statement>
+        <title>How fine a partition does the sine need?</title>
+        <introduction>
           <p>
-            Continuity on <m>[a,b]</m> keeps oscillation small on small subintervals. In your own words, why does that force upper and lower sums together, and why does the closed bounded interval matter for that argument?
+            For all <m>x</m> and <m>y</m>, <m>|\sin x-\sin y|\le|x-y|</m>. (This follows from the Mean Value Theorem, because the derivative <m>\cos x</m> has size at most <m>1</m>.) Divide <m>[0,\pi]</m> into <m>n</m> equal subintervals.
           </p>
-        </statement>
-        <hint>
-          <p>
-            On a closed interval a continuous function cannot jump wildly inside tiny pieces. Small intervals have small oscillation, so the upper-lower gap can be made small.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Show that <m>U_n-L_n\le\dfrac{\pi^2}n</m> for <m>f(x)=\sin x</m>. Which <m>n</m> guarantees a gap below <m>0.01</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Bound <m>M_j-m_j</m> by the width of a subinterval. Then add <m>n</m> equal bounds.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              Any two points of a subinterval are at most <m>\frac\pi n</m> apart, so <m>M_j-m_j\le\frac\pi n</m>. Adding <m>n</m> terms, each at most <m>\frac\pi n\cdot\frac\pi n</m>, gives <m>U_n-L_n\le\frac{\pi^2}n</m>. This is below <m>0.01</m> when <m>n>100\pi^2\approx986.96</m>, so <m>n=987</m> is enough.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Let <m>g(x)=\frac1x</m> for <m>0&lt;x\le1</m> and <m>g(0)=0</m>. Explain why the upper sum <m>U(P,g)</m> does not exist for any partition of <m>[0,1]</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Look at the first subinterval <m>[0,x_1]</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              On <m>[0,x_1]</m> the values <m>\frac1x</m> exceed every number as <m>x\to0^+</m>, so they have no least upper bound and <m>M_1</m> does not exist. The function <m>g</m> is continuous on <m>(0,1]</m>, and the theorem needs continuity on all of <m>[0,1]</m>.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -253,11 +313,10 @@ with a new limiting process.</p>
   <subsection xml:id="subsec-monotone-functions-integrable">
     <title>Monotone functions are integrable</title>
 
-  <p>Continuity is enough for integrability, but it is not necessary.</p>
+  <p>Continuity is sufficient for integrability, and it is not necessary.</p>
 
-  <p>A function may jump and still be integrable.  The simplest reason is monotonicity:
-a monotone function can move only one way.  It may jump, but it cannot oscillate
-up and down forever inside every small interval.</p>
+  <p>A function may jump and still be integrable.  The simplest case is a monotone function, which
+moves only one way.  It may jump, and it never oscillates up and down.</p>
 
   <p>Suppose <m>f</m> is increasing on <m>[a,b]</m>.  Divide <m>[a,b]</m> into <m>n</m> equal pieces, each
 of width</p>
@@ -296,7 +355,7 @@ f(b)-f(a).</me></p>
   <p>As <m>n\to\infty</m>, this goes to <m>0</m>.  So the upper and lower sums squeeze together.</p>
 
   <theorem xml:id="thm-sec-8-7-existence-of-integrals-57">
-    <title>Theorem</title>
+    <title>Monotone functions</title>
     <statement>
       <p>If <m>f</m> is monotone on <m>[a,b]</m>, then <m>f</m> is Riemann integrable on <m>[a,b]</m>.</p>
     </statement>
@@ -309,7 +368,7 @@ f(b)-f(a).</me></p>
     <caption>For an increasing function, left endpoint rectangles give lower sums and right endpoint rectangles give upper sums.  As the widths shrink, the two sums squeeze together.</caption>
             <sidebyside widths="48% 48%" valign="bottom">
     <image xml:id="fig-monotone-upper-lower-sums-panel-1">
-      <description><p>Panel 1 of 2. For an increasing function, left endpoint rectangles give lower sums and right endpoint rectangles give upper sums.  As the widths shrink, the two sums squeeze together.</p></description><latex-image>
+      <description><p>Panel 1 of 2, the lower sum. A rising curve over the interval from 0 to 4 with four rectangles of width 1. Each rectangle has the height of the curve at its left end and stays below the curve.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -339,7 +398,7 @@ f(b)-f(a).</me></p>
       </latex-image>
     </image>
     <image xml:id="fig-monotone-upper-lower-sums-panel-2">
-      <description><p>Panel 2 of 2. For an increasing function, left endpoint rectangles give lower sums and right endpoint rectangles give upper sums.  As the widths shrink, the two sums squeeze together.</p></description><latex-image>
+      <description><p>Panel 2 of 2, the upper sum. The same curve with four rectangles whose heights are taken at the right ends. Each rectangle reaches above the curve.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -371,11 +430,11 @@ f(b)-f(a).</me></p>
     </sidebyside>
   </figure>
 
-  <p>This theorem explains why jumps are not automatically dangerous.  A step function
-can be monotone, and a monotone step function is integrable.</p>
+  <p>This theorem places no restriction on jumps.  In particular, every monotone step function is
+integrable.</p>
 
   <example xml:id="ex-sec-8-7-existence-of-integrals-4">
-    <title>Example</title>
+    <title>A single step at <m>x=\frac12</m></title>
     <p>Let</p>
 
   <p><me>H(x)=
@@ -402,7 +461,7 @@ finitely many points can be covered by intervals whose total width is as small a
 wish.</p>
 
   <theorem xml:id="thm-sec-8-7-existence-of-integrals-58">
-    <title>Theorem</title>
+    <title>Finitely many discontinuities</title>
     <statement>
       <p>If <m>f</m> is bounded on <m>[a,b]</m> and is continuous except at finitely many points, then
 <m>f</m> is Riemann integrable on <m>[a,b]</m>.</p>
@@ -416,8 +475,8 @@ wish.</p>
 those points.  Since there are only finitely many of them, we can make the total width
 of all the tiny intervals very small.</p>
 
-  <p>On those tiny intervals, the function may behave badly, but it is bounded.  So the
-upper-lower contribution is at worst</p>
+  <p>On those tiny intervals the function may oscillate or jump, and it stays bounded.  So the
+upper-lower contribution is at most</p>
 
   <p><me>\text{bounded height}\times\text{tiny total width},</me></p>
 
@@ -430,23 +489,8 @@ upper-lower contribution there can also be made small.</p>
 any chosen <m>\varepsilon</m>.  Hence the function is integrable.</p>
   </paragraphs>
 
-
-  <exercise xml:id="checkpoint-8-7-jumps-and-finitely-many-values">
-        <title>Why can finitely many jumps still leave a function integrable?</title>
-        <statement>
-          <p>
-            A step function is integrable, and changing finitely many values does not change a Riemann integral. In your own words, why does a jump at one point (or at finitely many points) fail to disturb the accumulated area, and why is a monotone function similarly safe?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            A discontinuity can be covered by a tiny interval whose contribution is negligible. The height at one point cannot change accumulated area.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-8-7-existence-of-integrals-6">
-    <title>Example</title>
+    <title>A line that jumps up by 2</title>
     <p>Consider</p>
 
   <p><me>f(x)=
@@ -460,7 +504,7 @@ x+2, \amp 1\le x\le2.
   <figure xml:id="fig-finite-jump-integrable">
     <caption>A finite jump does not prevent integrability.  The jump occurs at one point, and one point has no width.</caption>
     <image width="75%">
-      <description><p>A finite jump does not prevent integrability.  The jump occurs at one point, and one point has no width.</p></description><latex-image>
+      <description><p>A graph with one jump at <m>x=1</m>. The line <m>y=x</m> rises from (0,0) to an open circle at (1,1). The line <m>y=x+2</m> rises from a filled dot at (1,3) to (2,4). The regions under both pieces are shaded.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -521,14 +565,73 @@ point cannot change accumulated area.</p>
       <p>If two bounded functions differ only at finitely many points, then either both are
 integrable with the same integral, or neither is integrable.</p>
   </note>
+
+  <exercise xml:id="checkpoint-8-7-jumps-and-finitely-many-values">
+        <title>Fence in the jump</title>
+        <statement>
+          <p>
+            Let <m>f(x)=1</m> for <m>0\le x&lt;2</m> and <m>f(x)=4</m> for <m>2\le x\le5</m>. For a small number <m>\delta>0</m>, use the partition <m>0&lt;2-\delta&lt;2&lt;5</m>. Find <m>L(P,f)</m> and <m>U(P,f)</m>. How small must <m>\delta</m> be to bring the gap below <m>0.001</m>? What is <m>\displaystyle\int_0^5f(x)\,dx</m>, and would it change if we set <m>f(2)=100</m>?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            The upper and lower heights differ on one subinterval only, <m>[2-\delta,2]</m>, where they are <m>4</m> and <m>1</m>.
+          </p>
+        </hint>
+        <answer>
+          <p><md>
+            <mrow>L(P,f)\amp=1(2-\delta)+1(\delta)+4(3)=14,</mrow>
+            <mrow>U(P,f)\amp=1(2-\delta)+4(\delta)+4(3)=14+3\delta.</mrow>
+          </md></p>
+          <p>
+            The gap is <m>3\delta</m>, which is below <m>0.001</m> when <m>\delta&lt;\frac1{3000}</m>. The integral is <m>14</m>. Setting <m>f(2)=100</m> changes one value, and a fence of tiny width around <m>x=2</m> still makes the gap as small as we like, so the integral stays <m>14</m>.
+          </p>
+        </answer>
+      </exercise>
+
+  <exercise xml:id="checkpoint-8-7-find-the-exception">
+        <title>Find the function without a Riemann integral</title>
+        <statement>
+          <p>
+            Each function is defined on <m>[0,1]</m> with <m>f(0)=0</m>, and for <m>0&lt;x\le1</m> by the given rule. Which one has no Riemann integral on <m>[0,1]</m>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>f(x)=\dfrac1{\sqrt x}</m></p></statement>
+            <feedback><p>Yes. The values grow without bound near <m>0</m>, and a function with a Riemann integral must be bounded.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>f(x)=\sin\dfrac1x</m></p></statement>
+            <feedback><p>This function oscillates infinitely often near <m>0</m>. It is bounded by <m>1</m> in size and continuous except at <m>x=0</m>, so the theorem on finitely many discontinuities applies.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>f(x)=</m> the greatest integer less than or equal to <m>10x</m></p></statement>
+            <feedback><p>This is a staircase with ten jumps. It is bounded and increasing, so either theorem on discontinuous functions applies.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>f(x)=\dfrac1{2^k}</m> when <m>\dfrac1{2^{k+1}}&lt;x\le\dfrac1{2^k}</m>, for <m>k=0,1,2,\ldots</m></p></statement>
+            <feedback><p>This staircase has infinitely many jumps, so the theorem on finitely many discontinuities does not cover it. It is increasing, and the theorem on monotone functions does.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            For each function, check three things in turn: is it bounded, is it monotone, and how many discontinuities does it have?
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>f(x)=\frac1{\sqrt x}</m>, because it is unbounded near <m>0</m>. The sine example is bounded with one discontinuity, and the two staircases are monotone.
+          </p>
+        </answer>
+      </exercise>
     </subsection>
 
   <subsection xml:id="subsec-bounded-not-riemann-integrable">
     <title>A bounded function that is not Riemann integrable</title>
 
-  <p>Now for the warning.</p>
-
-  <p>Define</p>
+  <p>The next function is bounded and fails the upper-lower test.  We met it in
+<xref ref="sec-8-4-the-definite-integral"/>.  Define</p>
 
   <p><me>D(x)=
 \begin{cases}
@@ -542,9 +645,7 @@ integrable with the same integral, or neither is integrable.</p>
 
   <p><me>0\le D(x)\le1.</me></p>
 
-  <p>But it is not Riemann integrable.</p>
-
-  <p>The reason is that every interval, no matter how short, contains rational numbers and
+  <p>Every interval, no matter how short, contains rational numbers and
 irrational numbers.  Therefore, on every subinterval,</p>
 
   <p><me>m_j=0</me></p>
@@ -565,12 +666,12 @@ irrational numbers.  Therefore, on every subinterval,</p>
 
   <p><me>U(P,D)-L(P,D)=1.</me></p>
 
-  <p>It never shrinks.</p>
+  <p>It never shrinks, so <m>D</m> is not Riemann integrable.</p>
 
   <figure xml:id="fig-dirichlet-function-not-integrable">
     <caption>This picture can only hint at the function <m>D</m>.  In every interval, the graph has points at height <m>1</m> and points at height <m>0</m>.</caption>
     <image width="75%">
-      <description><p>This picture can only hint at the function <m>D</m>.  In every interval, the graph has points at height <m>1</m> and points at height <m>0</m>.</p></description><latex-image>
+      <description><p>Two rows of separate dots over the interval from 0 to 1. The dots at height 1 stand for rational inputs, and the dots at height 0 stand for irrational inputs.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -591,18 +692,17 @@ irrational numbers.  Therefore, on every subinterval,</p>
     (0.72,1) (0.81,1) (0.88,1) (0.94,1)
 };
 \addplot[only marks, mark=*, mark size=1.4pt, domain=1:15, samples=15] ({sqrt(2)*(x-0.5)/22},{0});
-\node[anchor=west] at (axis cs:0.12,1.08) {rational inputs give height \(1\)};
-\node[anchor=west] at (axis cs:0.12,0.13) {irrational inputs give height \(0\)};
+\node[anchor=west] at (axis cs:0.12,1.15) {rational inputs give height \(1\)};
+\node[anchor=west] at (axis cs:0.12,0.17) {irrational inputs give height \(0\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
     </image>
   </figure>
 
-  <p>This example is extreme.  It is discontinuous at every point.  It shows why the
-definition of the integral cannot simply say “bounded functions have area.”</p>
-
-  <p>They do not.</p>
+  <p>The function <m>D</m> is discontinuous at every point.  It shows that boundedness alone is too
+weak a condition: a bounded function can leave a gap between its upper and lower sums that no
+partition closes.</p>
 
   <note xml:id="note-sec-8-7-existence-of-integrals-60">
     <title>Safe classes of integrable functions</title>
@@ -616,28 +716,103 @@ definition of the integral cannot simply say “bounded functions have area.”<
 \text{finitely many discontinuities} \amp \text{by tiny intervals}
 \end{array}</me></p>
       <p><alert>The general rule.</alert>
-The ultimate test for Riemann integrability was proven by Henri Lebesgue. A bounded function is integrable if and only if its set of discontinuity points has <em>measure zero</em>---meaning that, for every <m>\varepsilon&gt;0</m>, those points can be covered by a finite or countable collection of open intervals whose lengths sum to less than <m>\varepsilon</m>. This criterion is stated here for perspective; its proof requires a later course in analysis.</p>
+Early in the twentieth century Henri Lebesgue found the complete test. A bounded function on a closed interval is Riemann integrable if and only if its set of discontinuity points has <em>measure zero</em>: for every <m>\varepsilon&gt;0</m>, those points can be covered by a finite or countable collection of open intervals whose lengths sum to less than <m>\varepsilon</m>. This criterion is stated here for perspective; its proof requires a later course in analysis.</p>
   </note>
 
-  <p>The integral is now on solid ground.  We know what it means, how to estimate it,
-what signs do, what algebraic rules it obeys, and which common functions actually
-have one.</p>
-
-  <p>The next chapter studies accumulation functions with a moving endpoint. For a continuous integrand, differentiating the accumulation recovers the integrand.</p>
+  <aside xml:id="aside-8-7-raindrops-on-a-ruler">
+    <title>Raindrops on a ruler</title>
+    <p>
+      Between two whole inches, the marks on a ruler are tallest at the half, shorter at the quarters, and shorter still at the eighths. Extend the idea to all fractions. At a fraction <m>\frac pq</m> in lowest terms let <m>f=\frac1q</m>, and at every irrational number let <m>f=0</m>. The graph on <m>[0,1]</m> looks like drops of rain above the axis. Carl Johannes Thomae described this function in 1875.
+    </p>
+    <image width="62%">
+      <description><p>Isolated points over the interval from 0 to 1. The points at 0 and 1 have height 1, the point at one half has height one half, the points at one third and two thirds have height one third, and lower points crowd together near the axis. A dashed line at height 0.2 has exactly seven points above it, drawn larger and in red.</p></description>
+      <latex-image>
+\begin{tikzpicture}[x=9cm, y=5cm]
+\draw[gray!30] (0,0) rectangle (1,1);
+\draw[->] (0,0) -- (1.07,0) node[right] {\(x\)};
+\draw[->] (0,0) -- (0,1.12) node[above] {\(y\)};
+\draw[dashed, thick, NavyBlue] (0,0.2) -- (1,0.2) node[right] {\(0.2\)};
+\foreach \q in {5,...,30}{
+  \foreach \p in {1,...,\q}{
+    \pgfmathtruncatemacro{\g}{gcd(\p,\q)}
+    \ifnum\g=1
+      \fill ({\p/\q},{1/\q}) circle[radius=0.9pt];
+    \fi
+  }
+}
+\foreach \px/\py in {0/1, 1/1, 0.5/0.5, 0.33333/0.33333, 0.66667/0.33333, 0.25/0.25, 0.75/0.25}{
+  \fill[BrickRed] (\px,\py) circle[radius=2pt];
+}
+\foreach \px/\lab in {0/0, 0.25/\frac14, 0.33333/\frac13, 0.5/\frac12, 0.66667/\frac23, 0.75/\frac34, 1/1}{
+  \node[below, font=\small] at (\px,0) {\(\lab\)};
+}
+\node[left, font=\small] at (0,1) {\(1\)};
+\node[left, font=\small] at (0,0.5) {\(\frac12\)};
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      The function <m>f</m> is discontinuous at every rational number: <m>f\left(\frac pq\right)=\frac1q>0</m>, while irrational numbers with <m>f=0</m> lie as close as we like. Yet it has a Riemann integral. Every lower sum is <m>0</m>, because every interval contains irrational numbers. Can upper sums be small?
+    </p>
+    <p>
+      Draw a line at height <m>0.2</m>. A point lies above it only when <m>q\le4</m>, and there are exactly seven such points: <m>0,\ 1,\ \frac12,\ \frac13,\ \frac23,\ \frac14,\ \frac34</m>. Fence them in with seven subintervals of total width <m>0.01</m>. On the fences the height is at most <m>1</m>, and elsewhere it is at most <m>0.2</m>, so this partition has
+    </p>
+    <p><me>U(P,f)\le1(0.01)+0.2(1)=0.21.</me></p>
+    <p>
+      The same works at every height <m>\varepsilon>0</m>. Only finitely many fractions have denominators below <m>\frac1\varepsilon</m>, and they fit into fences of total width <m>\varepsilon</m>, so <m>U(P,f)\le2\varepsilon</m>. Therefore <m>\int_0^1f(x)\,dx=0</m>. The function <m>D</m> has infinitely many points at height <m>1</m> in every interval, and a finite set of fences that holds all of them must cover the whole of <m>[0,1]</m>.
+    </p>
+    <p>
+      How many points of the graph rise above height <m>0.1</m>?
+    </p>
+  </aside>
 
   <exercise xml:id="checkpoint-8-7-bounded-not-enough">
-        <title>Why is boundedness not enough for Riemann integrability?</title>
+        <title>A sloping version of the function <m>D</m></title>
         <statement>
           <p>
-            The function that is <m>1</m> on rationals and <m>0</m> on irrationals is bounded on <m>[0,1]</m> but not Riemann integrable. In your own words, why do upper and lower sums stay apart on every partition, and what does that example show about saying <q>bounded functions have area</q>?
+            On <m>[0,1]</m> let <m>f(x)=x</m> when <m>x</m> is rational and <m>f(x)=0</m> when <m>x</m> is irrational. Show that every lower sum is <m>0</m> and every upper sum is at least <m>\frac12</m>. What do you conclude?
           </p>
         </statement>
         <hint>
           <p>
-            Every interval, no matter how short, contains both rationals and irrationals. So every lower sum is <m>0</m> and every upper sum is the length of the interval.
+            On <m>[x_{j-1},x_j]</m> there are rational numbers as close to <m>x_j</m> as you like, so <m>M_j=x_j</m>. Compare the upper sum with a right endpoint sum for <m>y=x</m>.
           </p>
         </hint>
+        <answer>
+          <p>
+            Each subinterval contains irrational numbers, where <m>f=0</m>, and <m>f</m> is never negative, so <m>m_j=0</m> and every lower sum is <m>0</m>. Since <m>M_j=x_j</m>, the upper sum <m>\sum x_j\Delta x_j</m> is the right endpoint sum for the increasing function <m>y=x</m>, which is at least the triangle area <m>\frac12</m>. The gap is at least <m>\frac12</m> for every partition, so <m>f</m> is bounded and has no Riemann integral.
+          </p>
+        </answer>
       </exercise>
+
+  <exercise xml:id="checkpoint-8-7-absolute-value-converse">
+        <title>If the absolute value is integrable</title>
+        <statement correct="no">
+          <p>
+            If <m>|f|</m> is Riemann integrable on <m>[0,1]</m>, then <m>f</m> is Riemann integrable on <m>[0,1]</m>.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Taking absolute values can hide wild changes of sign. Look for a function whose absolute value is constant.
+          </p>
+        </feedback>
+        <hint>
+          <p>
+            Change the function <m>D</m> so that its two values have the same size.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            False. Let <m>f(x)=1</m> for rational <m>x</m> and <m>f(x)=-1</m> for irrational <m>x</m>. Then <m>|f|</m> is the constant <m>1</m>, with integral <m>1</m>. For <m>f</m> itself every lower sum is <m>-1</m> and every upper sum is <m>1</m>, so the gap is always <m>2</m>.
+          </p>
+        </answer>
+      </exercise>
+
+  <p>We now know what the integral means, how to estimate it, what signs do, what algebraic rules it
+obeys, and which common functions have one.</p>
+
+  <p>The next chapter studies accumulation functions with a moving endpoint. For a continuous integrand, differentiating the accumulation recovers the integrand.</p>
 
   </subsection>
 

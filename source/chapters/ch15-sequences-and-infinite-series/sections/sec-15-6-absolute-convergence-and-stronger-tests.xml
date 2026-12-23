@@ -81,21 +81,45 @@ q_k\ge0,</me></p>
 
 
   <exercise xml:id="checkpoint-15-6-absolute-versus-conditional">
-        <title>What is the difference between absolute and conditional convergence?</title>
-        <statement>
-          <p>
-            Absolute convergence means <m>\sum |a_k|</m> converges. Conditional convergence means the signed series converges while the absolute series diverges. In your own words, why does finite total size force ordinary convergence, and why is cancellation a weaker, more fragile reason to converge?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            If the total size is finite, the positive and negative parts are each finite, so their difference is finite. Conditional convergence keeps an infinite supply of both signs and balances them by order.
-          </p>
-        </hint>
+        <title>Pull the plus and minus terms apart</title>
+        <task>
+          <statement>
+            <p>
+              For <m>1-\frac12+\frac14-\frac18+\cdots</m>, find the sum of the positive terms alone and the sum of the sizes of the negative terms alone. Use them to compute <m>\sum a_k</m> and <m>\sum|a_k|</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Each of the two lists is geometric with ratio <m>\frac14</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The positive terms give <m>1+\frac14+\frac1{16}+\cdots=\frac43</m> and the negative ones give <m>\frac12+\frac18+\cdots=\frac23</m>. So <m>\sum a_k=\frac43-\frac23=\frac23</m> and <m>\sum|a_k|=\frac43+\frac23=2</m>. The convergence is absolute.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Try the same with the alternating harmonic series <m>1-\frac12+\frac13-\frac14+\cdots</m>. What goes wrong?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Compare <m>1+\frac13+\frac15+\cdots</m> with <m>\frac12+\frac14+\frac16+\cdots</m>, which is half of the harmonic series.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              Both lists have infinite sums: <m>\frac12+\frac14+\frac16+\cdots</m> is half of the harmonic series, and <m>1+\frac13+\frac15+\cdots</m> is larger term by term. The expression <q>sum of the positives minus sum of the negatives</q> has no meaning here. The series converges only through the order in which the terms meet, so the convergence is conditional.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   <example xml:id="ex-sec-15-6-absolute-convergence-and-stronger-tests-2">
-    <title>absolute convergence</title>
+    <title>Alternating reciprocal squares converge absolutely</title>
     <p>The series</p>
 
   <p><me>\sum_{k=1}^{\infty}(-1)^k\frac1{k^2}</me></p>
@@ -117,7 +141,7 @@ q_k\ge0,</me></p>
     </example>
 
   <example xml:id="ex-sec-15-6-absolute-convergence-and-stronger-tests-3">
-    <title>conditional convergence</title>
+    <title>The alternating harmonic series converges conditionally</title>
     <p>The series</p>
 
   <p><me>\sum_{k=1}^{\infty}(-1)^{k-1}\frac1k</me></p>
@@ -141,18 +165,20 @@ q_k\ge0,</me></p>
     </example>
 
   <example xml:id="ex-sec-15-6-absolute-convergence-and-stronger-tests-4">
-    <title>absolute convergence by comparison</title>
+    <title>Irregular signs from a cosine</title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac{\cos k}{k^2}</me></p>
 
   <p>converges.</p>
 
-  <p>We do not need to understand the exact behavior of <m>\cos k</m>.  Since</p>
+  <p>The signs of <m>\cos k</m> follow no simple pattern:
+<m>\cos1&gt;0</m>, then <m>\cos2,\cos3,\cos4&lt;0</m>, then <m>\cos5,\cos6,\cos7&gt;0</m>, and so on.
+One bound is all we need:</p>
 
   <p><me>|\cos k|\le1,</me></p>
 
-  <p>we have</p>
+  <p>so</p>
 
   <p><me>\left|\frac{\cos k}{k^2}\right|
 \le
@@ -173,9 +199,60 @@ q_k\ge0,</me></p>
 \text{ converges absolutely.}
 </me></p>
 
-  <p>Absolute convergence is often the cleanest way to handle signs that are not organized
-enough for the Alternating Series Test.</p>
+  <p>The Alternating Series Test needs strictly alternating signs.  Absolute convergence works
+for every sign pattern.</p>
     </example>
+
+  <exercise xml:id="checkpoint-15-6-three-verdicts">
+        <title>Absolute, conditional, or divergent?</title>
+        <statement>
+          <p>
+            Classify each series as absolutely convergent, conditionally convergent, or divergent.
+          </p>
+          <p><me>\text{(a)}\ \sum_{k=1}^\infty\frac{(-1)^k\,\sqrt k}{k+1}\qquad\text{(b)}\ \sum_{k=1}^\infty\frac{(-1)^k(k+1)}{k^3}\qquad\text{(c)}\ \sum_{k=1}^\infty\frac{(-1)^k\,k}{\sqrt{k^2+1}}</me></p>
+        </statement>
+        <hint>
+          <p>
+            Find the limit of the sizes first. If it is <m>0</m>, test the series of sizes by comparing leading powers. For the monotonicity in (a), use the derivative of <m>\frac{\sqrt x}{x+1}</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            (a) Conditionally convergent. The sizes behave like <m>\frac1{\sqrt k}</m>, so their series diverges. They tend to <m>0</m> and decrease, since the derivative <m>\frac{1-x}{2\sqrt x\,(x+1)^2}</m> is at most <m>0</m> for <m>x\ge1</m>, so the Alternating Series Test applies.
+          </p>
+          <p>
+            (b) Absolutely convergent. The sizes behave like <m>\frac1{k^2}</m>.
+          </p>
+          <p>
+            (c) Divergent. The sizes tend to <m>1</m>, so the terms do not tend to <m>0</m>.
+          </p>
+        </answer>
+      </exercise>
+
+  <aside xml:id="aside-15-6-coin-chooses-signs">
+    <title>Let a coin choose the signs</title>
+    <p>
+      Flip a fair coin for every term of the harmonic series, and put a plus sign for heads and a minus sign for tails:
+    </p>
+    <p><me>\pm1\pm\frac12\pm\frac13\pm\frac14\pm\cdots.</me></p>
+    <p>
+      If every flip came up heads, the series would diverge. If heads and tails alternated, it would converge. What should we expect from a real coin?
+    </p>
+    <p>
+      Squaring removes the sign of a total, so let us average the squares. After two flips the totals are <m>\frac32,\ \frac12,\ -\frac12,\ -\frac32</m>, all equally likely, and the average square is
+    </p>
+    <p><me>\frac14\left(\frac94+\frac14+\frac14+\frac94\right)=\frac54=1+\frac1{2^2}.</me></p>
+    <p>
+      The pattern continues. When a total is squared, a cross term such as <m>2(\pm1)\left(\pm\frac12\right)</m> is positive for half of the outcomes and negative for the other half, so it averages to zero, and only the squares survive. After <m>n</m> flips the average square is
+    </p>
+    <p><me>1+\frac1{2^2}+\frac1{3^2}+\cdots+\frac1{n^2}&lt;1.65.</me></p>
+    <p>
+      The totals typically stay within a distance of about <m>\sqrt{1.65}\approx1.28</m> from zero, however long we play. A theorem from the 1920s completes the picture: when <m>\sum a_k^2</m> converges, the random series <m>\sum\pm a_k</m> converges with probability <m>1</m>, and when <m>\sum a_k^2</m> diverges, it diverges with probability <m>1</m>. So the random harmonic series converges with probability <m>1</m>.
+    </p>
+    <p>
+      The random sum has a probability density, and the height of its graph at the point <m>2</m> is <m>0.12499999\ldots</m>. It looks like <m>\frac18</m>, and it is smaller than <m>\frac18</m> by about <m>2.4\times10^{-43}</m>. What does the theorem say about <m>\pm1\pm\frac1{\sqrt2}\pm\frac1{\sqrt3}\pm\cdots</m>?
+    </p>
+  </aside>
   </subsection>
 
   <subsection xml:id="subsec-ratio-test">
@@ -199,7 +276,7 @@ terms is often natural.</p>
   <p>measures how the next term compares with the current term.</p>
 
   <p>If this ratio eventually stays below a number less than <m>1</m>, the terms shrink at least
-as fast as a geometric series.  That should imply convergence.</p>
+as fast as a geometric series, and comparison gives convergence.</p>
 
   <note xml:id="note-sec-15-6-absolute-convergence-and-stronger-tests-121">
     <title>Ratio Test</title>
@@ -273,7 +350,7 @@ as fast as a geometric series.  That should imply convergence.</p>
   </paragraphs>
 
   <example xml:id="ex-sec-15-6-absolute-convergence-and-stronger-tests-6">
-    <title>factorial in the denominator</title>
+    <title>A factorial in the denominator</title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=0}^{\infty}\frac{3^k}{k!}</me></p>
@@ -313,7 +390,7 @@ as fast as a geometric series.  That should imply convergence.</p>
     </example>
 
   <example xml:id="ex-sec-15-6-absolute-convergence-and-stronger-tests-7">
-    <title>factorial in the numerator</title>
+    <title>A factorial in the numerator</title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac{k!}{10^k}</me></p>
@@ -336,7 +413,8 @@ as fast as a geometric series.  That should imply convergence.</p>
 
   <p><me>\left|\frac{a_{k+1}}{a_k}\right|\to\infty.</me></p>
 
-  <p>The Ratio Test gives divergence.  In fact, the terms eventually grow rather than shrink.</p>
+  <p>The Ratio Test gives divergence.  The terms shrink at first, while <m>k+1&lt;10</m>, down to
+about <m>0.00036</m>.  After that every ratio exceeds <m>1</m>, and the terms grow without bound.</p>
 
   <p><me>
 \sum_{k=1}^{\infty}\frac{k!}{10^k}
@@ -345,7 +423,7 @@ as fast as a geometric series.  That should imply convergence.</p>
     </example>
 
   <example xml:id="ex-sec-15-6-absolute-convergence-and-stronger-tests-8">
-    <title>powers against exponentials</title>
+    <title>A fourth power against powers of two</title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac{k^4}{2^k}</me></p>
@@ -417,7 +495,8 @@ as fast as a geometric series.  That should imply convergence.</p>
 
   <p>Again the Ratio Test gives no information.</p>
 
-  <p>One series diverges and the other converges.  So <m>L=1</m> truly means no conclusion.</p>
+  <p>One series diverges and the other converges.  So <m>L=1</m> is compatible with both
+outcomes.</p>
 
   <p><me>
 \text{When the Ratio Test gives \(L=1\), choose another test.}
@@ -425,17 +504,46 @@ as fast as a geometric series.  That should imply convergence.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-15-6-ratio-geometric">
-        <title>Why does the Ratio Test compare a series with a geometric series?</title>
-        <statement>
+        <title>Where the geometric shrinking begins</title>
+        <introduction>
           <p>
-            The Ratio Test looks at <m>\lim |a_{k+1}/a_k|</m>. In your own words, why does a limit strictly less than <m>1</m> make the terms eventually shrink like a geometric series, and why is the test especially natural for factorials and exponentials?
+            Let <m>a_k=\dfrac{5^k}{k!}</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            If consecutive terms are eventually no larger than a fixed fraction <m>r&lt;1</m> of the previous term, comparison with <m>\sum r^k</m> takes over. Factorials and exponentials change by a clean multiplicative factor from one term to the next.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Compute <m>\dfrac{a_{k+1}}{a_k}</m>. For which <m>k</m> do the terms still grow, and which terms are the largest?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Use <m>(k+1)!=(k+1)\cdot k!</m>. The terms grow while the ratio is greater than <m>1</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The ratio is <m>\frac5{k+1}</m>. It exceeds <m>1</m> for <m>k\le3</m> and equals <m>1</m> at <m>k=4</m>, so the largest terms are <m>a_4=a_5=\frac{625}{24}\approx26.04</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              From which <m>k</m> on is each term at most half of the one before it? Use a geometric series to show that the tail <m>a_{10}+a_{11}+a_{12}+\cdots</m> is at most <m>a_9\approx5.38</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Solve <m>\frac5{k+1}\le\frac12</m>. Then <m>a_{10}\le\frac12a_9</m>, <m>a_{11}\le\frac14a_9</m>, and so on.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The ratio <m>\frac{a_{k+1}}{a_k}</m> is at most <m>\frac12</m> for <m>k\ge9</m>, so each term from <m>a_{10}</m> on is at most half of the one before it. So the tail is at most <m>a_9\left(\frac12+\frac14+\frac18+\cdots\right)=a_9</m>. The Ratio Test always works this way: it describes the behavior of late terms and compares the tail with a geometric series.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -528,7 +636,7 @@ exponential size of one term.</p>
   </paragraphs>
 
   <example xml:id="ex-sec-15-6-absolute-convergence-and-stronger-tests-11">
-    <title>a <m>k</m>-th power</title>
+    <title>A quotient raised to the <m>k</m>-th power</title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}
@@ -568,7 +676,7 @@ exponential size of one term.</p>
     </example>
 
   <example xml:id="ex-sec-15-6-absolute-convergence-and-stronger-tests-12">
-    <title>another root-test series</title>
+    <title>Powers of two against <m>k^k</m></title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac{2^k}{k^k}</me></p>
@@ -612,11 +720,11 @@ exponential size of one term.</p>
 =
 \frac1{k^{p/k}}.</me></p>
 
-  <p>Since</p>
+  <p>In <xref ref="sec-15-1-sequences"/> we found that <m>k^{1/k}\to1</m>.  Therefore</p>
 
-  <p><me>k^{p/k}\to1,</me></p>
+  <p><me>k^{p/k}=\left(k^{1/k}\right)^p\to1,</me></p>
 
-  <p>the root limit is</p>
+  <p>and the root limit is</p>
 
   <p><me>1.</me></p>
 
@@ -625,17 +733,46 @@ tool there.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-15-6-root-kth-power">
-        <title>When is the Root Test the natural test?</title>
-        <statement>
+        <title>One base, two exponents</title>
+        <introduction>
           <p>
-            The Root Test looks at <m>\lim \sqrt[k]{|a_k|}</m>. In your own words, why does a <m>k</m>-th power in the term invite a <m>k</m>-th root, and why is a limit strictly less than <m>1</m> again a geometric comparison?
+            Recall that <m>\left(1+\frac1k\right)^k\to e</m>, so <m>\left(\frac{k}{k+1}\right)^k\to\frac1e</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Taking the <m>k</m>-th root undoes a <m>k</m>-th power. If the roots settle below <m>1</m>, then eventually <m>|a_k|\le r^k</m> for some <m>r&lt;1</m>.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Apply the Root Test to <m>\displaystyle\sum_{k=1}^\infty\left(\frac{k}{k+1}\right)^{k^2}</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Taking the <m>k</m>-th root divides the exponent <m>k^2</m> by <m>k</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The <m>k</m>-th root is <m>\left(\frac k{k+1}\right)^k\to\frac1e\approx0.368&lt;1</m>, so the series converges absolutely. Its late terms shrink roughly like powers of <m>\frac1e</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Apply the Root Test to <m>\displaystyle\sum_{k=1}^\infty\left(\frac{k}{k+1}\right)^{k}</m>. If it gives no information, use another test.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              What is the limit of the terms themselves?
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The <m>k</m>-th root is <m>\frac k{k+1}\to1</m>, so the Root Test gives no information. The terms tend to <m>\frac1e</m>, which is different from <m>0</m>, so the series diverges by the term test.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -648,9 +785,21 @@ tool there.</p>
     <p>More generally, a monotone real sequence tending to zero has one sign (or is identically zero); reversing its sign if necessary reduces it to the stated version. Taking <m>a_n=(-1)^{n-1}</m> recovers the alternating-series test.</p>
     <example xml:id="ex-dirichlet-trig-series"><title>Cancellation without alternating every term</title><p>For <m>\theta\notin2\pi\mathbb Z</m>, the identity</p><p><me>\sum_{n=1}^N\sin(n\theta)=\frac{\cos(\theta/2)-\cos((N+1/2)\theta)}{2\sin(\theta/2)}</me></p><p>follows by telescoping <m>2\sin(\theta/2)\sin(n\theta)=\cos((n-1/2)\theta)-\cos((n+1/2)\theta)</m>. Its magnitude is at most <m>1/|\sin(\theta/2)|</m>. Thus <m>\sum_{n=1}^\infty\sin(n\theta)/n</m> converges by Dirichlet. If <m>\theta\in2\pi\mathbb Z</m>, all terms are zero, so convergence holds there too. For <m>\theta=\pi/2</m>, the absolute-value series is <m>1+1/3+1/5+\cdots</m>, which diverges by comparison with half the harmonic series. This instance is conditionally convergent.</p></example>
     <theorem xml:id="thm-abel-series"><title>Abel's test for series</title><statement><p>If <m>\sum a_n</m> converges and <m>(b_n)</m> is a bounded monotone real sequence, then <m>\sum a_nb_n</m> converges.</p></statement><proof><p>By monotone convergence, <m>b_n\to b</m> for some real <m>b</m>. Put <m>c_n=b_n-b</m>. The sequence <m>c_n</m> is monotone and tends to zero. The partial sums of <m>a_n</m> are bounded because they converge. Dirichlet's test, with a sign reversal if needed, proves convergence of <m>\sum a_nc_n</m>. Since <m>\sum a_nb_n=b\sum a_n+\sum a_nc_n</m> at the level of partial sums, Abel's test follows.</p></proof></theorem>
-    <example xml:id="ex-abel-nonzero-limit"><title>A factor need not tend to zero</title><p>The alternating harmonic series converges, and <m>b_n=2+1/n</m> is bounded and decreasing. Abel's test therefore proves convergence of <m>\sum(-1)^{n-1}(2+1/n)/n</m>. Dirichlet's test with the product split in this particular way would not apply, because <m>b_n\to2</m>, rather than zero.</p></example>
+    <example xml:id="ex-abel-nonzero-limit"><title>A monotone factor that tends to <m>2</m></title><p>The alternating harmonic series converges, and <m>b_n=2+1/n</m> is bounded and decreasing. Abel's test therefore proves convergence of <m>\sum(-1)^{n-1}(2+1/n)/n</m>. Dirichlet's test asks for a factor that tends to zero, and here <m>b_n\to2</m>, so Abel's test is the right tool for this splitting.</p></example>
     <warning xml:id="warn-dirichlet-abel-hypotheses"><title>Keep the hypotheses attached</title><p>Bounded partial sums alone do not imply that <m>\sum a_n</m> converges. Also, replacing monotonicity by boundedness is invalid: <m>\sum(-1)^n/n</m> converges and <m>b_n=(-1)^n</m> is bounded, but their product is the divergent harmonic series. Abel's test here is a test for numerical series; a theorem about limits of power series at endpoints is a different result.</p></warning>
-    <exercise xml:id="exr-dirichlet-abel"><title>Select the cancellation test</title><statement><p>Prove that <m>\sum_{n=1}^\infty\cos(n\pi/2)/\sqrt n</m> converges conditionally. Then use Abel's test to show that <m>\sum_{n=1}^\infty(-1)^{n-1}(3-1/n)/n</m> converges.</p></statement><hint><p>The cosine partial sums are bounded; the nonzero absolute terms are <m>1/\sqrt{2k}</m>, whose sum diverges. For the second series, multiply the convergent alternating harmonic series by the bounded increasing sequence <m>3-1/n</m>.</p></hint></exercise>
+    <exercise xml:id="exr-dirichlet-abel">
+      <title>Select the cancellation test</title>
+      <task>
+        <statement><p>Prove that <m>\displaystyle\sum_{n=1}^\infty\frac{\cos(n\pi/2)}{\sqrt n}</m> converges conditionally.</p></statement>
+        <hint><p>List the values <m>\cos\frac\pi2,\ \cos\pi,\ \cos\frac{3\pi}2,\ \cos2\pi</m>, and find all partial sums of <m>\cos\frac{n\pi}2</m>.</p></hint>
+        <answer><p>The cosines are <m>0,-1,0,1</m>, repeating, so their partial sums are <m>0,-1,-1,0</m>, repeating, and they are bounded by <m>1</m> in absolute value. The factor <m>\frac1{\sqrt n}</m> decreases to zero. Dirichlet's test gives convergence. The nonzero terms have <m>n=2k</m> and sizes <m>\frac1{\sqrt{2k}}</m>, a constant multiple of the <m>p</m>-series with <m>p=\frac12</m>, which diverges. So the convergence is conditional.</p></answer>
+      </task>
+      <task>
+        <statement><p>Use Abel's test to show that <m>\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n}\left(3-\frac1n\right)</m> converges.</p></statement>
+        <hint><p>Which factor forms a convergent series, and which one is bounded and monotone?</p></hint>
+        <answer><p>Take <m>a_n=\frac{(-1)^{n-1}}n</m>, whose series converges, and <m>b_n=3-\frac1n</m>, which increases and satisfies <m>2\le b_n&lt;3</m>. Abel's test applies.</p></answer>
+      </task>
+    </exercise>
   </subsection>
 
     <subsection xml:id="subsec-strategy-for-testing-series">
@@ -658,8 +807,8 @@ tool there.</p>
 
   <p>By now the list of tests is long enough that the main difficulty is choosing.</p>
 
-  <p>A series usually carries clues in its shape.  The table below is not a rigid algorithm, but
-it gives a practical order of attack.</p>
+  <p>A series usually carries clues in its shape.  The table below gives a practical order of
+attack.  When one test gives no information, move on to another.</p>
 
   <table xml:id="tab-sec-15-6-absolute-convergence-and-stronger-tests-2">
     <title>Strategy for testing series</title><tabular halign="left" width="100%">
@@ -719,23 +868,8 @@ factorials or exponentials</p></cell>
 
   <p>If not, the series diverges immediately.</p>
 
-
-  <exercise xml:id="checkpoint-15-6-l-equals-one">
-        <title>Why does a limit of <m>1</m> give no information?</title>
-        <statement>
-          <p>
-            For both the Ratio Test and the Root Test, the limit <m>L=1</m> decides nothing. In your own words, why can that happen for both a divergent <m>p</m>-series and a convergent one, and what should you do next?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Polynomial decay is too slow to look geometric. The same limit <m>1</m> appears for <m>\sum 1/k</m> and for <m>\sum 1/k^2</m>, so the test cannot tell them apart. Switch to comparison, the Integral Test, or the Alternating Series Test as the shape suggests.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-15-6-absolute-convergence-and-stronger-tests-14">
-    <title>choose the test</title>
+    <title>An alternating series with exponent <m>\frac34</m></title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}(-1)^{k-1}\frac1{k^{3/4}}</me></p>
@@ -773,7 +907,7 @@ factorials or exponentials</p></cell>
     </example>
 
   <example xml:id="ex-sec-15-6-absolute-convergence-and-stronger-tests-15">
-    <title>ratio beats comparison</title>
+    <title>A cube against powers of three</title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac{k^3}{3^k}</me></p>
@@ -813,14 +947,14 @@ factorials or exponentials</p></cell>
     </example>
 
   <example xml:id="ex-sec-15-6-absolute-convergence-and-stronger-tests-16">
-    <title>ratio gives no information, so switch tests</title>
+    <title>From an inconclusive ratio to a comparison of powers</title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac{k+2}{k^3+1}</me></p>
 
   <p>converges.</p>
 
-  <p>The Ratio Test would give a limit of <m>1</m>, so it is not the natural tool.  The term is a
+  <p>The Ratio Test gives the limit <m>1</m> and no information.  The term is a
 rational expression in <m>k</m>, so compare leading powers:</p>
 
   <p><me>\frac{k+2}{k^3+1}
@@ -865,8 +999,45 @@ rational expression in <m>k</m>, so compare leading powers:</p>
 </me></p>
     </example>
 
+  <exercise xml:id="checkpoint-15-6-l-equals-one">
+        <title>After an inconclusive ratio</title>
+        <statement>
+          <p>
+            For <m>\displaystyle\sum_{k=1}^\infty\frac{k^2+1}{k^4+k}</m>, the ratios <m>\left|\frac{a_{k+1}}{a_k}\right|</m> tend to <m>1</m>, and each of them is less than <m>1</m>. Which conclusion is correct?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p>The Ratio Test is inconclusive. Limit comparison with <m>\frac1{k^2}</m> shows that the series converges.</p></statement>
+            <feedback><p>Yes. The ratio to <m>\frac1{k^2}</m> is <m>\frac{k^4+k^2}{k^4+k}\to1</m>, and <m>\sum\frac1{k^2}</m> converges.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>Every ratio is less than <m>1</m>, so the series converges by the Ratio Test.</p></statement>
+            <feedback><p>The harmonic series also has ratios <m>\frac k{k+1}&lt;1</m>, and it diverges. The test needs a limit below <m>1</m>, so that the ratios eventually stay below a fixed number <m>r&lt;1</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The limit is at least <m>1</m>, so the series diverges.</p></statement>
+            <feedback><p>The test gives divergence only for a limit greater than <m>1</m>. The series <m>\sum\frac1{k^2}</m> has limit <m>1</m> and converges.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The Ratio Test is inconclusive, so apply the Root Test, which will decide.</p></statement>
+            <feedback><p>For quotients of powers of <m>k</m> the root limit is <m>1</m> as well, because <m>\sqrt[k]{k}\to1</m>. Powers of <m>k</m> call for a comparison with a <m>p</m>-series.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Check each reasoning on <m>\sum\frac1k</m> and <m>\sum\frac1{k^2}</m>, whose behavior you know.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            The Ratio Test is inconclusive, and limit comparison with <m>\frac1{k^2}</m> proves convergence. A ratio limit of <m>1</m> occurs for every quotient of polynomials, so for these series go straight to the leading powers.
+          </p>
+        </answer>
+      </exercise>
+
   <example xml:id="ex-sec-15-6-absolute-convergence-and-stronger-tests-17">
-    <title>term test first</title>
+    <title>Terms that approach <m>1</m></title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac{2^k}{2^k+1}</me></p>
@@ -899,7 +1070,7 @@ rational expression in <m>k</m>, so compare leading powers:</p>
 
   <p><me>\sum a_k.</me></p>
 
-  <p>But the next chapter changes the role of a series.  The terms will contain a variable:</p>
+  <p>The next chapter gives a series a new role.  The terms will contain a variable:</p>
 
   <p><me>\sum_{k=0}^{\infty}a_k x^k.</me></p>
 

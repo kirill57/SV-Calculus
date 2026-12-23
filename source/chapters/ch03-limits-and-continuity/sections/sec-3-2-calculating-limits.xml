@@ -1,7 +1,7 @@
 <section xml:id="sec-3-2-calculating-limits">
   <title>Calculating limits</title>
 
-  <introduction><p>Limit laws allow us to calculate limits using arithmetic operations on simpler functions. We will also use algebraic simplification and inequalities when direct substitution is unavailable. Tables and graphs can suggest an answer; the calculation must justify it.</p></introduction><subsection xml:id="subsec-first-limit-law-example">
+  <introduction><p>Limit laws build the limit of a complicated expression from the limits of its pieces. When direct substitution gives <m>\frac00</m>, algebraic simplification and inequalities take over. Tables and graphs can suggest an answer, and the calculation justifies it.</p></introduction><subsection xml:id="subsec-first-limit-law-example">
     <title>A first limit law from an example</title>
 
   <p>Suppose</p>
@@ -42,7 +42,7 @@ g(x)\to5.</me></p>
 
   <p><me>\lim_{x\to2}x^2(3x-1)=20.</me></p>
 
-  <p>The nearby behavior of the pieces controls the nearby behavior of the expression built from them.</p>
+  <p>Check with a nearby input: at <m>x=2.01</m> the sum is <m>4.0401+5.03=9.0701</m> and the product is <m>(4.0401)(5.03)\approx20.32</m>.  The nearby behavior of the pieces controls the nearby behavior of the expression built from them.</p>
   </subsection>
 
   <subsection xml:id="subsec-limit-laws">
@@ -66,7 +66,7 @@ g(x)\to5.</me></p>
         <p><me>\lim_{x\to a}\frac{f(x)}{g(x)}=\frac{L}{M}.</me></p>
   </note>
 
-  <p>The condition <m>M\neq0</m> in the quotient law is not decoration.  Division by a quantity approaching <m>0</m> can behave wildly.</p>
+  <p>The condition <m>M\neq0</m> in the quotient law is essential.  When the denominator approaches <m>0</m>, the quotient can approach any number at all, follow different targets on the two sides, or grow without bound, as the rest of this section shows.</p>
 
   <paragraphs>
     <title>Why the sum law is believable</title>
@@ -91,25 +91,25 @@ g(x)\to5.</me></p>
 \le
 |f(x)-L|+|g(x)-M|.</me></p>
 
-  <p>So if both errors on the right are small, the error on the left is small.  This is the whole idea.  The precise <m>\varepsilon</m>-<m>\delta</m> proof will come later.</p>
+  <p>So if both errors on the right are small, the error on the left is small.  Once limits have a precise definition, this inequality becomes a complete proof.  It appears in <xref ref="sec-3-4-the-precise-definition-of-a-limit"/>.</p>
   </paragraphs>
 
   <paragraphs>
-    <title>Warning: the quotient law needs a nonzero limiting denominator</title>
+    <title>The quotient law needs a nonzero limiting denominator</title>
 
   <p>Consider</p>
 
   <p><me>\frac{1}{x}.</me></p>
 
-  <p>As <m>x\to0</m>, the denominator approaches <m>0</m>, and the quotient does not approach a finite number.  From the right it grows without bound; from the left it becomes negative without bound.</p>
+  <p>As <m>x\to0</m>, the denominator approaches <m>0</m>.  From the right the quotient grows without bound; from the left it becomes negative without bound.  No finite number is a limit.</p>
 
-  <p>So we cannot use a quotient rule when the denominator limit is <m>0</m>.  Sometimes a different algebraic simplification saves the limit.  Sometimes no finite limit exists.</p>
+  <p>So the quotient law applies only when the denominator has a nonzero limit.  When the denominator tends to <m>0</m>, we first look for an algebraic simplification.  Sometimes it reveals a limit, and sometimes it shows that no finite limit exists.</p>
   </paragraphs>
 
   <paragraphs>
-    <title>Warning: limit laws do not work backward</title>
+    <title>Limit laws run in one direction</title>
 
-  <p>It is possible for a sum to have a limit even when the pieces do not.</p>
+  <p>A sum can have a limit even when neither piece does.</p>
 
   <p>For <m>x\neq0</m>, let</p>
 
@@ -117,7 +117,7 @@ g(x)\to5.</me></p>
 \qquad\text{and}\qquad
 g(x)=-\sin\frac1x.</me></p>
 
-  <p>Neither <m>f(x)</m> nor <m>g(x)</m> approaches a single value as <m>x\to0</m>.  They oscillate.  But</p>
+  <p>As <m>x\to0</m>, both <m>f(x)</m> and <m>g(x)</m> keep oscillating between <m>-1</m> and <m>1</m>, so neither has a limit.  But</p>
 
   <p><me>f(x)+g(x)=0</me></p>
 
@@ -129,19 +129,74 @@ g(x)=-\sin\frac1x.</me></p>
 
   <p><me>\text{if the two separate limits exist, then the limit of the sum is the sum.}</me></p>
 
-  <p>It does not say the converse.</p>
+  <p>The converse is false, as this example shows: cancellation gave the sum a limit that its pieces lack.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-3-2-limit-laws-nearby-pieces">
-        <title>Why do nearby pieces control a nearby combination?</title>
-        <statement>
+        <title>Limits from two given limits</title>
+        <introduction>
           <p>
-            If <m>f(x)</m> approaches <m>L</m> and <m>g(x)</m> approaches <m>M</m>, then their sum approaches <m>L+M</m>. In your own words, why is that believable from error control, and why do the limit laws refuse to run backward: a sum can have a limit even when the pieces do not?
+            Suppose <m>\lim_{x\to5}f(x)=3</m> and <m>\lim_{x\to5}g(x)=-2</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find <m>\lim_{x\to5}\bigl(2f(x)-g(x)^2\bigr)</m> and <m>\lim_{x\to5}\dfrac{f(x)}{g(x)+4}</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Write <m>g(x)^2</m> as <m>g(x)\cdot g(x)</m>. For the quotient, find the limit of the denominator first.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>2(3)-(-2)^2=2</m>. The denominator of the quotient approaches <m>-2+4=2\neq0</m>, so the quotient law gives <m>\frac32</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              At a certain input near <m>5</m>, <m>f(x)</m> is within <m>0.01</m> of <m>3</m> and <m>g(x)</m> is within <m>0.02</m> of <m>-2</m>. How far from <m>1</m> can <m>f(x)+g(x)</m> be?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Use the inequality <m>|(f(x)-3)+(g(x)+2)|\le|f(x)-3|+|g(x)+2|</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              At most <m>0.01+0.02=0.03</m>. The largest error occurs when both pieces miss in the same direction. When they miss in opposite directions, the errors partly cancel.
+            </p>
+          </answer>
+        </task>
+      </exercise>
+
+  <exercise xml:id="checkpoint-3-2-recover-the-second-limit">
+        <title>One piece and the sum</title>
+        <statement correct="yes">
+          <p>
+            If <m>\lim_{x\to a}f(x)</m> exists and <m>\lim_{x\to a}\bigl(f(x)+g(x)\bigr)</m> exists, then <m>\lim_{x\to a}g(x)</m> exists.
           </p>
         </statement>
+        <feedback>
+          <p>
+            Write <m>g(x)=\bigl(f(x)+g(x)\bigr)-f(x)</m>. Both functions on the right have limits, so the difference law gives a limit for <m>g</m>. Cancellation can hide a missing limit only when both pieces lack one.
+          </p>
+        </feedback>
         <hint>
-          <p>The error in a sum is bounded by the sum of the individual errors. Conversely, cancellation may make a sum converge even when its components have no limits.</p>
+          <p>
+            Express <m>g(x)</m> using the two functions whose limits are known.
+          </p>
         </hint>
+        <answer>
+          <p>
+            True. Since <m>g=(f+g)-f</m>, the difference law applies and gives <m>\lim g=\lim(f+g)-\lim f</m>.
+          </p>
+        </answer>
       </exercise>
 
 <note xml:id="note-square-root-limit-law">
@@ -156,7 +211,7 @@ g(x)=-\sin\frac1x.</me></p>
   <subsection xml:id="subsec-polynomials-direct-substitution">
     <title>Polynomials and direct substitution</title>
 
-  <p>The limit laws immediately handle polynomials.</p>
+  <p>The limit laws handle every polynomial.</p>
 
   <p>A polynomial is built from constants, powers of <m>x</m>, sums, and products.  Since</p>
 
@@ -175,7 +230,7 @@ g(x)=-\sin\frac1x.</me></p>
   </note>
 
   <example xml:id="ex-sec-3-2-calculating-limits-4">
-    <title>Example</title>
+    <title>A fourth-degree polynomial at a negative input</title>
     <p>Find</p>
 
   <p><me>\lim_{x\to -1}(3x^4-2x^2+5x-7).</me></p>
@@ -201,7 +256,7 @@ g(x)=-\sin\frac1x.</me></p>
 
   <p><me>R(x)=\frac{p(x)}{q(x)}.</me></p>
 
-  <p>If the denominator is not approaching <m>0</m>, the quotient law applies.</p>
+  <p>If the denominator approaches a nonzero number, the quotient law applies.</p>
 
   <note xml:id="note-sec-3-2-calculating-limits-66">
     <title>Rational function limit rule</title>
@@ -212,7 +267,7 @@ g(x)=-\sin\frac1x.</me></p>
   </note>
 
   <example xml:id="ex-sec-3-2-calculating-limits-5">
-    <title>Example</title>
+    <title>A rational function whose denominator approaches <m>-3</m></title>
     <p>Find</p>
 
   <p><me>\lim_{x\to2}\frac{x^2+3x}{x-5}.</me></p>
@@ -221,7 +276,7 @@ g(x)=-\sin\frac1x.</me></p>
 
   <p><me>2-5=-3,</me></p>
 
-  <p>which is not <m>0</m>.  So direct substitution is legal:</p>
+  <p>which is nonzero, so direct substitution gives the limit:</p>
 
   <p><me>\lim_{x\to2}\frac{x^2+3x}{x-5}
 =
@@ -241,19 +296,54 @@ g(x)=-\sin\frac1x.</me></p>
 
   <p><me>\frac{0}{0},</me></p>
 
-  <p>it tells us only that the direct method failed.  It does not tell us the limit.  The expression may have a removable hole, or it may have no finite limit.</p>
-
-  <p>The next examples show the difference.</p>
+  <p>the limit is still undecided.  The expression may have a removable hole, or it may have no finite limit.  More work is needed, and the next examples show both outcomes.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-3-2-direct-substitution">
-        <title>When is plugging in legal, and when is it only a warning?</title>
-        <statement>
+        <title>Four limits at <m>x=2</m>: substitute or keep working?</title>
+        <introduction>
           <p>
-            For a polynomial, <m>\lim_{x\to a}p(x)=p(a)</m>. For a rational function, the same substitution is legal when the denominator is not zero at <m>a</m>. In your own words, what does a successful substitution tell you, and what does an appearance of <m>\frac00</m> refuse to tell you?
+            For each limit, substitute <m>x=2</m> into the numerator and denominator separately. Then decide whether substitution settles the limit.
           </p>
-        </statement>
-        <hint><p>For the polynomial and rational functions considered here, substitution gives the limit when the denominator is nonzero. In general, substitution is justified by continuity at the approach point. The form <m>\frac00</m> says only that direct substitution failed; factoring, rationalizing, or another method must reveal the nearby behavior.</p></hint>
+        </introduction>
+        <task>
+          <statement>
+            <p><m>\displaystyle\lim_{x\to2}\frac{x^2-4}{x+2}</m></p>
+          </statement>
+          <hint>
+            <p>A zero in the numerator causes no difficulty.</p>
+          </hint>
+          <answer>
+            <p>The parts are <m>0</m> and <m>4</m>. The denominator is nonzero, so the limit is <m>\frac04=0</m>.</p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p><m>\displaystyle\lim_{x\to2}\frac{x^2-4}{x-2}</m></p>
+          </statement>
+          <answer>
+            <p>The parts are <m>0</m> and <m>0</m>, so substitution leaves the question open. For <m>x\neq2</m> the quotient equals <m>x+2</m>, and the limit is <m>4</m>.</p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p><m>\displaystyle\lim_{x\to2}\frac{x+2}{x-2}</m></p>
+          </statement>
+          <hint>
+            <p>What happens when a number near <m>4</m> is divided by a number near <m>0</m>? Try <m>x=2.01</m> and <m>x=1.99</m>.</p>
+          </hint>
+          <answer>
+            <p>The parts are <m>4</m> and <m>0</m>. The quotient is <m>401</m> at <m>x=2.01</m> and <m>-399</m> at <m>x=1.99</m>, and its size grows without bound as <m>x\to2</m>. No finite limit exists.</p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p><m>\displaystyle\lim_{x\to2}\frac{x^2+x}{x-5}</m></p>
+          </statement>
+          <answer>
+            <p>The parts are <m>6</m> and <m>-3</m>, so the limit is <m>-2</m>.</p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -283,7 +373,7 @@ g(x)=-\sin\frac1x.</me></p>
 =
 x+1.</me></p>
 
-  <p>When taking the limit as <m>x\to1</m>, we are allowed to assume <m>x\neq1</m>.  That is built into the meaning of a limit.  So near <m>1</m>, except at <m>1</m>, the function agrees with <m>x+1</m>.</p>
+  <p>The limit as <m>x\to1</m> uses only inputs <m>x\neq1</m>, so the cancellation is valid for every input that matters.  Near <m>1</m>, and different from <m>1</m>, the function agrees with <m>x+1</m>.</p>
 
   <p>Therefore</p>
 
@@ -296,9 +386,9 @@ x+1.</me></p>
   <p>The original function has a hole at <m>x=1</m>.  The simplified function fills the hole.</p>
 
   <figure xml:id="fig-removable-hole">
-    <caption>For <m>x\neq1</m>, <m>\dfrac{x^2-1}{x-1}=x+1</m>.  The limit sees the nearby line, not the missing point.</caption>
+    <caption>For <m>x\neq1</m>, <m>\dfrac{x^2-1}{x-1}=x+1</m>.  The limit sees the line on both sides of the missing point.</caption>
     <image width="75%">
-      <description><p>For <m>x\neq1</m>, <m>\dfrac{x^2-1}{x-1}=x+1</m>.  The limit sees the nearby line, not the missing point.</p></description><latex-image>
+      <description><p>The line <m>y=x+1</m> with an open circle at <m>(1,2)</m>, where the original quotient is undefined.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.65\textwidth,
@@ -322,6 +412,28 @@ x+1.</me></p>
       </latex-image>
     </image>
   </figure>
+
+  <aside xml:id="aside-3-2-ghosts-of-departed-quantities">
+    <title>The ghosts of departed quantities</title>
+    <p>
+      In 1734 the philosopher George Berkeley published <em>The Analyst</em>, a sharp attack on the new calculus. Here is his complaint, applied to the slope of <m>y=x^2</m> at <m>x=2</m>:
+    </p>
+    <p><me>
+\frac{(2+h)^2-4}{h}=\frac{4h+h^2}{h}=4+h.
+    </me></p>
+    <p>
+      To divide by <m>h</m>, we assume <m>h\neq0</m>. A moment later we drop <m>h</m> from <m>4+h</m> and announce the slope <m>4</m>, as if <m>h=0</m>. Berkeley asked how one quantity could be both, and called these vanishing steps <q>the ghosts of departed quantities.</q> The mathematicians of his time had correct answers, and they struggled to reply.
+    </p>
+    <p>
+      The limit is the reply, and it took about a century to find. The claim <m>\lim_{h\to0}(4+h)=4</m> never sets <m>h</m> equal to <m>0</m>. It says that for every nonzero <m>h</m>,
+    </p>
+    <p><me>
+|(4+h)-4|=|h|,
+    </me></p>
+    <p>
+      so the error is as small as we like once <m>|h|</m> is that small. All the work happens at nonzero <m>h</m>, where the division is legal. The number <m>4</m> is the one target that all these quotients approach. Try Berkeley's test on <m>\dfrac{(2+h)^3-8}{h}</m>: find the target, and write the error as a formula in <m>h</m>.
+    </p>
+  </aside>
 
   <paragraphs>
     <title>A second removable discontinuity</title>
@@ -354,7 +466,7 @@ x+1.</me></p>
 =
 \frac{1}{\sqrt{4+x}+2}.</me></p>
 
-  <p>Now the limit is easy:</p>
+  <p>The denominator now approaches <m>4</m>, by the square-root limit law:</p>
 
   <p><me>\lim_{x\to0}\frac{1}{\sqrt{4+x}+2}
 =
@@ -370,27 +482,61 @@ x+1.</me></p>
 \frac14.
 </me></p>
 
-  <p>This example also explains why algebraic rewriting matters in numerical work.  The original expression subtracts nearly equal numbers when <m>x</m> is small.  The rewritten expression avoids that subtraction.</p>
+  <p>Check with a nearby input: at <m>x=0.1</m> the original quotient is about <m>0.2485</m>, close to <m>\frac14</m>.</p>
+
+  <p>The example also shows why algebraic rewriting matters in numerical work.  For small <m>x</m>, the original expression subtracts two nearly equal numbers, and a computer that keeps about sixteen digits loses almost all of them.  At <m>x=10^{-15}</m>, standard double-precision arithmetic returns <m>0</m> for the original expression and <m>0.25</m> for the rewritten one.</p>
   </paragraphs>
 
-  <exercise xml:id="checkpoint-3-2-hole-versus-indeterminate">
-        <title>Why is <m>\frac00</m> a question, not an answer?</title>
+  <exercise xml:id="checkpoint-3-2-missing-middle-term">
+        <title>Find the missing term</title>
         <statement>
           <p>
-            After canceling <m>x-1</m>, the function <m>\frac{x^2-1}{x-1}</m> agrees with <m>x+1</m> near <m>x=1</m>, so the limit exists. Canceling in <m>\frac{x}{x^2}</m> produces <m>\frac1x</m>, which has no finite two-sided limit. In your own words, why does an indeterminate form need more work, and why is a limit allowed to ignore the missing point after rewriting?
+            A student writes
+          </p>
+          <p><me>
+\lim_{h\to0}\frac{(3+h)^2-9}{h}=\lim_{h\to0}\frac{9+h^2-9}{h}=\lim_{h\to0}h=0.
+          </me></p>
+          <p>
+            Test the answer with <m>h=0.01</m>. Then find the error and give the correct limit.
           </p>
         </statement>
         <hint>
-          <p>In a limit at <m>a</m>, only inputs <m>x\ne a</m> are relevant. Algebraic simplification may expose a limit, but the simplified expression must still be checked for unbounded or unequal one-sided behavior.</p>
+          <p>
+            Compute <m>(3.01)^2</m> exactly. Then expand <m>(3+h)(3+h)</m> term by term.
+          </p>
         </hint>
+        <answer>
+          <p>
+            With <m>h=0.01</m> the quotient is <m>\dfrac{9.0601-9}{0.01}=6.01</m>, far from <m>0</m>. The student wrote <m>(3+h)^2=9+h^2</m> and lost the term <m>6h</m>. The correct quotient is <m>\dfrac{6h+h^2}{h}=6+h</m>, and its limit is <m>6</m>.
+          </p>
+        </answer>
+      </exercise>
+
+  <exercise xml:id="checkpoint-3-2-rationalize-and-check">
+        <title>Rationalize, then check with a number</title>
+        <statement>
+          <p>
+            Find <m>\displaystyle\lim_{x\to9}\frac{\sqrt x-3}{x-9}</m>. Then compare your answer with the value of the quotient at <m>x=9.1</m>, using <m>\sqrt{9.1}\approx3.01662</m>.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Either multiply by the conjugate <m>\sqrt x+3</m>, or factor the denominator as <m>x-9=(\sqrt x-3)(\sqrt x+3)</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            For <m>x\neq9</m> the quotient equals <m>\dfrac{1}{\sqrt x+3}</m>, so the limit is <m>\dfrac{1}{3+3}=\dfrac16\approx0.1667</m>. At <m>x=9.1</m> the quotient is about <m>\dfrac{0.01662}{0.1}=0.1662</m>, which agrees well.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-cancellation-does-not-save">
-    <title>When cancellation does not save the limit</title>
+    <title>When cancellation reveals an unbounded quotient</title>
 
-  <p>Not every <m>\frac00</m> expression has a removable hole.</p>
+  <p>Some expressions of the form <m>\frac00</m> have no finite limit.</p>
 
   <p>Consider</p>
 
@@ -400,13 +546,13 @@ x+1.</me></p>
 
   <p><me>\frac{x}{x^2}=\frac1x.</me></p>
 
-  <p>As <m>x\to0</m>, this does not approach a finite number.  So</p>
+  <p>As <m>x\to0</m>, the values of <m>\frac1x</m> grow without bound in size.  So</p>
 
   <p><me>\lim_{x\to0}\frac{x}{x^2}</me></p>
 
   <p>does not exist as a finite limit.</p>
 
-  <p>The symbol <m>\frac00</m> is called an <em>indeterminate form</em>.  It means the expression needs more work.  It does not determine the answer.</p>
+  <p>The symbol <m>\frac00</m> is called an <em>indeterminate form</em>.  It leaves the answer undetermined and tells us that the expression needs more work.</p>
 
   <p><me>\begin{array}{c|c|c}
 \textbf{limit} \amp \textbf{simplification} \amp \textbf{result}\\
@@ -423,20 +569,45 @@ x+1
 \text{no finite two-sided limit}
 \end{array}</me></p>
 
-  <p>Same first appearance, different behavior.  This is why we do not treat <m>\frac00</m> as a number.</p>
+  <p>The two limits begin with the same form and end differently.  The symbol <m>\frac00</m> is therefore a label for a type of problem, and it has no numerical value.</p>
+
+  <exercise xml:id="checkpoint-3-2-hole-versus-indeterminate">
+        <title>Four limits that all begin as <m>\frac00</m></title>
+        <statement>
+          <p>
+            Each expression becomes <m>\frac00</m> at <m>x=0</m>. Simplify each one for <m>x\neq0</m> and describe its behavior as <m>x\to0</m>.
+          </p>
+          <p><me>
+\frac{x^2}{x},\qquad \frac{5x}{x},\qquad \frac{x}{x^3},\qquad \frac{|x|}{x}
+          </me></p>
+          <p>
+            What do the four results say about the form <m>\frac00</m>?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Cancel where possible. For the last one, treat <m>x&gt;0</m> and <m>x&lt;0</m> separately.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>\frac{x^2}{x}=x\to0</m>, and <m>\frac{5x}{x}=5\to5</m>. The third is <m>\frac{1}{x^2}</m>, which grows without bound. The fourth is <m>1</m> on the right and <m>-1</m> on the left, so it has no limit. The form <m>\frac00</m> is compatible with every one of these outcomes, so it settles nothing until the expression is simplified.
+          </p>
+        </answer>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-squeeze-idea">
     <title>The squeeze idea</title>
 
-  <p>When algebraic simplification is insufficient, inequalities can bound a function between two functions with the same limit.</p>
+  <p>When algebraic simplification has nothing to cancel, inequalities can trap a function between two others with the same limit.</p>
 
   <p>Consider</p>
 
   <p><me>f(x)=x^2\sin\frac1x,
 \qquad x\neq0.</me></p>
 
-  <p>The factor <m>\sin(1/x)</m> oscillates faster and faster as <m>x\to0</m>.  It does not approach any one number.  But it is always trapped between <m>-1</m> and <m>1</m>:</p>
+  <p>The factor <m>\sin(1/x)</m> oscillates faster and faster as <m>x\to0</m> and approaches no single number.  It always lies between <m>-1</m> and <m>1</m>:</p>
 
   <p><me>-1\le \sin\frac1x\le 1.</me></p>
 
@@ -457,7 +628,7 @@ x^2\to0.</me></p>
   <figure xml:id="fig-squeeze-x2-sin">
     <caption>The oscillating graph is trapped between <m>y=-x^2</m> and <m>y=x^2</m>.  The walls close in at <m>0</m>.</caption>
     <image width="75%">
-      <description><p>The oscillating graph is trapped between <m>y=-x^2</m> and <m>y=x^2</m>.  The walls close in at <m>0</m>.</p></description><latex-image>
+      <description><p>The graph of <m>x^2\sin(1/x)</m> near the origin, oscillating more and more rapidly between two dashed parabolas, <m>y=x^2</m> above and <m>y=-x^2</m> below. The parabolas meet at the origin.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -476,8 +647,8 @@ x^2\to0.</me></p>
 \addplot[thick, domain=0.025:0.45, samples=500] {x^2*sin(deg(1/x))};
 \addplot[dashed, domain=-0.45:0.45, samples=100] {x^2};
 \addplot[dashed, domain=-0.45:0.45, samples=100] {-x^2};
-\node[anchor=west] at (axis cs:0.22,0.08) {\(y=x^2\)};
-\node[anchor=west] at (axis cs:0.20,-0.09) {\(y=-x^2\)};
+\node[anchor=east] at (axis cs:0.33,0.13) {\(y=x^2\)};
+\node[anchor=east] at (axis cs:0.33,-0.13) {\(y=-x^2\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -496,7 +667,7 @@ x^2\to0.</me></p>
         <p><me>\lim_{x\to a}f(x)=L.</me></p>
   </note>
 
-  <p>The squeeze principle is not a trick.  It is a statement about error.  If <m>f(x)</m> is trapped between two quantities that both get close to <m>L</m>, then <m>f(x)</m> has no room to go anywhere else.</p>
+  <p>The squeeze principle is a statement about error.  If <m>p(x)</m> and <m>q(x)</m> are both within <m>0.001</m> of <m>L</m>, then every number between them is also within <m>0.001</m> of <m>L</m>, and <m>f(x)</m> is one of those numbers.</p>
 
   <paragraphs>
     <title>Why the two outside limits must match</title>
@@ -505,27 +676,51 @@ x^2\to0.</me></p>
 
   <p><me>-1\le \sin\frac1x\le1,</me></p>
 
-  <p>then we cannot conclude that</p>
+  <p>then the walls <m>-1</m> and <m>1</m> stay <m>2</m> units apart, and the principle gives no conclusion about</p>
 
-  <p><me>\sin\frac1x</me></p>
+  <p><me>\sin\frac1x.</me></p>
 
-  <p>has a limit as <m>x\to0</m>.  The walls <m>-1</m> and <m>1</m> do not close in.  In fact, <m>\sin(1/x)</m> has no limit at <m>0</m>.</p>
+  <p>In this case the limit as <m>x\to0</m> does not exist.</p>
 
   <p>The squeeze principle works because the trap becomes narrow.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-3-2-squeeze-idea">
-        <title>How can a trapped oscillation still have a limit?</title>
-        <statement>
-          <p>
-            The factor <m>\sin(1/x)</m> does not approach one number as <m>x\to0</m>, yet <m>x^2\sin(1/x)</m> does approach <m>0</m>. In your own words, what is the squeeze idea, and why must the two outside functions approach the same target?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            If a function is trapped between two others, and those two walls close in on the same number, the trapped graph has nowhere else to go. If the walls headed toward different numbers, there would be a gap to hide in.
-          </p>
-        </hint>
+        <title>Build the walls</title>
+        <task>
+          <statement>
+            <p>
+              Trap <m>x^4\cos\left(\dfrac3x\right)</m> between two functions and find its limit as <m>x\to0</m>. How close to <m>0</m> must <m>x</m> be to guarantee that the function is within <m>0.0001</m> of its limit?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Begin with <m>-1\le\cos\left(\frac3x\right)\le1</m> and multiply by <m>x^4\ge0</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>-x^4\le x^4\cos\left(\frac3x\right)\le x^4</m>, and both walls approach <m>0</m>, so the limit is <m>0</m>. The error is at most <m>x^4</m>, which is less than <m>0.0001</m> when <m>|x|&lt;0.1</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              All that is known about <m>f</m> is that <m>2x\le f(x)\le x^2+1</m> for every real <m>x</m>. Find <m>\lim_{x\to1}f(x)</m>, and explain why the same information leaves <m>\lim_{x\to3}f(x)</m> undecided.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Compute the limits of both walls at <m>x=1</m> and at <m>x=3</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              At <m>1</m> both walls approach <m>2</m>, so <m>\lim_{x\to1}f(x)=2</m>. At <m>3</m> the walls approach <m>6</m> and <m>10</m>, which leaves a gap of width <m>4</m> where <m>f</m> can approach any value or oscillate.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -555,18 +750,16 @@ x^2\to0.</me></p>
       </row>
       <row>
         <cell><p>left and right behavior look different</p></cell>
-        <cell><p>Do not force a two-sided limit.  The limit may fail to exist.</p></cell>
+        <cell><p>Study each side separately.  If the two sides disagree, the two-sided limit does not exist.</p></cell>
       </row>
       <row>
         <cell><p>the expression grows without bound</p></cell>
-        <cell><p>A finite limit may not exist.  We will give this behavior a name soon.</p></cell>
+        <cell><p>There is no finite limit.  The next section names this behavior.</p></cell>
       </row>
     </tabular>
   </table>
 
-  <p>The next section treats unequal one-sided limits, unbounded outputs, and limits as the input tends to infinity.</p>
-
-  <p>The next section separates those possibilities.  A limit can miss because the two sides disagree, or because the values do not settle down to any finite number.</p>
+  <p>The next section studies the last two rows.  A limit can be missing because the two sides disagree, or because the values grow without bound.  It also follows functions as the input itself tends to infinity.</p>
   </subsection>
 
 

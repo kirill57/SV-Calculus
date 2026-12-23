@@ -8,7 +8,7 @@
 
   <p><me>\int_{-1}^{1}\frac1{x^2}\,dx.</me></p>
 
-  <p>A tempting but wrong computation is</p>
+  <p>Substituting the limits into an antiderivative gives</p>
 
   <p><me>\int_{-1}^{1}\frac1{x^2}\,dx
 =
@@ -18,11 +18,11 @@
 =
 -2.</me></p>
 
-  <p>This cannot be right.  The integrand</p>
+  <p>This value is impossible.  The integrand</p>
 
   <p><me>\frac1{x^2}</me></p>
 
-  <p>is positive wherever it is defined, so its area cannot be negative.</p>
+  <p>is positive wherever it is defined, so an accumulated amount would have to be positive.</p>
 
   <p>The error is that <m>1/x^2</m> is not continuous on <m>[-1,1]</m>.  It has an infinite
 discontinuity at <m>x=0</m>.  We must split the integral:</p>
@@ -62,24 +62,34 @@ discontinuity at <m>x=0</m>.  We must split the integral:</p>
 \text{ diverges.}
 </me></p>
 
-  <p>The antiderivative <m>-1/x</m> is valid on each interval where <m>x\neq0</m>.  It is not a
-license to jump across <m>x=0</m>.</p>
+  <p>The antiderivative <m>-1/x</m> is valid on <m>(-\infty,0)</m> and on <m>(0,\infty)</m> separately.  Between
+<m>-1</m> and <m>1</m> it jumps from <m>\infty</m> to <m>-\infty</m>, and the subtraction <m>F(1)-F(-1)</m> does not
+record that jump.</p>
 
   <note xml:id="note-sec-11-8-warning-examples-50">
-    <title>Moral</title>
+    <title>Check continuity before subtracting</title>
       <p>Before using</p>
         <p><me>\int_a^b f(x)\,dx=F(b)-F(a),</me></p>
       <p>check that <m>f</m> is continuous on the interval.  If not, split the interval and use limits.</p>
   </note>
 
   <exercise xml:id="checkpoint-11-8-jump-across">
-        <title>Why can a formal antiderivative still give a nonsense definite integral?</title>
+        <title>Area zero under a curve above <m>1</m></title>
         <statement>
           <p>
-            Subtracting <m>-1/x</m> from <m>-1</m> to <m>1</m> for <m>\int_{-1}^{1}(1/x^2)\,dx</m> produces a negative number for a positive integrand. In your own words, why is the Fundamental Theorem not a license to jump across a singularity, and what must you do instead?
+            A student writes <m>\displaystyle\int_0^\pi\sec^2x\,dx=\tan\pi-\tan0=0</m>. Explain from the graph of <m>\sec^2x</m> why this value is impossible, find the step that fails, and decide what is true about the integral.
           </p>
         </statement>
-        <hint><p>First check the Fundamental Theorem’s hypotheses; continuity on the whole interval is sufficient. At a blow-up, split the integral and replace each dangerous endpoint by a separate limit. If either side diverges, the improper integral diverges.</p></hint>
+        <hint><p>Where in <m>[0,\pi]</m> is <m>\cos x=0</m>? Split the interval there, and examine the limit of the tangent from the left.</p></hint>
+        <answer>
+          <p>
+            Since <m>\sec^2x\ge1</m> wherever it is defined, any finite value would be at least <m>\pi</m>. The integrand is unbounded at <m>x=\frac\pi2</m>, so the Fundamental Theorem does not apply on <m>[0,\pi]</m>. The left piece is
+          </p>
+          <p><me>\int_0^{\pi/2}\sec^2x\,dx=\lim_{t\to(\pi/2)^-}\tan t=\infty,</me></p>
+          <p>
+            and the integral diverges.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -87,8 +97,8 @@ license to jump across <m>x=0</m>.</p>
   <subsection xml:id="subsec-cancellation-hides-divergence">
     <title>Cancellation hides divergence</title>
 
-  <p>Some divergent improper integrals look harmless because positive and negative parts
-cancel symmetrically.</p>
+  <p>In some divergent improper integrals, positive and negative parts cancel symmetrically, and the
+divergence is easy to miss.</p>
 
   <p>Consider</p>
 
@@ -103,10 +113,10 @@ symmetric gap around <m>0</m>, then</p>
 =
 0.</me></p>
 
-  <p>So one might think the integral is <m>0</m>.</p>
+  <p>This holds for every <m>\varepsilon</m> between <m>0</m> and <m>1</m>, which suggests the value <m>0</m>.</p>
 
-  <p>But that is not the definition of the improper integral.  Because the singularity is at
-<m>0</m>, we must split:</p>
+  <p>The definition of the improper integral asks for more.  Because the singularity is at
+<m>0</m>, each side needs its own limit:</p>
 
   <p><me>\int_{-1}^{1}\frac1x\,dx
 =
@@ -152,12 +162,12 @@ symmetric gap around <m>0</m>, then</p>
 =
 0.</me></p>
 
-  <p>That principal value exists, but it is not the improper integral.</p>
+  <p>The principal value is <m>0</m>, and the improper integral diverges.</p>
 
   <figure xml:id="fig-principal-value-one-over-x">
-    <caption>The positive and negative pieces of <m>1/x</m> cancel symmetrically, but each piece has infinite size.</caption>
+    <caption>With equal gaps on both sides of <m>0</m>, the shaded areas under <m>1/x</m> cancel.  As the gaps close, each area alone grows without bound.</caption>
     <image width="75%">
-      <description><p>The positive and negative pieces of <m>1/x</m> cancel symmetrically, but each piece has infinite size.</p></description><latex-image>
+      <description><p>The graph of y = 1 over x between x = -1.2 and 1.2. The left branch lies below the axis and is labeled negative part, and the right branch lies above it and is labeled positive part. The regions from -1 to -0.18 and from 0.18 to 1 are shaded, leaving a symmetric gap around the dashed vertical axis.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.76\textwidth,
@@ -187,23 +197,32 @@ symmetric gap around <m>0</m>, then</p>
   </figure>
 
   <note xml:id="note-sec-11-8-warning-examples-51">
-    <title>Moral</title>
-      <p>For an improper integral over a singular point, each side must converge separately.
-Cancellation of two infinite pieces is not convergence.</p>
+    <title>Each side converges on its own</title>
+      <p>An improper integral across a singular point converges exactly when the integral on each side has a
+finite limit of its own.</p>
   </note>
 
   <exercise xml:id="checkpoint-11-8-cancellation">
-        <title>Why is cancellation of two infinite pieces not convergence?</title>
+        <title>An uneven gap</title>
         <statement>
           <p>
-            Some improper integrals look harmless because positive and negative parts cancel symmetrically. In your own words, why must each side of a singularity converge separately, and why is an infinite plus-and-minus cancellation not a finite accumulated amount?
+            Remove an uneven gap around <m>0</m>: for <m>0&lt;\varepsilon&lt;\frac12</m>, compute
+          </p>
+          <p><me>\int_{-1}^{-2\varepsilon}\frac1x\,dx+\int_\varepsilon^1\frac1x\,dx.</me></p>
+          <p>
+            What is the limit as <m>\varepsilon\to0^+</m>? What does the answer say about giving <m>\int_{-1}^1\frac1x\,dx</m> the value <m>0</m>?
           </p>
         </statement>
         <hint>
           <p>
-            Convergence is a statement about limits of proper integrals. Two divergences with opposite signs do not produce a well-defined limit of the sum.
+            Use the antiderivative <m>\ln|x|</m> on each piece, and combine the logarithms before taking the limit.
           </p>
         </hint>
+        <answer>
+          <p>
+            The sum is <m>\ln(2\varepsilon)-\ln\varepsilon=\ln2</m> for every <m>\varepsilon</m>, so the limit is <m>\ln2\approx0.69</m>. With equal gaps the limit was <m>0</m>. The result depends on how the two gaps shrink relative to each other, so no single number deserves to be called the integral. The definition avoids this by requiring a separate finite limit on each side.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -228,11 +247,11 @@ the real line, or correct only after choosing a complex logarithm branch.</p>
 =
 \frac{x}{x^2-1}.</me></p>
 
-  <p>But as a real-valued function,</p>
+  <p>As a real-valued function,</p>
 
   <p><me>\ln(x^2-1)</me></p>
 
-  <p>is defined only when</p>
+  <p>is defined when</p>
 
   <p><me>x^2-1&gt;0,</me></p>
 
@@ -262,7 +281,7 @@ the real line, or correct only after choosing a complex logarithm branch.</p>
 =
 \frac{x}{x^2-1}.</me></p>
 
-  <p>The safest real formula on intervals where the integrand is defined is</p>
+  <p>One real formula covers every interval where the integrand is defined:</p>
 
   <p><me>
 \int \frac{x}{x^2-1}\,dx
@@ -302,24 +321,47 @@ applies.  Using the real antiderivative,</p>
   <p>This also matches symmetry: the integrand is odd and the interval is symmetric.</p>
 
   <note xml:id="note-sec-11-8-warning-examples-52">
-    <title>Moral</title>
+    <title>Match the formula to the interval</title>
       <p>A symbolic antiderivative must be checked on the interval where it is used.  For real
 calculus, logarithms often need absolute values or a different expression on a different
 interval.</p>
   </note>
 
   <exercise xml:id="checkpoint-11-8-cas-domain">
-        <title>Why must a symbolic antiderivative be checked on the interval where it is used?</title>
+        <title>An antiderivative to the left of <m>5</m></title>
         <statement>
           <p>
-            A computer may return <m>\frac12\ln(x^2-1)</m> for <m>\int x/(x^2-1)\,dx</m>, which is not even defined on <m>(-1,1)</m> as a real logarithm. In your own words, why can a formally correct derivative still be the wrong real formula on the interval you care about?
+            Which real-valued function is an antiderivative of <m>\dfrac1{x-5}</m> on the interval <m>(-\infty,5)</m>?
           </p>
         </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>\ln(5-x)</m></p></statement>
+            <feedback><p>Yes. On this interval <m>5-x&gt;0</m>, and the derivative is <m>\frac{-1}{5-x}=\frac1{x-5}</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\ln(x-5)</m></p></statement>
+            <feedback><p>Its derivative has the right formula, and <m>x-5</m> is negative on the whole interval, so this real logarithm is undefined there.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>-\ln(5-x)</m></p></statement>
+            <feedback><p>The derivative is <m>\frac1{5-x}</m>, the opposite of the integrand. The chain rule already supplies the minus sign.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>-\dfrac1{(x-5)^2}</m></p></statement>
+            <feedback><p>This is the derivative of <m>\frac1{x-5}</m>. The question asks for a function whose derivative is <m>\frac1{x-5}</m>.</p></feedback>
+          </choice>
+        </choices>
         <hint>
           <p>
-            Real logarithms often need absolute values, and different intervals can require different expressions. Differentiate, then ask where the returned formula actually lives.
+            Test each function twice: is it defined at <m>x=0</m>, and is its derivative there equal to <m>-\frac15</m>?
           </p>
         </hint>
+        <answer>
+          <p>
+            <m>\ln(5-x)</m>, which is <m>\ln|x-5|</m> on this interval. For example, <m>\int_0^4\frac{dx}{x-5}=\ln1-\ln5\approx-1.61</m>, a negative value for a negative integrand.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -327,8 +369,8 @@ interval.</p>
   <subsection xml:id="subsec-trig-substitution-wrong-range">
     <title>A trigonometric substitution triangle used outside its range</title>
 
-  <p>Trigonometric substitution is built from a triangle.  A triangle carries sign information.
-If we reuse the same triangle on the wrong interval, the answer can change.</p>
+  <p>Trigonometric substitution is built from a triangle, and a triangle carries sign information: its
+sides are positive lengths.  Used on another interval, the same triangle can give a wrong formula.</p>
 
   <p>Earlier, for <m>x&gt;2</m>, we found</p>
 
@@ -355,7 +397,7 @@ If we reuse the same triangle on the wrong interval, the answer can change.</p>
 
   <p>The formula was derived on the interval <m>(2,\infty)</m>.</p>
 
-  <p>Now suppose <m>x&lt;-2</m>.  If we blindly use the same formula, it fails.</p>
+  <p>Now suppose <m>x&lt;-2</m>, and test the same formula by differentiating it.</p>
 
   <p>Let</p>
 
@@ -391,15 +433,25 @@ If we reuse the same triangle on the wrong interval, the answer can change.</p>
 =
 \frac{x^2+4}{x\sqrt{x^2-4}},</me></p>
 
-  <p>which is not</p>
+  <p>while the integrand is</p>
 
   <p><me>\frac{\sqrt{x^2-4}}{x}
 =
 \frac{x^2-4}{x\sqrt{x^2-4}}.</me></p>
 
-  <p>The formula from the <m>x&gt;2</m> interval is not valid on <m>x&lt;-2</m>.</p>
+  <p>The two differ, so the formula from the interval <m>x&gt;2</m> is wrong on <m>x&lt;-2</m>.</p>
 
-  <p>On <m>x&lt;-2</m>, one correct antiderivative is</p>
+  <p>To find the right one, let <m>x=2\sec\theta</m> with <m>\frac\pi2&lt;\theta\le\pi</m>.  This range gives
+<m>x\le-2</m>, and the tangent is negative or zero there, so <m>\sqrt{x^2-4}=-2\tan\theta</m>.  With
+<m>dx=2\sec\theta\tan\theta\,d\theta</m>,</p>
+
+  <p><md>
+    <mrow>\int\frac{\sqrt{x^2-4}}x\,dx \amp= \int\frac{-2\tan\theta}{2\sec\theta}\,2\sec\theta\tan\theta\,d\theta</mrow>
+    <mrow> \amp= -2\int(\sec^2\theta-1)\,d\theta = -2\tan\theta+2\theta+C.</mrow>
+  </md></p>
+
+  <p>Here <m>-2\tan\theta=\sqrt{x^2-4}</m> and <m>\theta=\arccos\left(\frac2x\right)</m>, so on <m>x&lt;-2</m> the
+antiderivatives are</p>
 
   <p><me>
 \sqrt{x^2-4}
@@ -408,7 +460,7 @@ If we reuse the same triangle on the wrong interval, the answer can change.</p>
 +C.
 </me></p>
 
-  <p>Indeed, using the same derivative calculation,</p>
+  <p>The derivative calculation above confirms this:</p>
 
   <p><me>\frac{d}{dx}
 \left[
@@ -435,9 +487,9 @@ If we reuse the same triangle on the wrong interval, the answer can change.</p>
 \frac{\sqrt{x^2-4}}{x}.</me></p>
 
   <figure xml:id="fig-trig-substitution-domain-branches">
-    <caption>The expression <m>\sqrt{x^2-4}</m> has two real branches of the domain.  A trigonometric substitution must respect the branch.</caption>
+    <caption>The expression <m>\sqrt{x^2-4}</m> is real on two separate intervals.  The substitution <m>x=2\sec\theta</m> uses a different range of <m>\theta</m> on each.</caption>
     <image width="75%">
-      <description><p>The expression <m>\sqrt{x^2-4}</m> has two real branches of the domain.  A trigonometric substitution must respect the branch.</p></description><latex-image>
+      <description><p>A number line with thick rays to the left of -2 and to the right of 2 and solid dots at -2 and 2. The right ray is labeled x at least 2, x = 2 secant theta. The left ray is labeled x at most -2, use a different range. A note below says that the square root is real on two closed intervals and that antiderivatives use the interiors.</p></description><latex-image>
 \begin{tikzpicture}[xscale=1.1, every node/.style={font=\small}]
   \draw[&lt;-&gt;, thick] (-4.5,0) -- (4.5,0);
   \foreach \x/\lab in {-2/{-2},0/{0},2/{2}} {
@@ -459,9 +511,9 @@ If we reuse the same triangle on the wrong interval, the answer can change.</p>
   </figure>
 
   <note xml:id="note-sec-11-8-warning-examples-53">
-    <title>Moral</title>
-      <p>An indefinite integral formula is usually valid on an interval.  When the domain has
-separate pieces, such as</p>
+    <title>One interval at a time</title>
+      <p>An indefinite integral formula belongs to an interval.  When the domain has separate pieces, such
+as</p>
         <p><me>(-\infty,-2)
 \qquad\text{and}\qquad
 (2,\infty),</me></p>
@@ -469,30 +521,61 @@ separate pieces, such as</p>
 different pieces.</p>
   </note>
 
-  <p>Improper integrals have given us one last lesson for exact integration: before computing,
-ask where the integral is defined and what limit is being taken.</p>
+  <exercise xml:id="checkpoint-11-8-triangle-range">
+        <title>Two formulas, one integral, and a symmetry to judge them</title>
+        <introduction>
+          <p>
+            Consider <m>\displaystyle\int_{-4}^{-2\sqrt2}\frac{\sqrt{x^2-4}}x\,dx</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Evaluate it with the formula for <m>x&lt;-2</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              At the endpoints, <m>\frac2x</m> is <m>-\frac12</m> and <m>-\frac1{\sqrt2}</m>. Both arccosines lie in the second quadrant.
+            </p>
+          </hint>
+          <answer>
+            <p><md>
+              <mrow>\left[\sqrt{x^2-4}+2\arccos\frac2x\right]_{-4}^{-2\sqrt2} \amp= \left(2+\frac{3\pi}2\right)-\left(2\sqrt3+\frac{4\pi}3\right)</mrow>
+              <mrow> \amp= 2-2\sqrt3+\frac\pi6\approx-0.94.</mrow>
+            </md></p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              The formula for <m>x&gt;2</m> gives <m>\int_{2\sqrt2}^4\frac{\sqrt{x^2-4}}x\,dx=2\sqrt3-2-\frac\pi6\approx0.94</m>. Use the symmetry of the integrand to confirm your value. Then show that the formula for <m>x&gt;2</m>, applied on <m>[-4,-2\sqrt2]</m>, fails this test.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Is the integrand even or odd?
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The integrand is odd, so the integral over <m>[-4,-2\sqrt2]</m> is the opposite of the integral over <m>[2\sqrt2,4]</m>. This confirms <m>-0.94</m>. The formula <m>\sqrt{x^2-4}-2\arccos\frac2x</m> on <m>[-4,-2\sqrt2]</m> gives <m>2-2\sqrt3-\frac\pi6\approx-1.99</m>, which is wrong.
+            </p>
+          </answer>
+        </task>
+      </exercise>
 
-  <p>This chapter has focused on exact methods and convergence.  But exact antiderivatives
-are not always available, and convergence alone may not give the number we need.  The
-next question is practical:</p>
+  <p>All four examples begin with the same two questions: where is the integrand defined, and which
+limits are being taken?</p>
+
+  <p>This chapter has focused on exact methods and convergence.  When no elementary antiderivative is
+available, a convergence test tells us that a number exists without telling us its value.  The next
+question is practical:</p>
 
   <p><em>How can we approximate an accumulated amount, and how can we control the error?</em></p>
 
   <p>That question leads to numerical integration.</p>
 
-  <exercise xml:id="checkpoint-11-8-triangle-range">
-        <title>Why can a trigonometric-substitution triangle fail on another interval?</title>
-        <statement>
-          <p>
-            A formula derived from <m>x=2\sec\theta</m> with <m>0\le\theta&lt;\pi/2</m> is built for <m>x\ge2</m>. In your own words, why can blindly reusing that formula for <m>x&lt;-2</m> change the answer, and what does that say about indefinite integrals on disconnected domains?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            A triangle carries sign information. Separate pieces of the domain, such as <m>(-\infty,-2)</m> and <m>(2,\infty)</m>, may need different ranges or different inverse functions.
-          </p>
-        </hint>
-      </exercise>
 
   </subsection>
 

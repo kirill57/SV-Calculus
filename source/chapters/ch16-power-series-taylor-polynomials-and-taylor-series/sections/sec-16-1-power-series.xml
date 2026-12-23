@@ -34,20 +34,20 @@
 
   <p><me>1,\ 0,\ 1,\ 0,\ldots.</me></p>
 
-  <p>Those partial sums do not approach one number, so the series diverges.</p>
+  <p>The partial sums keep alternating between <m>1</m> and <m>0</m>, so the series diverges.</p>
 
   <p>The same expression</p>
 
   <p><me>1+x+x^2+x^3+\cdots</me></p>
 
   <p>therefore behaves differently at different <m>x</m>-values.  It converges at
-<m>x=\frac12</m>, but diverges at <m>x=2</m>, <m>x=1</m>, and <m>x=-1</m>.</p>
+<m>x=\frac12</m> and diverges at <m>x=2</m>, <m>x=1</m>, and <m>x=-1</m>.</p>
 
-  <p>A finite polynomial does not have this issue.  For example,</p>
+  <p>A finite polynomial has a value at every input.  For example,</p>
 
   <p><me>1+x+x^2+x^3</me></p>
 
-  <p>is defined for every real number <m>x</m>.  There are only four terms to add.  An infinite
+  <p>is defined for every real number <m>x</m>, because there are four terms to add.  An infinite
 polynomial needs a convergence test at each input.</p>
 
   <note xml:id="note-sec-16-1-power-series-83">
@@ -71,25 +71,10 @@ series.</p>
   <p><me>\sum_{n=0}^{\infty} c_n x^n.</me></p>
 
   <p>It may converge or diverge.  The set of all <m>x</m>-values where it converges is called
-the <em>interval of convergence</em>.</p>
-
-
-  <exercise xml:id="checkpoint-16-1-infinite-polynomial-needs-domain">
-        <title>Why does an infinite polynomial need a domain?</title>
-        <statement>
-          <p>
-            A finite polynomial such as <m>1+x+x^2+x^3</m> is defined for every real <m>x</m>. The infinite expression <m>1+x+x^2+x^3+\cdots</m> is not. In your own words, why does a power series become a numerical series at each input, and why can the same formula converge at one <m>x</m> and diverge at another?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            There is no last term to add. At each fixed <m>x</m>, you must ask whether the partial sums settle. Geometric series already show that the answer depends on the size of <m>x</m>.
-          </p>
-        </hint>
-      </exercise>
+the <em>interval of convergence</em>.  Later in this section we will see why this set is always an interval.</p>
 
   <example xml:id="ex-sec-16-1-power-series-1">
-    <title>Example</title>
+    <title>Where <m>1+x+x^2+x^3+\cdots</m> converges</title>
     <p>Consider</p>
 
   <p><me>\sum_{n=0}^{\infty} x^n.</me></p>
@@ -111,17 +96,62 @@ when</p>
 
   <p><me>(-1,1).</me></p>
 
-  <p>Later we will use the geometric series to represent a familiar function.  For now, the
-important lesson is simpler: a power series comes with a domain, and that domain
-must be found.</p>
+  <p>In <xref ref="sec-16-3-representing-functions-by-power-series"/> the geometric series will represent a familiar function.  The lesson for now
+is that a power series comes with a domain, and finding that domain is the first task.</p>
     </example>
+
+  <exercise xml:id="checkpoint-16-1-infinite-polynomial-needs-domain">
+    <title>Four terms or infinitely many</title>
+    <statement>
+      <p>
+        Let <m>p(x)=1+x+x^2+x^3</m> and let <m>S(x)=1+x+x^2+x^3+\cdots</m>. Evaluate <m>p</m> and <m>S</m> at <m>x=-\frac13</m> and at <m>x=\frac32</m>. If a value fails to exist, give the reason.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        A geometric series with first term <m>1</m> and ratio <m>r</m> has sum <m>\dfrac1{1-r}</m> when <m>|r|&lt;1</m>. For the other input, look at the size of the terms.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        At <m>x=-\frac13</m>, <m>p=1-\frac13+\frac19-\frac1{27}=\frac{20}{27}\approx0.741</m> and <m>S=\dfrac1{1+\frac13}=\frac34</m>.
+      </p>
+      <p>
+        At <m>x=\frac32</m>, <m>p=1+1.5+2.25+3.375=8.125</m>. The terms of <m>S</m> are the powers of <m>\frac32</m>, which grow, so the series diverges and <m>S\left(\frac32\right)</m> has no value. The domain of <m>p</m> is the whole line, and the domain of <m>S</m> is <m>(-1,1)</m>.
+      </p>
+    </answer>
+  </exercise>
+
+  <aside xml:id="aside-16-1-minus-one-in-a-computer">
+    <title>A sum that equals minus one inside a computer</title>
+    <p>
+      The formula <m>\frac1{1-x}</m> returns numbers even outside <m>(-1,1)</m>. At <m>x=2</m> it returns <m>-1</m>, while <m>1+2+4+8+\cdots</m> grows without bound. A computer can make sense of that <m>-1</m>.
+    </p>
+    <p>
+      Store whole numbers in a register with room for eight binary digits. The sum <m>1+2+4+\cdots+128</m> switches on all eight. Now add <m>1</m>. Every digit carries, and
+    </p>
+    <p><me>\mathtt{11111111}+\mathtt{1}=\mathtt{1\,00000000}.</me></p>
+    <p>
+      The register has no ninth place, so it drops the leading <m>\mathtt 1</m> and reads zero. A number that gives zero when <m>1</m> is added to it deserves the name <m>-1</m>, and this is how computers store <m>-1</m>.
+    </p>
+    <p>
+      The finite geometric sum shows the same algebra:
+    </p>
+    <p><me>1+2+4+\cdots+2^N=\frac{1-2^{N+1}}{1-2}=-1+2^{N+1}.</me></p>
+    <p>
+      For <m>|x|&lt;1</m> the corresponding power <m>x^{N+1}</m> disappears because it tends to <m>0</m>. In the register, <m>2^8</m> disappears because there is no place to write it. Either way, the value of <m>\frac1{1-x}</m> is what remains when the last power is gone.
+    </p>
+    <p>
+      Try <m>1+4+16+64</m>, stored as <m>\mathtt{01010101}</m>. Multiply it by <m>3</m>. What fraction is the register holding, and what is <m>\frac1{1-4}</m>?
+    </p>
+  </aside>
+
   </subsection>
 
   <subsection xml:id="subsec-center-of-power-series">
     <title>Center of a power series</title>
 
-  <p>Power series do not have to be centered at <m>0</m>.  They can be centered at any real
-number <m>a</m>.</p>
+  <p>A power series can be centered at any real number <m>a</m>.</p>
 
   <p>For example,</p>
 
@@ -145,28 +175,15 @@ c_0+c_1(x-a)+c_2(x-a)^2+\cdots.
       <p>The number <m>a</m> is called the <em>center</em> of the power series.</p>
   </note>
 
-  <p>The expression <m>x-a</m> measures the signed distance from <m>x</m> to the center.  That is
-why convergence will be controlled by</p>
+  <p>The expression <m>x-a</m> measures the signed displacement from the center to <m>x</m>.
+Convergence will be controlled by its size, the distance</p>
 
   <p><me>|x-a|.</me></p>
 
-  <p>Power series usually converge near their center and fail farther away.</p>
-
-
-  <exercise xml:id="checkpoint-16-1-why-a-center">
-        <title>Why does a power series have a center?</title>
-        <statement>
-          <p>Explain why a power series centered at <m>a</m> converges at <m>a</m> and how <m>|x-a|</m> enters the ratio or root analysis.</p>
-        </statement>
-        <hint>
-          <p>
-            At <m>x=a</m>, every term after the constant is zero, so there is nothing infinite left to add. Farther from the center, the powers <m>(x-a)^n</m> grow or shrink according to <m>|x-a|</m>.
-          </p>
-        </hint>
-      </exercise>
+  <p>A typical power series converges near its center and diverges farther away.</p>
 
   <example xml:id="ex-sec-16-1-power-series-2">
-    <title>Example</title>
+    <title>A geometric series centered at <m>3</m></title>
     <p>Find where the power series</p>
 
   <p><me>\sum_{n=0}^{\infty}\left(\frac{x-3}{2}\right)^n</me></p>
@@ -221,6 +238,26 @@ why convergence will be controlled by</p>
 
   <p>The interval is centered at <m>3</m>, with distance <m>2</m> to each endpoint.</p>
     </example>
+
+  <exercise xml:id="checkpoint-16-1-why-a-center">
+    <title>Find the center, then the interval</title>
+    <statement>
+      <p>
+        For the power series <m>\displaystyle\sum_{n=0}^{\infty}\left(\frac{x+1}{4}\right)^n</m>, identify the center <m>a</m>, give the value of the series at <m>x=a</m>, and find every <m>x</m> at which it converges. Check that <m>a</m> is the midpoint of your interval.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Write <m>x+1</m> in the form <m>x-a</m>. The series is geometric with ratio <m>\frac{x+1}4</m>.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        Since <m>x+1=x-(-1)</m>, the center is <m>-1</m>, and the series there is <m>1+0+0+\cdots=1</m>. It converges exactly when <m>|x+1|&lt;4</m>, that is, for <m>-5&lt;x&lt;3</m>. At the endpoints the ratio is <m>\pm1</m> and the series diverges. The midpoint is <m>\frac{-5+3}2=-1</m>, the center.
+      </p>
+    </answer>
+  </exercise>
+
   </subsection>
 
   <subsection xml:id="subsec-radius-interval-convergence">
@@ -230,9 +267,9 @@ why convergence will be controlled by</p>
 around its center.  The endpoints need separate attention.</p>
 
   <figure xml:id="fig-radius-of-convergence">
-    <caption>A power series has a center <m>a</m> and a radius of convergence <m>R</m>.  Endpoint behavior is not decided by the radius alone.</caption>
+    <caption>A power series has a center <m>a</m> and a radius of convergence <m>R</m>.  Each endpoint needs its own test.</caption>
     <image width="75%">
-      <description><p>A power series has a center <m>a</m> and a radius of convergence <m>R</m>.  Endpoint behavior is not decided by the radius alone.</p></description><latex-image>
+      <description><p>A number line with a solid dot at the center <m>a</m> and open circles at <m>a-R</m> and <m>a+R</m>. The thick segment between the circles is labeled as the region of absolute convergence. Each open circle carries the word test, and an arrow below the line marks the radius <m>R</m> from <m>a</m> to <m>a+R</m>.</p></description><latex-image>
 \begin{tikzpicture}[xscale=1.15, every node/.style={font=\small}]
   \draw[&lt;-&gt;, thick] (-4.5,0) -- (4.5,0);
 
@@ -291,8 +328,6 @@ converges.  It depends on the radius and on what happens at the endpoints.</p>
   <paragraphs>
     <title>Why the convergence set is an interval</title>
 
-  <p>Here is the main idea.</p>
-
   <p>Suppose the power series</p>
 
   <p><me>\sum_{n=0}^{\infty} c_n(x-a)^n</me></p>
@@ -333,7 +368,7 @@ number <m>M</m> such that</p>
 \le
 Mq^n.</me></p>
 
-  <p>But</p>
+  <p>The numerical series</p>
 
   <p><me>\sum_{n=0}^{\infty} Mq^n</me></p>
 
@@ -351,27 +386,37 @@ all points closer to the center.</p>
 point, it must diverge at every point farther from the center.  Otherwise convergence
 farther out would force convergence closer in.</p>
 
-  <p>That is why the convergence set is an interval centered at <m>a</m>, with possible choices
-about the two endpoints.</p>
+  <p>Now look at all the distances <m>|x-a|</m> at which the series converges.  If these distances
+are unbounded, the series converges for every real <m>x</m>, and <m>R=\infty</m>.  Otherwise let <m>R</m>
+be their least upper bound.  When <m>|x-a|&lt;R</m>, some point of convergence lies farther from the
+center than <m>x</m>, so the series converges absolutely at <m>x</m>.  When <m>|x-a|&gt;R</m>, it diverges.
+The convergence set is therefore an interval centered at <m>a</m>, with the two endpoints left to test.</p>
   </paragraphs>
 
-
   <exercise xml:id="checkpoint-16-1-why-an-interval">
-        <title>Why is the convergence set always an interval?</title>
-        <statement>
-          <p>
-            A power series converges in an interval of some radius <m>R</m> around its center, with endpoints left to be tested. In your own words, why can the set of convergent inputs not be a scattered collection of points, and what do the three possibilities <m>R=0</m>, <m>R=\infty</m>, and <m>0&lt;R&lt;\infty</m> mean?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            If the series converges at some point, it converges absolutely at every closer point. That forces a solid interval around the center, possibly degenerating to a single point or expanding to the whole line.
-          </p>
-        </hint>
-      </exercise>
+    <title>What two known inputs decide</title>
+    <statement>
+      <p>
+        A power series <m>\displaystyle\sum_{n=0}^{\infty}c_n(x-2)^n</m> converges at <m>x=5</m> and diverges at <m>x=-3</m>. Its coefficients are unknown. For each input <m>x=0</m>, <m>x=-1</m>, <m>x=6</m>, and <m>x=8</m>, decide whether the series converges, diverges, or could do either.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Only the distance to the center matters. Compute <m>|x-2|</m> for the two known inputs to trap the radius <m>R</m> between two numbers, then compare each new distance with them.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        Convergence at distance <m>3</m> gives <m>R\ge3</m>, and divergence at distance <m>5</m> gives <m>R\le5</m>.
+      </p>
+      <p>
+        <m>x=0</m> has distance <m>2&lt;R</m>: the series converges absolutely. <m>x=8</m> has distance <m>6&gt;R</m>: it diverges. <m>x=6</m> has distance <m>4</m>, which may lie on either side of <m>R</m>, so the data leave it undecided. <m>x=-1</m> has distance <m>3</m>. If <m>R=3</m>, it is the other endpoint, where convergence at <m>x=5</m> decides nothing, so it is also undecided.
+      </p>
+    </answer>
+  </exercise>
 
   <example xml:id="ex-sec-16-1-power-series-4">
-    <title>infinite radius</title>
+    <title>Infinite radius: factorials in the denominator</title>
     <p>Find the radius of convergence of</p>
 
   <p><me>\sum_{n=0}^{\infty}\frac{x^n}{n!}.</me></p>
@@ -403,11 +448,11 @@ series converges for every <m>x</m>.</p>
 
   <p><me>(-\infty,\infty).</me></p>
 
-  <p>This series will become one of the most important series in calculus.</p>
+  <p>In <xref ref="sec-16-6-taylor-series-for-elementary-functions"/> we will prove that the sum of this series is <m>e^x</m>.</p>
     </example>
 
   <example xml:id="ex-sec-16-1-power-series-5">
-    <title>radius zero</title>
+    <title>Radius zero: factorials in the numerator</title>
     <p>Find the radius of convergence of</p>
 
   <p><me>\sum_{n=0}^{\infty} n!x^n.</me></p>
@@ -438,35 +483,59 @@ series converges for every <m>x</m>.</p>
 
   <p><me>R=0.</me></p>
 
-  <p>Not every power series gives a useful function on an interval.  Some collapse to a
-single point.</p>
+  <p>This power series defines a function at a single point, its center.</p>
     </example>
+
+  <exercise xml:id="checkpoint-16-1-hidden-factor-radius">
+    <title>A radius hidden behind a factor of <m>2</m></title>
+    <statement>
+      <p>
+        What is the radius of convergence of <m>\displaystyle\sum_{n=1}^{\infty}\frac{(2x-6)^n}{n\,4^n}</m>?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement><p><m>R=2</m></p></statement>
+        <feedback><p>Yes. The limiting ratio is <m>\frac{|2x-6|}4=\frac{|x-3|}2</m>, which is less than <m>1</m> exactly when <m>|x-3|&lt;2</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>R=4</m></p></statement>
+        <feedback><p>That is the bound for <m>|2x-6|</m>. The radius is the bound for <m>|x-3|</m>, so factor the <m>2</m> out first.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>R=\frac12</m></p></statement>
+        <feedback><p>The coefficient of <m>|x-3|</m> in the limiting ratio is <m>\frac12</m>. The radius is the distance that makes the ratio equal to <m>1</m>, so it is the reciprocal of this coefficient.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>R=8</m></p></statement>
+        <feedback><p>This multiplies by the hidden <m>2</m>. From <m>|2(x-3)|&lt;4</m>, divide by <m>2</m>.</p></feedback>
+      </choice>
+    </choices>
+    <hint>
+      <p>
+        Write <m>2x-6=2(x-3)</m> and apply the Ratio Test to the absolute values.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        <m>R=2</m>. The ratio of absolute values is <m>\frac{|2x-6|}4\cdot\frac n{n+1}\to\frac{|x-3|}2</m>, so the series converges absolutely for <m>|x-3|&lt;2</m> and diverges for <m>|x-3|&gt;2</m>.
+      </p>
+    </answer>
+  </exercise>
+
   </subsection>
 
   <subsection xml:id="subsec-endpoint-testing-power-series">
     <title>Endpoint testing</title>
 
-  <p>The radius tells us what happens inside and outside.  It does not tell us what happens
-at the endpoints.</p>
+  <p>The radius settles every input except the two endpoints.</p>
 
-  <p>The reason is simple: the Ratio Test often gives the limiting value <m>1</m> at the endpoints,
-and the Ratio Test is silent when the limit is <m>1</m>.</p>
-
-
-  <exercise xml:id="checkpoint-16-1-endpoints-separate">
-        <title>Why must endpoints be tested separately?</title>
-        <statement>
-          <p>The radius determines the open interval of absolute convergence. Explain why the two endpoints must be tested separately and how equal radii can give different convergence intervals.</p>
-        </statement>
-        <hint>
-          <p>
-            At an endpoint the geometric safety margin disappears, and you are back to a numerical series. That series may converge, diverge, or converge only conditionally, independently of the interior.
-          </p>
-        </hint>
-      </exercise>
+  <p>When the Ratio Test finds a radius <m>R</m> with <m>0&lt;R&lt;\infty</m>, its limiting ratio is
+<m>|x-a|/R</m>.  At an endpoint this ratio equals <m>1</m>, the one value for which the Ratio Test gives
+no information.  Each endpoint therefore needs another test.</p>
 
   <example xml:id="ex-sec-16-1-power-series-6">
-    <title>one endpoint included</title>
+    <title>One endpoint included: <m>\sum x^n/n</m></title>
     <p>Find the interval of convergence of</p>
 
   <p><me>\sum_{n=1}^{\infty}\frac{x^n}{n}.</me></p>
@@ -507,17 +576,17 @@ and the Ratio Test is silent when the limit is <m>1</m>.</p>
 
   <p><me>\sum_{n=1}^{\infty}\frac{(-1)^n}{n}.</me></p>
 
-  <p>This is an alternating harmonic series.  It converges by the Alternating Series Test.</p>
+  <p>This is the alternating harmonic series with every sign reversed.  It converges by the Alternating Series Test.</p>
 
   <p>Therefore the interval of convergence is</p>
 
   <p><me>[-1,1).</me></p>
 
-  <p>One endpoint is included, and the other is not.</p>
+  <p>The left endpoint is included and the right endpoint is excluded.</p>
     </example>
 
   <example xml:id="ex-sec-16-1-power-series-7">
-    <title>both endpoints included</title>
+    <title>Both endpoints included: <m>\sum (x-2)^n/n^2</m></title>
     <p>Find the interval of convergence of</p>
 
   <p><me>\sum_{n=1}^{\infty}\frac{(x-2)^n}{n^2}.</me></p>
@@ -567,11 +636,74 @@ and the Ratio Test is silent when the limit is <m>1</m>.</p>
   <p><me>[1,3].</me></p>
 
   </example>
+
+  <exercise xml:id="checkpoint-16-1-endpoints-separate">
+    <title>Build a series with prescribed endpoints</title>
+    <introduction>
+      <p>
+        The three series <m>\sum x^n</m>, <m>\sum \frac{x^n}{n}</m>, and <m>\sum\frac{x^n}{n^2}</m> all have radius <m>1</m>, with intervals <m>(-1,1)</m>, <m>[-1,1)</m>, and <m>[-1,1]</m>. Adjust them to order.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Write a power series whose interval of convergence is <m>(-1,1]</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Replacing <m>x</m> by <m>-x</m> reflects the interval through <m>0</m>.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          <m>\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^nx^n}{n}</m>. At <m>x=1</m> it is an alternating series that converges, and at <m>x=-1</m> it is the harmonic series.
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Write a power series whose interval of convergence is <m>[1,7]</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Read the center and the radius from the interval. Then choose the model that keeps both endpoints.
+        </p>
+      </hint>
+      <answer>
+        <p>
+          The center is <m>4</m> and the radius is <m>3</m>, so <m>\displaystyle\sum_{n=1}^{\infty}\frac{(x-4)^n}{n^2\,3^n}</m> works. At both endpoints the terms have absolute value <m>\frac1{n^2}</m>. Many other answers are possible.
+        </p>
+      </answer>
+    </task>
+  </exercise>
+
+  <exercise xml:id="checkpoint-16-1-complete-interval">
+    <title>Radius, endpoints, interval</title>
+    <statement>
+      <p>
+        Find the interval of convergence of <m>\displaystyle\sum_{n=1}^{\infty}\frac{(x+1)^n}{\sqrt n\,3^n}</m>. Name the test that decides each endpoint.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        The Ratio Test gives the limiting ratio <m>\frac{|x+1|}3</m>. At each endpoint, substitute and simplify <m>\frac{(\pm3)^n}{3^n}</m> before choosing a test.
+      </p>
+    </hint>
+    <answer>
+      <p>
+        The radius is <m>3</m> and the center is <m>-1</m>, so the open interval is <m>(-4,2)</m>. At <m>x=2</m> the series is <m>\sum\frac1{\sqrt n}</m>, a divergent <m>p</m>-series with <m>p=\frac12</m>. At <m>x=-4</m> it is <m>\sum\frac{(-1)^n}{\sqrt n}</m>, which converges by the Alternating Series Test. The interval is <m>[-4,2)</m>.
+      </p>
+    </answer>
+  </exercise>
+
   <note xml:id="note-sec-16-1-power-series-86">
     <title>Endpoint checklist</title>
-      <p>After finding the radius <m>R</m>, do not stop at</p>
+      <p>After finding the radius <m>R</m>, record the open interval</p>
         <p><me>|x-a|&lt;R.</me></p>
-      <p>Test</p>
+      <p>Then test</p>
         <p><me>x=a-R
 \qquad\text{and}\qquad
 x=a+R</me></p>
@@ -579,8 +711,8 @@ x=a+R</me></p>
 geometric, <m>p</m>-series, comparison, alternating, ratio, root, or term test.</p>
   </note>
 
-  <p>The next section shows why power series are worth this work.  Inside their interval of
-convergence, they can be handled almost like polynomials.</p>
+  <p>The next section puts this work to use.  Strictly inside the radius of convergence, power series can be
+added, multiplied, differentiated, and integrated much like polynomials.</p>
     </subsection>
 
 

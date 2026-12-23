@@ -22,7 +22,7 @@
         <p><me>a_n.</me></p>
   </note>
 
-  <p>Some sequences begin with <m>a_0</m> instead of <m>a_1</m>.  The starting index is part of the
+  <p>Many sequences begin with <m>a_0</m>.  The starting index is part of the
 notation.  For example,</p>
 
   <p><me>\{a_n\}_{n=0}^{\infty}</me></p>
@@ -31,21 +31,8 @@ notation.  For example,</p>
 
   <p><me>a_0,\ a_1,\ a_2,\ldots.</me></p>
 
-
-  <exercise xml:id="checkpoint-15-1-sequence-as-function">
-        <title>Why is a sequence a function with a counting input?</title>
-        <statement>
-          <p>
-            A sequence is a function whose domain is a set of consecutive integers. In your own words, what changes when the input is a counting index <m>n</m> rather than a continuous variable such as <m>x</m> or <m>t</m>, and why is the central question whether the terms settle toward a number?
-          </p>
-        </statement>
-        <hint>
-          <p>The domain contains integer indices, with no required values between consecutive indices.</p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-15-1-sequences-1">
-    <title>Example</title>
+    <title>Reciprocals of the counting numbers</title>
     <p>The rule</p>
 
   <p><me>a_n=\frac1n,
@@ -59,7 +46,7 @@ notation.  For example,</p>
     </example>
 
   <example xml:id="ex-sec-15-1-sequences-2">
-    <title>Example</title>
+    <title>A sequence that alternates between <m>-1</m> and <m>1</m></title>
     <p>The rule</p>
 
   <p><me>b_n=(-1)^n,
@@ -69,12 +56,12 @@ notation.  For example,</p>
 
   <p><me>-1,\ 1,\ -1,\ 1,\ -1,\ldots.</me></p>
 
-  <p>The terms do not settle toward one number.  They keep jumping between <m>-1</m> and
-<m>1</m>.</p>
+  <p>The terms keep jumping between <m>-1</m> and <m>1</m>, so no single number describes where
+the sequence is heading.</p>
     </example>
 
   <example xml:id="ex-sec-15-1-sequences-3">
-    <title>Example</title>
+    <title>Climbing toward <m>1</m> from below</title>
     <p>The rule</p>
 
   <p><me>c_n=1-\frac1n,
@@ -89,7 +76,7 @@ notation.  For example,</p>
   <figure xml:id="fig-sequence-points-approach-one">
     <caption>The sequence <m>c_n=1-\frac1n</m> approaches <m>1</m> from below.</caption>
     <image width="75%">
-      <description><p>The sequence <m>c_n=1-\frac1n</m> approaches <m>1</m> from below.</p></description><latex-image>
+      <description><p>Ten separate dots plotted against n from 1 to 10. They start at height 0, rise quickly to 0.5 and 0.67, and then climb more and more slowly to 0.9, staying below a dashed horizontal line at height 1.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -125,12 +112,12 @@ notation.  For example,</p>
     </image>
   </figure>
 
-  <p>A sequence can also be given recursively.  That means each term is built from earlier
-terms.</p>
     </example>
 
+  <p>A sequence can also be given recursively: each term is built from earlier terms.</p>
+
   <example xml:id="ex-sec-15-1-sequences-4">
-    <title>Example</title>
+    <title>Halving, one step at a time</title>
     <p>Let</p>
 
   <p><me>a_0=2,
@@ -147,13 +134,33 @@ a_3=\frac14.</me></p>
 
   <p><me>2,\ 1,\ \frac12,\ \frac14,\ \frac18,\ldots.</me></p>
 
-  <p>The rule does not give <m>a_n</m> directly.  It gives instructions for producing the next
-term from the current one.</p>
+  <p>The rule gives instructions for producing the next term from the current one.  In this case
+the pattern also yields a direct formula, <m>a_n=2\left(\frac12\right)^n</m>.  For most recursions
+no such formula is available, and we study the sequence through its rule.</p>
 
   <p>Recursive sequences are important because many algorithms work this way.  Newton’s
 method, Euler’s method, and many population models produce a next value from a
 current value.</p>
     </example>
+
+  <exercise xml:id="checkpoint-15-1-sequence-as-function">
+        <title>One list, two formulas</title>
+        <statement>
+          <p>
+            The list <m>5,\ 8,\ 11,\ 14,\ldots</m> grows by <m>3</m> at each step. Write a formula <m>a_n</m> for it that starts at <m>n=1</m>, and another formula <m>b_n</m> that starts at <m>n=0</m>. Then give a recursive description. Does <m>a_{2.5}</m> have a meaning?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Both formulas are linear in <m>n</m> with slope <m>3</m>. Choose the constant so that the first allowed index produces <m>5</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>a_n=3n+2</m> for <m>n\ge1</m> and <m>b_n=3n+5</m> for <m>n\ge0</m>; the two differ by a shift of the index, <m>b_n=a_{n+1}</m>. Recursively, <m>b_0=5</m> and <m>b_{n+1}=b_n+3</m>. The symbol <m>a_{2.5}</m> has no meaning: the domain of a sequence consists of integers, even when the formula <m>3x+2</m> accepts every real number.
+          </p>
+        </answer>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-ch15-sequence-convergence-divergence">
@@ -171,9 +178,9 @@ current value.</p>
 
   <p><me>(-1)^n</me></p>
 
-  <p>do not approach a single number.</p>
+  <p>jump between two values forever.</p>
 
-  <p>This leads to the main definition.</p>
+  <p>The main definition separates the first two cases from the third.</p>
 
   <note xml:id="note-sec-15-1-sequences-109">
     <title>Convergent sequence</title>
@@ -210,19 +217,8 @@ The only difference is that the input <m>n</m> now runs through whole numbers.</
   <p>The integer <m>N</m> depends on the allowed error <m>\varepsilon</m>.  Smaller error usually
 requires a later starting point.</p>
 
-
-  <exercise xml:id="checkpoint-15-1-what-convergence-means">
-        <title>What does it mean for a sequence to converge?</title>
-        <statement>
-          <p>
-            A sequence converges to <m>L</m> if its terms get arbitrarily close to <m>L</m> as <m>n</m> becomes large. In your own words, why is that stronger than saying the later terms look nearby in a table, and how is oscillating between two values different from growing without bound?
-          </p>
-        </statement>
-        <hint><p>Convergence requires every sufficiently late term to meet each prescribed tolerance. Persistent separated oscillations and unbounded growth prevent convergence, but oscillations of shrinking amplitude may converge.</p></hint>
-      </exercise>
-
   <example xml:id="ex-sec-15-1-sequences-5">
-    <title>proving <m>\frac1n\to0</m></title>
+    <title>Proving <m>\frac1n\to0</m> from the definition</title>
     <p>Let</p>
 
   <p><me>a_n=\frac1n.</me></p>
@@ -257,12 +253,13 @@ requires a later starting point.</p>
 \frac1n\to0.
 </me></p>
 
-  <p>The proof contains the whole pattern: start with a desired error, then find how far out
+  <p>For instance, the tolerance <m>\varepsilon=0.01</m> requires <m>N&gt;100</m>, so <m>N=101</m> works.
+The proof contains the whole pattern: start with a desired error, then find how far out
 in the sequence we must go.</p>
     </example>
 
   <example xml:id="ex-sec-15-1-sequences-6">
-    <title>a sequence approaching <m>1</m></title>
+    <title>The distance from <m>\frac{n}{n+1}</m> to <m>1</m></title>
     <p>Let</p>
 
   <p><me>a_n=\frac{n}{n+1}.</me></p>
@@ -286,8 +283,27 @@ in the sequence we must go.</p>
 </me></p>
     </example>
 
+  <exercise xml:id="checkpoint-15-1-what-convergence-means">
+        <title>From which term on is the error below 0.01?</title>
+        <statement>
+          <p>
+            Let <m>a_n=3+(-1)^n\dfrac5n</m>. Find an integer <m>N</m> such that <m>|a_n-3|&lt;0.01</m> for every <m>n\ge N</m>. Then compute <m>a_{1000}</m> and <m>a_{1001}</m>, and describe how the terms approach their limit.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            The distance from <m>a_n</m> to <m>3</m> is <m>\frac5n</m>, whatever the sign is.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>\frac5n&lt;0.01</m> means <m>n&gt;500</m>, so <m>N=501</m> works, and so does any larger integer. <m>a_{1000}=3.005</m> and <m>a_{1001}\approx2.995005</m>. The terms jump from one side of <m>3</m> to the other, and the jumps shrink, so <m>a_n\to3</m>. A convergent sequence may oscillate as long as the oscillation dies out.
+          </p>
+        </answer>
+      </exercise>
+
   <example xml:id="ex-sec-15-1-sequences-7">
-    <title>divergence by oscillation</title>
+    <title>Divergence by oscillation</title>
     <p>The sequence</p>
 
   <p><me>a_n=(-1)^n</me></p>
@@ -296,12 +312,11 @@ in the sequence we must go.</p>
 
   <p><me>-1,\ 1,\ -1,\ 1,\ldots.</me></p>
 
-  <p>They do not settle near one number.</p>
-
-  <p>If someone claims the limit is <m>1</m>, then every odd term is distance <m>2</m> away from
-<m>1</m>.  If someone claims the limit is <m>-1</m>, then every even term is distance <m>2</m> away
-from <m>-1</m>.  If someone claims any other number, the sequence still has two separate
-clusters.</p>
+  <p>Test the possible limits.  If the limit were <m>1</m>, every odd term would be at distance
+<m>2</m> from it.  If the limit were <m>-1</m>, every even term would be at distance <m>2</m>.
+In general, the values <m>1</m> and <m>-1</m> are <m>2</m> units apart, so any number <m>L</m> is at
+distance at least <m>1</m> from one of them, and that value appears infinitely often.  The
+definition fails for <m>\varepsilon=1</m>, whatever <m>L</m> is.</p>
 
   <p>So</p>
 
@@ -311,12 +326,12 @@ clusters.</p>
     </example>
 
   <example xml:id="ex-sec-15-1-sequences-8">
-    <title>divergence to infinity</title>
-    <p>The sequence</p>
+    <title>Divergence to infinity</title>
+    <p>The terms of the sequence</p>
 
   <p><me>a_n=n^2</me></p>
 
-  <p>does not approach a finite number.  The terms grow without bound:</p>
+  <p>grow without bound:</p>
 
   <p><me>1,\ 4,\ 9,\ 16,\ldots.</me></p>
 
@@ -324,8 +339,9 @@ clusters.</p>
 
   <p><me>a_n\to\infty</me></p>
 
-  <p>to express this growth.  This is not convergence to a real number.  It is a precise way
-of saying that the terms eventually exceed every fixed bound.</p>
+  <p>to express this growth.  The notation says that the terms eventually exceed every fixed
+bound: they pass <m>10^6</m>, for example, as soon as <m>n&gt;1000</m>.  The sequence still
+diverges, because no real number is its limit.</p>
 
   </example>
   <note xml:id="note-sec-15-1-sequences-111">
@@ -337,7 +353,50 @@ of saying that the terms eventually exceed every fixed bound.</p>
       <p>whenever <m>n\ge N</m>.</p>
   </note>
 
-  <p>The symbol <m>\infty</m> is not a number.  It describes unbounded growth.</p>
+  <p>Here the symbol <m>\infty</m> describes unbounded growth.  It is not a real number, and
+the limit laws below apply to finite limits.</p>
+
+  <aside xml:id="aside-15-1-deck-of-cards">
+    <title>No one has held your deck of cards before</title>
+    <p>
+      Shuffle a deck of <m>52</m> cards well and look at the order you hold. The number of possible orders is a term of the factorial sequence, <m>a_n=n!</m>, which grows by the rule <m>a_{n+1}=(n+1)a_n</m>: a deck of <m>n+1</m> cards has <m>n+1</m> places for the extra card. For a full deck,
+    </p>
+    <p><me>52!\approx8.07\times10^{67}.</me></p>
+    <p>
+      How large is that? The universe is about <m>13.8</m> billion years old, which is about <m>4\times10^{17}</m> seconds. Suppose that eight billion people had each shuffled a deck once per second for that whole time. They would have produced about
+    </p>
+    <p><me>(8\times10^9)(4\times10^{17})\approx3\times10^{27}</me></p>
+    <p>
+      orders, a fraction of about <m>4\times10^{-41}</m> of all the possibilities. The order in your hands is almost certainly new to the world.
+    </p>
+    <p>
+      The factorial sequence outgrows every exponential sequence too. Compare <m>n!</m> with <m>10^n</m>: the quotient <m>q_n=\frac{10^n}{n!}</m> satisfies <m>q_{n+1}=\frac{10}{n+1}\,q_n</m>, so it rises until <m>n</m> reaches <m>9</m>, stays level for one step, and then shrinks faster and faster. At <m>n=52</m> it is already about <m>10^{-16}</m>. Where does <m>\frac{100^n}{n!}</m> peak?
+    </p>
+  </aside>
+
+  <exercise xml:id="checkpoint-15-1-closer-at-every-step">
+        <title>True or false: closer at every step</title>
+        <statement correct="no">
+          <p>
+            If every term of a sequence is closer to <m>5</m> than the term before it, then the sequence converges to <m>5</m>.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Test the sequence <m>a_n=6+\frac1n</m>. Its distance to <m>5</m> is <m>1+\frac1n</m>, which shrinks at every step and never falls below <m>1</m>.
+          </p>
+        </feedback>
+        <hint>
+          <p>
+            Try a sequence that decreases toward <m>6</m>. What happens to its distance from <m>5</m>?
+          </p>
+        </hint>
+        <answer>
+          <p>
+            False. The sequence <m>a_n=6+\frac1n</m> gets closer to <m>5</m> at every step, and its limit is <m>6</m>. Convergence to <m>5</m> requires the distance <m>|a_n-5|</m> to drop below every positive tolerance, and here it stays above <m>1</m>.
+          </p>
+        </answer>
+      </exercise>
     </subsection>
 
   <subsection xml:id="subsec-basic-limit-laws-sequences">
@@ -364,7 +423,7 @@ b_n\to B.</me></p>
   <p>These laws let us compute many sequence limits by separating simple parts.</p>
 
   <example xml:id="ex-sec-15-1-sequences-9">
-    <title>Example</title>
+    <title>A quotient of two quadratics</title>
     <p>Find</p>
 
   <p><me>\lim_{n\to\infty}\frac{3n^2+2n-5}{n^2-4}.</me></p><p>Use the sequence for <m>n\ge3</m>; the quotient is undefined at <m>n=2</m>, which does not affect its limit.</p>
@@ -391,7 +450,7 @@ b_n\to B.</me></p>
     </example>
 
   <example xml:id="ex-sec-15-1-sequences-10">
-    <title>Example</title>
+    <title>Comparing two linear growth rates</title>
     <p>Find</p>
 
   <p><me>\lim_{n\to\infty}\frac{5n-1}{2n+7}.</me></p>
@@ -407,15 +466,73 @@ b_n\to B.</me></p>
   <p><me>\lim_{n\to\infty}\frac{5n-1}{2n+7}
 =
 \frac52.</me></p>
+
+  <p>The limit is the ratio of the two growth rates, <m>5</m> per step against <m>2</m> per step.  At
+<m>n=1000</m> the quotient is <m>\frac{4999}{2007}\approx2.4908</m>, already close to <m>2.5</m>.</p>
     </example>
 
+  <exercise xml:id="checkpoint-15-1-difference-of-large-numbers">
+        <title>The difference of two large numbers</title>
+        <statement>
+          <p>
+            Let <m>a_n=\sqrt{n^2+6n}-n</m>. A student reasons: <q>Both parts go to infinity, so their difference goes to <m>0</m>.</q> Compute <m>a_{100}</m> with a calculator. Then multiply and divide by <m>\sqrt{n^2+6n}+n</m> to find the limit.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            After the multiplication the numerator is <m>(n^2+6n)-n^2</m>. Divide the numerator and the denominator by <m>n</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>a_{100}=\sqrt{10600}-100\approx2.956</m>, far from <m>0</m>. Algebra gives
+          </p>
+          <p><me>a_n=\frac{6n}{\sqrt{n^2+6n}+n}=\frac{6}{\sqrt{1+\frac6n}+1}\to\frac62=3.</me></p>
+          <p>
+            The difference law requires both limits to be finite, so it says nothing about two sequences that grow without bound.
+          </p>
+        </answer>
+      </exercise>
+
   <paragraphs>
-    <title>A warning about sampling</title>
+    <title>Sampling a function at the integers</title>
 
-  <p>A sequence is a list, not a continuous curve.  Even when a formula involves a familiar
-continuous function, the sampled values may not settle.</p>
+  <p>Many sequences are samples of a function: <m>a_n=f(n)</m>.  If <m>f(x)\to L</m> as
+<m>x\to\infty</m>, then <m>f(x)</m> is within <m>\varepsilon</m> of <m>L</m> for every sufficiently large
+real <m>x</m>, and the large integers are among them.  So <m>a_n\to L</m> too.  This lets us use
+the limit methods of <xref ref="sec-6-6-indeterminate-forms-and-l-hospital-s-rule"/>.</p>
+  </paragraphs>
 
-  <p>For example,</p>
+  <example xml:id="ex-15-1-log-over-n">
+    <title>The limit of <m>\frac{\ln n}{n}</m>, and of <m>\sqrt[n]{n}</m></title>
+    <p>Both <m>\ln n</m> and <m>n</m> grow without bound.  Sample the function</p>
+
+  <p><me>f(x)=\frac{\ln x}{x},\qquad x\ge1.</me></p>
+
+  <p>By L'Hospital's rule,</p>
+
+  <p><me>\lim_{x\to\infty}\frac{\ln x}{x}=\lim_{x\to\infty}\frac{1/x}{1}=0,</me></p>
+
+  <p>so</p>
+
+  <p><me>\frac{\ln n}{n}\to0.</me></p>
+
+  <p>A second limit follows.  Write the <m>n</m>-th root as an exponential:</p>
+
+  <p><me>\sqrt[n]{n}=n^{1/n}=e^{(\ln n)/n}\to e^0=1,</me></p>
+
+  <p>because the exponential function is continuous.</p>
+
+  <p>Check with numbers: <m>\frac{\ln 1000}{1000}\approx0.0069</m> and
+<m>\sqrt[1000]{1000}\approx1.0069</m>.  We will use this root limit in
+<xref ref="sec-15-6-absolute-convergence-and-stronger-tests"/>.</p>
+  </example>
+
+  <paragraphs>
+    <title>Samples can oscillate, and samples can miss an oscillation</title>
+
+  <p>A sequence records its function only at the integers.  When the function has no limit,
+the samples may oscillate as well.  For example,</p>
 
   <p><me>a_n=\sin\left(\frac{n\pi}{2}\right)</me></p>
 
@@ -428,20 +545,34 @@ continuous function, the sampled values may not settle.</p>
   <p><me>\sin\left(\frac{n\pi}{2}\right)</me></p>
 
   <p>does not have a limit as <m>n\to\infty</m>.</p>
+
+  <p>The samples can also land on a pattern and miss the oscillation between them.  The values
+<m>\sin(n\pi)</m> are all <m>0</m>, although <m>\sin(\pi x)</m> has no limit as
+<m>x\to\infty</m>.  A limit of the function gives a limit of the samples; the converse is
+false.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-15-1-sampling-is-not-a-curve">
-        <title>Why can sampling a familiar formula fail to have a limit?</title>
+        <title>Three lists from one wave</title>
         <statement>
           <p>
-            The values <m>a_n=\sin(n\pi/2)</m> come from a continuous function, yet the sequence does not converge. In your own words, why is a sequence a list rather than a curve, and why can the sampled points refuse to settle even when the formula looks familiar?
+            The function <m>f(x)=\cos(2\pi x)</m> completes one full oscillation on every unit interval. Write out the first four terms, starting at <m>n=1</m>, of
+          </p>
+          <p><me>a_n=f(n),\qquad b_n=f\left(\frac n2\right),\qquad c_n=f\left(n+\frac14\right).</me></p>
+          <p>
+            Which of the three sequences converge? Does <m>f(x)</m> have a limit as <m>x\to\infty</m>?
           </p>
         </statement>
         <hint>
           <p>
-            The index <m>n</m> jumps. What happens between integers is not part of the sequence, so a continuous picture can hide a jumping list.
+            Simplify the angle first: <m>2\pi n</m> for the first list, <m>\pi n</m> for the second, and <m>2\pi n+\frac\pi2</m> for the third.
           </p>
         </hint>
+        <answer>
+          <p>
+            <m>a_n=1,1,1,1,\ldots</m> converges to <m>1</m>. <m>b_n=-1,1,-1,1,\ldots</m> diverges. <m>c_n=0,0,0,0,\ldots</m> converges to <m>0</m>. The wave itself oscillates between <m>-1</m> and <m>1</m> forever and has no limit. Samples taken once per period land at the same height each time, so a convergent list of samples proves nothing about the wave between them.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -488,19 +619,8 @@ no gaps, so the sequence has somewhere to land.</p>
       <p>It is <em>bounded</em> if it is bounded above and bounded below.</p>
   </note>
 
-
-  <exercise xml:id="checkpoint-15-1-monotone-bounded">
-        <title>Why do both monotonicity and boundedness matter?</title>
-        <statement>
-          <p>
-            The Monotone Convergence Theorem says that an increasing sequence bounded above must converge, and likewise for a decreasing sequence bounded below. In your own words, why is monotone alone not enough, why is bounded alone not enough, and what completeness of the real line is doing in the argument?
-          </p>
-        </statement>
-        <hint><p>An increasing sequence with no ceiling grows without bound. Boundedness alone is not enough: a sequence alternating between two distinct values does not converge. Completeness supplies the least upper bound approached by an increasing bounded sequence.</p></hint>
-      </exercise>
-
   <example xml:id="ex-sec-15-1-sequences-12">
-    <title>Example</title>
+    <title>One sequence with a ceiling, one with a floor</title>
     <p>The sequence</p>
 
   <p><me>a_n=1-\frac1n</me></p>
@@ -575,13 +695,49 @@ that <m>L</m> was the least upper bound.</p>
 
   <p>for every <m>n</m>.  But it is not monotone, and it does not converge.</p>
 
-  <p><me>
-\text{Monotone alone is not enough.  Bounded alone is not enough.}
-</me></p>
+  <p>So the theorem uses the two properties together: monotone motion gives a direction, and
+the bound in that direction gives a place to stop.</p>
   </paragraphs>
 
+  <exercise xml:id="checkpoint-15-1-monotone-bounded">
+        <title>Which facts guarantee a limit?</title>
+        <statement>
+          <p>
+            Each choice lists everything you know about a sequence <m>\{a_n\}</m>. Which choice guarantees that the sequence converges?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>a_{n+1}\ge a_n</m> and <m>a_n\le10</m> for every <m>n</m></p></statement>
+            <feedback><p>Yes. The sequence is increasing and bounded above, so the Monotone Convergence Theorem applies. The limit is at most <m>10</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>a_{n+1}\le a_n</m> and <m>a_n\le10</m> for every <m>n</m></p></statement>
+            <feedback><p>The sequence <m>a_n=-n</m> satisfies both conditions and falls without bound. A decreasing sequence needs a floor, and <m>10</m> is a ceiling.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>-10\le a_n\le10</m> for every <m>n</m></p></statement>
+            <feedback><p>The sequence <m>a_n=(-1)^n</m> satisfies this and oscillates forever. Bounds on both sides still leave room to oscillate.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>a_{n+1}&gt;a_n</m> for every <m>n</m></p></statement>
+            <feedback><p>The sequence <m>a_n=n</m> satisfies this and grows without bound.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            For each choice, try to build a divergent sequence that satisfies it. Use <m>n</m>, <m>-n</m>, and <m>(-1)^n</m> as candidates.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            Increasing with <m>a_n\le10</m> for every <m>n</m>. The bound must lie on the side toward which the sequence moves. The other three lists are satisfied by the divergent sequences <m>-n</m>, <m>(-1)^n</m>, and <m>n</m>.
+          </p>
+        </answer>
+      </exercise>
+
   <example xml:id="ex-sec-15-1-sequences-15">
-    <title>a sequence of finite accumulated sums</title>
+    <title>Running totals that stay below <m>2</m></title>
     <p>Define</p>
 
   <p><me>a_n=1+\frac12+\frac14+\cdots+\frac1{2^{n-1}},
@@ -627,8 +783,25 @@ adding more and more terms.</p>
     <p>Sometimes an approximation has no known target value. We can still ask whether all sufficiently late terms are close to one another. A real sequence <m>(a_n)</m> is <em>Cauchy</em> if, for every <m>\varepsilon&gt;0</m>, there is an integer <m>N</m> such that</p><p><me>|a_m-a_n|&lt;\varepsilon\qquad\text{for all }m,n\ge N.</me></p>
     <theorem xml:id="thm-cauchy-sequences"><title>Cauchy criterion for real sequences</title><statement><p>A sequence of real numbers converges to a real number if and only if it is Cauchy.</p></statement><proof><p>If <m>a_n\to L</m>, choose <m>N</m> so that <m>|a_n-L|&lt;\varepsilon/2</m> for all <m>n\ge N</m>. The triangle inequality proves the Cauchy condition.</p><p>Conversely, a Cauchy sequence is bounded: take an eventual distance bound of <m>1</m> from one fixed term and then include the finitely many earlier terms. Define the tail bounds</p><p><me>\ell_N=\inf\{a_n:n\ge N\},\qquad u_N=\sup\{a_n:n\ge N\}.</me></p><p>Here <m>\inf</m> means greatest lower bound and <m>\sup</m> means least upper bound; completeness of the real line ensures both exist. The sequence <m>\ell_N</m> increases and <m>u_N</m> decreases, and both are bounded. The Monotone Convergence Theorem gives their limits. The Cauchy condition implies <m>u_N-\ell_N\to0</m>: if every pair of tail terms has distance less than <m>\varepsilon</m>, the tail's supremum minus its infimum is at most <m>\varepsilon</m>. Their limits are therefore the same number <m>L</m>. Since <m>\ell_N\le a_N\le u_N</m>, squeezing gives <m>a_N\to L</m>.</p></proof></theorem>
     <example xml:id="ex-cauchy-geometric-steps"><title>Controlling all later steps</title><p>If <m>|a_{n+1}-a_n|\le2^{-n}</m> for <m>n\ge0</m>, then for <m>m&gt;n</m> the finite geometric sum gives</p><p><me>|a_m-a_n|\le\sum_{k=n}^{m-1}2^{-k}\le2^{1-n}.</me></p><p>This tends to zero independently of <m>m</m>, so the sequence converges. We have proved existence of a limit before identifying it.</p></example>
-    <warning xml:id="warn-cauchy-adjacent"><title>Adjacent terms are not enough</title><p>The condition <m>|a_{n+1}-a_n|\to0</m> is weaker. For <m>a_n=\ln n</m>, adjacent differences <m>\ln(1+1/n)</m> tend to zero, but <m>|a_{2n}-a_n|=\ln2</m>. This sequence is not Cauchy.</p><p>The criterion depends on the number system being complete. Rational decimal truncations of <m>\sqrt2</m> are Cauchy, yet they have no rational limit. They do have a real limit.</p></warning>
-    <exercise xml:id="exr-cauchy-sequences"><title>Use the quantifiers</title><statement><p>Prove directly that <m>a_n=1/n</m> is Cauchy and that <m>b_n=(-1)^n</m> is not. Why does bounding just <m>|a_{n+1}-a_n|</m> fail to check the definition?</p></statement><hint><p>For <m>m,n\ge N</m>, <m>|1/m-1/n|\le1/N</m>. Opposite-parity indices make the second distance equal to <m>2</m>, however large the indices are. The definition requires every pair of late terms.</p></hint></exercise>
+    <warning xml:id="warn-cauchy-adjacent"><title>Small steps can still travel far</title><p>The condition <m>|a_{n+1}-a_n|\to0</m> is weaker. For <m>a_n=\ln n</m>, adjacent differences <m>\ln(1+1/n)</m> tend to zero, but <m>|a_{2n}-a_n|=\ln2</m>. This sequence is not Cauchy.</p><p>The criterion depends on the number system being complete. Rational decimal truncations of <m>\sqrt2</m> are Cauchy, yet they have no rational limit. They do have a real limit.</p></warning>
+    <exercise xml:id="exr-cauchy-sequences">
+      <title>Every pair of late terms</title>
+      <task>
+        <statement><p>Prove directly that <m>a_n=\frac1n</m> is Cauchy: given <m>\varepsilon&gt;0</m>, find a suitable <m>N</m>.</p></statement>
+        <hint><p>If <m>m,n\ge N</m>, both terms lie in the interval <m>\left(0,\frac1N\right]</m>. How far apart can two points of that interval be?</p></hint>
+        <answer><p>Two points of <m>\left(0,\frac1N\right]</m> differ by less than <m>\frac1N</m>. Choose an integer <m>N\ge\frac1\varepsilon</m>. Then <m>\left|\frac1m-\frac1n\right|&lt;\frac1N\le\varepsilon</m> for all <m>m,n\ge N</m>.</p></answer>
+      </task>
+      <task>
+        <statement><p>Prove that <m>b_n=(-1)^n</m> is not Cauchy.</p></statement>
+        <hint><p>It is enough to find one tolerance <m>\varepsilon</m> that fails for every <m>N</m>. Compare an even index with an odd one.</p></hint>
+        <answer><p>Take <m>\varepsilon=1</m>. For every <m>N</m>, the neighbors <m>b_N</m> and <m>b_{N+1}</m> are <m>2</m> units apart, so no <m>N</m> meets the condition.</p></answer>
+      </task>
+      <task>
+        <statement><p>Let <m>c_n=\sqrt n</m>. Show that <m>c_{n+1}-c_n\to0</m>, and compute <m>c_{4n}-c_n</m>. Is this sequence Cauchy?</p></statement>
+        <hint><p>For the first difference, multiply and divide by <m>\sqrt{n+1}+\sqrt n</m>.</p></hint>
+        <answer><p><m>\sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}\to0</m>, while <m>\sqrt{4n}-\sqrt n=\sqrt n\to\infty</m>. The sequence is not Cauchy. The definition asks about every pair of late terms, and neighbors are only one kind of pair.</p></answer>
+      </task>
+    </exercise>
   </subsection>
 
     <subsection xml:id="subsec-recursive-sequences-fixed-points">
@@ -644,7 +817,7 @@ a_{n+1}=F(a_n).</me></p>
 
   <p><me>a_n\to L,</me></p>
 
-  <p>then the next terms should converge to the same limit:</p>
+  <p>then the shifted sequence converges to the same limit:</p>
 
   <p><me>a_{n+1}\to L.</me></p>
 
@@ -672,26 +845,11 @@ a_{n+1}=F(a_n).</me></p>
 <m>F</m>.</p>
   </note>
 
-  <p>The words “if it converges” are essential.  The fixed-point equation can identify a
-possible limit.  It does not by itself prove that the sequence converges.</p>
-
-
-  <exercise xml:id="checkpoint-15-1-fixed-point-not-enough">
-        <title>Why is a fixed-point equation not a proof of convergence?</title>
-        <statement>
-          <p>
-            If a recursive sequence <m>a_{n+1}=F(a_n)</m> converges to <m>L</m> and <m>F</m> is continuous, then <m>L=F(L)</m>. In your own words, why can that equation identify a possible limit without proving that the sequence actually converges?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            The fixed-point equation is a necessary condition on the limit of a convergent recursion; it does not prove convergence. For <m>a_0=0</m> and <m>a_{n+1}=2-a_n</m>, the terms alternate between <m>0</m> and <m>2</m>, although the map has the fixed point <m>1</m>.
-          </p>
-        </hint>
-      </exercise>
+  <p>The hypothesis that the sequence converges is essential.  The fixed-point equation names
+the candidates for the limit, and convergence needs its own proof.</p>
 
   <example xml:id="ex-sec-15-1-sequences-16">
-    <title>halfway to a target</title>
+    <title>Halfway to a target, again and again</title>
     <p>Let</p>
 
   <p><me>a_0=0,
@@ -752,7 +910,7 @@ Theorem, it converges.</p>
   <figure xml:id="fig-recursive-halfway-to-three">
     <caption>The recursion <m>a_{n+1}=(a_n+3)/2</m> moves halfway to <m>3</m> at each step.</caption>
     <image width="75%">
-      <description><p>The recursion <m>a_{n+1}=(a_n+3)/2</m> moves halfway to <m>3</m> at each step.</p></description><latex-image>
+      <description><p>Dots plotted against n from 0 to 8. They start at height 0, jump to 1.5, then to 2.25, and each later dot covers half of the remaining distance to a dashed horizontal line at height 3.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -788,7 +946,7 @@ Theorem, it converges.</p>
     </example>
 
   <example xml:id="ex-sec-15-1-sequences-17">
-    <title>fixed point is not enough</title>
+    <title>A fixed point that the sequence circles forever</title>
     <p>Consider</p>
 
   <p><me>a_0=0,
@@ -809,24 +967,69 @@ a_{n+1}=2-a_n.</me></p>
 
   <p>But the sequence itself is</p>
 
-  <p><me>0,\ 2,\ 0,\ 2,\ 0,\ 2,\ldots.</me></p>
+  <p><me>0,\ 2,\ 0,\ 2,\ 0,\ 2,\ldots,</me></p>
 
-  <p>It does not converge to <m>1</m>.  It does not converge at all.</p>
+  <p>which diverges.</p>
 
-  <p>The fixed-point equation found a possible landing place, but the sequence never lands.</p>
+  <p>The fixed-point equation gives the only candidate, <m>1</m>, and every term stays at distance
+<m>1</m> from it.  Only the start <m>a_0=1</m> produces a convergent sequence, the constant one.</p>
 
   </example>
   <note xml:id="note-sec-15-1-sequences-117">
-    <title>Moral</title>
+    <title>What the fixed-point equation provides</title>
       <p>For a recursive sequence, the equation</p>
         <p><me>L=F(L)</me></p>
-      <p>can identify possible limits.  It does not prove convergence.  To prove convergence, we
-need more information, such as monotonicity and boundedness, or another argument that
-controls the iteration.</p>
+      <p>identifies the possible limits.  A proof of convergence needs more information, such as
+monotonicity and boundedness, or another argument that controls the iteration.</p>
   </note>
 
-  <p>The next section uses sequences in a new way.  Instead of studying a list of terms
-directly, we build a new sequence by adding the first <m>n</m> terms.  If those partial sums
+  <exercise xml:id="checkpoint-15-1-fixed-point-not-enough">
+        <title>Two recursions with the same fixed point</title>
+        <statement>
+          <p>
+            Consider
+          </p>
+          <p><me>a_{n+1}=2a_n-4\qquad\text{and}\qquad b_{n+1}=\frac{b_n+4}2,\qquad a_0=b_0=5.</me></p>
+          <p>
+            Show that both rules have the fixed point <m>4</m>. Compute three more terms of each sequence. What happens to the distance from <m>4</m> at each step, and which sequence converges?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Solve <m>L=2L-4</m> and <m>L=\frac{L+4}2</m>. For the distances, subtract <m>4</m> from both sides of each rule and factor.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            Both equations give <m>L=4</m>. The first sequence is <m>5,6,8,12,\ldots</m> and the second is <m>5,4.5,4.25,4.125,\ldots</m>. Since <m>a_{n+1}-4=2(a_n-4)</m>, the first distance doubles and the sequence diverges to infinity. Since <m>b_{n+1}-4=\frac12(b_n-4)</m>, the second distance is halved and <m>b_n\to4</m>. The fixed-point equation is satisfied in both cases, so it cannot tell them apart.
+          </p>
+        </answer>
+      </exercise>
+
+  <aside xml:id="aside-15-1-nested-square-roots">
+    <title>A tower of square roots that knows <m>\pi</m></title>
+    <p>
+      Start with <m>a_0=0</m> and repeat the rule <m>a_{n+1}=\sqrt{2+a_n}</m>:
+    </p>
+    <p><me>\sqrt2,\qquad \sqrt{2+\sqrt2},\qquad \sqrt{2+\sqrt{2+\sqrt2}},\ \ldots\ \approx\ 1.4142,\ 1.8478,\ 1.9616,\ \ldots</me></p>
+    <p>
+      The fixed-point equation <m>L=\sqrt{2+L}</m> gives <m>L^2-L-2=0</m>, so <m>L=2</m>, since the other root, <m>-1</m>, is negative. The terms increase and stay below <m>2</m>, so they do converge to <m>2</m>.
+    </p>
+    <p>
+      There is an angle hiding in the rule. The half-angle formula says that <m>2+2\cos\theta=4\cos^2\frac\theta2</m>, so if <m>a_n=2\cos\theta</m> with <m>0\le\theta\le\frac\pi2</m>, then <m>a_{n+1}=2\cos\frac\theta2</m>. Each square root cuts an angle in half. Since <m>a_0=0=2\cos\frac\pi2</m>,
+    </p>
+    <p><me>a_n=2\cos\left(\frac{\pi}{2^{n+1}}\right).</me></p>
+    <p>
+      The angle shrinks to <m>0</m>, and the terms approach <m>2\cos0=2</m>. The small gap that remains contains <m>\pi</m>: by the other half-angle formula, <m>\sqrt{2-a_n}=2\sin\frac{\pi}{2^{n+2}}</m>, which is close to <m>\frac{2\pi}{2^{n+2}}</m>. Therefore
+    </p>
+    <p><me>2^{n+1}\sqrt{2-a_n}\to\pi.</me></p>
+    <p>
+      With <m>n=1</m> this is <m>4\sqrt{2-\sqrt2}\approx3.0615</m>. Try <m>n=2</m> and <m>n=3</m> on a calculator.
+    </p>
+  </aside>
+
+  <p>The next section uses sequences in a new way.  From a list of terms we build a new
+sequence by adding the first <m>n</m> terms.  If those partial sums
 settle toward a limit, we will call the result an infinite sum.</p>
     </subsection>
 

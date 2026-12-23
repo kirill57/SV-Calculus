@@ -11,13 +11,13 @@
   <figure xml:id="fig-chapter9-ftc-map">
     <caption>The Fundamental Theorem connects rate, accumulation, antiderivative, and net change.</caption>
     <image width="75%">
-      <description><p>The Fundamental Theorem connects rate, accumulation, antiderivative, and net change.</p></description><latex-image>
+      <description><p>A diagram with four boxes. In the top row, an arrow labeled accumulate leads from the box for a rate or height <m>f(x)</m> to the box for the accumulation function <m>A(x)</m>, and an arrow labeled differentiate leads back. In the bottom row, an arrow labeled endpoint subtraction leads from the box for an antiderivative <m>F</m> to the box for net change, <m>F(b)-F(a)</m>. A note says that the constant in an antiderivative cancels.</p></description><latex-image>
 \begin{tikzpicture}[every node/.style={font=\small}, &gt;=stealth]
   \node[draw, rounded corners, align=center, minimum width=3.4cm, minimum height=1cm] (f)
     at (0,3) {rate or height\\ \(f(x)\)};
 
   \node[draw, rounded corners, align=center, minimum width=4.3cm, minimum height=1cm] (A)
-    at (7.5,3) {accumulation function\\ \(A(x)=\displaystyle\int_a^x f(t)\,dt\)};
+    at (7.5,3) {accumulation function\\[3pt] \(A(x)=\displaystyle\int_a^x f(t)\,dt\)};
 
   \draw[-&gt;, thick] (f) -- node[above] {accumulate} (A);
   \draw[-&gt;, thick] (A) to[bend left=15] node[below] {differentiate} (f);
@@ -35,7 +35,7 @@
     </image>
   </figure>
 
-  <p>Here is the working summary.</p>
+  <p>The table collects the working formulas of the chapter.</p>
 
   <table xml:id="tab-sec-9-7-chapter-review-and-discovery-problems-2">
     <title>Chapter map</title><tabular halign="left" width="100%">
@@ -96,23 +96,52 @@ orientation</p></cell>
     </tabular>
   </table>
 
-  <p>The most common mistakes come from forgetting one of these meanings.  A definite
+  <p>Most mistakes in this chapter come from losing one of these meanings.  A definite
 integral is signed accumulation.  An indefinite integral is a family of functions.  A
 substitution changes both the integrand and the limits.  A formula for an
 antiderivative must be valid on the interval where it is used.</p>
 
   <exercise xml:id="checkpoint-9-7-two-directions">
-        <title>How do the two parts of the Fundamental Theorem connect?</title>
-        <statement>
+        <title>Around the loop in both directions</title>
+        <introduction>
           <p>
-            Part I differentiates an accumulation and recovers the integrand. Part II integrates a derivative and recovers net change. In your own words, why are these not two unrelated formulas, but the same hinge of calculus read in opposite directions?
+            Let <m>F(x)=x^3+5</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            One direction starts with a rate and builds a running total. The other starts with a running total and reads its rate. Each undoes the other.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Integrate first, then differentiate: find <m>G(x)=\displaystyle\int_1^xF(t)\,dt</m> explicitly and compute <m>G'(x)</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Part I predicts the result, so the explicit computation is a check.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>G(x)=\left(\frac{t^4}4+5t\right)\Big|_1^x=\frac{x^4}4+5x-\frac{21}4</m>, so <m>G'(x)=x^3+5=F(x)</m>. The original function returns completely.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Differentiate first, then integrate: compute <m>\displaystyle\int_1^xF'(t)\,dt</m>. How does the result compare with <m>F(x)</m>, and what extra piece of information would recover <m>F</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Use Part II with the antiderivative <m>F</m> itself.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>\int_1^x3t^2\,dt=x^3-1=F(x)-F(1)</m>. Differentiation erased the constant <m>5</m>, so the integral returns only the change since <m>x=1</m>. The starting value <m>F(1)=6</m> restores the rest: <m>F(x)=F(1)+\int_1^xF'(t)\,dt</m>.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -120,9 +149,7 @@ antiderivative must be valid on the interval where it is used.</p>
   <subsection xml:id="subsec-skills-ftc-substitution">
     <title>Skills: FTC and substitution</title>
 
-  <p>The following problems are meant to build fluency.  In each problem, first identify
-which idea is being used: FTC Part I, FTC Part II, an indefinite integral, substitution,
-or orientation.</p>
+  <p>These problems build fluency.  In each one, first identify which idea is being used: FTC Part I, FTC Part II, an indefinite integral, substitution, or orientation.</p>
 
   <paragraphs>
     <title>A. Differentiate accumulation functions</title>
@@ -344,6 +371,49 @@ your derivative.</p>
       </li>
     </ol></p>
   </paragraphs>
+
+  <exercise xml:id="checkpoint-9-7-substitution-orientation">
+        <title>Flip the interval</title>
+        <introduction>
+          <p>
+            Let <m>f</m> be continuous on <m>[0,2]</m>, and substitute <m>x=2-u</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Convert the step <m>dx</m> and both limits, and show that <m>\displaystyle\int_0^2f(x)\,dx=\int_0^2f(2-u)\,du</m>. What happened to the minus sign?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Here <m>dx=-du</m>, and <m>x=0</m> corresponds to <m>u=2</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>\int_0^2f(x)\,dx=\int_2^0f(2-u)(-du)=\int_0^2f(2-u)\,du</m>. The sign from <m>dx=-du</m> and the sign from putting the limits back in increasing order cancel. Both came from the same reversal of direction.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Use the flip to evaluate <m>\displaystyle\int_0^2x(2-x)^5\,dx</m> without expanding a fifth power.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              After the flip, the fifth power belongs to <m>u</m> alone.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>\int_0^2(2-u)u^5\,du=\left(\frac{u^6}3-\frac{u^7}7\right)\Big|_0^2=\frac{64}3-\frac{128}7=\frac{64}{21}\approx3.05</m>.
+            </p>
+          </answer>
+        </task>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-chapter9-concept-checks">
@@ -412,9 +482,9 @@ a definite integral?</p>
 this have to do with orientation?</p>
       </li>
       <li>
-        <p>Why is it dangerous to use</p>
+        <p>What goes wrong when</p>
           <p><me>-\frac1x</me></p>
-        <p>as an antiderivative for <m>1/x^2</m> across an interval containing <m>0</m>?</p>
+        <p>is used as an antiderivative for <m>1/x^2</m> across an interval containing <m>0</m>?</p>
       </li>
       <li>
         <p>Explain the sentence:</p>
@@ -485,17 +555,31 @@ f(x^2)-f(\sin x).</me></p>
     </ol></p>
 
   <exercise xml:id="checkpoint-9-7-three-meanings">
-        <title>What three different things can an integral sign mean?</title>
+        <title>Number, family, or function?</title>
         <statement>
           <p>
-            This chapter uses <m>\int_a^b f(x)\,dx</m>, <m>\int f(x)\,dx</m>, and <m>A(x)=\int_a^x f(t)\,dt</m>. In your own words, why must you decide, before computing, whether you are looking at a signed number, a family of functions, or a new function of a moving endpoint?
+            For each expression, say whether it is a number, a family of functions, or a single function of <m>x</m>. Then evaluate it.
           </p>
+          <p><me>\int_0^32t\,dt,
+\qquad
+\int2x\,dx,
+\qquad
+\int_0^x2t\,dt,
+\qquad
+\frac{d}{dx}\int_0^32t\,dt,
+\qquad
+\frac{d}{dx}\int_0^x2t\,dt.</me></p>
         </statement>
         <hint>
           <p>
-            The same symbol is doing three jobs: completed accumulation, the antiderivative family, and accumulation as a function of the stopping point.
+            Look at the limits first: two fixed limits, no limits, or a limit that contains <m>x</m>.
           </p>
         </hint>
+        <answer>
+          <p>
+            In order: the number <m>9</m>; the family <m>x^2+C</m>; the function <m>x^2</m>; the function that is <m>0</m> everywhere, because the integral inside is the constant <m>9</m>; and the function <m>2x</m>, by Part I.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -564,7 +648,7 @@ continuous at <m>x</m>, that average must approach <m>f(x)</m>.</p>
           <p><me>A'(x)=x^2.</me></p>
       </li>
       <li>
-        <p>Explain why this proof did not need an antiderivative formula for <m>t^2</m>.</p>
+        <p>Explain why this proof works without an antiderivative formula for <m>t^2</m>.</p>
       </li>
       <li>
         <p>Repeat the same strategy for</p>
@@ -580,8 +664,7 @@ continuous at <m>x</m>, that average must approach <m>f(x)</m>.</p>
 
   <note xml:id="note-sec-9-7-chapter-review-and-discovery-problems-118">
     <title>What the proof tests</title>
-      <p>FTC Part I is not a trick for differentiating integral notation.  It is the statement that
-the average height over a shrinking interval approaches the current height.</p>
+      <p>FTC Part I is a statement about averages: the average height over a shrinking interval approaches the current height.</p>
   </note>
   </subsection>
 
@@ -653,7 +736,7 @@ R(t)\text{ (liters/minute)} \amp 2.0 \amp 2.8 \amp 3.4 \amp 3.0 \amp 2.2 \amp 1.
   <figure xml:id="fig-reconstruct-from-rate-data">
     <caption>To reconstruct <m>Q(t)</m>, accumulate the measured rate <m>R(t)</m>.</caption>
     <image width="75%">
-      <description><p>To reconstruct <m>Q(t)</m>, accumulate the measured rate <m>R(t)</m>.</p></description><latex-image>
+      <description><p>Nine measured rates, one per minute from <m>t=0</m> to <m>t=8</m>, joined by line segments. The rate starts at 2.0 liters per minute, climbs to its peak of 3.4 at <m>t=2</m>, and then falls steadily to 0.5 at <m>t=8</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -743,10 +826,35 @@ overflow by <m>t=8</m>?</p>
 
   <note xml:id="note-sec-9-7-chapter-review-and-discovery-problems-119">
     <title>What the project tests</title>
-      <p>A rate graph is not the same thing as the quantity graph.  The rate tells the slope of
-the quantity.  The quantity is reconstructed by accumulation.</p>
+      <p>The rate graph gives the slope of the quantity graph at each time.  The quantity itself is reconstructed by accumulating the rate from a known starting value.</p>
   </note>
-  </paragraphs></subsection>
+  </paragraphs>
+
+  <aside xml:id="aside-9-7-phone-drift">
+    <title>A phone that travels 65 kilometers without leaving the table</title>
+    <p>
+      A phone contains an accelerometer. Two accumulations turn acceleration into position:
+    </p>
+    <p><me>v(t)=v(0)+\int_0^ta(u)\,du,
+\qquad
+s(t)=s(0)+\int_0^tv(u)\,du.</me></p>
+    <p>
+      In principle a phone could follow its own path this way, with no satellites. Suppose the sensor of a well-calibrated phone reads too high by a constant <m>0.01</m> meters per second squared, about one thousandth of gravity, and leave the phone at rest on a table. From its own readings the phone computes
+    </p>
+    <p><me>v(t)=\int_0^t0.01\,du=0.01t,
+\qquad
+s(t)=\int_0^t0.01u\,du=0.005t^2.</me></p>
+    <p>
+      After one minute it believes it has moved <m>0.005(60)^2=18</m> meters. After one hour the figure is <m>0.005(3600)^2=64{,}800</m> meters, about <m>65</m> kilometers.
+    </p>
+    <p>
+      Accumulation adds up the error along with the signal. One integration turns a constant error into linear growth, and a second turns it into quadratic growth. Submarines and spacecraft do navigate by integrating acceleration, with far better sensors, and they still correct the running total from time to time with an outside measurement of position.
+    </p>
+    <p>
+      Make the sensor <m>100</m> times more accurate. How long does the drift now take to reach <m>18</m> meters?
+    </p>
+  </aside>
+  </subsection>
 
   <subsection xml:id="subsec-chapter9-hook-applications">
     <title>Where this points</title>
@@ -761,35 +869,17 @@ the quantity.  The quantity is reconstructed by accumulation.</p>
 
   <p><me>\int_a^b f(x)\,dx=F(b)-F(a).</me></p>
 
-  <p>That changes what we can do.</p>
-
-  <p>The next chapter asks what integrals can measure.  Area under a curve was only the
-first picture.  The same accumulation idea will measure many quantities:</p>
+  <p>The next chapter asks what integrals can measure.  Area under a curve was the first picture, and the same accumulation idea measures many other quantities:</p>
 
   <table><title>Quantities measured by integrals</title><tabular width="100%" halign="left"><col width="30%"/><col width="33%"/><col width="37%"/><row><cell><p><em>quantity</em></p></cell><cell><p><em>small piece</em></p></cell><cell><p><em>integral</em></p></cell></row><row><cell><p>area between curves</p></cell><cell><p>height difference<m>\cdot dx</m></p></cell><cell><p><m>\displaystyle\int (</m>top<m>-</m>bottom<m>)\,dx</m></p></cell></row><row><cell><p>volume by slices</p></cell><cell><p>cross-sectional area<m>\cdot dx</m></p></cell><cell><p><m>\displaystyle\int A(x)\,dx</m></p></cell></row><row><cell><p>mass of a rod</p></cell><cell><p>density<m>\cdot dx</m></p></cell><cell><p><m>\displaystyle\int \rho(x)\,dx</m></p></cell></row><row><cell><p>work by a variable force</p></cell><cell><p>force<m>\cdot dx</m></p></cell><cell><p><m>\displaystyle\int F(x)\,dx</m></p></cell></row><row><cell><p>average value</p></cell><cell><p>accumulated height divided by length</p></cell><cell><p><m>\displaystyle \frac1{b-a}\int_a^b f(x)\,dx</m></p></cell></row></tabular></table>
 
-  <p>The pattern will not change:</p>
+  <p>One pattern covers every row:</p>
 
   <p><me>
 \text{identify a small piece, add all the pieces, and take the limit.}
 </me></p>
 
-  <p>What changes is the shape of the small piece.  That is where applications of the
-integral begin.</p>
-
-  <exercise xml:id="checkpoint-9-7-substitution-orientation">
-        <title>What must you carry along when you change variables or reverse direction?</title>
-        <statement>
-          <p>
-            A substitution changes the integrand, and reversing an interval changes the sign. In your own words, why are orientation and the new limits part of the meaning of the integral rather than extra bookkeeping?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            The small piece being added is height times oriented step. Changing the coordinate or the direction changes that step, so the description of the accumulation must change with it.
-          </p>
-        </hint>
-      </exercise>
+  <p>Each application begins by finding the shape of its small piece.</p>
 
   </subsection>
 

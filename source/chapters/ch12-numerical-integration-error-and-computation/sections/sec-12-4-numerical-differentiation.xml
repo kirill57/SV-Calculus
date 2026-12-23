@@ -1,14 +1,14 @@
 <section xml:id="sec-12-4-numerical-differentiation">
   <title>Numerical differentiation</title>
 
-  <introduction><p>Finite differences estimate derivatives from sampled values. Their truncation error decreases as the step shrinks under suitable smoothness assumptions, but subtracting nearby values and dividing by a small step can amplify measurement and rounding errors. We will examine this tradeoff.</p></introduction><subsection xml:id="subsec-forward-backward-centered-differences">
+  <introduction><p>Finite differences estimate derivatives from sampled values. For smooth functions their truncation error decreases as the step shrinks. At the same time, subtracting nearby values and dividing by a small step amplifies measurement and rounding errors. We will examine this tradeoff and find the step that balances the two.</p></introduction><subsection xml:id="subsec-forward-backward-centered-differences">
     <title>Forward, backward, and centered differences</title>
 
   <p>The derivative at <m>a</m> is</p>
 
   <p><me>f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}.</me></p>
 
-  <p>If <m>h</m> is small but not zero, the quotient</p>
+  <p>For a small nonzero <m>h</m>, the quotient</p>
 
   <p><me>\frac{f(a+h)-f(a)}{h}</me></p>
 
@@ -42,7 +42,7 @@ difference balances both sides.</p>
   <figure xml:id="fig-finite-difference-secants">
     <caption>Forward, backward, and centered differences approximate the tangent slope using nearby secant slopes.</caption>
     <image width="75%">
-      <description><p>Forward, backward, and centered differences approximate the tangent slope using nearby secant slopes.</p></description><latex-image>
+      <description><p>A rising concave-up curve with marked points above <m>a-h</m>, <m>a</m>, and <m>a+h</m>. A dotted secant joins the first two points, a dashed secant joins the last two, and a dash-dotted secant joins the outer two. A solid tangent line passes through the middle point. The dash-dotted secant is nearly parallel to the tangent.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -66,7 +66,7 @@ difference balances both sides.</p>
 \addplot[only marks, mark=*] coordinates {(-0.6,0.54881) (0,1) (0.6,1.82212)};
 
 \node[anchor=west] at (axis cs:0.42,1.32) {forward};
-\node[anchor=east] at (axis cs:-0.38,0.78) {backward};
+\node[anchor=south east] at (axis cs:-0.42,0.80) {backward};
 \node[anchor=south] at (axis cs:0,1.52) {centered};
 \node[anchor=west] at (axis cs:-0.58,0.38) {tangent};
 \end{axis}
@@ -77,21 +77,50 @@ difference balances both sides.</p>
 
 
   <exercise xml:id="checkpoint-12-4-three-differences">
-        <title>What are forward, backward, and centered differences measuring?</title>
-        <statement>
+        <title>How fast is the tide rising?</title>
+        <introduction>
           <p>
-            Each finite-difference formula is the slope of a secant. In your own words, what geometric distinction is there among looking right, looking left, and balancing both sides, and why does that distinction matter at the endpoint of a data table?
+            A tide gauge reads <m>1.2</m> m at 2:00, <m>1.9</m> m at 3:00, and <m>2.3</m> m at 4:00.
           </p>
-        </statement>
-        <hint>
-          <p>
-            A centered difference needs a point on each side. At a left endpoint there is no data to the left, so a forward difference may be the only available estimate.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Estimate the rate of rise at 3:00 with a backward, a forward, and a centered difference. How is the centered value related to the other two?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Use <m>h=1</m> hour. The centered difference spans two hours.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              Backward: <m>1.9-1.2=0.7</m> m/h. Forward: <m>2.3-1.9=0.4</m> m/h. Centered: <m>\frac{2.3-1.2}{2}=0.55</m> m/h, the average of the other two.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Which of the three formulas can you use at 2:00 with these readings, and what does it give?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              List the readings each formula needs at the time 2:00.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              Only the forward difference, since the readings begin at 2:00. It gives <m>0.7</m> m/h, the same quotient that served as the backward difference at 3:00.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   <example xml:id="ex-sec-12-4-numerical-differentiation-1">
-    <title>differentiating from values</title>
+    <title>Three estimates of the slope of <m>e^x</m> at <m>0</m></title>
     <p>Estimate</p>
 
   <p><me>\frac{d}{dx}e^x\Big|_{x=0}</me></p>
@@ -133,7 +162,7 @@ difference balances both sides.</p>
 1.001668.</me></p>
 
   <table xml:id="tab-sec-12-4-numerical-differentiation-2">
-    <title>differentiating from values</title><tabular halign="left" width="100%">
+    <title>Errors of the three quotients with <m>h=0.1</m></title><tabular halign="left" width="100%">
       <col width="33.3%"/><col width="33.3%"/><col width="33.4%"/><row bottom="minor">
         <cell><p><alert>method</alert></p></cell>
         <cell><p><alert>approximation</alert></p></cell>
@@ -158,7 +187,7 @@ difference balances both sides.</p>
   </table>
 
   <p>The centered difference is much better here because the errors from the left and right
-partly cancel.</p>
+largely cancel.</p>
     </example>
   </subsection>
 
@@ -194,21 +223,45 @@ when the same step size is used.</p>
 
 
   <exercise xml:id="checkpoint-12-4-truncation-error">
-        <title>Why is a centered difference usually more accurate than a one-sided one?</title>
-        <statement>
+        <title>Exact errors for <m>x^3</m></title>
+        <introduction>
           <p>
-            Truncation error is the error from replacing a limit by a finite step. In your own words, why are forward and backward errors typically of size about <m>h</m>, while the centered error is typically of size about <m>h^2</m>?
+            For <m>f(x)=x^3</m> at <m>a=2</m>, the true derivative is <m>12</m>, and the errors can be found by algebra.
           </p>
-        </statement>
-        <hint>
-          <p>
-            The finite quadratic remainder identities show that the terms proportional to the step have opposite signs and cancel in the centered quotient.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Expand <m>(2+h)^3</m> and <m>(2-h)^3</m>. Find formulas for the error of the forward difference and the error of the centered difference.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              <m>(2+h)^3=8+12h+6h^2+h^3</m>. Changing <m>h</m> to <m>-h</m> changes the sign of two terms.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              Forward: <m>\frac{12h+6h^2+h^3}{h}-12=6h+h^2</m>. Centered: <m>\frac{24h+2h^3}{2h}-12=h^2</m>. The <m>6h^2</m> terms of the two expansions are equal, so they cancel in the subtraction.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Evaluate both errors at <m>h=0.1</m> and <m>h=0.05</m>. What does halving the step do to each?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              Forward: <m>0.61</m> and <m>0.3025</m>, about one half. Centered: <m>0.01</m> and <m>0.0025</m>, exactly one quarter.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   <example xml:id="ex-sec-12-4-numerical-differentiation-2">
-    <title>why the centered error is small</title>
+    <title>Predicting both errors for <m>e^x</m> before computing them</title>
     <p>For <m>f(x)=e^x</m>, all derivatives equal <m>e^x</m>.  At <m>a=0</m>,</p>
 
   <p><me>f'(0)=f''(0)=f'''(0)=1.</me></p>
@@ -237,7 +290,7 @@ when the same step size is used.</p>
 
   <p><me>0.001668.</me></p>
 
-  <p>The finite remainder estimate tells us how the error behaves.</p>
+  <p>The remainder estimates predict the size of each error from <m>h</m> and the derivatives alone.</p>
     </example>
   </subsection>
 
@@ -248,17 +301,16 @@ when the same step size is used.</p>
 
   <p><me>\text{make \(h\) smaller.}</me></p>
 
-  <p>But computation has another error source.</p>
+  <p>Computation has another error source.</p>
 
-  <p>A computer does not usually store real numbers exactly.  It stores rounded
-approximations.  When two nearly equal rounded numbers are subtracted, the small
-difference may lose important digits.</p>
+  <p>A computer stores most real numbers as rounded approximations.  When two nearly equal
+rounded numbers are subtracted, their leading digits cancel, and the small difference keeps only a few correct digits.</p>
 
-  <p>That is exactly what finite differences do.</p>
+  <p>Every finite difference contains such a subtraction.  The numerator</p>
 
   <p><me>f(a+h)-f(a)</me></p>
 
-  <p>subtracts two nearby values.  When <m>h</m> is very small, these values are very close.</p>
+  <p>subtracts two nearby values, and they move closer together as <m>h</m> shrinks.</p>
 
   <p>Suppose the computed values of <m>f(a+h)</m> and <m>f(a)</m> each have possible absolute
 error at most <m>\eta</m>.  Then the numerator</p>
@@ -291,7 +343,7 @@ as</p>
 
   <p>as an approximation to <m>f'(0)</m> for <m>f(x)=e^x</m>.  The true value is <m>1</m>.</p>
 
-  <p>A typical double-precision computation may look like this:</p>
+  <p>Double-precision arithmetic, which keeps about <m>16</m> digits, gives values such as these:</p>
 
   <p><me>\begin{array}{c|c|c}
 h \amp \dfrac{e^h-1}{h} \amp \text{absolute error}\\
@@ -305,17 +357,17 @@ h \amp \dfrac{e^h-1}{h} \amp \text{absolute error}\\
 
   <p>At first the error decreases.  Then it increases.</p>
 
-  <p>The mathematical limit is still true:</p>
+  <p>The limit itself is unchanged:</p>
 
   <p><me>\lim_{h\to0}\frac{e^h-1}{h}=1.</me></p>
 
-  <p>But the computer is not taking a mathematical limit.  It is doing arithmetic with rounded
-numbers.</p>
+  <p>The computer evaluates the quotient with rounded numbers, so its values approach the limit only
+until rounding takes over.</p>
   </paragraphs>
   </subsection>
 
   <subsection xml:id="subsec-why-smaller-h-not-always-better">
-    <title>Why smaller <m>h</m> is not always better</title>
+    <title>The best step lies in the middle</title>
 
   <p>There are two competing errors.</p>
 
@@ -346,28 +398,71 @@ decreases.</p>
 
   <p><me>\frac{C_2\eta}{h}.</me></p>
 
-  <p>So centered differences often allow a smaller error before roundoff takes over, but they
-do not escape the problem entirely.</p>
+  <p>So centered differences reach a smaller error before roundoff takes over.  They too have a best
+step, and calculus finds it.</p>
+
+  <example xml:id="ex-12-4-best-step">
+    <title>The best step for differentiating <m>e^x</m> in double precision</title>
+    <p>For <m>f(x)=e^x</m> at <m>0</m>, the forward difference has truncation error about <m>h/2</m>.  Double precision
+rounds numbers near <m>1</m> with an error of at most about <m>\eta=1.1\times10^{-16}</m>, so the roundoff error is at most about <m>2\eta/h</m>.  Minimize</p>
+    <p><me>E(h)=\frac h2+\frac{2\eta}{h},\qquad h>0.</me></p>
+    <p>Setting the derivative to zero gives</p>
+    <p><me>E'(h)=\frac12-\frac{2\eta}{h^2}=0,\qquad h=2\sqrt\eta\approx2.1\times10^{-8}.</me></p>
+    <p>At this step the two terms are equal, and <m>E=2\sqrt\eta\approx2.1\times10^{-8}</m>.  The table above agrees: its smallest error occurs at <m>h=10^{-8}</m>.</p>
+    <p>For the centered difference the two parts are about <m>h^2/6</m> and <m>\eta/h</m>.  Then</p>
+    <p><me>E'(h)=\frac h3-\frac{\eta}{h^2}=0,\qquad h=(3\eta)^{1/3}\approx6.9\times10^{-6}.</me></p>
+    <p>Since <m>\eta/h=h^2/3</m> at this step, the total is <m>E=\frac{h^2}{6}+\frac{h^2}{3}=\frac{h^2}{2}\approx2.4\times10^{-11}</m>.</p>
+    <p>Function values with <m>16</m> correct digits yield about <m>8</m> correct digits of the derivative with a forward difference and between <m>10</m> and <m>11</m> with a centered one.  The step that achieves this is far larger than the smallest number the computer can hold.</p>
+  </example>
 
   <note xml:id="note-sec-12-4-numerical-differentiation-63">
-    <title>Practical lesson</title>
-      <p>For numerical derivatives, do not blindly make <m>h</m> extremely small.</p>
-      <p>Use a moderately small <m>h</m>, compare several step sizes, and prefer centered differences
-when the data allow them.</p>
+    <title>Choosing a step in practice</title>
+      <p>Use a moderately small <m>h</m>, and compare the results for several step sizes.</p>
+      <p>Prefer centered differences when the data allow them.</p>
   </note>
 
   <exercise xml:id="checkpoint-12-4-smaller-h-not-always-better">
-        <title>Why is smaller <m>h</m> not always better?</title>
-        <statement>
+        <title>Set the time step of a motion sensor</title>
+        <introduction>
           <p>
-            Making <m>h</m> smaller reduces truncation error, yet a computer experiment can show the error decreasing and then increasing. In your own words, what competing error is growing, and why is numerical differentiation more delicate than numerical integration?
+            A sensor reports position with an error of at most <m>0.005</m> m, and velocity is computed with a centered difference of step <m>h</m> seconds. For the motion being studied, <m>|s'''|\le6</m> m/s<m>^3</m>, so the truncation error is at most <m>\frac{6h^2}{6}=h^2</m>. The total error is at most
+            <me>E(h)=h^2+\frac{0.005}{h}\quad\text{m/s}.</me>
           </p>
-        </statement>
-        <hint>
-          <p>
-            Finite differences subtract nearby values and divide by a small number. Roundoff (or measurement noise) is magnified by division by <m>h</m>. Integration can average zero-mean noise; differentiation amplifies errors through division by the small step.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Where does the term <m>\frac{0.005}{h}</m> come from? Compute <m>E(h)</m> for <m>h=0.5</m>, <m>h=0.1</m>, and <m>h=0.01</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Two readings, each off by up to <m>0.005</m>, are subtracted and the result is divided by <m>2h</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The numerator can be off by <m>2(0.005)</m>, and dividing by <m>2h</m> gives <m>\frac{0.005}h</m>. The values are <m>E(0.5)=0.26</m>, <m>E(0.1)=0.06</m>, and <m>E(0.01)\approx0.50</m>. The smallest step is the worst of the three.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Find the step that makes <m>E(h)</m> smallest, and the value of <m>E</m> there.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Solve <m>E'(h)=2h-\frac{0.005}{h^2}=0</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>h^3=0.0025</m>, so <m>h\approx0.136</m> s and <m>E\approx0.018+0.037=0.055</m> m/s.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -399,21 +494,21 @@ s(t) \amp 0.0 \amp 1.8 \amp 7.9 \amp 18.2 \amp 32.1
 
   <p>position units per time unit.</p>
 
-  <p>At the left endpoint <m>t=0</m>, a centered difference using <m>t=-1</m> is not available.  We
-may use a forward difference:</p>
+  <p>At the left endpoint <m>t=0</m>, a centered difference would need a reading at <m>t=-1</m>, before the
+data begin.  We use a forward difference:</p>
 
   <p><me>\frac{s(1)-s(0)}{1}
 =
 1.8.</me></p>
 
-  <p>At the right endpoint <m>t=4</m>, we may use a backward difference:</p>
+  <p>At the right endpoint <m>t=4</m>, we use a backward difference:</p>
 
   <p><me>\frac{s(4)-s(3)}{1}
 =
 13.9.</me></p>
 
   <table xml:id="tab-sec-12-4-numerical-differentiation-3">
-    <title>Data, endpoints, and one-sided differences</title><tabular halign="left" width="100%">
+    <title>Which difference is available where</title><tabular halign="left" width="100%">
       <col width="33.3%"/><col width="33.3%"/><col width="33.4%"/><row bottom="minor">
         <cell><p><alert>point</alert></p></cell>
         <cell><p><alert>available estimate</alert></p></cell>
@@ -437,14 +532,87 @@ may use a forward difference:</p>
     </tabular>
   </table>
 
-  <p>This is common in applications.  The best formula is not only a matter of accuracy.
-It also depends on which measurements are available.</p>
+  <p>In applications, the choice of formula depends on accuracy and on which measurements are available.</p>
+
+  <exercise xml:id="checkpoint-12-4-speed-at-the-last-reading">
+        <title>Speed at the last reading</title>
+        <statement>
+          <p>
+            A cart's position <m>s</m>, in meters, is <m>0.0,\ 1.8,\ 7.9,\ 18.2,\ 32.1</m> at the times <m>t=0,1,2,3,4</m> seconds. Which number is the backward difference estimate of its velocity at <m>t=4</m>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>13.9</m> m/s</p></statement>
+            <feedback><p>Yes. The last two readings give <m>\frac{32.1-18.2}{1}=13.9</m>. Since the cart is speeding up, the true velocity at <m>t=4</m> is probably somewhat larger.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>12.1</m> m/s</p></statement>
+            <feedback><p>This is <m>\frac{s(4)-s(2)}{2}</m>, the centered difference at <m>t=3</m>, the middle of the interval it uses.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>8.0</m> m/s</p></statement>
+            <feedback><p>This is about <m>\frac{32.1}{4}</m>, the average velocity over the whole four seconds. A derivative estimate uses readings close to <m>t=4</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>-13.9</m> m/s</p></statement>
+            <feedback><p>The sign shows that the numerator was reversed. Subtract the earlier position from the later one.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            A backward difference uses the reading at the point and the one before it.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>\frac{s(4)-s(3)}{1}=\frac{32.1-18.2}{1}=13.9</m> m/s.
+          </p>
+        </answer>
+      </exercise>
+
+  <aside xml:id="aside-12-4-edge-detection">
+    <title>How a computer sees an edge</title>
+    <p>
+      A black-and-white photograph is a table of brightness values, from <m>0</m> for black to <m>255</m> for white. Here is part of one row, crossing from a dark door to a bright wall. Below each inner pixel is the centered difference of its neighbors, <m>\frac12(\text{right}-\text{left})</m>.
+    </p>
+    <image width="80%">
+      <description><p>A row of ten gray squares with brightness values 52, 50, 53, 51, 60, 140, 182, 181, 183, and 180, dark on the left and light on the right. Under the eight inner squares a bar chart shows the centered differences 0.5, 0.5, 3.5, 44.5, 61, 20.5, 0.5, and negative 0.5. The tall bars stand under the change from dark to light.</p></description>
+      <latex-image>
+\begin{tikzpicture}[x=1.05cm,y=1cm]
+\foreach \i/\v/\g in {0/52/20,1/50/20,2/53/21,3/51/20,4/60/24,5/140/55,6/182/71,7/181/71,8/183/72,9/180/71}{
+  \fill[white!\g!black] (\i,0) rectangle ++(1,1);
+  \draw[gray] (\i,0) rectangle ++(1,1);
+}
+\foreach \i/\v in {0/52,1/50,2/53,3/51,4/60}
+  \node[white,font=\small] at (\i+0.5,0.5) {\(\v\)};
+\foreach \i/\v in {5/140,6/182,7/181,8/183,9/180}
+  \node[black,font=\small] at (\i+0.5,0.5) {\(\v\)};
+\draw[gray] (0.6,-2.7) -- (9.4,-2.7);
+\foreach \i/\d in {1/0.5,2/0.5,3/3.5,4/44.5,5/61,6/20.5,7/0.5,8/-0.5}{
+  \fill[NavyBlue!55] (\i+0.25,-2.7) rectangle (\i+0.75,{-2.7+\d/40});
+  \node[font=\small,anchor=north] at (\i+0.5,-2.78) {\(\d\)};
+}
+\node[anchor=south,font=\small] at (2.3,-1.75) {centered differences};
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      For the sixth pixel the calculation is <m>\frac12(182-60)=61</m>. A program that marks every pixel whose difference exceeds, say, <m>30</m> in absolute value finds the edge of the door at the fifth and sixth pixels.
+    </p>
+    <p>
+      In a whole photograph the same difference is taken along columns too. With slopes <m>g_x</m> and <m>g_y</m> in the two directions, the strength of the edge is <m>\sqrt{g_x^2+g_y^2}</m>.
+    </p>
+    <p>
+      The small nonzero differences on the door and on the wall come from noise in the camera. Practical edge detectors average neighboring rows first, because a derivative magnifies noise and an average reduces it.
+    </p>
+  </aside>
   </subsection>
 
   <subsection xml:id="subsec-difference-quotient-hide-corner">
-    <title>Warning example: a difference quotient may hide a corner</title>
+    <title>A difference quotient can hide a corner</title>
 
-  <p>Numerical differentiation can produce a number even when the derivative does not
+  <p>Numerical differentiation can produce a number at a point where the derivative does not
 exist.</p>
 
   <p>Let</p>
@@ -471,12 +639,13 @@ exist.</p>
 
   <p><me>1,\qquad -1,\qquad 0.</me></p>
 
-  <p>None of these means that <m>f'(0)</m> exists.</p>
+  <p>These numbers are the same for every <m>h&gt;0</m>.  The one-sided quotients never approach a common
+value, so <m>f'(0)</m> does not exist, even though the centered quotient looks perfectly stable.</p>
 
   <figure xml:id="fig-centered-difference-absolute-value">
     <caption>For <m>f(x)=|x|</m>, the centered difference at <m>0</m> equals <m>0</m>, but the derivative at <m>0</m> does not exist.</caption>
     <image width="75%">
-      <description><p>For <m>f(x)=|x|</m>, the centered difference at <m>0</m> equals <m>0</m>, but the derivative at <m>0</m> does not exist.</p></description><latex-image>
+      <description><p>The V-shaped graph of <m>y=|x|</m> with marked points at <m>(-1,1)</m>, <m>(0,0)</m>, and <m>(1,1)</m>. The left branch has slope <m>-1</m>, the right branch has slope <m>1</m>, and a horizontal dash-dotted segment of slope <m>0</m> joins the two upper points.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.68\textwidth,
@@ -488,6 +657,7 @@ exist.</p>
     ylabel={\(y\)},
     xtick={-1,0,1},
     ytick={0,1,2},
+    yticklabel style={fill=white, inner sep=1pt},
     grid=both,
     grid style={line width=.1pt, draw=gray!25},
 ]
@@ -497,10 +667,10 @@ exist.</p>
 \addplot[thick, dotted] coordinates {(-1,1) (0,0)};
 \addplot[thick, dashdotted] coordinates {(-1,1) (1,1)};
 \addplot[only marks, mark=*] coordinates {(-1,1) (0,0) (1,1)};
-\node[anchor=west] at (axis cs:0.2,1.65) {\(y=|x|\)};
-\node[anchor=west] at (axis cs:0.25,0.35) {right slope \(1\)};
-\node[anchor=east] at (axis cs:-0.25,0.35) {left slope \(-1\)};
-\node[anchor=south] at (axis cs:0,1.05) {centered slope \(0\)};
+\node[anchor=west] at (axis cs:1.75,1.55) {\(y=|x|\)};
+\node[anchor=west] at (axis cs:0.55,0.38) {right slope \(1\)};
+\node[anchor=east] at (axis cs:-0.55,0.38) {left slope \(-1\)};
+\node[anchor=south, fill=white, inner sep=1pt] at (axis cs:0,1.12) {centered slope \(0\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -508,15 +678,14 @@ exist.</p>
   </figure>
 
   <warning xml:id="warn-sec-12-4-numerical-differentiation-64">
-    <title>Warning</title>
+    <title>Compare the two sides</title>
       <p>A finite-difference formula can return a number even when the derivative does not
 exist.</p>
-      <p>Numerical evidence must be interpreted with the graph, the data, and the hypotheses
-in mind.</p>
+      <p>Compare the forward and backward quotients for several steps, and read them together with the graph, the data, and the hypotheses.</p>
   </warning>
 
-  <p>This warning is especially important with noisy data.  If the measurements contain
-small errors, dividing by a small <m>h</m> can turn small measurement errors into large
+  <p>Noisy data call for the same care.  When the measurements contain
+small errors, dividing by a small <m>h</m> can turn them into large
 derivative errors.</p>
 
   <p>Differentiation amplifies measurement noise through division by the step size. Integration can average fluctuating, zero-mean noise, but a systematic bias remains in the integral.</p>
@@ -525,17 +694,22 @@ derivative errors.</p>
 integration.</p>
 
   <exercise xml:id="checkpoint-12-4-number-is-not-a-derivative">
-        <title>Why can a difference quotient return a number even when the derivative does not exist?</title>
+        <title>A steady centered difference at a corner</title>
         <statement>
           <p>
-            For <m>f(x)=|x|</m> at <m>x=0</m>, the three finite-difference formulas give <m>1</m>, <m>-1</m>, and <m>0</m>. In your own words, why none of those numbers means that <m>f'(0)</m> exists, and what extra evidence should accompany a numerical derivative?
+            Let <m>f(x)=x+|x|</m>. For any <m>h>0</m>, compute the forward, backward, and centered differences at <m>x=0</m>. A program that uses only centered differences tries <m>h=0.1,\ 0.01,\ 0.001</m> and reports a derivative. What does it report, and which comparison would have revealed the problem?
           </p>
         </statement>
         <hint>
           <p>
-            A formula can compute a quotient even when left and right slopes disagree. Interpret the number with the graph, the data, and the hypotheses.
+            <m>f(h)=2h</m> and <m>f(-h)=0</m> for <m>h>0</m>.
           </p>
         </hint>
+        <answer>
+          <p>
+            Forward: <m>\frac{2h-0}{h}=2</m>. Backward: <m>\frac{0-0}{h}=0</m>. Centered: <m>\frac{2h-0}{2h}=1</m>. The program reports <m>1</m> with complete stability, although <m>f'(0)</m> does not exist. Comparing the forward and backward values exposes the corner: they stay <m>2</m> apart for every <m>h</m>, while at a point where <m>f'</m> exists they approach the same number.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -546,7 +720,7 @@ integration.</p>
   <p>Numerical integration and numerical differentiation replace limiting definitions by finite calculations. Both require analysis of truncation and rounding errors.</p>
 
   <p>For integration, smaller subintervals usually improve the approximation, and the error
-bounds can be very strong for smooth functions.</p>
+bounds are strong for smooth functions.</p>
 
   <p>For differentiation, smaller steps reduce truncation error but may increase roundoff
 error.  The best computation is a compromise.</p>
@@ -561,8 +735,8 @@ computational questions:</p>
 
   <p><me>\text{What happens when the derivative is small or the root is repeated?}</me></p>
 
-  <p>Those questions bring Newton’s method back, this time as a numerical algorithm rather
-than only a tangent-line idea.</p>
+  <p>Those questions bring Newton’s method back, this time as a numerical algorithm that needs a
+stopping rule and an error estimate.</p>
   </subsection>
 
 

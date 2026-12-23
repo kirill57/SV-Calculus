@@ -28,7 +28,7 @@
 
   <p><me>1.</me></p>
 
-  <p>In a Python environment with <c>matplotlib</c>, one could plot the first several terms:</p>
+  <p>In a Python environment with the plotting library <c>matplotlib</c>, this code plots the first <m>30</m> terms:</p>
 
   <pre>
 import matplotlib.pyplot as plt
@@ -49,9 +49,8 @@ below.</p>
 
   <note xml:id="note-sec-e-5-plotting-sequences-sums-and-taylor-polynomials-20">
     <title>Sequence plotting habit</title>
-      <p>Plot sequence terms as points, not as a connected curve, unless the connection has a
-meaning.</p>
-      <p>The input <m>n</m> is discrete.</p>
+      <p>Plot sequence terms as separate points.</p>
+      <p>The input <m>n</m> takes whole-number values, and the sequence has no values between them.</p>
   </note>
   </subsection>
 
@@ -69,7 +68,7 @@ meaning.</p>
   <p>The series converges exactly when the sequence of partial sums converges.</p>
 
   <example xml:id="ex-sec-e-5-plotting-sequences-sums-and-taylor-polynomials-1">
-    <title>alternating harmonic partial sums</title>
+    <title>Partial sums of the alternating harmonic series</title>
     <p>The alternating harmonic series is</p>
 
   <p><me>\sum_{k=1}^{\infty}(-1)^{k-1}\frac1k.</me></p>
@@ -108,7 +107,7 @@ plt.show()
   <p>the exact sum of the alternating harmonic series.</p>
 
   <p>This plot shows a typical alternating pattern: the partial sums bounce above and below
-the limit, while the error shrinks.</p>
+the limit, while the error shrinks.  The last point is <m>S_{100}\approx0.68817</m>, and <m>\ln2\approx0.69315</m>.  The difference <m>0.00498</m> is below the first omitted term, <m>\frac1{101}\approx0.0099</m>.</p>
     </example>
   </subsection>
 
@@ -125,13 +124,12 @@ the limit, while the error shrinks.</p>
 
   <p>and so on.</p>
 
-  <p>Near <m>x=0</m>, these polynomials approximate <m>\sin x</m>.  Farther away, the lower-degree
-polynomials drift away.</p>
+  <p>Near <m>x=0</m>, these polynomials approximate <m>\sin x</m>.  Farther out, the polynomials of lower degree leave the curve first.</p>
 
   <figure xml:id="fig-technology-taylor-polynomials-sine">
     <caption>Taylor polynomials approximate <m>\sin x</m> best near their center <m>0</m>.</caption>
     <image width="75%">
-      <description><p>Taylor polynomials approximate <m>\sin x</m> best near their center <m>0</m>.</p></description><latex-image>
+      <description><p>The sine curve for <m>x</m> from <m>-4</m> to <m>4</m>, with three polynomials that agree with it near <m>0</m>. The dashed line <m>T_1</m> leaves the curve before <m>x=\pm1</m>. The dotted cubic <m>T_3</m> stays close until about <m>x=\pm\frac{\pi}2</m> and then turns the wrong way. The dash-dotted quintic <m>T_5</m> stays close until a little beyond <m>x=\pm2</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.84\textwidth,
@@ -189,8 +187,7 @@ plt.legend()
 plt.show()
   </pre>
 
-  <p>The plot should not be read as proof that the Taylor series converges.  It is visual
-evidence.  Taylor’s theorem gives the error estimate.</p>
+  <p>The plot is visual evidence that the polynomials approach <m>\sin x</m>.  Taylor’s theorem supplies the proof, through its error estimate.</p>
   </subsection>
 
   <subsection xml:id="appsubsec-taylor-series-calculator">
@@ -229,13 +226,28 @@ estimate says that the error is at most the first omitted term:</p>
 \le
 \frac{1^{2N+3}}{(2N+3)!}.</me></p>
 
-  <p>So the code can be paired with a proof-based error bound.</p>
+  <p>For <m>N=4</m> the bound is <m>\frac1{11!}\approx2.51\times10^{-8}</m>, and the program prints an error of about <m>2.49\times10^{-8}</m>.  The computed digits now come with a proved error bound.</p>
 
   <note xml:id="note-sec-e-5-plotting-sequences-sums-and-taylor-polynomials-21">
     <title>Computing principle</title>
       <p>A decimal answer becomes more valuable when it comes with a reason to trust the
 digits.</p>
   </note>
+
+  <exercise xml:id="checkpoint-e-5-convergent-series-wrong-answer">
+    <title>A convergent series, a wrong answer</title>
+    <introduction><p>The series for <m>\sin x</m> converges for every <m>x</m>, and <m>\sin40\approx0.7451</m>, with <m>40</m> in radians. Python prints about <m>-0.21</m> for <c>sin_taylor(40.0, 70)</c>. Raising <m>70</m> to <m>80</m> leaves the printed value unchanged.</p></introduction>
+    <task>
+      <statement><p>The term of largest size is <m>\frac{40^{39}}{39!}\approx1.5\times10^{16}</m>. Python keeps about <m>16</m> significant digits. How large, roughly, is the roundoff error in this one term? Explain why the sum has no correct digits.</p></statement>
+      <hint><p>A number near <m>10^{16}</m> with sixteen significant digits is known to the nearest unit or so.</p></hint>
+      <answer><p>The error is of size about <m>1</m>, and the neighboring terms carry errors of similar size. The huge terms cancel almost completely, down to a sum of size less than <m>1</m>, and the errors remain. An answer of <m>0.7451</m> with an error near <m>1</m> has no correct digits. This is cancellation, as in <xref ref="sec-e-2-numerical-precision-and-roundoff"/>.</p></answer>
+    </task>
+    <task>
+      <statement><p>The sine repeats every <m>2\pi</m>. Use this fact to choose a smaller input with the same sine, and write a call to <c>sin_taylor</c> that gives an accurate value of <m>\sin40</m>.</p></statement>
+      <hint><p>Divide <m>40</m> by <m>2\pi\approx6.283</m>. How many full turns does it contain?</p></hint>
+      <answer><p><m>40</m> contains six full turns, and <m>40-12\pi\approx2.3009</m>. The call <c>sin_taylor(40 - 12*math.pi, 10)</c> prints <m>0.745113160479\ldots</m>, which agrees with <m>\sin40</m> to twelve decimal places. Every term now has size at most about <m>2.3</m>, so little is lost to roundoff.</p></answer>
+    </task>
+  </exercise>
   </subsection>
 
 </section>

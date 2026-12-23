@@ -1,10 +1,10 @@
 <section xml:id="sec-17-7-final-projects">
   <title>Final projects</title>
 
-  <introduction><p>These projects combine derivatives, integrals, differential equations, approximations, and geometric descriptions. Each may be completed individually or in a small group. Present the assumptions, calculations, useful graphs, error estimates where appropriate, and an explanation of the results.</p><figure xml:id="fig-final-project-map">
-    <caption>Calculus is one connected language: change, accumulation, approximation, models, and boundary terms.</caption>
+  <introduction><p>These projects combine derivatives, integrals, differential equations, approximations, and geometric descriptions. Work alone or in a small group. A report should state its assumptions, show the calculations and useful graphs, estimate the errors, and explain what the results mean.</p><figure xml:id="fig-final-project-map">
+    <caption>Five ideas used in the projects, and the ways they feed one another.</caption>
     <image width="85%">
-      <description><p>Calculus is one connected language: change, accumulation, approximation, models, and boundary terms.</p></description><latex-image>
+      <description><p>Five boxes joined by arrows. Instantaneous change and accumulated change are linked in both directions, by integrate and differentiate. Further arrows run from instantaneous change to approximation and error, on to models and differential equations, and on to accumulated change. Arrows also run from accumulated change to boundary ideas and back to instantaneous change.</p></description><latex-image>
 \begin{tikzpicture}[every node/.style={font=\small}, scale=1]
   \node[draw, rounded corners, align=center, minimum width=3.1cm, minimum height=1cm] (change) at (0,2.3)
   {instantaneous\\change};
@@ -28,8 +28,8 @@
   \draw[-&gt;, thick] (approx) -- (models);
   \draw[-&gt;, thick] (models) -- (accum);
 
-  \draw[-&gt;, thick] ([xshift=-10pt]accum.south west) -- ([xshift=8pt]boundary.north);
-  \draw[-&gt;, thick] ([xshift=-8pt]boundary.north) -- ([xshift=10pt]change.south east);
+  \draw[-&gt;, thick] ([xshift=10pt]accum.south west) -- ([xshift=8pt]boundary.north);
+  \draw[-&gt;, thick] ([xshift=-8pt]boundary.north) -- ([xshift=-10pt]change.south east);
 
   \node[align=center] at (3.3,3.25)
   {The final projects connect the main ideas of the book.};
@@ -46,8 +46,7 @@
   <p>It says that the rate of cooling is proportional to the temperature difference between the
 object and its surroundings.</p>
 
-  <p>This project asks you to build the model from data, solve it, and then test whether it
-deserves to be trusted.</p>
+  <p>In this project you solve the model, fit it to data, and then test how well it describes them.</p>
 
   <note xml:id="note-sec-17-7-final-projects-104">
     <title>Project question</title>
@@ -55,7 +54,7 @@ deserves to be trusted.</p>
         <p><me>T_s=22^\circ\text{C}.</me></p>
       <p>The coffee temperature is recorded every <m>5</m> minutes.</p>
         <table xml:id="tab-sec-17-7-final-projects-1">
-    <title>Project question</title><tabular halign="left" width="100%">
+    <title>Coffee temperature every five minutes</title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><m>t</m> (minutes)</cell>
         <cell><m>0</m></cell>
@@ -198,7 +197,7 @@ it with <m>-k</m>.</p>
   <p>Record your results in a table.</p>
 
   <table xml:id="tab-sec-17-7-final-projects-2">
-    <title>Part D: test the model</title><tabular halign="left" width="100%">
+    <title>Data, model, and residual</title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><alert>time</alert> <m>t_j</m></cell>
         <cell><alert>data</alert> <m>T_{\text{data}}(t_j)</m></cell>
@@ -226,9 +225,7 @@ it with <m>-k</m>.</p>
     </tabular>
   </table>
 
-  <p>Plot the residuals.  A good model should not show a strong pattern in the residuals.
-If the residuals are all positive early and all negative later, the model is missing
-something systematic.</p>
+  <p>Plot the residuals.  When a model fits well, the residuals scatter around zero without a strong pattern.  A pattern, such as positive values early and negative values later, points to an effect that the model leaves out.</p>
   </paragraphs>
 
   <paragraphs>
@@ -254,20 +251,51 @@ something systematic.</p>
       </li>
     </ol></p>
 
-  <p>A model is not good because it has a formula.  A model is good when it explains the
+  <p>A model is good when it explains the
 data well enough for the question being asked.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-17-7-model-solve-test">
-        <title>Why must a model be solved and then tested?</title>
-        <statement>
-          <p>The cooling project asks for a solution, a parameter estimate, and a comparison with data. Explain why solving the equation does not establish the model's accuracy and how mismatches should affect its assumptions.</p>
-        </statement>
-        <hint>
+        <title>What the residuals say</title>
+        <introduction>
           <p>
-            A solved formula is only as good as the law and the measurements that produced it. Testing asks whether the local rule actually shapes the observed global behavior.
+            Fit the model <m>T=22+64e^{-kt}</m> to the first and last measurements in the table, <m>T(0)=86</m> and <m>T(30)=34</m>.
           </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find <m>k</m>, the model temperature at <m>t=15</m>, and the residual there. At which two times is the residual certain to be zero?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The time <m>15</m> is halfway, so <m>e^{-15k}=\sqrt{e^{-30k}}=\sqrt{12/64}</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>k=\frac1{30}\ln\frac{64}{12}\approx0.0558</m> per minute. The model gives <m>22+\sqrt{64\cdot12}\approx49.7</m>, so the residual is <m>50-49.7\approx0.3</m> degree. At <m>t=0</m> and <m>t=30</m> the residual is zero because the fit used those two points.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              A second cup gives the same first and last temperatures, and its residuals at <m>t=5,10,15,20,25</m> are <m>-1.1,\ -1.4,\ -1.3,\ -0.9,\ -0.5</m>. All are negative. Did this cup cool faster or slower than the model during the first ten minutes? Suggest one change in the assumptions that would produce this pattern.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Try a room temperature different from <m>22</m>. Which direction makes the curve through the same two endpoints sag more?
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The data lie below the model, so this cup cooled faster at first and then more slowly. A warmer room does this: with <m>T_s=25</m> the curve through the same endpoints passes through <m>25+\sqrt{61\cdot9}\approx48.4</m> at <m>t=15</m>, which is <m>1.3</m> degrees below the first model. Strong evaporation from the hot coffee at the start would also make the early cooling faster.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -275,19 +303,18 @@ data well enough for the question being asked.</p>
   <subsection xml:id="subsec-project-approximate-difficult-integral">
     <title>Approximate a difficult integral three ways</title>
 
-  <p>Some integrals exist clearly but do not have elementary antiderivatives.  The integral</p>
+  <p>Some integrals of familiar functions have no elementary antiderivative.  The integral</p>
 
   <p><me>I=\int_0^1 e^{-x^2}\,dx</me></p>
 
-  <p>is one of the most important examples.</p>
+  <p>is an important example, closely related to the bell curve of probability.</p>
 
   <p>The function</p>
 
   <p><me>e^{-x^2}</me></p>
 
-  <p>is continuous and positive on <m>[0,1]</m>, so the integral exists.  But no elementary
-function has derivative <m>e^{-x^2}</m>.  The Fundamental Theorem still tells us what an
-antiderivative would do, but it does not supply one from our usual list.</p>
+  <p>is continuous and positive on <m>[0,1]</m>, so the integral exists.  No elementary
+function has derivative <m>e^{-x^2}</m>.  The Fundamental Theorem supplies an antiderivative, <m>\int_0^xe^{-t^2}\,dt</m>, and leaves us to compute its values.</p>
 
   <p>So we approximate.</p>
 
@@ -363,7 +390,7 @@ f(x_0)+2f(x_1)+2f(x_2)+\cdots+2f(x_{n-1})+f(x_n)
   <p>Make a table.</p>
 
   <table xml:id="tab-sec-17-7-final-projects-3">
-    <title>Part D: organize the results</title><tabular halign="left" width="100%">
+    <title>Three rules side by side</title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><m>\boldsymbol{n}</m></cell>
         <cell><m>\boldsymbol{M_n}</m></cell>
@@ -496,19 +523,26 @@ f(x_0)+2f(x_1)+2f(x_2)+\cdots+2f(x_{n-1})+f(x_n)
       </li>
     </ol></p>
 
-  <p>A decimal answer without an error statement is unfinished calculus.</p>
+  <p>Put the error bound next to the decimal value, in the form <m>I=S_{32}\pm\text{bound}</m>.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-17-7-approximation-needs-error">
-        <title>Why is an approximation incomplete without an error bound?</title>
+        <title>Six guaranteed decimals</title>
         <statement>
           <p>
-            The integral and Taylor-calculator projects compare several numerical methods and insist on a stopping rule. In your own words, why can three different approximations of the same integral still be unfinished work until their errors are controlled?
+            Use the bound <m>|f^{(4)}(x)|\le12</m> to find the smallest even <m>n</m> for which Simpson’s rule is guaranteed to give <m>\int_0^1e^{-x^2}\,dx</m> with error at most <m>10^{-6}</m>. A computer gives <m>S_{16}\approx0.7468243</m> and <m>S_{18}\approx0.7468242</m>. What interval is certain to contain the integral, according to the bound for your <m>n</m>?
           </p>
         </statement>
         <hint>
-          <p>Additional computed digits do not establish accuracy. An applicable error bound quantifies the possible difference from the exact value.</p>
+          <p>
+            Solve <m>\dfrac{12}{180n^4}\le10^{-6}</m>, that is, <m>n^4\ge\dfrac{10^6}{15}</m>.
+          </p>
         </hint>
+        <answer>
+          <p>
+            <m>n\ge(66{,}667)^{1/4}\approx16.07</m>, so <m>n=16</m> narrowly misses and the smallest even choice is <m>n=18</m>. The bound for <m>n=18</m> is <m>\frac{1}{15\cdot18^4}\approx6.4\times10^{-7}</m>, so the integral lies between <m>0.7468235</m> and <m>0.7468249</m>. The true error is much smaller, because <m>|f^{(4)}|</m> reaches <m>12</m> only at <m>x=0</m>.
+          </p>
+        </answer>
       </exercise>
 
   </subsection>
@@ -516,13 +550,11 @@ f(x_0)+2f(x_1)+2f(x_2)+\cdots+2f(x_{n-1})+f(x_n)
   <subsection xml:id="subsec-project-taylor-series-calculator">
     <title>Build a Taylor-series calculator</title>
 
-  <p>A calculator evaluates functions so quickly that it is easy to forget the question:</p>
+  <p>Ask a calculator for <m>\sin1</m>, and it answers <m>0.8414709848</m> at once.</p>
 
   <p><me>\text{How does the calculator know the value?}</me></p>
 
-  <p>For many functions, one answer is Taylor series.  The calculator does not store every
-value of <m>\sin x</m>, <m>e^x</m>, or <m>\cos x</m>.  It uses algorithms, and Taylor polynomials are
-one of the first algorithms we can understand.</p>
+  <p>The calculator has no table with every value of <m>\sin x</m>, <m>e^x</m>, or <m>\cos x</m>.  It computes the value from a few multiplications and additions.  Real calculators use several refined methods.  Taylor polynomials give one that you can build and check yourself.</p>
 
   <note xml:id="note-sec-17-7-final-projects-106">
     <title>Project question</title>
@@ -533,7 +565,7 @@ accuracy.</p>
   <p>Choose at least one of the following functions.</p>
 
   <table xml:id="tab-sec-17-7-final-projects-4">
-    <title>Build a Taylor-series calculator</title><tabular halign="left" width="100%">
+    <title>Series for the calculator</title><tabular halign="left" width="100%">
       <col width="33.3%"/><col width="33.3%"/><col width="33.4%"/><row bottom="minor">
         <cell><p><alert>function</alert></p></cell>
         <cell><p><alert>series centered at <m>0</m></alert></p></cell>
@@ -570,7 +602,7 @@ accuracy.</p>
   <paragraphs>
     <title>Part A: write the partial sums</title>
 
-  <p>For your chosen function, define the <m>N</m>-th Taylor approximation.</p>
+  <p>For your chosen function, define the approximation that stops at the term with index <m>N</m>.</p>
 
   <p>For example, for <m>\sin x</m>,</p>
 
@@ -590,8 +622,7 @@ accuracy.</p>
   <paragraphs>
     <title>Part B: avoid recomputing factorials</title>
 
-  <p>A practical calculator should not recompute every factorial from scratch.  Use a recurrence
-for the terms.</p>
+  <p>Computing every factorial from scratch wastes time.  Each term can be obtained from the one before it by a recurrence.</p>
 
   <p>For <m>e^x</m>, if</p>
 
@@ -639,14 +670,19 @@ a_{n+1}
 
   <p><me>10^{-4},\qquad 10^{-6},\qquad \text{or}\qquad 10^{-8}.</me></p>
 
-  <p>For alternating series with decreasing term sizes, the alternating series estimate gives</p>
+  <p>For an alternating series whose term sizes decrease to zero, the alternating series estimate gives</p>
 
   <p><me>
-|\text{error}|\le \text{first omitted term}.
+|\text{error}|\le |\text{first omitted term}|.
 </me></p>
 
-  <p>That applies cleanly to many values of <m>\sin x</m>, <m>\cos x</m>, <m>\ln(1+x)</m>, and
-<m>\arctan x</m>, but only when the term sizes are decreasing.</p>
+  <p>For <m>\sin x</m> and <m>\cos x</m> it applies as soon as the term sizes have begun to decrease, and for <m>\arctan x</m> with <m>|x|\le1</m> it always applies.  For <m>\ln(1+x)</m> it applies when <m>0\le x\le1</m>.  When <m>-1&lt;x&lt;0</m>, all terms of the logarithm series are negative, and a comparison with a geometric series gives the bound</p>
+
+  <p><me>
+|\text{error}|\le\frac{|x|^{N+1}}{(N+1)(1-|x|)}
+</me></p>
+
+  <p>after the term with index <m>N</m>.</p>
 
   <p>For <m>e^x</m>, use the Lagrange remainder estimate:</p>
 
@@ -686,7 +722,7 @@ a_{n+1}
   <p>Use a table.</p>
 
   <table xml:id="tab-sec-17-7-final-projects-5">
-    <title>Part D: test the calculator</title><tabular halign="left" width="100%">
+    <title>Test values and errors</title><tabular halign="left" width="100%">
       <col width="20.0%"/><col width="20.0%"/><col width="20.0%"/><col width="20.0%"/><col width="20.0%"/><row bottom="minor">
         <cell><p><m>\boldsymbol{x}</m></p></cell>
         <cell><p><alert>Taylor approximation</alert></p></cell>
@@ -732,14 +768,36 @@ a_{n+1}
   </paragraphs>
 
   <paragraphs>
-    <title>Warning: small terms are not always enough</title>
+    <title>A small term can hide a large tail</title>
 
-  <p>A common mistake is to stop when the next term is small, without knowing whether the
-tail is controlled.  For alternating series with decreasing terms, that is justified.  For
-other series, it may not be.</p>
+  <p>A tempting rule is to stop when the next term is small.  For an alternating series whose terms decrease to zero, the estimate above justifies this rule.  For other series, many small terms can still add up to a large error.</p>
 
-  <p>A numerical implementation needs both efficient evaluation and documented accuracy.</p>
+  <p>For each function in your calculator, record the stopping rule together with the estimate that justifies it.</p>
   </paragraphs>
+
+  <exercise xml:id="checkpoint-17-7-small-term-large-tail">
+        <title>Is the next term the error?</title>
+        <statement correct="no">
+          <p>
+            To compute <m>-\ln(0.01)=\ln100</m>, a student adds the series <m>\displaystyle\sum_{n=1}^{\infty}\frac{(0.99)^n}{n}</m> and stops when the next term is smaller than <m>10^{-4}</m>. The result is then within <m>10^{-4}</m> of <m>\ln100</m>.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            All terms are positive, so the omitted terms add up with no cancellation. Consecutive terms have almost the same size, and there are hundreds of them that matter.
+          </p>
+        </feedback>
+        <hint>
+          <p>
+            Each omitted term is about <m>0.99</m> times the one before it. Compare the tail with a geometric series.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            False. The rule stops after <m>337</m> terms, when the next term is about <m>0.000099</m>. The omitted tail is about <m>0.0080</m>, some <m>80</m> times as large. The geometric comparison predicts this scale: the tail is at most <m>\frac{1}{1-0.99}=100</m> times the first omitted term.
+          </p>
+        </answer>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-project-parametric-motion-data">
@@ -751,14 +809,14 @@ other series, it may not be.</p>
 \qquad
 y=y(t).</me></p>
 
-  <p>Real motion data often comes as sampled positions, not exact formulas.  This project asks
-you to recover velocity, speed, distance traveled, and qualitative shape from a table.</p>
+  <p>Motion data usually arrive as a table of sampled positions.  This project asks
+you to recover velocity, speed, distance traveled, and qualitative shape from such a table.</p>
 
   <note xml:id="note-sec-17-7-final-projects-107">
     <title>Project question</title>
       <p>A small robot moves in the plane.  Its position is recorded every <m>0.5</m> seconds.</p>
         <table xml:id="tab-sec-17-7-final-projects-6">
-    <title>Project question</title><tabular halign="left" width="100%">
+    <title>Recorded positions of the robot</title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><m>t</m></cell>
         <cell><m>0</m></cell>
@@ -853,7 +911,7 @@ v(t)=\sqrt{(x'(t))^2+(y'(t))^2}.
   <p>Make a table of estimated speeds.</p>
 
   <table xml:id="tab-sec-17-7-final-projects-7">
-    <title>Part C: estimate speed</title><tabular halign="left" width="100%">
+    <title>Estimated velocity and speed</title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><m>\boldsymbol{t}</m></cell>
         <cell><m>\boldsymbol{x'(t)}</m></cell>
@@ -961,6 +1019,8 @@ y''(t_j)
 
   <p>Estimate acceleration at several times.  Mark on your path where the direction of motion
 seems to change most strongly.</p>
+
+  <p>The recorded positions are rounded to one decimal place, so each may be off by <m>0.05</m>.  In a centered difference this can cause an error of <m>0.1</m>.  In a second difference the possible error is <m>\frac{0.05+2(0.05)+0.05}{0.25}=0.8</m>.  Keep this in mind when you compare accelerations.</p>
   </paragraphs>
 
   <paragraphs>
@@ -990,8 +1050,27 @@ points?</p>
       </li>
     </ol></p>
 
-  <p>Motion data turns the derivative from a formula into a measurement problem.</p>
+  <p>Give every estimate with its units, taking positions in meters and times in seconds.</p>
   </paragraphs>
+
+  <exercise xml:id="checkpoint-17-7-robot-at-two-seconds">
+        <title>The robot at <m>t=2</m></title>
+        <statement>
+          <p>
+            Use the table to estimate the velocity, the speed, and the acceleration of the robot at <m>t=2.0</m>, with positions in meters. Is the robot turning left or right at that moment, or going straight? How do the velocity and acceleration show it?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            The neighbors in time are <m>(1.8,1.5)</m> and <m>(1.9,3.0)</m>, and the position at <m>t=2</m> is <m>(2.0,2.3)</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            The velocity is about <m>(1.9-1.8,\ 3.0-1.5)=(0.1,1.5)</m> meters per second, so the speed is about <m>1.50</m> meters per second. The acceleration is about <m>\left(\frac{1.8-4.0+1.9}{0.25},\frac{1.5-4.6+3.0}{0.25}\right)=(-1.2,-0.4)</m> meters per second squared. The robot moves almost straight up the page while its acceleration points mostly to the left, so it is turning left. The possible rounding error of <m>0.8</m> in each component leaves the sign of the first one certain.
+          </p>
+        </answer>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-project-ftc-boundary-theorem">
@@ -1002,7 +1081,7 @@ points?</p>
   <p><me>\int_a^b F'(x)\,dx=F(b)-F(a).</me></p>
 
   <p>For most of the book, this was the theorem that connected antiderivatives and definite
-integrals.  In <xref ref="sec-17-4-the-one-dimensional-stokes-theorem"/>, we gave it a second
+integrals.  <xref ref="sec-17-4-the-one-dimensional-stokes-theorem"/> gave it a second
 meaning:</p>
 
   <p><me>
@@ -1049,7 +1128,9 @@ F(b)-F(a).</me></p>
 
   <p><me>F(x_j)-F(x_{j-1})
 \approx
-F'(x_j^*)\Delta x</me></p>
+F'(x_j^*)\Delta x_j,
+\qquad
+\Delta x_j=x_j-x_{j-1},</me></p>
 
   <p>to explain why the telescoping sum becomes</p>
 
@@ -1057,7 +1138,7 @@ F'(x_j^*)\Delta x</me></p>
 
   <p>in the limit.</p>
 
-  <p>You do not need to give a fully rigorous proof.  The goal is to explain the idea clearly.</p>
+  <p>A clear explanation of the idea is enough.  For a complete proof, assume that <m>F'</m> is continuous and use the mean value theorem to choose points <m>x_j^*</m> that turn the approximation into an equality.</p>
   </paragraphs>
 
   <paragraphs>
@@ -1130,7 +1211,7 @@ F(4)-F(1)
 
     <p><ol>
       <li>
-        <p>In line integrals, the interval becomes a curve, but the boundary is still the two
+        <p>In line integrals, the interval becomes a curve, and the boundary is still the two
 endpoints.</p>
       </li>
       <li>
@@ -1145,58 +1226,85 @@ boundary or is created inside.</p>
       </li>
     </ol></p>
 
-  <p>The exact higher-dimensional theorems belong to multivariable calculus.  But the pattern
-already appears in one dimension:</p>
+  <p>The exact higher-dimensional theorems belong to multivariable calculus.  Your report can point to the pattern they share with the interval:</p>
 
   <p><em>integral of a derivative over a region = integral of the original quantity over the boundary.</em></p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-17-7-ftc-first-boundary-theorem">
-        <title>Why is the Fundamental Theorem the first boundary theorem?</title>
-        <statement>
+        <title>Cancellation on a rod and on a tiled floor</title>
+        <introduction>
           <p>
-            One project asks you to explain the FTC as a telescoping finite-difference statement that becomes an integral of a derivative. In your own words, why do interior cancellations leave only the boundary, and why does that viewpoint point toward Green, Stokes, and the Divergence Theorem?
+            Two small cases to use in your explanation.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Adding consecutive changes cancels everything except the last value minus the first. In higher dimensions the same pattern remains: what happens inside is measured by what happens on the oriented boundary.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Thermometers at <m>x=0,1,3,4,6</m> on a rod read <m>20,26,25,31,28</m> degrees. Add the four changes between neighbors. Then the reading at <m>x=3</m> is corrected to <m>27</m>. Which changes are affected, and what happens to the total?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The reading at <m>x=3</m> enters two of the changes.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The changes are <m>6,-1,6,-3</m>, with total <m>8=28-20</m>. After the correction they are <m>6,1,4,-3</m>: one change grew by <m>2</m>, its neighbor shrank by <m>2</m>, and the total is still <m>8</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Two square tiles share an edge. Draw arrows counterclockwise around the boundary of each tile. What happens on the shared edge when the two boundaries are added, and what curve remains?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Draw the left tile first. In which direction does its boundary run along its right edge?
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The left tile runs up the shared edge and the right tile runs down it, so the two contributions cancel, as the signs at an interior point of an interval do. The counterclockwise boundary of the <m>2</m>-by-<m>1</m> rectangle remains. Green’s theorem is proved by letting such tiles become small.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-closing-note-calculus">
-    <title>Closing note: what calculus has taught us</title>
+    <title>Closing note: from the dashboard to the next course</title>
 
-  <p>This book has followed one thread through many forms.</p>
+  <p>The book began in a car, with a speedometer and an odometer.</p>
 
-  <p>A derivative began as a velocity:</p>
+  <p>The speedometer reading was the first derivative:</p>
 
   <p><me>v(t)=s'(t).</me></p>
 
-  <p>Then it became a tangent slope, a local linear approximation, a sensitivity, an optimizer,
+  <p>The same limit later gave a tangent slope, a linear approximation, a sensitivity, a test for best values,
 and a law of change.</p>
 
-  <p>An integral began as accumulated distance:</p>
+  <p>The odometer reading was the first integral, accumulated distance:</p>
 
   <p><me>\int_a^b v(t)\,dt.</me></p>
 
-  <p>Then it became area, mass, work, probability, numerical approximation, and a boundary
-principle.</p>
+  <p>The same sums later gave area, mass, work, and probability, and in this chapter the number of cars on a road and the action of a path.</p>
 
-  <p>A Taylor polynomial began as a local approximation:</p>
+  <p>A Taylor polynomial copied a function near one point:</p>
 
   <p><me>f(x)\approx
 f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots.</me></p>
 
-  <p>Then it became a gateway to infinite series, Euler’s formula, and waves.</p>
+  <p>Continued without end, it became a power series, and an imaginary input turned the series for <m>e^x</m> into Euler’s formula.</p>
 
-  <p>The same ideas now point outward.</p>
+  <p>Each of these ideas has a next course.</p>
 
   <table xml:id="tab-sec-17-7-final-projects-8">
-    <title>Closing note: what calculus has taught us</title><tabular halign="left" width="100%">
+    <title>From this book to later courses</title><tabular halign="left" width="100%">
       <col width="50%"/><col width="50%"/><row bottom="minor">
         <cell><p><alert>single-variable idea</alert></p></cell>
         <cell><p><alert>where it leads next</alert></p></cell>
@@ -1232,25 +1340,90 @@ f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots.</me></p>
     </tabular>
   </table>
 
-  <p>The subject is larger than this book.  But the central pattern is already here:</p>
+  <p>The method is the same in every row: describe what happens over a short interval, add the pieces, and estimate the error.</p>
 
-  <p><em>calculus measures change, accumulates change, and explains how local rules shape global behavior.</em></p>
+  <p>Some of the next steps are already within reach.  For example, take the series for <m>|t|</m> from <xref ref="sec-17-3-fourier-series-preview"/>, write <m>x</m> for <m>t</m>, and multiply each wave <m>\cos(nx)</m> by <m>e^{-n^2t}</m>:</p>
 
-  <p>That pattern is worth carrying forward.</p>
+  <p><me>u(x,t)=\frac{\pi}{2}-\frac4\pi\left(e^{-t}\cos x+\frac{e^{-9t}\cos(3x)}{9}+\frac{e^{-25t}\cos(5x)}{25}+\cdots\right).</me></p>
+
+  <p>Differentiate one term once in <m>t</m> and twice in <m>x</m>.  The two results agree.  For <m>t&gt;0</m> the factors <m>e^{-n^2t}</m> shrink so fast that the whole series may be differentiated term by term, as a later course proves.  You have written down a solution of the heat equation <m>u_t=u_{xx}</m>, which starts at time zero as a triangular wave and smooths out as time goes on.  It is an early example in the course on partial differential equations.</p>
 
   <exercise xml:id="checkpoint-17-7-local-rules-shape-global">
-        <title>What pattern has calculus been teaching all along?</title>
-        <statement>
+        <title>A function known by its derivative</title>
+        <introduction>
           <p>
-            The book began with a speedometer and an odometer and ended with series, waves, conservation, and paths. In your own words, why are derivatives, integrals, remainders, and boundary terms one language rather than four subjects, and what does it mean that local rules shape global behavior?
+            Suppose that all you know about a function <m>D</m> is <m>D(0)=0</m> and <m>D'(x)=e^{-x^2}</m>. No elementary formula for <m>D</m> exists. Find out as much as you can.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Instantaneous change and accumulated change undo each other. Approximations become trustworthy through error. Models and conservation laws turn a local derivative statement into a global picture. That is the pattern to carry forward.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Where is <m>D</m> increasing? Where is its graph concave up, and where is it concave down?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              <m>D''(x)=-2xe^{-x^2}</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>D'>0</m> everywhere, so <m>D</m> is increasing on the whole line. The graph is concave up for <m>x&lt;0</m> and concave down for <m>x>0</m>, with an inflection point at the origin, where the slope has its largest value <m>1</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Integrate the series for <m>e^{-x^2}</m> to approximate <m>D(0.1)</m> by <m>x-\frac{x^3}{3}</m>, and bound the error.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The next term of the series is <m>\frac{x^5}{10}</m>, and the series alternates.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>D(0.1)\approx0.1-\frac{0.001}{3}\approx0.0996667</m>, with error at most <m>\frac{(0.1)^5}{10}=10^{-6}</m>.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Show that <m>D(x)&lt;2</m> for every <m>x</m>, and explain why <m>D(x)</m> approaches a finite limit as <m>x\to\infty</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              For <m>t\ge1</m>, <m>e^{-t^2}\le e^{-t}</m>. Split <m>D(x)=\int_0^xe^{-t^2}\,dt</m> at <m>1</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>D(1)\le1</m>, because the integrand is at most <m>1</m>. For <m>x>1</m>, <m>D(x)\le1+\int_1^xe^{-t}\,dt&lt;1+e^{-1}&lt;1.37</m>. An increasing function that stays below a fixed number has a finite limit. The limit is <m>\frac{\sqrt\pi}{2}\approx0.886</m>, and a proof is waiting in multivariable calculus.
+            </p>
+          </answer>
+        </task>
       </exercise>
+
+  <aside xml:id="aside-17-7-shape-of-a-drum">
+    <title>Can one hear the shape of a drum?</title>
+    <p>
+      Tap a string with your eyes closed. Can you tell how long it is? A string with fixed ends at <m>0</m> and <m>L</m> vibrates in patterns <m>\sin(kx)\cos(\omega t)</m>, and <m>\omega=ck</m>, where <m>c</m> is the speed of waves along the string. The end at <m>L</m> stays still only if <m>\sin(kL)=0</m>, so <m>k=\frac{n\pi}{L}</m>, and the possible frequencies are
+    </p>
+    <p><me>f_n=\frac{\omega}{2\pi}=\frac{nc}{2L},\qquad n=1,2,3,\ldots.</me></p>
+    <p>
+      If waves travel at <m>143</m> meters per second and the lowest tone has <m>110</m> cycles per second, then <m>L=\frac{143}{2\cdot110}=0.65</m> meter, the length of a guitar string. The length can be heard.
+    </p>
+    <p>
+      In 1966 Mark Kac asked the same question about a drum, a flat membrane held fixed along its edge. Its list of frequencies does reveal the area: Hermann Weyl had proved in 1911 that the number of frequencies below a high level grows in proportion to it. Does the list determine the whole shape?
+    </p>
+    <p>
+      The answer came in 1992. Carolyn Gordon, David Webb, and Scott Wolpert found two polygons of different shape with exactly the same frequencies. For drums with smooth edges, the question is still open.
+    </p>
+  </aside>
 
   </subsection>
 

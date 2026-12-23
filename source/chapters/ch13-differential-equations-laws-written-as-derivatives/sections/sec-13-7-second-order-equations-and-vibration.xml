@@ -23,9 +23,9 @@ right.  Negative <m>y</m> means it is displaced to the left.</p>
   <p><me>F=-ky,
 \qquad k&gt;0.</me></p>
 
-  <p>The constant <m>k</m> measures the stiffness of the spring.  The minus sign is the important
-part.  If <m>y&gt;0</m>, the force is negative.  If <m>y&lt;0</m>, the force is positive.  The force always
-points back toward <m>0</m>.</p>
+  <p>The constant <m>k</m> measures the stiffness of the spring.  The minus sign makes the force
+restoring.  If <m>y&gt;0</m>, the force is negative.  If <m>y&lt;0</m>, the force is positive.  The force
+always points back toward <m>0</m>.</p>
 
   <p>Newton’s second law says</p>
 
@@ -63,25 +63,12 @@ y''+\omega^2 y=0.
 \text{acceleration is proportional to displacement, but in the opposite direction.}
 </me></p>
 
-  <p>That is the mathematical heart of simple harmonic motion.</p>
+  <p>Motion that obeys this rule is called simple harmonic motion.</p>
 
 
-  <exercise xml:id="checkpoint-13-7-acceleration-as-law">
-        <title>Why do vibrating systems lead to second-order equations?</title>
-        <statement>
-          <p>
-            Hooke’s law gives a force <m>F=-ky</m>, and Newton’s second law converts force into acceleration. In your own words, why does that produce <m>y''+\omega^2 y=0</m>, and what sentence about acceleration and displacement is the heart of simple harmonic motion?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Acceleration is the second derivative. The restoring force points opposite the displacement, so acceleration is proportional to displacement but in the opposite direction.
-          </p>
-        </hint>
-      </exercise>
 
   <example xml:id="ex-sec-13-7-second-order-equations-and-vibration-1">
-    <title>Example</title>
+    <title>Checking that <m>3\cos(2t)</m> solves <m>y''+4y=0</m></title>
     <p>Check that</p>
 
   <p><me>y(t)=3\cos(2t)</me></p>
@@ -128,7 +115,7 @@ from rest.</p>
   <figure xml:id="fig-simple-harmonic-motion-cos">
     <caption>Simple harmonic motion oscillates around the equilibrium <m>y=0</m>.</caption>
     <image width="75%">
-      <description><p>Simple harmonic motion oscillates around the equilibrium <m>y=0</m>.</p></description><latex-image>
+      <description><p>A wave that starts at its highest value, <m>3</m>, swings down to <m>-3</m>, and returns, repeating every <m>\pi</m> units of time with the same height. A dotted horizontal line marks the equilibrium <m>y=0</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.84\textwidth,
@@ -147,7 +134,7 @@ from rest.</p>
 \addplot[very thick, domain=0:7, samples=300] {3*cos(deg(2*x))};
 \addplot[thick, dotted, domain=0:7, samples=2] {0};
 \node[anchor=south west] at (axis cs:1.0,3.1) {\(y=3\cos(2t)\)};
-\node[anchor=west] at (axis cs:3.35,0.35) {equilibrium};
+\node[anchor=west, font=\small] at (axis cs:3.95,0.42) {equilibrium};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -166,6 +153,49 @@ T=\frac{2\pi}{\omega}.
 
   <p><me>T=\frac{2\pi}{2}=\pi.</me></p>
     </example>
+
+  <exercise xml:id="checkpoint-13-7-acceleration-as-law">
+        <title>From a spring to its period</title>
+        <statement>
+          <p>
+            A <m>0.5</m> kg mass on a table is attached to a spring with <m>k=8</m> newtons per meter and slides without friction. Write its equation in the form <m>y''+\omega^2y=0</m> and find the period. What is the acceleration when the mass is <m>0.1</m> m to the right of equilibrium? If the mass is doubled, by what factor does the period change?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            <m>\omega^2=\frac km</m> and <m>T=\frac{2\pi}\omega</m>. The equation itself gives the acceleration from the position.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>\omega^2=\frac8{0.5}=16</m>, so <m>y''+16y=0</m> and <m>T=\frac{2\pi}4\approx1.57</m> seconds. At <m>y=0.1</m>, <m>y''=-16(0.1)=-1.6</m> meters per second squared, directed back to the left. Doubling the mass halves <m>\omega^2</m>, so <m>\omega</m> is divided by <m>\sqrt2</m> and the period grows by a factor of <m>\sqrt2</m>, to about <m>2.22</m> seconds.
+          </p>
+        </answer>
+      </exercise>
+
+  <exercise xml:id="checkpoint-13-7-bigger-swing">
+        <title>Pull twice as far</title>
+        <statement correct="no">
+          <p>
+            A mass on a spring is pulled <m>5</m> cm from equilibrium and released from rest. If it is pulled <m>10</m> cm instead, each complete oscillation takes twice as long.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            The mass has twice as far to go, and the spring pulls twice as hard at every stage. Compare <m>5\cos(\omega t)</m> with <m>10\cos(\omega t)</m>: when does each one return to its starting position?
+          </p>
+        </feedback>
+        <hint>
+          <p>
+            Write both motions as formulas. Where does the amplitude appear, and where does the period come from?
+          </p>
+        </hint>
+        <answer>
+          <p>
+            False. The motions are <m>5\cos(\omega t)</m> and <m>10\cos(\omega t)</m>, and both have period <m>\frac{2\pi}{\omega}</m>, where <m>\omega=\sqrt{k/m}</m> depends only on the spring and the mass. The longer trip is made at twice the speed. This is why springs are good timekeepers.
+          </p>
+        </answer>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-equation-ypp-omega2-y">
@@ -203,7 +233,8 @@ T=\frac{2\pi}{\omega}.
 y(t)=C_1\cos(\omega t)+C_2\sin(\omega t).
 </me></p>
 
-  <p>This is the general solution.</p>
+  <p>This is the general solution: every solution has this form.  The reason comes from energy
+and is given at the end of this subsection.</p>
 
   <note xml:id="note-sec-13-7-second-order-equations-and-vibration-101">
     <title>Simple harmonic oscillator</title>
@@ -266,7 +297,7 @@ y(t)=y_0\cos(\omega t)+\frac{v_0}{\omega}\sin(\omega t).
 </me></p>
 
   <example xml:id="ex-sec-13-7-second-order-equations-and-vibration-2">
-    <title>Example</title>
+    <title>A mass that starts with a push</title>
     <p>Solve</p>
 
   <p><me>y''+9y=0,
@@ -310,7 +341,83 @@ y'(0)=6.</me></p>
   <p><me>
 y(t)=2\cos(3t)+2\sin(3t).
 </me></p>
+
+  <p>Check: <m>y''=-18\cos(3t)-18\sin(3t)=-9y</m>, <m>y(0)=2</m>, and <m>y'(0)=6</m>.</p>
     </example>
+
+  <exercise xml:id="checkpoint-13-7-pick-the-motion">
+        <title>Starting at equilibrium</title>
+        <statement>
+          <p>
+            A mass obeys <m>y''+9y=0</m> and passes through equilibrium at <m>t=0</m> with velocity <m>6</m>. Which function describes it?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>y=2\sin(3t)</m></p></statement>
+            <feedback><p>Yes. <m>y(0)=0</m>, <m>y'(0)=2\cdot3=6</m>, and <m>y''=-18\sin(3t)=-9y</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>y=6\sin(3t)</m></p></statement>
+            <feedback><p>This starts with velocity <m>18</m>. Differentiating <m>\sin(3t)</m> brings out a factor of <m>3</m>, so the coefficient is <m>v_0/\omega</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>y=\frac23\sin(9t)</m></p></statement>
+            <feedback><p>The starting data are right, and the frequency is <m>9</m>. The equation contains <m>\omega^2=9</m>, so <m>\omega=3</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>y=6\cos(3t)</m></p></statement>
+            <feedback><p>This starts at position <m>6</m> with velocity <m>0</m>. The roles of position and velocity are exchanged.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            The coefficients in <m>C_1\cos(3t)+C_2\sin(3t)</m> are <m>y(0)</m> and <m>y'(0)/3</m>.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>y=2\sin(3t)</m>: the position <m>y(0)=0</m> removes the cosine, and the velocity <m>3C_2=6</m> gives <m>C_2=2</m>.
+          </p>
+        </answer>
+      </exercise>
+
+  <aside xml:id="aside-13-7-tunnel-through-the-earth">
+    <title>A tunnel through the Earth</title>
+    <p>
+      Drill a straight tunnel between any two cities, pump out the air, and drop in a capsule with no engine that slides without friction. How long does the trip take? Treat the Earth as a uniform ball of radius <m>R</m>. Inside such a ball the pull of gravity is proportional to the distance <m>r</m> from the center: it equals <m>g\frac rR</m>.
+    </p>
+    <image width="40%">
+      <description><p>A circle with center O. A straight chord, the tunnel, runs across the upper part of the circle. From O a dashed vertical segment meets the chord at its midpoint. The capsule sits on the chord to the right of the midpoint at distance x. A segment of length r joins the capsule to O.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=1.15]
+\fill[gray!12] (0,0) circle (2);
+\draw[thick] (0,0) circle (2);
+\draw[very thick,NavyBlue] (-1.6,1.2) -- (1.6,1.2);
+\draw[dashed] (0,0) -- (0,1.2);
+\draw[thick,BrickRed] (0,0) -- (1.05,1.2);
+\fill[BrickRed] (1.05,1.2) circle (0.07);
+\fill (0,0) circle (0.05);
+\draw[&lt;-&gt;] (0,1.38) -- (1.05,1.38);
+\node[above] at (0.52,1.38) {\(x\)};
+\node[right] at (0.6,0.6) {\(r\)};
+\node[below] at (0,0) {\(O\)};
+\node[below,NavyBlue] at (-0.85,1.18) {tunnel};
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      Let <m>x</m> be the distance of the capsule from the midpoint of the tunnel. The walls cancel the sideways part of the pull. The part along the tunnel is the fraction <m>\frac xr</m> of the whole, so
+    </p>
+    <p><me>x''=-g\,\frac rR\cdot\frac xr=-\frac gR\,x.</me></p>
+    <p>
+      The distance <m>r</m> has canceled. This is simple harmonic motion with <m>\omega=\sqrt{g/R}</m>, whatever the length or depth of the tunnel. A one-way trip is half a period:
+    </p>
+    <p><me>\pi\sqrt{\frac Rg}=\pi\sqrt{\frac{6.371\times10^6}{9.81}}\approx2530\text{ seconds}\approx42\text{ minutes}.</me></p>
+    <p>
+      Paris to London or Paris to the far side of the globe, the ride is the same. The real Earth is denser near its center, and a calculation with its measured density brings the trip through the center down to about <m>38</m> minutes (A. Klotz, 2015).
+    </p>
+  </aside>
 
   <paragraphs>
     <title>Energy check</title>
@@ -351,22 +458,74 @@ m y'y''+k yy'.</me></p>
 E(t)\text{ is constant.}
 </me></p>
 
-  <p>The energy moves back and forth between motion and spring stretch.  It does not
-disappear.</p>
+  <p>The energy moves back and forth between motion and spring stretch, and the total stays
+fixed.</p>
+  </paragraphs>
+
+  <paragraphs>
+    <title>Why every solution is a sine and cosine combination</title>
+
+  <p>Conservation of energy also proves the claim about the general solution.  Suppose two solutions
+of <m>y''+\omega^2y=0</m> have the same position and the same velocity at <m>t=0</m>.  Their
+difference <m>w</m> satisfies the same equation, with</p>
+
+  <p><me>w(0)=0,
+\qquad
+w'(0)=0.</me></p>
+
+  <p>By the calculation above, with <m>m=1</m> and <m>k=\omega^2</m>, the quantity</p>
+
+  <p><me>\frac12\bigl(w'(t)\bigr)^2+\frac12\omega^2\bigl(w(t)\bigr)^2</me></p>
+
+  <p>is constant, and it is <m>0</m> at the start.  A sum of two squares is zero only when both terms are
+zero, so <m>w(t)=0</m> for all <m>t</m>.  The two solutions are the same function.</p>
+
+  <p>Now take any solution, with starting values <m>y_0</m> and <m>v_0</m>.  The combination
+<m>y_0\cos(\omega t)+\frac{v_0}{\omega}\sin(\omega t)</m> has the same starting values, so it is
+that solution.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-13-7-two-initial-conditions">
-        <title>Why does a second-order equation need two starting values?</title>
-        <statement>
+        <title>Same place, different push</title>
+        <introduction>
           <p>
-            The general solution <m>y=C_1\cos(\omega t)+C_2\sin(\omega t)</m> has two constants. In your own words, why is position alone not enough to determine the future of a spring, and what second piece of initial data is required?
+            Two masses obey <m>y''+4y=0</m> and both start at <m>y(0)=1</m>. Mass A is released from rest, and mass B starts with <m>y'(0)=2</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Motion needs both where the mass is and how fast it is moving. A mass at equilibrium may stay there or pass through with high speed.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find both motions and their positions at <m>t=\frac\pi4</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Here <m>\omega=2</m>. Use <m>y=y_0\cos(\omega t)+\frac{v_0}{\omega}\sin(\omega t)</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              A: <m>y=\cos(2t)</m>. B: <m>y=\cos(2t)+\sin(2t)</m>. At <m>t=\frac\pi4</m>, A is at <m>0</m> and B is at <m>1</m>. The same equation and the same starting position lead to different futures, because the velocities differ.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Use the constant quantity <m>\frac12(y')^2+2y^2</m> to find how far B gets from equilibrium, without locating the time.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              At the farthest point the velocity is zero.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              At the start the quantity is <m>\frac12(2)^2+2(1)^2=4</m>. At the farthest point <m>y'=0</m>, so <m>2y^2=4</m> and <m>|y|=\sqrt2\approx1.41</m>.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -432,8 +591,29 @@ form of such a solution is</p>
 
   <p>is the shrinking envelope.  The sine and cosine still oscillate, but their amplitude decays.</p>
 
+  <p>The constants <m>\beta</m> and <m>\mu</m> come from the equation.  Substitute
+<m>y=e^{-\beta t}z</m> into <m>my''+cy'+ky=0</m>.  The product rule gives</p>
+
+  <p><me>y'=e^{-\beta t}(z'-\beta z),
+\qquad
+y''=e^{-\beta t}(z''-2\beta z'+\beta^2z),</me></p>
+
+  <p>and the equation becomes</p>
+
+  <p><me>mz''+(c-2m\beta)z'+(m\beta^2-c\beta+k)z=0.</me></p>
+
+  <p>The choice <m>\beta=\frac{c}{2m}</m> removes the middle term and leaves</p>
+
+  <p><me>z''+\mu^2z=0,
+\qquad
+\mu^2=\frac km-\frac{c^2}{4m^2}.</me></p>
+
+  <p>So <m>z</m> is a combination of <m>\cos(\mu t)</m> and <m>\sin(\mu t)</m> as long as
+<m>\mu^2&gt;0</m>, that is, <m>c^2&lt;4mk</m>.  This inequality is the precise meaning of light
+damping.</p>
+
   <example xml:id="ex-sec-13-7-second-order-equations-and-vibration-4">
-    <title>Example</title>
+    <title>Checking a decaying oscillation</title>
     <p>Check that</p>
 
   <p><me>y(t)=e^{-0.2t}\cos(2t)</me></p>
@@ -476,7 +656,7 @@ equation.</p>
   <figure xml:id="fig-damped-oscillation">
     <caption>Damping multiplies the oscillation by a decaying envelope.</caption>
     <image width="75%">
-      <description><p>Damping multiplies the oscillation by a decaying envelope.</p></description><latex-image>
+      <description><p>A wave that starts at height <m>1</m> and oscillates around <m>0</m> with swings that grow smaller. Two dashed curves, one above the axis and one below, touch the wave near its peaks and valleys and close in on the axis.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.84\textwidth,
@@ -545,17 +725,41 @@ from the motion.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-13-7-damping-drains-energy">
-        <title>How does damping change the energy?</title>
-        <statement>
+        <title>How fast does a swing die down?</title>
+        <introduction>
           <p>
-            Without friction, energy moves back and forth between motion and spring stretch. With a damping term <m>-cy'</m>, oscillations typically shrink. In your own words, why does a force that opposes velocity drain energy, and what role does the decaying exponential envelope play?
+            For <m>y''+0.4y'+4.04y=0</m> we have <m>m=1</m>, <m>c=0.4</m>, <m>k=4.04</m>, and the solution <m>y=e^{-0.2t}\cos(2t)</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Damping resists velocity, so it does negative work. The factor <m>e^{-\beta t}</m> shrinks the oscillating amplitude.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Confirm that <m>\beta=\frac{c}{2m}</m> and <m>\mu^2=\frac km-\frac{c^2}{4m^2}</m> give the exponent and the frequency of this solution. How long does the envelope take to fall to half its height, and about how many oscillations fit into that time?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Solve <m>e^{-0.2t}=\frac12</m>, and compare with the time <m>\frac{2\pi}{2}</m> of one oscillation.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>\beta=0.2</m> and <m>\mu^2=4.04-0.04=4</m>, so <m>\mu=2</m>. The envelope halves after <m>t=\frac{\ln2}{0.2}\approx3.47</m>. One oscillation takes <m>\pi\approx3.14</m>, so this is about <m>1.1</m> oscillations.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Use <m>E'=-c(y')^2</m> to find the rate of energy loss at a moment when <m>y'=1.5</m> and at a moment when <m>y'=0</m>. Where in the swing is the loss greatest?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>E'=-0.4(1.5)^2=-0.9</m>, and <m>E'=0</m> when <m>y'=0</m>. The loss is greatest where the mass moves fastest, near equilibrium, and it pauses at the turning points. Damping acts on motion, so a mass at rest loses nothing at that instant.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
@@ -631,7 +835,7 @@ y_p(t)=\frac{A}{\omega^2-\gamma^2}\cos(\gamma t).
   <note xml:id="note-sec-13-7-second-order-equations-and-vibration-103">
     <title>Resonance, first view</title>
       <p>A system resonates when the driving frequency is close to the natural frequency.  The
-forcing then reinforces the natural motion instead of fighting it.</p>
+forcing then keeps step with the natural motion and reinforces it.</p>
   </note>
 
   <p>At exact resonance, the trial form above fails because the denominator becomes <m>0</m>.
@@ -650,7 +854,7 @@ y_p(t)=\frac{A}{2\omega}t\sin(\omega t).
   <figure xml:id="fig-resonance-response">
     <caption>In the undamped model <m>y''+\omega^2y=A\cos(\gamma t)</m>, the response grows large as <m>\gamma</m> approaches <m>\omega</m>.</caption>
     <image width="75%">
-      <description><p>In the undamped model <m>y''+\omega^2y=A\cos(\gamma t)</m>, the response grows large as <m>\gamma</m> approaches <m>\omega</m>.</p></description><latex-image>
+      <description><p>A graph of response size against driving frequency <m>\gamma</m>. The curve starts at height one quarter, climbs steeply as <m>\gamma</m> nears <m>2</m> from the left, and falls back toward zero to the right of <m>2</m>. A dashed vertical line marks <m>\gamma=\omega=2</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -665,48 +869,76 @@ y_p(t)=\frac{A}{2\omega}t\sin(\omega t).
     grid=both,
     grid style={line width=.1pt, draw=gray!25},
 ]
-\addplot[very thick, domain=0:1.88, samples=200] {1/(4-x^2)};
-\addplot[very thick, domain=2.12:3.45, samples=200] {1/(x^2-4)};
+\addplot[very thick, domain=0:1.9579, samples=400] {1/(4-x^2)};
+\addplot[very thick, domain=2.0412:3.45, samples=400] {1/(x^2-4)};
 \draw[dashed] (axis cs:2,0) -- (axis cs:2,6);
 \node[anchor=south] at (axis cs:2,6) {\(\gamma=\omega\)};
 \node[anchor=west] at (axis cs:2.15,4.4) {large response};
-\node[anchor=west] at (axis cs:0.3,0.65) {\(\omega=2,\ A=1\)};
+\node[anchor=west] at (axis cs:0.3,1.1) {\(\omega=2,\ A=1\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
     </image>
   </figure>
 
-  <p>Real systems have damping, so the amplitude does not grow forever.  But the warning
-survives: forcing near the natural frequency can create a much larger response than
-forcing far from it.</p>
+  <p>Real systems have damping, which limits the amplitude.  Even so, forcing near the natural
+frequency can create a much larger response than forcing far from it.</p>
 
   <warning xml:id="warn-sec-13-7-second-order-equations-and-vibration-104">
     <title>Model warning</title>
       <p>The equation</p>
         <p><me>y''+\omega^2y=A\cos(\omega t)</me></p>
       <p>predicts unbounded growth at resonance because it ignores damping and structural
-limits.  It is a warning model, not a complete physical description.</p>
+limits.  It describes the early stage of the growth.  Later the omitted effects take over:
+damping balances the push, or the structure breaks.</p>
   </warning>
 
   <p>Second-order equations already show that the state of a system may need more than one
-number.  A spring is not determined by position alone.  To know what happens next, we
-also need velocity.</p>
+number.  To know what a spring does next, we need its position and its velocity.</p>
 
   <p>That idea leads naturally to systems of differential equations.</p>
 
   <exercise xml:id="checkpoint-13-7-resonance">
-        <title>What does it mean for a driven oscillator to resonate?</title>
-        <statement>
+        <title>Turning the driving knob</title>
+        <introduction>
           <p>
-            When the driving frequency is close to the natural frequency, the undamped response amplitude can become large. In your own words, why does that happen, and why is the unbounded-growth model a warning rather than a complete physical description?
+            An undamped oscillator with natural frequency <m>\omega=2</m> is driven by <m>y''+4y=\cos(\gamma t)</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Forcing then reinforces the natural motion instead of fighting it. Real systems have damping and structural limits, so amplitude does not grow forever.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Compute the coefficient of the response <m>y_p=\dfrac{1}{4-\gamma^2}\cos(\gamma t)</m> for <m>\gamma=1</m>, <m>\gamma=1.9</m>, <m>\gamma=1.99</m>, and <m>\gamma=3</m>. What does the negative sign for <m>\gamma=3</m> say about the motion?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Watch <m>4-\gamma^2</m> as <m>\gamma</m> approaches <m>2</m>. For the sign, compare the direction of <m>y_p</m> with the direction of the push <m>\cos(\gamma t)</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              The coefficients are <m>\frac13</m>, <m>\frac1{0.39}\approx2.56</m>, <m>\frac1{0.0399}\approx25.1</m>, and <m>-\frac15</m>. The response grows without bound as <m>\gamma\to2</m>. For <m>\gamma=3</m> the mass is on the side opposite to the push at every moment: it moves out of step with the force.
+            </p>
+          </answer>
+        </task>
+        <task>
+          <statement>
+            <p>
+              At <m>\gamma=2</m> the formula breaks down, and <m>y_p=\frac14t\sin(2t)</m> takes over. Verify that it solves <m>y''+4y=\cos(2t)</m>. How large are the swings near <m>t=100</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Use the product rule twice.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>y_p'=\frac14\sin(2t)+\frac12t\cos(2t)</m> and <m>y_p''=\cos(2t)-t\sin(2t)</m>. Adding <m>4y_p=t\sin(2t)</m> leaves <m>\cos(2t)</m>. The amplitude at time <m>t</m> is <m>\frac t4</m>, so the swings near <m>t=100</m> reach about <m>25</m>. A real system would lose energy to damping, or break, long before the formula's prediction ran away.
+            </p>
+          </answer>
+        </task>
       </exercise>
 
   </subsection>
