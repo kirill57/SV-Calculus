@@ -1,7 +1,7 @@
 <section xml:id="sec-3-1-limits-from-motion-and-approximation">
   <title>Limits from motion and approximation</title>
 
-  <introduction><p>A speedometer gives an instantaneous reading.  But if all we have is a position formula, we first see only average velocities over intervals.  The limit is the act of shrinking the interval until the average rate settles toward one number.</p>
+  <introduction><p>A speedometer gives an instantaneous reading.  A position formula gives average velocities over intervals.  As the interval shrinks, the average velocity settles toward one number, and that number is a limit.</p>
 
   </introduction><subsection xml:id="subsec-average-velocity-shrinks">
     <title>Average velocity as the interval shrinks</title>
@@ -43,14 +43,14 @@ A(h)=4+h \amp 3.9 \amp 3.99 \amp 3.999 \amp 4.001 \amp 4.01 \amp 4.1
 
   <p><me>4\text{ meters/second}.</me></p>
 
-  <p>The important point is not only the answer.  The important point is how we got it:</p>
+  <p>The method matters as much as the answer:</p>
 
   <p><me>\text{instantaneous velocity}=\text{limit of average velocities.}</me></p>
 
   <figure xml:id="fig-secants-approach-tangent">
     <caption>The slopes of the secant lines approach the slope of the tangent line at <m>t=2</m>.</caption>
     <image width="75%">
-      <description><p>The slopes of the secant lines approach the slope of the tangent line at <m>t=2</m>.</p></description><latex-image>
+      <description><p>The parabola <m>s=t^2</m> with four lines through the point <m>(2,4)</m>. Three are secant lines with slopes <m>5</m>, <m>4.5</m>, and <m>4.2</m>. The fourth is the tangent line, with slope <m>4</m>, and the secant lines turn toward it.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -71,9 +71,9 @@ A(h)=4+h \amp 3.9 \amp 3.99 \amp 3.999 \amp 4.001 \amp 4.01 \amp 4.1
 \addplot[thick, dotted, domain=1.25:3.0, samples=2] {4.2*x-4.4};
 \addplot[very thick, domain=1.25:2.9, samples=2] {4*x-4};
 \addplot[only marks, mark=*] coordinates {(2,4)};
-\node[fill=white, inner sep=1.5pt, anchor=west] at (axis cs:2,4) {\((2,4)\)};
-\node[fill=white, inner sep=1.5pt, anchor=north west] at (axis cs:2.18,4.0) {limiting tangent};
-\node[fill=white, inner sep=1.5pt, anchor=east] at (axis cs:1.70,1.0) {secant lines};
+\node[anchor=south east] at (axis cs:2,4) {\((2,4)\)};
+\node[anchor=north west] at (axis cs:2.42,5.0) {tangent (thick)};
+\node[anchor=west] at (axis cs:1.6,0.9) {secant lines};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -82,18 +82,81 @@ A(h)=4+h \amp 3.9 \amp 3.99 \amp 3.999 \amp 4.001 \amp 4.01 \amp 4.1
 
   <p>The same calculation can be read geometrically.  The average velocity over an interval is the slope of a secant line.  As the second point moves toward <m>t=2</m>, the secant line approaches a tangent line.</p>
 
-  <p>This is why limits are needed before derivatives can be defined.  A tangent slope is not usually found from two separated points.  It is found by letting one point approach another.</p>
+  <p>Two separated points determine a secant slope.  A tangent slope is found by letting one point approach the other, so limits come before derivatives.</p>
 
   <exercise xml:id="checkpoint-3-1-average-to-instantaneous">
-        <title>Why is instantaneous velocity a limit of averages?</title>
+        <title>The speedometer at <m>t=3</m></title>
+        <introduction>
+          <p>
+            An object moves along a line with position <m>s(t)=t^2</m> meters after <m>t</m> seconds.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find and simplify the average velocity from <m>t=3</m> to <m>t=3+h</m>, for <m>h\neq0</m>. Evaluate it at <m>h=0.1</m>, <m>h=0.01</m>, and <m>h=-0.1</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Average velocity is change in position divided by elapsed time. How much time passes from <m>t=3</m> to <m>t=3+h</m>?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Expand <m>(3+h)^2</m> into all of its terms and subtract <m>3^2</m>. Every term that survives should contain a factor <m>h</m> to cancel.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check your formula at <m>h=0.1</m>: compute <m>(3.1)^2-3^2</m> on a calculator and divide by <m>0.1</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              What should the speedometer read at the instant <m>t=3</m>? For which values of <m>h</m> is the average velocity within <m>0.001</m> of that reading?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Look at your three averages from the first part. Which single number do they close in on as <m>h</m> shrinks?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Subtract that number from your simplified average velocity. The result is the error, written in terms of <m>h</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Require the size of the error to be below <m>0.001</m>. Allow steps on both sides of <m>0</m>, and ask whether <m>h=0</m> itself gives an average velocity.
+            </p>
+          </hint>
+        </task>
+      </exercise>
+
+  <exercise xml:id="checkpoint-3-1-match-the-secants">
+        <title>Where do the secant lines meet the curve again?</title>
         <statement>
           <p>
-            For <m>s(t)=t^2</m>, the average velocity over an interval of width <m>h</m> is <m>4+h</m> whenever <m>h\neq0</m>. In your own words, why is that average not yet a speedometer reading, and why should shrinking the interval be a better clue to the velocity at the instant <m>t=2</m>?
+            The three secant lines in <xref ref="fig-secants-approach-tangent"/> are <m>y=5t-6</m>, <m>y=4.5t-5</m>, and <m>y=4.2t-4.4</m>. Each passes through <m>(2,4)</m> and meets the parabola <m>y=t^2</m> at a second point. Use the formula <m>4+h</m> for the slope to find the three second points without solving a quadratic equation.
           </p>
         </statement>
         <hint>
           <p>
-            An average still spreads a change over a whole window. The speedometer asks about one instant inside that window. Geometrically, secant slopes are trying to settle toward a tangent slope.
+            In <m>y=mt+b</m> the slope is <m>m</m>. Read the slope of each line and set it equal to <m>4+h</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The number <m>h</m> is the step away from <m>t=2</m>. Where does each step land, and what is the height of the parabola there?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Check each second point by substituting its <m>t</m> into the equation of its line. The line and the parabola must give the same height.
           </p>
         </hint>
       </exercise>
@@ -103,7 +166,7 @@ A(h)=4+h \amp 3.9 \amp 3.99 \amp 3.999 \amp 4.001 \amp 4.01 \amp 4.1
   <subsection xml:id="subsec-decimal-approximations-limit">
     <title>Decimal approximations to a number</title>
 
-  <p>Limits do not belong only to motion.  They also appear whenever approximations close in on a target.</p>
+  <p>Limits appear whenever approximations close in on a target.</p>
 
   <p>Chapter 2 used nested intervals to trap <m>\sqrt2</m>:</p>
 
@@ -117,7 +180,7 @@ A(h)=4+h \amp 3.9 \amp 3.99 \amp 3.999 \amp 4.001 \amp 4.01 \amp 4.1
 
   <p><me>1.4,\quad 1.41,\quad 1.414,\quad 1.4142,\quad \ldots</me></p>
 
-  <p>approach <m>\sqrt2</m> from below.  The right endpoints approach it from above.  Neither finite list equals the whole number <m>\sqrt2</m>, but the approximations can be made as close as desired.</p>
+  <p>approach <m>\sqrt2</m> from below.  The right endpoints approach it from above.  Every endpoint is a finite decimal and differs from the irrational number <m>\sqrt2</m>, and the difference can be made as small as desired.</p>
 
   <p>A simpler example is</p>
 
@@ -129,25 +192,80 @@ A(h)=4+h \amp 3.9 \amp 3.99 \amp 3.999 \amp 4.001 \amp 4.01 \amp 4.1
 2-1.99=0.01,\qquad
 2-1.999=0.001.</me></p>
 
-  <p>The errors approach <m>0</m>.  So the approximations approach <m>2</m>.</p>
+  <p>The errors approach <m>0</m>, so the approximations approach <m>2</m>.</p>
 
   <note xml:id="note-sec-3-1-limits-from-motion-and-approximation-40">
     <title>A limit is a target value for a process</title>
       <p>A number can be approached by decimal approximations.  A velocity can be approached by average velocities.  A tangent slope can be approached by secant slopes.</p>
   </note>
 
-  <p>The same idea appears in different clothing.  The mathematics is the same: errors are forced to become small.</p>
+  <p>The three processes share one feature: their errors are forced to become small.</p>
+
+  <aside xml:id="aside-3-1-archimedes-corners-pi">
+    <title>Archimedes corners <m>\pi</m></title>
+    <p>
+      Around 250 BCE Archimedes trapped the circle between polygons. In a circle of radius <m>1</m>, a regular polygon with <m>n</m> sides drawn inside is shorter than the circle, and one drawn outside is longer. The circumference is <m>2\pi</m>, so half of each perimeter gives a bound for <m>\pi</m>.
+    </p>
+    <image width="42%">
+      <description><p>A circle of radius 1 with a regular hexagon inscribed in it and a larger regular hexagon circumscribed about it. Two radii to neighboring corners of the inner hexagon are drawn, with the angle pi over n marked between a radius and the perpendicular to a side.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=2.1]
+\draw[thick, NavyBlue, fill=NavyBlue!10] (0:1) -- (60:1) -- (120:1) -- (180:1) -- (240:1) -- (300:1) -- cycle;
+\draw[thick] (0,0) circle (1);
+\draw[thick, BrickRed] (0:1.1547) -- (60:1.1547) -- (120:1.1547) -- (180:1.1547) -- (240:1.1547) -- (300:1.1547) -- cycle;
+\draw[gray!70!black] (0,0) -- (60:1);
+\draw[gray!70!black] (0,0) -- (120:1);
+\draw[gray!70!black, dashed] (0,0) -- (90:1);
+\draw (90:0.32) arc (90:60:0.32);
+\node[font=\small] at (75:0.48) {\(\frac{\pi}{n}\)};
+\node[font=\small, anchor=east] at (120:0.5) {\(1\)};
+\fill (0,0) circle (0.022);
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      In modern notation, half of an inside edge is <m>\sin(\pi/n)</m> and half of an outside edge is <m>\tan(\pi/n)</m>. Each polygon has <m>n</m> edges, so half its perimeter is <m>n</m> of these pieces:
+    </p>
+    <p><me>
+n\sin\frac{\pi}{n}&lt;\pi&lt;n\tan\frac{\pi}{n}.
+    </me></p>
+    <p><me>
+\begin{array}{c|ccccc}
+n \amp 6 \amp 12 \amp 24 \amp 48 \amp 96\\
+\hline
+\text{inside} \amp 3.0000 \amp 3.1058 \amp 3.1326 \amp 3.1394 \amp 3.1410\\
+\text{outside} \amp 3.4641 \amp 3.2154 \amp 3.1597 \amp 3.1461 \amp 3.1427
+\end{array}
+    </me></p>
+    <p>
+      Archimedes doubled the number of sides from <m>6</m> to <m>96</m>, taking square roots by hand with fractions, and announced
+    </p>
+    <p><me>3\tfrac{10}{71}&lt;\pi&lt;3\tfrac17.</me></p>
+    <p>
+      Each doubling closes about three quarters of the remaining gap. Check it: how wide is the gap at <m>n=48</m>, and at <m>n=96</m>?
+    </p>
+  </aside>
 
   <exercise xml:id="checkpoint-3-1-limit-is-a-target">
-        <title>What is a limit a target for?</title>
+        <title>How many 3s are enough?</title>
         <statement>
           <p>
-            Decimal approximations approach a number, average velocities approach an instantaneous velocity, and secant slopes approach a tangent slope. In your own words, what do these processes have in common, and why is a limit a target value for a process rather than a value read off at the missing input?
+            The decimals <m>0.3</m>, <m>0.33</m>, <m>0.333</m>, <m>\ldots</m> approach a target. Name the target, find the exact error after one 3 and after two 3s, and write a formula for the error after <m>n</m> 3s. How many 3s make the error smaller than <m>10^{-6}</m>?
           </p>
         </statement>
         <hint>
           <p>
-            Each process produces a sequence of errors that we try to force toward zero. The target is what the nearby values are heading toward, whether or not the process is allowed to use the exact center.
+            Which familiar fraction has the repeating decimal <m>0.333\ldots</m>?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Write <m>0.3</m> and <m>0.33</m> as fractions over <m>10</m> and <m>100</m>. Subtract each from the target, using a common denominator.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Compare your two errors: by what factor does one more 3 shrink the error? For the last question, test your count of 3s, and then test one 3 fewer.
           </p>
         </hint>
       </exercise>
@@ -169,11 +287,11 @@ A(h)=4+h \amp 3.9 \amp 3.99 \amp 3.999 \amp 4.001 \amp 4.01 \amp 4.1
 
   <p><me>\text{the limit of \(f(x)\) as \(x\) approaches \(a\) is \(L\).}</me></p>
 
-  <p>There is one detail that must be said early:</p>
+  <p>The notation</p>
 
   <p><me>x\to a</me></p>
 
-  <p>does not mean <m>x=a</m>.  It means <m>x</m> is close to <m>a</m>.  In many limits, the value at <m>x=a</m> is not used at all.</p>
+  <p>means that <m>x</m> comes close to <m>a</m> and stays different from <m>a</m>.  The value of <m>f</m> at <m>x=a</m> plays no part in the limit.</p>
 
   <definition xml:id="def-sec-3-1-limits-from-motion-and-approximation-41">
     <title>Informal definition of a limit</title>
@@ -184,23 +302,11 @@ A(h)=4+h \amp 3.9 \amp 3.99 \amp 3.999 \amp 4.001 \amp 4.01 \amp 4.1
     </statement>
   </definition>
 
-  <p>This definition is still informal because the phrases “as close as desired” and “sufficiently close” have not yet been made precise.  <xref ref="sec-3-4-the-precise-definition-of-a-limit"/> will do that.  For now, the informal definition is enough to compute and interpret many limits.</p>
+  <p>This definition is informal because “as close as desired” and “sufficiently close” are everyday phrases.  <xref ref="sec-3-4-the-precise-definition-of-a-limit"/> replaces them by inequalities.  The informal version is enough to compute and interpret many limits.</p>
 
-
-  <exercise xml:id="checkpoint-3-1-nearby-not-at-the-point">
-        <title>Why is a limit near <m>a</m> not the same as the value at <m>a</m>?</title>
-        <statement>
-          <p>
-            The notation <m>x\to a</m> does not mean <m>x=a</m>. In your own words, why can a function have a limit at <m>a</m> even if <m>f(a)</m> is missing or has been placed somewhere else, and what extra agreement will later be called continuity?
-          </p>
-        </statement>
-        <hint>
-          <p>A limit concerns nearby values; the value assigned at the point is separate. Continuity requires those values to agree.</p>
-        </hint>
-      </exercise>
 
   <example xml:id="ex-sec-3-1-limits-from-motion-and-approximation-1">
-    <title>a limit from a formula</title>
+    <title>A limit read from a formula</title>
     <p>Find</p>
 
   <p><me>\lim_{x\to 3}(2x+5).</me></p>
@@ -213,11 +319,11 @@ A(h)=4+h \amp 3.9 \amp 3.99 \amp 3.999 \amp 4.001 \amp 4.01 \amp 4.1
 
   <p><me>\lim_{x\to 3}(2x+5)=11.</me></p>
 
-  <p>Here nothing strange happens at <m>x=3</m>.  We can find the limit by direct substitution.</p>
+  <p>Check with nearby inputs: <m>x=3.01</m> gives <m>11.02</m> and <m>x=2.99</m> gives <m>10.98</m>.  For this formula the limit agrees with the value at <m>x=3</m>, so direct substitution finds it.</p>
     </example>
 
   <example xml:id="ex-sec-3-1-limits-from-motion-and-approximation-2">
-    <title>the value at the point may not matter</title>
+    <title>A limit of <m>3</m> at a point where the value is <m>-1</m></title>
     <p>Define</p>
 
   <p><me>F(x)=
@@ -226,7 +332,7 @@ A(h)=4+h \amp 3.9 \amp 3.99 \amp 3.999 \amp 4.001 \amp 4.01 \amp 4.1
 -1, \amp x=1.
 \end{cases}</me></p>
 
-  <p>Near <m>x=1</m>, but not at <m>x=1</m>, the function behaves like</p>
+  <p>For every input near <m>x=1</m> other than <m>1</m> itself, the function follows the formula</p>
 
   <p><me>2x+1.</me></p>
 
@@ -243,9 +349,9 @@ A(h)=4+h \amp 3.9 \amp 3.99 \amp 3.999 \amp 4.001 \amp 4.01 \amp 4.1
   <p><me>F(1)=-1.</me></p>
 
   <figure xml:id="fig-limit-hole-different-value">
-    <caption>The limit watches nearby values.  It does not have to equal the value of the function at the point.</caption>
+    <caption>Nearby values head for <m>3</m>, so the limit is <m>3</m>.  The value assigned at <m>x=1</m> is <m>-1</m>.</caption>
     <image width="75%">
-      <description><p>The limit watches nearby values.  It does not have to equal the value of the function at the point.</p></description><latex-image>
+      <description><p>The line <m>y=2x+1</m> with an open circle at <m>(1,3)</m> and a filled dot below it at <m>(1,-1)</m>, the value of the function at <m>x=1</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.65\textwidth,
@@ -263,7 +369,7 @@ A(h)=4+h \amp 3.9 \amp 3.99 \amp 3.999 \amp 4.001 \amp 4.01 \amp 4.1
 \addplot[thick, domain=-0.2:2.1, samples=2] {2*x+1};
 \addplot[only marks, mark=*, mark options={fill=white}, mark size=3pt, thick] coordinates {(1,3)};
 \addplot[only marks, mark=*, mark size=2.5pt] coordinates {(1,-1)};
-\node[anchor=west,fill=white,inner sep=2pt] at (axis cs:1,3) {hole at the limiting value};
+\node[anchor=west] at (axis cs:1.08,2.85) {hole at height \(3\)};
 \node[anchor=west] at (axis cs:1.08,-0.8) {actual value \(F(1)\)};
 \end{axis}
 \end{tikzpicture}
@@ -271,42 +377,81 @@ A(h)=4+h \amp 3.9 \amp 3.99 \amp 3.999 \amp 4.001 \amp 4.01 \amp 4.1
     </image>
   </figure>
 
-  <p>This example is important enough to remember:</p>
+  <p>The example separates two pieces of information about a function:</p>
 
-  <p><me>\text{A limit near \(a\) is not the same thing as the value at \(a\).}</me></p>
+  <p><me>\text{the limit at \(a\) comes from nearby inputs, and the value \(f(a)\) comes from \(a\) itself.}</me></p>
 
-  <p>When the two do agree, we will have a special property called continuity.</p>
+  <p>When the two agree, the function has a special property called continuity.</p>
     </example>
+
+  <exercise xml:id="checkpoint-3-1-nearby-not-at-the-point">
+        <title>Design a function to order</title>
+        <introduction>
+          <p>
+            Write formulas for functions that meet these specifications. Many answers are possible.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              <m>\lim_{x\to2}f(x)=5</m> and <m>f(2)=-3</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The limit uses inputs near <m>2</m>. The value <m>f(2)</m> is a separate choice, so you can meet the two requirements one at a time.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Find a simple formula, such as a line, that has height <m>5</m> at <m>x=2</m>. Use it for <m>x\neq2</m>, and assign <m>f(2)</m> on its own line.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Test your function at <m>x=1.99</m>, at <m>x=2.01</m>, and at <m>x=2</m>. Two outputs should be close to <m>5</m>, and the third should be the assigned value.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              <m>\lim_{x\to2}g(x)=5</m>, and <m>2</m> is outside the domain of <m>g</m>. Give a single formula for <m>g</m>, with no cases.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              A quotient is undefined where its denominator is zero. Find a simple denominator that is zero only at <m>x=2</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Put the same factor in the numerator so that it cancels for every other input. What must the remaining factor approach as <m>x\to2</m>?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Substitute <m>x=2</m> and <m>x=2.01</m>. The first should give <m>\frac00</m>, and the second should give a number close to <m>5</m>.
+            </p>
+          </hint>
+        </task>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-limits-graphs-tables">
     <title>Limits from graphs and tables</title>
 
-  <p>A graph can suggest a limit.  A table can suggest a limit.  But both must be read with care.</p>
+  <p>A graph or a table can suggest a limit.  Each shows only part of the function: a table samples a few inputs, and a graph depends on its viewing window.</p>
 
-
-  <exercise xml:id="checkpoint-3-1-tables-suggest-not-prove">
-        <title>What can a table or graph do for a limit?</title>
-        <statement>
-          <p>
-            A table of nearby values can suggest a limit, and a graph can suggest that no limit exists. In your own words, why is that evidence useful, and why is it still not a proof?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            A table checks a few inputs. A graph depends on a window. Algebra will later prove what every nearby value is doing, not only the sampled ones.
-          </p>
-        </hint>
-      </exercise>
 
   <example xml:id="ex-sec-3-1-limits-from-motion-and-approximation-3">
-    <title>a table that suggests a limit</title>
+    <title>A table that suggests a limit of <m>2</m></title>
     <p>Let</p>
 
   <p><me>g(x)=\frac{x^2-1}{x-1},
 \qquad x\neq1.</me></p>
 
-  <p>The formula is not defined at <m>x=1</m>, but we can still examine values near <m>1</m>.</p>
+  <p>The formula is undefined at <m>x=1</m>, and we can examine its values near <m>1</m>.</p>
 
   <p><me>\begin{array}{c|cccccc}
 x \amp 0.9 \amp 0.99 \amp 0.999 \amp 1.001 \amp 1.01 \amp 1.1\\
@@ -314,15 +459,63 @@ x \amp 0.9 \amp 0.99 \amp 0.999 \amp 1.001 \amp 1.01 \amp 1.1\\
 g(x) \amp 1.9 \amp 1.99 \amp 1.999 \amp 2.001 \amp 2.01 \amp 2.1
 \end{array}</me></p>
 
-  <p>The values approach <m>2</m>.  So the table suggests</p>
+  <p>The values approach <m>2</m>, so the table suggests</p>
 
   <p><me>\lim_{x\to1}\frac{x^2-1}{x-1}=2.</me></p>
 
-  <p>The table does not prove the limit.  It gives evidence.  Algebra will prove it in the next section.</p>
+  <p>Six sampled values are evidence.  A proof must account for every input near <m>1</m>, and algebra will supply it in the next section.</p>
     </example>
 
+  <exercise xml:id="checkpoint-3-1-tables-suggest-not-prove">
+        <title>A table that misleads</title>
+        <introduction>
+          <p>
+            Let <m>f(x)=\sin\left(\dfrac{\pi}{x}\right)</m> for <m>x\neq0</m>, with angles in radians.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Compute <m>f(0.1)</m>, <m>f(0.01)</m>, and <m>f(0.001)</m>. What limit at <m>0</m> does this table suggest?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Compute the angle <m>\dfrac{\pi}{x}</m> for each input, and leave it as an exact multiple of <m>\pi</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Locate each angle on the unit circle, where the sine is the vertical coordinate. A calculator with a rounded <m>\pi</m> may show a tiny false decimal, so trust the exact position.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Now compute <m>f\left(\frac25\right)</m>, <m>f\left(\frac2{41}\right)</m>, and <m>f\left(\frac2{401}\right)</m>. What do the two tables together say about <m>\lim_{x\to0}f(x)</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Dividing by a fraction multiplies by its reciprocal. Write each angle <m>\dfrac{\pi}{x}</m> as a multiple of <m>\dfrac{\pi}{2}</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Remove full turns of <m>2\pi</m> from each angle, and find the sine of what remains.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Both tables contain inputs as close to <m>0</m> as you like. Compare their outputs, and recall how many targets a limit may have.
+            </p>
+          </hint>
+        </task>
+      </exercise>
+
   <example xml:id="ex-sec-3-1-limits-from-motion-and-approximation-4">
-    <title>a graph that suggests no limit</title>
+    <title>A jump: <m>|x|/x</m> has two targets at <m>0</m></title>
     <p>Define</p>
 
   <p><me>J(x)=\frac{|x|}{x},
@@ -336,7 +529,7 @@ g(x) \amp 1.9 \amp 1.99 \amp 1.999 \amp 2.001 \amp 2.01 \amp 2.1
 
   <p><me>J(x)=-1.</me></p>
 
-  <p>The values near <m>0</m> do not approach one common number.  From the right they stay at <m>1</m>.  From the left they stay at <m>-1</m>.</p>
+  <p>To the right of <m>0</m> the values stay at <m>1</m>.  To the left they stay at <m>-1</m>.  The two sides have different targets.</p>
 
   <p>Therefore</p>
 
@@ -347,7 +540,7 @@ g(x) \amp 1.9 \amp 1.99 \amp 1.999 \amp 2.001 \amp 2.01 \amp 2.1
   <figure xml:id="fig-jump-no-limit">
     <caption>A two-sided limit exists only when nearby values approach one common target.</caption>
     <image width="75%">
-      <description><p>A two-sided limit exists only when nearby values approach one common target.</p></description><latex-image>
+      <description><p>The graph of <m>|x|/x</m>: a horizontal ray at height <m>-1</m> to the left of the origin and a horizontal ray at height <m>1</m> to the right, with open circles at <m>(0,-1)</m> and <m>(0,1)</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.65\textwidth,
@@ -373,11 +566,9 @@ g(x) \amp 1.9 \amp 1.99 \amp 1.999 \amp 2.001 \amp 2.01 \amp 2.1
     </image>
   </figure>
 
-  <p>The moral is simple:</p>
+  <p>In short:</p>
 
   <p><me>\text{A limit must have one target.}</me></p>
-
-  <p>A jump gives two competing targets, so the two-sided limit does not exist.</p>
     </example>
   </subsection>
 
@@ -388,9 +579,7 @@ g(x) \amp 1.9 \amp 1.99 \amp 1.999 \amp 2.001 \amp 2.01 \amp 2.1
 
   <p><me>\lim_{x\to a}f(x)</me></p>
 
-  <p>ignores the value <m>f(a)</m>.  It watches what happens near <m>a</m>.</p>
-
-  <p>That means all three situations below are possible.</p>
+  <p>depends on the values of <m>f</m> near <m>a</m> and ignores the value <m>f(a)</m>.  All three situations below are therefore possible.</p>
 
   <table xml:id="tab-what-limit-can-ignore">
     <title>What a limit can ignore</title><tabular width="100%">
@@ -410,16 +599,58 @@ g(x) \amp 1.9 \amp 1.99 \amp 1.999 \amp 2.001 \amp 2.01 \amp 2.1
         <cell><p><m>\lim_{x\to1}F(x)=3,\ F(1)=-1</m></p></cell>
       </row>
       <row>
-        <cell><p><m>f(a)</m> does not exist, but the limit exists</p></cell>
+        <cell><p><m>f(a)</m> is undefined and the limit exists</p></cell>
         <cell><p><m>g(x)=\dfrac{x^2-1}{x-1},\ a=1</m></p></cell>
         <cell><p><m>\lim_{x\to1}g(x)=2</m></p></cell>
       </row>
     </tabular>
   </table>
 
-  <p>The first situation is continuous at the point. The other two distinguish an existing nearby limit from the assigned function value.</p>
+  <p>In the first situation the function is continuous at the point. In the other two the limit exists, and the value at the point is different or missing.</p>
 
-  <p>The next task is practical.  Graphs and tables help us guess limits, but calculus needs reliable ways to calculate them.  Algebra gives the first tools.</p>
+  <exercise xml:id="checkpoint-3-1-which-change-matters">
+        <title>Which change can move a limit?</title>
+        <statement>
+          <p>
+            A function satisfies <m>\lim_{x\to2}f(x)=7</m>. You alter the function in one of the ways below. Which alteration changes the behavior of the limit at <m>2</m>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice>
+            <statement><p>Redefine <m>f(2)</m> to be <m>100</m>.</p></statement>
+            <feedback><p>The limit uses inputs near <m>2</m> and different from <m>2</m>. Their outputs are the same as before.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>Redefine <m>f</m> to be <m>100</m> at the three inputs <m>1.9</m>, <m>1.99</m>, and <m>1.999</m>.</p></statement>
+            <feedback><p>Inputs within <m>0.001</m> of <m>2</m> avoid all three altered points, so the values close to <m>2</m> are unchanged.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>Remove <m>2</m> from the domain of <m>f</m>.</p></statement>
+            <feedback><p>A limit can exist at a point outside the domain. The nearby values still approach <m>7</m>.</p></feedback>
+          </choice>
+          <choice correct="yes">
+            <statement><p>Add <m>3</m> to <m>f(x)</m> for every <m>x</m> with <m>2&lt;x&lt;2.001</m>.</p></statement>
+            <feedback><p>Yes. Every interval around <m>2</m> now contains inputs on the right whose outputs are close to <m>10</m>, while outputs on the left are close to <m>7</m>. The two-sided limit no longer exists.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            The limit at <m>2</m> depends on inputs close to <m>2</m> and different from <m>2</m>. Which inputs does each alteration affect?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For each alteration, look for a small window around <m>2</m> in which every input other than <m>2</m> keeps its old output.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            If such a window exists, the limit is the same as before. Test each choice with the window from <m>1.9999</m> to <m>2.0001</m>.
+          </p>
+        </hint>
+      </exercise>
+
+  <p>Graphs and tables help us guess limits.  Calculus also needs reliable ways to calculate them, and algebra gives the first tools.</p>
   </subsection>
 
 

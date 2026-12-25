@@ -11,7 +11,7 @@ j \amp 0 \amp 1 \amp 2 \amp 3 \amp 4 \amp 5\\
 s_j \amp 0 \amp 2 \amp 6 \amp 7 \amp 4 \amp 9
 \end{array}</me></p>
 
-  <p>Here <m>s_j</m> means the signed position at time <m>j</m>. The recorded positions are <m>0,2,6,7,4,9</m>. They determine the net change on each interval, but they do not show whether the car reversed direction between recordings.</p>
+  <p>Here <m>s_j</m> means the signed position at time <m>j</m>. The recorded positions are <m>0,2,6,7,4,9</m>. They determine the net change on each interval. Whatever happened between two recordings, such as a brief reversal, leaves no trace in the table.</p>
 
   <p>The changes between consecutive positions are</p>
 
@@ -29,7 +29,7 @@ j \amp 1 \amp 2 \amp 3 \amp 4 \amp 5\\
 
   <p><me>\Delta s_4=s_4-s_3=4-7=-3.</me></p>
 
-  <p>That negative value says the net displacement during the fourth interval was backward. It does not show whether the velocity was negative throughout the interval.</p>
+  <p>The negative value says that the car ended the fourth interval behind the place where it began it. The car may still have moved forward for part of that interval.</p>
 
   </introduction><subsection xml:id="subsec-sec-1-4-calculus-without-limits-finite-differences-and-finite-sums-difference-tables">
     <title>Difference tables</title>
@@ -55,18 +55,57 @@ s_j \amp 0 \amp 2 \amp 6 \amp 7 \amp 4 \amp 9\\
 
   <p><me>\frac{\Delta s_j}{1}</me></p>
 
-  <p>is measured in miles/hour. The numbers match only because the time step is <m>1</m>.</p>
+  <p>is measured in miles/hour. The numbers match because the time step is <m>1</m>.</p>
+
+  <example xml:id="ex-sec-1-4-half-hour-steps">
+    <title>A difference table with half-hour steps</title>
+    <p>A bus is recorded every half hour. Its signed positions, in miles, are in the second row. The third row lists the differences, and the last row divides each difference by the time step <m>0.5</m> hour.</p>
+
+    <p><me>\begin{array}{l|rrrrr}
+t\text{ (hours)} \amp 0 \amp 0.5 \amp 1 \amp 1.5 \amp 2\\
+\hline
+s_j\text{ (miles)} \amp 0 \amp 18 \amp 45 \amp 45 \amp 30\\
+\Delta s_j\text{ (miles)} \amp \amp 18 \amp 27 \amp 0 \amp -15\\
+\Delta s_j/0.5\text{ (miles/hour)} \amp \amp 36 \amp 54 \amp 0 \amp -30
+\end{array}</me></p>
+
+    <p>For instance, the second average velocity is</p>
+
+    <p><me>\frac{45-18}{1-0.5}=\frac{27\text{ miles}}{0.5\text{ hour}}=54\text{ miles/hour}.</me></p>
+
+    <p>The bus gains <m>27</m> miles in half an hour, so its hourly rate is twice that number. To check the whole table, multiply each average velocity by <m>0.5</m> hour and add:</p>
+
+    <p><me>18+27+0-15=30,</me></p>
+
+    <p>which is the final position.</p>
+  </example>
 
   <exercise xml:id="checkpoint-1-4-finite-differences">
-        <title>What does a finite difference remember?</title>
+        <title>Repair a damaged table</title>
         <statement>
           <p>
-            From a list of positions at equally spaced times we form differences <m>s_j-s_{j-1}</m>. In your own words, what physical quantity do those differences record, and why is no limiting process required yet?
+            Rain has washed out three entries of a position record, marked here by question marks. Recover them.
           </p>
+          <p><me>\begin{array}{c|rrrrr}
+j \amp 0 \amp 1 \amp 2 \amp 3 \amp 4\\
+\hline
+s_j \amp 5 \amp 8 \amp ? \amp 10 \amp ?\\
+\Delta s_j \amp \amp 3 \amp -2 \amp ? \amp 6
+\end{array}</me></p>
         </statement>
         <hint>
           <p>
-            On a genuine step of fixed length, the change is exact. Limits appear only when the step itself is trying to shrink to an instant.
+            Each difference equals the position above it minus the position to the left of that one. Write this as an equation for every question mark.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Start with <m>s_2</m>, because the position before it and the difference below it are both known. Then work to the right.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Check your table by adding the four differences. The sum should equal the last position minus the first.
           </p>
         </hint>
       </exercise>
@@ -84,7 +123,7 @@ s_j \amp 0 \amp 2 \amp 6 \amp 7 \amp 4 \amp 9\\
 
   <p><me>s_5-s_0=9-0=9.</me></p>
 
-  <p>That is not an accident. Watch the cancellation:</p>
+  <p>To see why, write each change as a difference of positions and watch the cancellation:</p>
 
   <p><md>
     <mrow>\amp \Delta s_1+\Delta s_2+\Delta s_3+\Delta s_4+\Delta s_5</mrow><mrow>\amp=(s_1-s_0)+(s_2-s_1)+(s_3-s_2)</mrow><mrow>\amp\qquad +(s_4-s_3)+(s_5-s_4)</mrow><mrow>\amp=s_5-s_0.</mrow></md></p>
@@ -105,7 +144,7 @@ s_j \amp 0 \amp 2 \amp 6 \amp 7 \amp 4 \amp 9\\
 
   <p><me>\sum_{j=1}^{n}\Delta s_j=s_n-s_0.</me></p>
 
-  <p>The symbol <m>\sum</m> means “add.” So</p>
+  <p>The symbol <m>\sum</m> means “add.” The index <m>j</m> starts at the number written below, here <m>1</m>, and increases by <m>1</m> until it reaches the number written above, here <m>n</m>. So</p>
 
   <p><me>\sum_{j=1}^{n}\Delta s_j</me></p>
 
@@ -114,15 +153,81 @@ s_j \amp 0 \amp 2 \amp 6 \amp 7 \amp 4 \amp 9\\
   <p><me>\Delta s_1+\Delta s_2+\cdots+\Delta s_n.</me></p>
 
   <exercise xml:id="checkpoint-1-4-telescoping">
-        <title>Why do accumulated differences telescope?</title>
+        <title>One wrong reading in the middle</title>
         <statement>
           <p>
-            Adding consecutive position changes recovers <m>s_n-s_0</m>. In your own words, why do the intermediate positions cancel, and what dashboard fact is this cancellation restating?
+            In the record <m>0,2,6,7,4,9</m>, a clerk misreads the entry <m>s_3=7</m> as <m>17</m>. Which differences change, and by how much? What happens to the sum of all five differences?
           </p>
         </statement>
         <hint>
-          <p>Expand the sum as <m>(s_1-s_0)+(s_2-s_1)+\cdots+(s_n-s_{n-1})</m>. Each interior position appears once positively and once negatively, leaving <m>s_n-s_0</m>.</p>
+          <p>
+            Each difference is <m>\Delta s_j=s_j-s_{j-1}</m>. For which values of <m>j</m> does <m>s_3</m> appear?
+          </p>
         </hint>
+        <hint>
+          <p>
+            Compute those differences with <m>7</m> and again with <m>17</m>. Record each change with its sign.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Add all five differences for the wrong record. Compare the sum with the last entry minus the first entry, which the clerk copied correctly.
+          </p>
+        </hint>
+      </exercise>
+
+  <exercise xml:id="checkpoint-1-4-collapsing-fractions">
+        <title>Ninety-nine fractions at once</title>
+        <introduction>
+          <p>
+            Telescoping can add a long list of numbers in one line. Consider the sum
+          </p>
+          <p><me>\frac{1}{1\cdot2}+\frac{1}{2\cdot3}+\frac{1}{3\cdot4}+\cdots+\frac{1}{99\cdot100}.</me></p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Show that <m>\dfrac1j-\dfrac1{j+1}=\dfrac1{j(j+1)}</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Work on the left side alone, and write both fractions over the common denominator <m>j(j+1)</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Multiply the top and bottom of the first fraction by <m>j+1</m>, and the top and bottom of the second by <m>j</m>. Then subtract the numerators, with parentheses.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Test the identity with <m>j=1</m> and <m>j=2</m>. Both sides should give the same fraction each time.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Use the identity to find the sum of the ninety-nine fractions.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Each fraction in the sum has the form <m>\frac1{j(j+1)}</m>. Which <m>j</m> belongs to the first fraction, and which to the last?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Replace the first three fractions and the last one by differences. Which numbers appear once with a plus sign and once with a minus sign?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Test your cancellation on a short sum: add the first three fractions directly, and compare with what the pattern gives.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -150,7 +255,7 @@ s_5=9.</me></p>
     <caption>Step velocity gives a piecewise linear position graph. The signed rectangle areas <m>2+4+1-3+5</m> equal the net change <m>9-0</m>.</caption>
             <sidebyside widths="48% 48%" valign="bottom">
     <image xml:id="fig-finite-ftc-step-velocity-panel-1">
-      <description><p>Panel 1 of 2. Step velocity gives a piecewise linear position graph. The signed rectangle areas <m>2+4+1-3+5</m> equal the net change <m>9-0</m>.</p></description><latex-image>
+      <description><p>Panel 1 of 2. The velocity graph has five flat steps of width 1 at heights 2, 4, 1, negative 3, and 5. The fourth rectangle lies below the time axis, and the other four lie above it.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -161,12 +266,13 @@ s_5=9.</me></p>
     xlabel={\(t\)},
     ylabel={\(v(t)\)},
     xtick={0,1,2,3,4,5},
+    axis on top, xticklabel style={fill=white,inner sep=1pt,yshift=-1pt},
     ytick={-3,0,1,2,4,5},
     grid=both,
     grid style={line width=.1pt, draw=gray!25},
 ]
 \draw[fill=gray!15,fill opacity=0.6, draw=none]  (axis cs:0,0) rectangle (axis cs:1,2);
-\draw[fill=gray!15,draw=none] (axis cs:1,0) rectangle (axis cs:2,4);
+\draw[fill=gray!15,fill opacity=0.6,draw=none] (axis cs:1,0) rectangle (axis cs:2,4);
 \draw[fill=gray!15,fill opacity=0.6,draw=none] (axis cs:2,0) rectangle (axis cs:3,1);
 \draw[fill=gray!25,fill opacity=0.6,draw=none] (axis cs:3,0) rectangle (axis cs:4,-3);
 \draw[fill=gray!15,fill opacity=0.6,draw=none] (axis cs:4,0) rectangle (axis cs:5,5);
@@ -185,7 +291,7 @@ s_5=9.</me></p>
       </latex-image>
     </image>
     <image xml:id="fig-finite-ftc-step-velocity-panel-2">
-      <description><p>Panel 2 of 2. Step velocity gives a piecewise linear position graph. The signed rectangle areas <m>2+4+1-3+5</m> equal the net change <m>9-0</m>.</p></description><latex-image>
+      <description><p>Panel 2 of 2. The position graph joins the points (0, 0), (1, 2), (2, 6), (3, 7), (4, 4), and (5, 9) by straight segments with slopes 2, 4, 1, negative 3, and 5.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -202,11 +308,11 @@ s_5=9.</me></p>
 ]
 \addplot[thick] coordinates {(0,0) (1,2) (2,6) (3,7) (4,4) (5,9)};
 \addplot[only marks,mark=*] coordinates {(0,0) (1,2) (2,6) (3,7) (4,4) (5,9)};
-\node[anchor=west] at (axis cs:0.4,0.7) {slope \(2\)};
-\node[anchor=west] at (axis cs:1.45,4.0) {slope \(4\)};
+\node[anchor=west] at (axis cs:0.6,0.7) {slope \(2\)};
+\node[anchor=west] at (axis cs:1.65,3.9) {slope \(4\)};
 \node[anchor=west] at (axis cs:1.6,7.2) {slope \(1\)};
-\node[anchor=west] at (axis cs:2.6,5.4) {slope \(-3\)};
-\node[anchor=west] at (axis cs:4.0,6.9) {slope \(5\)};
+\node[anchor=west] at (axis cs:2.45,5.4) {slope \(-3\)};
+\node[anchor=west] at (axis cs:4.7,6.4) {slope \(5\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -224,13 +330,37 @@ s_5=9.</me></p>
 
   <p><me>s(5)-s(0)=9-0=9.</me></p>
 
-  <p>So the picture says exactly what the arithmetic said.</p>
+  <p>So the picture and the arithmetic give the same total.</p>
+
+  <exercise xml:id="checkpoint-1-4-change-one-step">
+        <title>Change one step</title>
+        <statement>
+          <p>
+            In <xref ref="fig-finite-ftc-step-velocity"/>, suppose the third velocity is <m>3</m> in place of <m>1</m>, and the other four velocities stay the same. Predict which parts of the position graph change and which slopes stay the same. Then list the new positions.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            The slope of each segment is the velocity of that step. Which of the five segments gets a new slope?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Rebuild the positions from <m>s_0=0</m> by adding one velocity at a time. Every step has length <m>1</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Compare your new positions with the old list <m>0,2,6,7,4,9</m>, entry by entry. How far does each entry move?
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-sec-1-4-calculus-without-limits-finite-differences-and-finite-sums-unequal-time-steps">
     <title>Unequal time steps</title>
 
-  <p>The time intervals do not need to have length <m>1</m>. Suppose</p>
+  <p>The time intervals may have any lengths. Suppose</p>
 
   <p><me>t_0&lt;t_1&lt;t_2&lt;\cdots&lt;t_n</me></p>
 
@@ -268,17 +398,58 @@ v_1\Delta t_1+v_2\Delta t_2+\cdots+v_n\Delta t_n.</me></p>
     </statement>
   </theorem>
 
-  <p>This is not yet the full Fundamental Theorem of Calculus. It is its finite ancestor. No limits are needed because every velocity graph here is made of finitely many flat pieces.</p>
+  <p>This is the finite ancestor of the Fundamental Theorem of Calculus. Every velocity graph here is made of finitely many flat pieces, so arithmetic is enough to prove it.</p>
+
+  <exercise xml:id="checkpoint-1-4-unequal-steps">
+        <title>From step velocities to positions</title>
+        <statement>
+          <p>
+            A cart starts at <m>s=6</m> meters. Its velocity is <m>4</m> meters per second for the first <m>2</m> seconds, <m>-1</m> meter per second for the next <m>5</m> seconds, and <m>3</m> meters per second for the last <m>3</m> seconds. Find its position at the end of each interval, and check the total with the finite version of the Fundamental Theorem.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            On each interval the change in position is <m>v_j\Delta t_j</m>, velocity multiplied by the length of that interval.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Add the products one at a time to the starting position, and keep the negative sign of the second one. Add the durations to find the clock time at each stage.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The finite version of the Fundamental Theorem says that the products add to the final position minus the initial one. Compute both sides separately and compare them.
+          </p>
+        </hint>
+      </exercise>
+
+  <example xml:id="ex-sec-1-4-tax-brackets">
+    <title>A tax bill as a sum of rectangles</title>
+    <p>The rule <m>\sum v_j\Delta t_j</m> works for any rate that is constant in steps. Suppose a tax system charges <m>10\%</m> on the first <m>10{,}000</m> dollars of income, <m>20\%</m> on the part between <m>10{,}000</m> and <m>40{,}000</m> dollars, and <m>30\%</m> on every dollar above <m>40{,}000</m>. How much tax is due on an income of <m>50{,}000</m> dollars?</p>
+
+    <p>Income plays the role of time, and the tax rate plays the role of velocity. The three steps have widths <m>10{,}000</m>, <m>30{,}000</m>, and <m>10{,}000</m> dollars, so the tax is</p>
+
+    <p><me>0.10\cdot10{,}000+0.20\cdot30{,}000+0.30\cdot10{,}000
+=
+1000+6000+3000
+=
+10{,}000\text{ dollars}.</me></p>
+
+    <p>The average rate is <m>\frac{10{,}000}{50{,}000}=20\%</m>, which lies between the lowest and the highest rate, as an average must.</p>
+
+    <p>A raise of <m>1000</m> dollars adds one more rectangle, with width <m>1000</m> and height <m>0.30</m>. The tax grows by <m>300</m> dollars, and the earlier rectangles stay as they were. <xref ref="sec-3-5-continuity"/> returns to tax brackets from another side.</p>
+  </example>
   </subsection>
 
   <subsection xml:id="subsec-sec-1-4-calculus-without-limits-finite-differences-and-finite-sums-a-warning-about-absolute-values">
-    <title>A warning about absolute values</title>
+    <title>Absolute values and distance traveled</title>
 
   <p>The telescoping rule works for signed changes:</p>
 
   <p><me>\sum_{j=1}^{n}\Delta s_j=s_n-s_0.</me></p>
 
-  <p>It does not work for total distance traveled.</p>
+  <p>Distance traveled follows a different rule. It adds the sizes of the changes and ignores their signs.</p>
 
   <p>For the table</p>
 
@@ -301,7 +472,36 @@ s_j \amp 0 \amp 2 \amp 6 \amp 7 \amp 4 \amp 9\\
 =
 15.</me></p>
 
-  <p>The negative step cancels in displacement, but it adds to distance traveled. From sampled positions alone, the sum of absolute differences is only a lower bound: unrecorded reversals between sample times can add distance. This is why the sign of velocity matters.</p>
+  <p>The negative step lowers the displacement and raises the distance traveled. When all we have is sampled positions, the sum of absolute differences is a lower bound for the distance traveled, because a reversal between two sample times adds distance that the samples miss.</p>
+
+  <exercise xml:id="checkpoint-1-4-sampled-distance">
+        <title>Positions recorded once an hour</title>
+        <statement correct="no">
+          <p>
+            A car's position on a straight road is recorded once an hour. The sum <m>|\Delta s_1|+|\Delta s_2|+\cdots+|\Delta s_n|</m> always equals the distance the car traveled.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Imagine an hour in which the car drives <m>10</m> miles out and <m>10</m> miles back. Its recorded change for that hour is <m>0</m>, and it has traveled <m>20</m> miles.
+          </p>
+        </feedback>
+        <hint>
+          <p>
+            The sum is built from hourly positions. What does one term <m>|\Delta s_j|</m> tell you about the motion during that hour?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Invent several different one-hour drives that share the same two recorded positions. Compute the distance traveled and <m>|\Delta s_j|</m> for each.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The statement says <q>always</q>. Compare a trip in one direction with a trip that turns around between two recordings, and then decide.
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-sec-1-4-calculus-without-limits-finite-differences-and-finite-sums-squares-and-odd-numbers">
@@ -345,11 +545,81 @@ n^2-0^2.</me></p>
 
   <p><me>1+3+5+\cdots+(2n-1)=n^2.</me></p>
 
-  <p>This is a small but beautiful example of the same idea. Differences undo sums. Sums undo differences.</p>
+  <p>For example, the first five odd numbers give <m>1+3+5+7+9=25=5^2</m>. Differences undo sums, and sums undo differences.</p>
+
+  <aside xml:id="aside-1-4-galileo-odd-numbers">
+    <title>Galileo's odd numbers</title>
+    <p>
+      Drop a stone from a tall tower and record how far it falls during each second. With air resistance left out, the distances are about
+    </p>
+    <p><me>4.9\text{ m},\quad 14.7\text{ m},\quad 24.5\text{ m},\quad 34.3\text{ m}.</me></p>
+    <p>
+      Divide each one by the first: <m>1,\ 3,\ 5,\ 7</m>. Galileo studied balls rolling down gentle ramps, where the motion is slow enough to time, and published this law of odd numbers in <em>Two New Sciences</em> in 1638.
+    </p>
+    <p>
+      The total fall after <m>n</m> seconds is <m>4.9</m> meters times the sum of the first <m>n</m> odd numbers, which is <m>n^2</m>. So the stone falls <m>4.9n^2</m> meters in <m>n</m> seconds, and doubling the time makes the fall four times as long. The picture shows why the odd numbers build squares.
+    </p>
+    <image width="38%">
+      <description><p>A four by four square of unit cells, divided into one corner cell and three nested L-shaped borders. The pieces contain 1, 3, 5, and 7 cells.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=0.95]
+\fill[BrickRed!45] (3,0) rectangle (4,4);
+\fill[BrickRed!45] (0,3) rectangle (4,4);
+\fill[NavyBlue!30] (2,0) rectangle (3,3);
+\fill[NavyBlue!30] (0,2) rectangle (3,3);
+\fill[BrickRed!18] (1,0) rectangle (2,2);
+\fill[BrickRed!18] (0,1) rectangle (2,2);
+\fill[NavyBlue!12] (0,0) rectangle (1,1);
+\draw[gray!70] (0,0) grid (4,4);
+\draw[very thick] (0,0) rectangle (4,4);
+\draw[very thick] (0,1) -- (1,1) -- (1,0);
+\draw[very thick] (0,2) -- (2,2) -- (2,0);
+\draw[very thick] (0,3) -- (3,3) -- (3,0);
+\node at (0.5,0.5) {\(1\)};
+\node at (1.5,1.5) {\(3\)};
+\node at (2.5,2.5) {\(5\)};
+\node at (3.5,3.5) {\(7\)};
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      The border that enlarges a <m>3</m> by <m>3</m> square to a <m>4</m> by <m>4</m> square has <m>4+3=7</m> cells. In general the border number <m>j</m> has <m>j+(j-1)=2j-1</m> cells.
+    </p>
+    <p>
+      Try Galileo's own situation: a ball starts from rest on a ramp and rolls <m>10</m> centimeters in the first second. How far has it rolled after <m>5</m> seconds?
+    </p>
+  </aside>
+
+  <aside xml:id="aside-1-4-its-own-difference">
+    <title>The sequence that is its own difference</title>
+    <p>
+      Start with <m>1</m> and keep doubling. Then take differences.
+    </p>
+    <p><me>\begin{array}{c|rrrrrr}
+j \amp 0 \amp 1 \amp 2 \amp 3 \amp 4 \amp 5\\
+\hline
+s_j \amp 1 \amp 2 \amp 4 \amp 8 \amp 16 \amp 32\\
+\Delta s_j \amp \amp 1 \amp 2 \amp 4 \amp 8 \amp 16
+\end{array}</me></p>
+    <p>
+      The row of differences is the original row, moved one place to the right. The reason is that doubling adds as much as is already there:
+    </p>
+    <p><me>\Delta s_j=2^j-2^{j-1}=2^{j-1}(2-1)=2^{j-1}=s_{j-1}.</me></p>
+    <p>
+      Telescoping now gives a famous sum with no extra work:
+    </p>
+    <p><me>1+2+4+\cdots+2^{n-1}=s_n-s_0=2^n-1.</me></p>
+    <p>
+      An old legend asks for one grain of wheat on the first square of a chessboard, two on the second, four on the third, and so on through all <m>64</m> squares. The formula gives <m>2^{64}-1</m> grains, about <m>18</m> billion billion. It also shows something curious: the last square holds <m>2^{63}</m> grains, one more than the <m>2^{63}-1</m> grains on all the earlier squares together.
+    </p>
+    <p>
+      Is there a smooth function that starts at <m>1</m> and whose rate of change equals its own value at every instant? There is exactly one, the natural exponential function, and it appears in <xref ref="sec-5-6-derivatives-of-exponential-and-logarithmic-functions"/>. The doubling sequence is its finite ancestor.
+    </p>
+  </aside>
   </subsection>
 
   <subsection xml:id="subsec-sec-1-4-calculus-without-limits-finite-differences-and-finite-sums-what-finite-calculus-can-and-cannot-do">
-    <title>What finite calculus can and cannot do</title>
+    <title>The reach of finite calculus</title>
 
   <p>Finite differences answer one question:</p>
 
@@ -359,7 +629,7 @@ n^2-0^2.</me></p>
 
   <p><me>\text{Given step velocities }v_1,\ldots,v_n,\text{ recover the change in position.}</me></p>
 
-  <p>So even before limits, we see the two directions of calculus:</p>
+  <p>So the two directions of calculus are present before any limits:</p>
 
   <p><me>\text{position}\longrightarrow \text{change}</me></p>
 
@@ -367,18 +637,40 @@ n^2-0^2.</me></p>
 
   <p><me>\text{change}\longrightarrow \text{position}.</me></p>
 
-  <p>But real motion is usually not made of perfect steps. A car does not hold one exact velocity for a while, jump instantly to another, and hold that forever. Its velocity changes while the clock is running.</p>
+  <p>A step graph is a simplified model of real motion. The velocity of a car changes smoothly while the clock is running.</p>
 
-  <p>For a changing velocity, rectangles are no longer exact. They become estimates. The natural response is to use shorter intervals, then shorter ones still.</p>
+  <p>For a smoothly changing velocity, rectangles become estimates. The natural response is to use shorter intervals, then shorter ones still.</p>
 
   <p>That is where limits enter.</p>
 
   <exercise xml:id="checkpoint-1-4-two-directions-before-limits">
-        <title>How can calculus exist before limits?</title>
+        <title>Exact or estimate?</title>
         <statement>
-          <p>Finite differences compute position changes, and summing consecutive differences recovers the total change. Explain this cancellation and why instantaneous velocity still requires a limiting process.</p>
+          <p>
+            For each quantity, decide whether a finite calculation with the given data produces the exact value or an estimate.
+            <ol>
+              <li><p>The displacement of a robot that moves at <m>2</m> m/s for <m>3</m> seconds and then at <m>5</m> m/s for <m>1</m> second.</p></li>
+              <li><p>The displacement of a car in city traffic, found from speedometer readings taken once each second.</p></li>
+              <li><p>The average velocity of a train between two recorded positions.</p></li>
+              <li><p>The velocity of the train at the instant <m>t=2</m>, found from positions recorded every <m>0.1</m> second.</p></li>
+            </ol>
+          </p>
         </statement>
-        <hint><p>Finite differences and finite sums undo each other exactly, with a starting position supplied. They give interval changes and average rates, rather than an instantaneous rate. Multiplying a sampled instantaneous velocity by a finite step is generally only an estimate when velocity varies within the step.</p></hint>
+        <hint>
+          <p>
+            Two questions sort the list. Is the velocity constant between the given times? Does the quantity belong to an interval or to an instant?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For each item, write down the calculation that the data allow. Does its definition ask for anything that the data leave out?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Imagine that the readings came twice as often. If the result of your calculation could change, what does that say about the first result?
+          </p>
+        </hint>
       </exercise>
 
   </subsection>

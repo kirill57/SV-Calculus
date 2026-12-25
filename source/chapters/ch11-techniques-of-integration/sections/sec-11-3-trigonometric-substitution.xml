@@ -15,8 +15,8 @@ trigonometric functions on purpose.</p>
 \qquad
 \int \sqrt{x^2-1}\,dx</me></p>
 
-  <p>do not look trigonometric.  But the expressions under the square roots resemble the
-three Pythagorean identities:</p>
+  <p>contain no trigonometric functions.  Their square roots, however, match the three
+Pythagorean identities:</p>
 
   <p><me>1-\sin^2\theta=\cos^2\theta,</me></p>
 
@@ -25,7 +25,8 @@ three Pythagorean identities:</p>
   <p><me>\sec^2\theta-1=\tan^2\theta.</me></p>
 
   <p>A trigonometric substitution chooses <m>x</m> so that the square root becomes a simpler
-trigonometric expression.  The identities simplify the square root after a branch has been chosen to give the correct sign.</p>
+trigonometric expression.  We also choose a range for <m>\theta</m>, and the range settles the sign of
+the square root.</p>
 
   </introduction><subsection xml:id="subsec-square-roots-circles-triangles">
     <title>Square roots from circles and triangles</title>
@@ -70,11 +71,12 @@ trigonometric expression.  The identities simplify the square root after a branc
 
   <p><me>\sqrt{9-x^2}=3\cos\theta.</me></p>
 
-  <p>That is the whole idea.  We choose the range of <m>\theta</m> so that the square root is
-nonnegative without needing an absolute value.</p>
+  <p>The range of <m>\theta</m> does two jobs.  As <m>\theta</m> runs from <m>-\frac\pi2</m> to
+<m>\frac\pi2</m>, the value <m>x=3\sin\theta</m> runs once through <m>[-3,3]</m>.  On the same range the cosine
+is nonnegative, which removes the absolute value.</p>
 
   <paragraphs>
-    <title>Seed example</title>
+    <title>First example: the area under a circular arc</title>
 
   <p>Find</p>
 
@@ -169,18 +171,101 @@ nonnegative without needing an absolute value.</p>
 +C.
 </me></p>
 
-  <p>The answer is more complicated than the integrand.  That is normal.  Antiderivatives
-often remember the substitution that created them.</p>
+  <p>Both terms have a geometric meaning.  For <m>0&lt;x&lt;3</m>, the region under the circle between
+<m>0</m> and <m>x</m> splits into a right triangle and a circular sector.  The triangle has base <m>x</m> and height
+<m>\sqrt{9-x^2}</m>, so its area is the first term.  The sector has radius <m>3</m> and angle
+<m>\theta=\arcsin(x/3)</m>, so its area <m>\frac12\cdot9\,\theta</m> is the second.</p>
+
+  <figure xml:id="fig-11-3-triangle-and-sector">
+    <caption>The area under <m>y=\sqrt{9-t^2}</m> from <m>0</m> to <m>x</m> is a triangle plus a sector, one for each term of the antiderivative.  Here <m>y=\sqrt{9-x^2}</m>.</caption>
+    <image width="55%">
+      <description><p>A quarter circle of radius 3 in the first quadrant. A radius joins the origin to a point on the circle above the position x on the horizontal axis. The right triangle below the radius is shaded red, with base x and height y equal to the square root of 9 minus x squared. The sector between the radius and the vertical axis is shaded blue, and its angle at the origin is labeled theta.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=1.35]
+\fill[NavyBlue!22] (0,0) -- (0,3) arc (90:50:3) -- cycle;
+\fill[BrickRed!20] (0,0) -- (1.9284,0) -- (1.9284,2.2981) -- cycle;
+\draw[-&gt;] (-0.3,0) -- (3.6,0) node[right] {\(t\)};
+\draw[-&gt;] (0,-0.3) -- (0,3.5) node[above] {\(y\)};
+\draw[thick] (0,3) arc (90:0:3);
+\draw[thick] (0,0) -- (1.9284,2.2981);
+\draw[thick] (1.9284,0) -- (1.9284,2.2981);
+\draw (1.7484,0) -- (1.7484,0.18) -- (1.9284,0.18);
+\draw (0,0.75) arc (90:50:0.75);
+\node at (0.36,0.98) {\(\theta\)};
+\node at (0.66,1.95) {\(\frac92\,\theta\)};
+\node at (1.32,0.62) {\(\frac12xy\)};
+\node[above left] at (1.18,1.24) {\(3\)};
+\node[right] at (1.9284,1.1) {\(y\)};
+\node[below] at (1.9284,0) {\(x\)};
+\node[below] at (3,0) {\(3\)};
+\node[left] at (0,3) {\(3\)};
+\end{tikzpicture}
+      </latex-image>
+    </image>
+  </figure>
+
+  <p>At <m>x=3</m> the triangle disappears and the sector becomes the quarter disk:
+<m>\frac92\arcsin1=\frac{9\pi}4</m>, which is one fourth of <m>9\pi</m>.</p>
   </paragraphs>
 
+  <aside xml:id="aside-11-3-lune">
+    <title>A crescent moon with area exactly <m>1</m></title>
+    <p>
+      Draw the arc of the circle with center <m>(0,-1)</m> and radius <m>\sqrt2</m> that joins <m>(-1,0)</m> to <m>(1,0)</m>. Then draw a semicircle above the same two points, with center <m>(0,0)</m> and radius <m>1</m>. The crescent between the two arcs is called a <em>lune</em>.
+    </p>
+    <image width="46%">
+      <description><p>A blue crescent lies above the horizontal segment from (-1, 0) to (1, 0), between a semicircle of radius 1 and a flatter arc of radius root 2 centered at (0, -1). Below the segment, a red right triangle has vertices (-1, 0), (1, 0), and (0, -1). Both regions are labeled area 1.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=2.3]
+\fill[NavyBlue!25] (1,0) arc (0:180:1) arc (135:45:1.41421) -- cycle;
+\fill[BrickRed!20] (-1,0) -- (1,0) -- (0,-1) -- cycle;
+\draw[thick] (1,0) arc (0:180:1);
+\draw[thick] (1,0) arc (45:135:1.41421);
+\draw[thick] (-1,0) -- (1,0) -- (0,-1) -- cycle;
+\draw (0.085,-0.915) -- (0,-0.83) -- (-0.085,-0.915);
+\fill (-1,0) circle (0.9pt) (1,0) circle (0.9pt) (0,-1) circle (0.9pt);
+\node[left] at (-1,0) {\((-1,0)\)};
+\node[right] at (1,0) {\((1,0)\)};
+\node[below] at (0,-1) {\((0,-1)\)};
+\node at (0,0.7) {area \(1\)};
+\node at (0,-0.35) {area \(1\)};
+\node[right] at (0.52,-0.58) {\(\sqrt2\)};
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      The upper arc is <m>y=\sqrt{1-x^2}</m> and the lower arc is <m>y=\sqrt{2-x^2}-1</m>. The first encloses half a unit disk, with area <m>\frac\pi2</m>. For the second, the calculation above with <m>\sqrt2</m> in place of <m>3</m> gives
+    </p>
+    <p><me>\int_{-1}^1\sqrt{2-x^2}\,dx=\left[\frac x2\sqrt{2-x^2}+\arcsin\frac{x}{\sqrt2}\right]_{-1}^1=1+\frac\pi2.</me></p>
+    <p>
+      The area of the lune is therefore
+    </p>
+    <p><me>\frac\pi2-\left(1+\frac\pi2-2\right)=1.</me></p>
+    <p>
+      The two terms with <m>\pi</m> cancel. The crescent has exactly the area of the right triangle below it. Hippocrates of Chios found this in the fifth century BCE by comparing circles and triangles, and it is one of the earliest exact areas known for a region with curved sides. It raised the hope that a whole disk could be turned into a square with ruler and compass. That hope ended in 1882, when a theorem of Ferdinand von Lindemann about <m>\pi</m> showed that no such construction exists.
+    </p>
+  </aside>
+
   <exercise xml:id="checkpoint-11-3-hidden-triangle">
-        <title>Why does a square root such as <m>\sqrt{a^2-x^2}</m> hide a triangle?</title>
+        <title>Two angles for one value of <m>x</m></title>
         <statement>
-          <p>For <m>x=3\sin\theta</m>, derive <m>\sqrt{9-x^2}=3\cos\theta</m> on a branch where <m>\cos\theta\ge0</m>. Which identity and sign condition are needed?</p>
+          <p>
+            In the substitution <m>x=3\sin\theta</m>, both <m>\theta=\frac\pi6</m> and <m>\theta=\frac{5\pi}6</m> give <m>x=\frac32</m>. Compute <m>3\cos\theta</m> at each angle and compare with <m>\sqrt{9-x^2}</m>. Which angle does the substitution use, and which condition selects it?
+          </p>
         </statement>
         <hint>
           <p>
-            The substitution is chosen so that <m>a^2-x^2</m> becomes a perfect square. A point on the circle of radius <m>a</m> already has coordinates that satisfy that identity.
+            Compute <m>\sqrt{9-x^2}</m> once from <m>x=\frac32</m>, and then compute <m>3\cos\theta</m> at each of the two angles.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The identity gives <m>\sqrt{9-9\sin^2\theta}=3|\cos\theta|</m>. Look at the sign of the cosine at each angle.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Find the interval of angles that the section attaches to <m>x=a\sin\theta</m>. Which of the two angles lies in it, and what sign does the cosine have there?
           </p>
         </hint>
       </exercise>
@@ -223,8 +308,8 @@ often remember the substitution that created them.</p>
     </tabular>
   </table>
 
-  <p>The table assumes the usual ranges of <m>\theta</m> are chosen so that the square roots are
-nonnegative.  For example, with</p>
+  <p>Each entry in the last column depends on a range of <m>\theta</m> that makes the expression
+nonnegative.  With</p>
 
   <p><me>x=a\sin\theta</me></p>
 
@@ -232,7 +317,10 @@ nonnegative.  For example, with</p>
 
   <p><me>-\frac{\pi}{2}\le \theta\le \frac{\pi}{2},</me></p>
 
-  <p>so that <m>\cos\theta\ge0</m>.</p>
+  <p>so that <m>\cos\theta\ge0</m>.  With <m>x=a\tan\theta</m> we choose <m>-\frac\pi2&lt;\theta&lt;\frac\pi2</m>, where
+<m>\sec\theta&gt;0</m>.  With <m>x=a\sec\theta</m> and <m>x\ge a</m> we choose <m>0\le\theta&lt;\frac\pi2</m>, where
+<m>\tan\theta\ge0</m>.  The other half of that domain, <m>x\le-a</m>, needs a range of its own, which
+<xref ref="sec-11-8-warning-examples"/> supplies.</p>
 
   <p>The substitutions also change the small step <m>dx</m>:</p>
 
@@ -248,14 +336,14 @@ dx=a\sec^2\theta\,d\theta,</me></p>
 \quad\Longrightarrow\quad
 dx=a\sec\theta\tan\theta\,d\theta.</me></p>
 
-  <p>This is the same substitution rule as before.  The integrand changes because the
-measuring step changes.</p>
+  <p>This is the substitution rule of <xref ref="sec-9-5-differential-notation-and-oriented-length"/>: when the
+variable changes, the measuring step changes with it.</p>
 
   <figure xml:id="fig-trig-substitution-triangles">
-    <caption>The three substitutions are right-triangle substitutions.  The triangles shown assume <m>x&gt;0</m> (and <m>x&gt;a</m> in the secant case); their side lengths must be nonnegative. For negative <m>x</m>, use the signed substitution equations and the chosen angle range.</caption>
+    <caption>Right triangles for <m>x=a\sin\theta</m>, <m>x=a\tan\theta</m>, and <m>x=a\sec\theta</m>.  Side lengths are positive, so the triangles show <m>x&gt;0</m> (and <m>x&gt;a</m> in the secant case).  For negative <m>x</m>, use the substitution equations with the chosen range of <m>\theta</m>.</caption>
             <sidebyside widths="32% 32% 32%" valign="bottom">
     <image xml:id="fig-trig-substitution-triangles-panel-1">
-      <description><p>Panel 1 of 3. The three substitutions are right-triangle substitutions.  The triangles shown assume <m>x&gt;0</m> (and <m>x&gt;a</m> in the secant case); their side lengths must be nonnegative. For negative <m>x</m>, use the signed substitution equations and the chosen angle range.</p></description><latex-image>
+      <description><p>Panel 1 of 3. A right triangle for x = a sine theta. The angle theta is at the lower left, the hypotenuse is a, the opposite side is x, and the adjacent side is the square root of a squared minus x squared.</p></description><latex-image>
 \begin{tikzpicture}[scale=0.78, every node/.style={font=\small}]
   \draw[thick] (0,0) -- (3,0) -- (3,2) -- cycle;
   \draw (2.72,0) -- (2.72,0.28) -- (3,0.28);
@@ -267,7 +355,7 @@ measuring step changes.</p>
       </latex-image>
     </image>
     <image xml:id="fig-trig-substitution-triangles-panel-2">
-      <description><p>Panel 2 of 3. The three substitutions are right-triangle substitutions.  The triangles shown assume <m>x&gt;0</m> (and <m>x&gt;a</m> in the secant case); their side lengths must be nonnegative. For negative <m>x</m>, use the signed substitution equations and the chosen angle range.</p></description><latex-image>
+      <description><p>Panel 2 of 3. A right triangle for x = a tangent theta. The adjacent side is a, the opposite side is x, and the hypotenuse is the square root of a squared plus x squared.</p></description><latex-image>
 \begin{tikzpicture}[scale=0.78, every node/.style={font=\small}]
   \draw[thick] (0,0) -- (3,0) -- (3,2) -- cycle;
   \draw (2.72,0) -- (2.72,0.28) -- (3,0.28);
@@ -279,7 +367,7 @@ measuring step changes.</p>
       </latex-image>
     </image>
     <image xml:id="fig-trig-substitution-triangles-panel-3">
-      <description><p>Panel 3 of 3. The three substitutions are right-triangle substitutions.  The triangles shown assume <m>x&gt;0</m> (and <m>x&gt;a</m> in the secant case); their side lengths must be nonnegative. For negative <m>x</m>, use the signed substitution equations and the chosen angle range.</p></description><latex-image>
+      <description><p>Panel 3 of 3. A right triangle for x = a secant theta. The adjacent side is a, the hypotenuse is x, and the opposite side is the square root of x squared minus a squared.</p></description><latex-image>
 \begin{tikzpicture}[scale=0.78, every node/.style={font=\small}]
   \draw[thick] (0,0) -- (3,0) -- (3,2) -- cycle;
   \draw (2.72,0) -- (2.72,0.28) -- (3,0.28);
@@ -295,21 +383,49 @@ measuring step changes.</p>
 
 
   <exercise xml:id="checkpoint-11-3-three-patterns">
-        <title>How do you match a square root to a substitution?</title>
+        <title>A coefficient under the square root</title>
         <statement>
           <p>
-            The three patterns <m>\sqrt{a^2-x^2}</m>, <m>\sqrt{a^2+x^2}</m>, and <m>\sqrt{x^2-a^2}</m> match sine, tangent, and secant substitutions. In your own words, why is the right substitution the one whose Pythagorean identity cancels the square root, rather than a trigonometric function chosen for familiarity?
+            Which substitution turns <m>\sqrt{25+4x^2}</m> into a constant times a single trigonometric function?
           </p>
         </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>x=\frac52\tan\theta</m></p></statement>
+            <feedback><p>Yes. Then <m>4x^2=25\tan^2\theta</m>, and the root becomes <m>5\sqrt{1+\tan^2\theta}=5\sec\theta</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>x=5\tan\theta</m></p></statement>
+            <feedback><p>This gives <m>25+100\tan^2\theta</m>. The coefficient <m>4</m> must be absorbed into the substitution before the identity applies.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>x=\frac25\tan\theta</m></p></statement>
+            <feedback><p>The factor is upside down. Set <m>2x=5\tan\theta</m> and solve for <m>x</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>x=\frac52\sin\theta</m></p></statement>
+            <feedback><p>This gives <m>25(1+\sin^2\theta)</m>, and no Pythagorean identity simplifies <m>1+\sin^2\theta</m>. The sine belongs to the pattern <m>a^2-x^2</m>.</p></feedback>
+          </choice>
+        </choices>
         <hint>
           <p>
-            Look at the sign pattern under the radical. Each identity is built to turn one of those three combinations into a square.
+            Write <m>4x^2=(2x)^2</m>, and match <m>25+(2x)^2</m> with the table.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            You want <m>25+(2x)^2</m> to become <m>25</m> times a single square. What must <m>2x</m> equal for this to happen?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Substitute your choice into <m>25+4x^2</m>. Both terms should then share the factor <m>25</m>, and an identity should combine them.
           </p>
         </hint>
       </exercise>
 
   <example xml:id="ex-sec-11-3-trigonometric-substitution-2">
-    <title>the <m>a^2+x^2</m> pattern</title>
+    <title>A tangent substitution for <m>\sqrt{x^2+4}</m></title>
     <p>Find</p>
 
   <p><me>\int \frac{dx}{\sqrt{x^2+4}}.</me></p>
@@ -374,10 +490,13 @@ be absorbed into <m>C</m>.  Thus</p>
 =
 \ln|x+\sqrt{x^2+4}|+C.
 </me></p>
+
+  <p>Here <m>\sqrt{x^2+4}&gt;|x|</m>, so <m>x+\sqrt{x^2+4}</m> is positive for every real <m>x</m>, and the
+absolute value bars may be dropped.</p>
     </example>
 
   <example xml:id="ex-sec-11-3-trigonometric-substitution-3">
-    <title>the <m>x^2-a^2</m> pattern</title>
+    <title>A secant substitution for <m>\sqrt{x^2-4}</m> with <m>x&gt;2</m></title>
     <p>Find</p>
 
   <p><me>\int \frac{\sqrt{x^2-4}}{x}\,dx,
@@ -474,25 +593,63 @@ be absorbed into <m>C</m>.  Thus</p>
 \qquad x&gt;2.
 </me></p>
 
-  <p>The condition <m>x&gt;2</m> is not a small detail.  The substitution <m>x=2\sec\theta</m> with
-<m>0\le\theta&lt;\pi/2</m> covers <m>x\ge2</m>.  On another interval, such as <m>x&lt;-2</m>, we would
-choose a different range or adjust the substitution.  Antiderivatives are always local to an
-interval where the integrand is defined.</p>
+  <p>Check by differentiating.  For <m>x&gt;2</m>,</p>
+
+  <p><me>\frac{d}{dx}\left[\sqrt{x^2-4}-2\arccos\left(\frac2x\right)\right]
+=
+\frac{x}{\sqrt{x^2-4}}-\frac{4}{x\sqrt{x^2-4}}
+=
+\frac{x^2-4}{x\sqrt{x^2-4}}
+=
+\frac{\sqrt{x^2-4}}{x}.</me></p>
+
+  <p>The condition <m>x&gt;2</m> is part of the answer.  The substitution <m>x=2\sec\theta</m> with
+<m>0\le\theta&lt;\pi/2</m> covers <m>x\ge2</m>.  On the interval <m>x&lt;-2</m> the range of <m>\theta</m> changes, and
+<xref ref="sec-11-8-warning-examples"/> works out the formula for it.  Every antiderivative formula belongs to an
+interval on which the integrand is defined.</p>
     </example>
+
+  <exercise xml:id="checkpoint-11-3-range">
+        <title>One equation, two ranges</title>
+        <statement correct="no">
+          <p>
+            True or false: with <m>x=2\sec\theta</m>, the equation <m>\sqrt{x^2-4}=2\tan\theta</m> holds for every angle <m>\theta</m> with <m>\cos\theta\ne0</m>.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            Test <m>\theta=\frac{2\pi}3</m>, where <m>\sec\theta=-2</m> and <m>x=-4</m>. One side is a square root, and the other side is a tangent in the second quadrant.
+          </p>
+        </feedback>
+        <hint>
+          <p>
+            Put <m>x=2\sec\theta</m> into the left side and simplify with an identity. What is the square root of <m>\tan^2\theta</m>?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The statement covers every angle with <m>\cos\theta\ne0</m>. List the sign of the tangent in each quadrant.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Test one angle between <m>0</m> and <m>\frac\pi2</m>, and one between <m>\frac\pi2</m> and <m>\pi</m>. Compute both sides each time.
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-returning-original-variable">
     <title>Returning to the original variable</title>
 
-  <p>An indefinite integral should end in the original variable unless the new variable has
-been clearly defined.</p>
+  <p>The answer to an indefinite integral in <m>x</m> should be a function of <m>x</m>.</p>
 
   <p>There are two common ways to return.</p>
 
   <note xml:id="note-sec-11-3-trigonometric-substitution-100">
     <title>Two ways to return from <m>\theta</m></title>
         <table xml:id="tab-sec-11-3-trigonometric-substitution-2">
-    <title>Two ways to return from <m>\theta</m></title><tabular halign="left" width="100%">
+    <title>What each method recovers</title><tabular halign="left" width="100%">
       <col width="50%"/><col width="50%"/><row bottom="minor">
         <cell><p><alert>Method</alert></p></cell>
         <cell><p><alert>What it does</alert></p></cell>
@@ -517,8 +674,8 @@ inverse trigonometric function.  Other expressions, such as <m>\sin2\theta</m> o
   <paragraphs>
     <title>Definite integrals: change the limits</title>
 
-  <p>For definite integrals, there is often no need to return to <m>x</m>.  We can change the
-limits instead.</p>
+  <p>In a definite integral we can change the limits along with the variable and finish the
+calculation in <m>\theta</m>.</p>
 
   <p>Evaluate</p>
 
@@ -536,7 +693,7 @@ limits instead.</p>
 
   <p><me>\sqrt{4-x^2}=2\cos\theta</me></p>
 
-  <p>on the chosen range.</p>
+  <p>on the range <m>-\frac\pi2\le\theta\le\frac\pi2</m>.</p>
 
   <p>Now change the limits.</p>
 
@@ -581,36 +738,75 @@ limits instead.</p>
 =
 \frac{\pi}{6}.</me></p>
 
-  <p>No <m>x</m>-triangle is needed at the end because the whole calculation stayed in the new
-variable after the limits changed.</p>
+  <p>After the limits changed, the whole calculation stayed in <m>\theta</m>, so the triangle was not
+needed.</p>
 
   <note xml:id="note-sec-11-3-trigonometric-substitution-101">
-    <title>A common mistake</title>
-      <p>Do not mix variables in a definite integral.  After substituting <m>x=2\sin\theta</m>, either
-change the limits to <m>\theta</m>-limits or return the antiderivative to <m>x</m> before evaluating.</p>
+    <title>Limits belong to a variable</title>
+      <p>After substituting <m>x=2\sin\theta</m>, either change the limits to <m>\theta</m>-limits or return the
+antiderivative to <m>x</m> before evaluating.</p>
       <p>The expression</p>
         <p><me>\int_0^1 d\theta</me></p>
-      <p>after an <m>x</m>-substitution is meaningless unless <m>0</m> and <m>1</m> have been converted into
-the corresponding <m>\theta</m>-values.</p>
+      <p>keeps the old <m>x</m>-limits next to the new differential.  It equals <m>1</m>, while the integral
+above equals <m>\frac\pi6\approx0.52</m>.</p>
   </note>
 
   <p>The differential keeps the direction of the substitution.  If increasing the new variable
-moves <m>x</m> in the opposite direction, the sign of <m>dx</m> records that reversal.  This is the
-same orientation idea we saw in definite integrals.</p>
+moves <m>x</m> in the opposite direction, the sign of <m>dx</m> records that reversal, just as reversing the
+limits of a definite integral changes its sign.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-11-3-limits">
-        <title>Why can a definite trigonometric substitution skip returning to <m>x</m>?</title>
-        <statement>
+        <title>New limits, or back to <m>x</m></title>
+        <introduction>
           <p>
-            For a definite integral, we can change the limits to <m>\theta</m>-values and never go back. In your own words, why are the limits part of the substitution, and when would you still need a triangle to return to the original variable?
+            Consider <m>\int_0^2\dfrac{dx}{(x^2+4)^{3/2}}</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            An indefinite answer must be written in <m>x</m>. A definite integral only needs the accumulated amount between the new endpoints.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Substitute <m>x=2\tan\theta</m>, change the limits, and evaluate the integral without returning to <m>x</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Three things change: <m>dx</m>, the denominator, and the limits. For each limit, solve <m>x=2\tan\theta</m> for <m>\theta</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Since <m>\sqrt{x^2+4}=2\sec\theta</m>, the denominator is <m>(2\sec\theta)^3</m>. Cancel powers of the secant against <m>dx</m> before you integrate.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check the size. The integrand is largest at <m>x=0</m>, where it equals <m>\frac18</m>. Your value must be smaller than <m>\frac18</m> times the length of the interval.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Now find an antiderivative in terms of <m>x</m> by reading <m>\sin\theta</m> from the triangle, and check that it gives the same value.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Draw a right triangle with <m>\tan\theta=\frac x2</m>. Label the opposite and adjacent sides, and find the hypotenuse.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Take your antiderivative in <m>\theta</m> from the first part, and replace <m>\sin\theta</m> by opposite over hypotenuse. Keep the constant factor.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Evaluate at <m>x=2</m> and at <m>x=0</m>, simplify the square root, and compare with your value from the first part.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -620,7 +816,7 @@ same orientation idea we saw in definite integrals.</p>
 
   <p>This subsection is optional on a first reading.</p>
 
-  <p>Trigonometric substitutions rely on</p>
+  <p>The tangent and secant substitutions rely on</p>
 
   <p><me>1+\tan^2\theta=\sec^2\theta</me></p>
 
@@ -680,22 +876,8 @@ same orientation idea we saw in definite integrals.</p>
   <p>when <m>u\ge0</m>, so <m>x\ge a</m>.</p>
 
 
-  <exercise xml:id="checkpoint-11-3-range">
-        <title>Why does the range of <m>\theta</m> matter?</title>
-        <statement>
-          <p>
-            After substitution, a square root becomes something like <m>a|\cos\theta|</m>. In your own words, why do we choose a range of <m>\theta</m> so that the square root is nonnegative without an absolute value, and why can the same-looking formula fail on a different interval of <m>x</m>?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            A triangle carries sign information. The substitution <m>x=a\sec\theta</m> with <m>0\le\theta&lt;\pi/2</m> covers <m>x\ge a</m>, not the separate piece <m>x\le -a</m>.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-11-3-trigonometric-substitution-5">
-    <title>Example</title>
+    <title>The same family of integrals through <m>x=a\sinh u</m></title>
     <p>For <m>a&gt;0</m>, find</p>
 
   <p><me>\int \frac{dx}{\sqrt{x^2+a^2}}.</me></p>
@@ -748,7 +930,8 @@ u+C.</me></p>
 
   <p><me>\operatorname{arsinh} z=\ln\left(z+\sqrt{z^2+1}\right),</me></p>
 
-  <p>this can also be written as</p>
+  <p>with <m>z=x/a</m>, the answer equals <m>\ln\bigl(x+\sqrt{x^2+a^2}\bigr)-\ln a+C</m>.  The constant
+<m>-\ln a</m> can be absorbed into <m>C</m>, so this can also be written as</p>
 
   <p><me>
 \int \frac{dx}{\sqrt{x^2+a^2}}
@@ -756,11 +939,33 @@ u+C.</me></p>
 \ln|x+\sqrt{x^2+a^2}|+C.
 </me></p>
 
-  <p>The hyperbolic substitution gives the logarithmic answer more directly.  It is not a new
-kind of calculus.  It is another choice of variable matched to the shape of the square root.</p>
-
-
+  <p>With <m>a=2</m> this agrees with the tangent substitution above.  The hyperbolic route is shorter
+because the square root and <m>dx</m> cancel at once, leaving nothing to integrate but <m>1</m>.</p>
     </example>
+
+  <exercise xml:id="checkpoint-11-3-cosh">
+        <title>The third integral from the introduction</title>
+        <statement>
+          <p>
+            Use <m>x=\cosh u</m> with <m>u&gt;0</m> to find <m>\int\sqrt{x^2-1}\,dx</m> for <m>x&gt;1</m>. Write the answer in terms of <m>x</m>.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Compute <m>dx</m>, and simplify <m>\sqrt{\cosh^2u-1}</m> with the identity for hyperbolic functions. What does <m>u&gt;0</m> say about the sign of the root?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The integral becomes <m>\int\sinh^2u\,du</m>. Use <m>\sinh^2u=\frac12(\cosh2u-1)</m>, and at the end use <m>\sinh2u=2\sinh u\cosh u</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Express <m>u</m>, <m>\cosh u</m>, and <m>\sinh u</m> through <m>x</m>. To check, differentiate and put all terms over <m>\sqrt{x^2-1}</m>. The numerator should be <m>x^2-1</m>.
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
 
@@ -782,12 +987,72 @@ kind of calculus.  It is another choice of variable matched to the shape of the 
       <mrow>\int\frac{dx}{x\sqrt{a^2+x^2}}\amp=-\frac1a\operatorname{arcsch}(|x|/a)+C,\quad x\ne0.</mrow>
     </md></p>
     <p>Differentiate these formulas separately on the positive and negative intervals. The derivative of <m>|x|</m> supplies the sign needed to recover <m>1/x</m>. Using <m>\operatorname{arcsch}(x/a)</m> without the absolute value would give the wrong sign on the negative interval.</p>
-    <example xml:id="ex-negative-hyperbolic-integral"><title>Choosing the negative branch</title><p>For <m>x&lt;-3</m>,</p><p><me>\int\frac{dx}{\sqrt{x^2-9}}=-\operatorname{arcosh}(-x/3)+C.</me></p><p>The chain-rule factors are <m>(-1)(-1/3)</m>, and <m>\sqrt{x^2/9-1}=\sqrt{x^2-9}/3</m>. Their product gives the positive integrand. The expression <m>\operatorname{arcosh}(x/3)</m> would not even be real on this interval.</p></example>
+    <example xml:id="ex-negative-hyperbolic-integral"><title>Choosing the negative branch</title><p>For <m>x&lt;-3</m>,</p><p><me>\int\frac{dx}{\sqrt{x^2-9}}=-\operatorname{arcosh}(-x/3)+C.</me></p><p>The chain-rule factors are <m>(-1)(-1/3)</m>, and <m>\sqrt{x^2/9-1}=\sqrt{x^2-9}/3</m>. Their product gives the positive integrand. On this interval <m>x/3&lt;-1</m>, which lies outside the domain of <m>\operatorname{arcosh}</m>, so the formula uses <m>-x/3&gt;1</m> as its input.</p></example>
     <example xml:id="ex-integrating-inverse-hyperbolic"><title>Integrating an inverse function itself</title><p>Integration by parts with <m>u=\operatorname{arsinh}x</m> and <m>dv=dx</m> gives</p><p><me>\int\operatorname{arsinh}x\,dx=x\operatorname{arsinh}x-\sqrt{1+x^2}+C.</me></p><p>The same method gives <m>\int\operatorname{arcosh}x\,dx=x\operatorname{arcosh}x-\sqrt{x^2-1}+C</m> for <m>x&gt;1</m>, and <m>\int\operatorname{artanh}x\,dx=x\operatorname{artanh}x+\tfrac12\ln(1-x^2)+C</m> for <m>|x|&lt;1</m>. In each case differentiating the answer makes the two extra terms cancel.</p></example>
-    <exercise xml:id="exr-inverse-hyperbolic-integrals"><title>Domains belong to an integral formula</title><statement><p>Evaluate <m>\int_0^2 dx/\sqrt{x^2+4}</m>, find an antiderivative of <m>1/(9-x^2)</m> on <m>(3,\infty)</m>, and find an antiderivative of <m>1/(x\sqrt{4-x^2})</m> on <m>(-2,0)</m>.</p></statement><hint><p>The answers are <m>\operatorname{arsinh}1=\ln(1+\sqrt2)</m>, <m>\tfrac13\operatorname{arcoth}(x/3)+C</m>, and <m>-\tfrac12\operatorname{arsech}(|x|/2)+C</m>. Differentiate the last answer using <m>|x|=-x</m>.</p></hint></exercise>
-  <p>Trigonometric substitution handles square roots by changing the geometry of the
-variable.  The next family of integrals has no square roots at all.  It is algebraic: one
-polynomial divided by another.  There the right move is not to create a triangle, but to
+    <exercise xml:id="exr-inverse-hyperbolic-integrals">
+        <title>Domains belong to an integral formula</title>
+        <introduction>
+          <p>
+            Choose each formula from the lists above by matching both the integrand and the interval.
+          </p>
+        </introduction>
+        <task>
+          <statement><p>Evaluate <m>\int_0^2 dx/\sqrt{x^2+4}</m>, and write the value with a logarithm.</p></statement>
+          <hint>
+            <p>
+              Match the denominator with <m>\sqrt{x^2+a^2}</m> in the list. What is <m>a</m>?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The logarithmic form is <m>\operatorname{arsinh}z=\ln(z+\sqrt{z^2+1})</m>. Find the input <m>z</m> at each limit.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check the size. On <m>[0,2]</m> the integrand decreases from <m>\frac12</m> to <m>\frac1{\sqrt8}</m>. Multiply both numbers by the length of the interval to bound your value.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement><p>Find an antiderivative of <m>1/(9-x^2)</m> on <m>(3,\infty)</m>.</p></statement>
+          <hint>
+            <p>
+              The list has two entries for <m>\frac1{a^2-x^2}</m>. Find <m>a</m>, and compare <m>|x|</m> with <m>a</m> on this interval.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Which of the two inverse functions accepts inputs larger than <m>1</m>?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The integrand is negative for <m>x&gt;3</m>, so your antiderivative must decrease there. Differentiate it to confirm the sign and the constant factor.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement><p>Find an antiderivative of <m>1/(x\sqrt{4-x^2})</m> on <m>(-2,0)</m>, and check it by differentiating with <m>|x|=-x</m>.</p></statement>
+          <hint>
+            <p>
+              Which entry in the list has a factor <m>x</m> outside the square root? Read off <m>a</m>, and see how the formula handles negative <m>x</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write <m>z=-\frac x2</m>, so that <m>0&lt;z&lt;1</m>. The chain rule and the derivative of <m>\operatorname{arsech}z</m> give the check.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Express <m>z\sqrt{1-z^2}</m> through <m>x</m>, and count the minus signs. The integrand is negative on <m>(-2,0)</m>, so your derivative must be negative too.
+            </p>
+          </hint>
+        </task>
+      </exercise>
+  <p>Trigonometric and hyperbolic substitutions remove square roots by a change of variable.  The
+next family of integrals is algebraic: one polynomial divided by another.  There the right move is to
 split one complicated fraction into simpler fractions.</p>
   </subsection>
 

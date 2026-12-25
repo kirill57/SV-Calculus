@@ -1,7 +1,7 @@
 <section xml:id="sec-d-4-extreme-value-theorem-proof-outline">
-  <title>The Extreme Value Theorem: Proof Outline</title>
+  <title>The Extreme Value Theorem: A Proof</title>
 
-  <introduction><p>A continuous function on a closed, bounded interval attains its maximum and minimum. This section outlines a proof using completeness and the interval conditions.</p></introduction><subsection xml:id="appsubsec-evt-statement">
+  <introduction><p>A continuous function on a closed, bounded interval attains its maximum and minimum. The proof below uses bisection twice: once to show that the function is bounded, and once to find a point where the largest value is reached.</p></introduction><subsection xml:id="appsubsec-evt-statement">
     <title>Statement of the theorem</title>
 
   <theorem xml:id="thm-sec-d-4-extreme-value-theorem-proof-outline-25">
@@ -21,24 +21,22 @@ and an absolute minimum on <m>[a,b]</m>.</p>
 
   <p>and</p>
 
-  <p><me>\text{the top and bottom values are actually reached.}</me></p>
+  <p><me>\text{the least and greatest values are reached.}</me></p>
   </subsection>
 
   <subsection xml:id="appsubsec-evt-bounded-proof">
     <title>Why the function is bounded</title>
 
-  <p>First we explain why a continuous function on <m>[a,b]</m> cannot blow up.</p>
+  <p>First we show that a continuous function on <m>[a,b]</m> is bounded.</p>
 
-  <p>Suppose, for contradiction, that <m>f</m> is not bounded above on <m>[a,b]</m>.</p>
+  <p>Suppose, for contradiction, that <m>f</m> is unbounded above on <m>[a,b]</m>.</p>
 
-  <p>Bisect the interval <m>[a,b]</m>.  If <m>f</m> were bounded above on both halves, then it would
-be bounded above on the whole interval.  So at least one half must still have no upper
-bound.</p>
+  <p>Bisect the interval <m>[a,b]</m>.  If <m>f</m> were bounded above on both halves, then the larger of the two bounds would
+work on the whole interval.  So <m>f</m> is unbounded above on at least one half.</p>
 
-  <p>Choose such a half.  Bisect it again.  Again choose a half where <m>f</m> is not bounded
-above.</p>
+  <p>Choose such a half.  Bisect it, and again choose a half where <m>f</m> is unbounded above.  Continue in this way.</p>
 
-  <p>This produces nested intervals</p>
+  <p>This produces nested closed intervals</p>
 
   <p><me>I_1\supset I_2\supset I_3\supset\cdots</me></p>
 
@@ -46,7 +44,7 @@ above.</p>
 <m>c\in[a,b]</m>.</p>
 
   <p>Because <m>f</m> is continuous at <m>c</m>, there is a small interval around <m>c</m> on which the
-values of <m>f</m> stay close to <m>f(c)</m>.  For example, there is a <m>\delta&gt;0</m> such that</p>
+values of <m>f</m> stay close to <m>f(c)</m>.  For example, there is a <m>\delta&gt;0</m> such that, for <m>x\in[a,b]</m>,</p>
 
   <p><me>|x-c|&lt;\delta
 \quad\Longrightarrow\quad
@@ -58,16 +56,57 @@ values of <m>f</m> stay close to <m>f(c)</m>.  For example, there is a <m>\delta
 
   <p>Thus <m>f</m> is bounded there.</p>
 
-  <p>But the nested intervals eventually become so short that one of them lies entirely inside</p>
+  <p>Every <m>I_n</m> contains <m>c</m>.  Once the length of <m>I_n</m> is less than <m>\delta</m>, the whole interval <m>I_n</m> lies inside</p>
 
   <p><me>(c-\delta,c+\delta).</me></p>
 
-  <p>That chosen interval was supposed to be one where <m>f</m> is not bounded above.  This is
+  <p>On this <m>I_n</m> the function is bounded above by <m>f(c)+1</m>.  We chose <m>I_n</m> so that <m>f</m> is unbounded above on it.  This is
 a contradiction.</p>
 
-  <p>Therefore <m>f</m> must be bounded above.</p>
+  <p>Therefore <m>f</m> is bounded above.</p>
 
   <p>The same argument applied to <m>-f</m> shows that <m>f</m> is bounded below.</p>
+
+  <exercise xml:id="checkpoint-d-4-unbounded-spike">
+    <title>Hunting the spike of an unbounded function</title>
+    <introduction><p>Let <m>h(x)=\frac1x</m> for <m>0&lt;x\le1</m>, and let <m>h(0)=0</m>. This function is defined on all of <m>[0,1]</m> and is unbounded above.</p></introduction>
+    <task>
+      <statement><p>Run the bisection from the proof on <m>h</m>. Which half is chosen at each of the first three steps, and which point <m>c</m> is trapped?</p></statement>
+      <hint>
+        <p>
+          The proof keeps a half on which the function is unbounded above. Find the largest value of <m>h</m> on <m>\left[\frac12,1\right]</m>.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Bisect the interval you kept, and ask the same question about its two halves. Does the reasoning change at later steps?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Write your three intervals under one another. The trapped point must lie in all of them, and their lengths shrink to <m>0</m>.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement><p>The proof now claims a <m>\delta&gt;0</m> with <m>|h(x)-h(0)|&lt;1</m> whenever <m>x\in[0,1]</m> and <m>|x|&lt;\delta</m>. Show that no such <m>\delta</m> exists. Which hypothesis of the theorem does <m>h</m> break?</p></statement>
+      <hint>
+        <p>
+          Compute <m>|h(x)-h(0)|</m> for <m>0&lt;x&lt;1</m>. How does it compare with <m>1</m>?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Take any <m>\delta&gt;0</m>. Show that the smaller of <m>\frac\delta2</m> and <m>\frac12</m> is a point of <m>[0,1]</m> that violates the claim.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          The claim about <m>\delta</m> is a familiar definition at one point, written with <m>\varepsilon=1</m>. Name the property it defines, and look for it in the hypotheses.
+        </p>
+      </hint>
+    </task>
+  </exercise>
   </subsection>
 
   <subsection xml:id="appsubsec-evt-maximum-proof">
@@ -84,22 +123,18 @@ supremum.  Call it <m>M</m>:</p>
 
   <p>So <m>M</m> is the least upper bound of all function values.</p>
 
-  <p>We must show that some point <m>c\in[a,b]</m> actually satisfies</p>
+  <p>We look for a point <m>c\in[a,b]</m> with</p>
 
   <p><me>f(c)=M.</me></p>
 
-  <p>If the graph only approached <m>M</m> but never reached it, then <m>M</m> would be a
-supremum but not a maximum.  The closed interval and continuity prevent that.</p>
+  <p>The supremum of a set may lie outside the set, as <m>\sup(0,1)=1</m> shows.  Here the closed interval and the continuity of <m>f</m> place <m>M</m> inside the set <m>V</m>.</p>
 
-  <p>Here is the bisection idea.</p>
-
-  <p>Start with</p>
+  <p>We find <m>c</m> by bisection.  Start with</p>
 
   <p><me>I_1=[a,b].</me></p>
 
   <p>The supremum of <m>f</m> on <m>I_1</m> is <m>M</m>.  Bisect <m>I_1</m>.  At least one half must still
-have supremum <m>M</m>.  If both halves had supremum less than <m>M</m>, then their union
-would also have supremum less than <m>M</m>, which is impossible.</p>
+have supremum <m>M</m>.  If both halves had supremum less than <m>M</m>, then the larger of the two suprema would be an upper bound for <m>f</m> on all of <m>I_1</m>, smaller than the least upper bound <m>M</m>.  That is impossible.</p>
 
   <p>Choose a half whose supremum is still <m>M</m>.  Call it <m>I_2</m>.  Repeat.</p>
 
@@ -110,7 +145,7 @@ would also have supremum less than <m>M</m>, which is impossible.</p>
   <p>with lengths tending to <m>0</m>, and with the property that the supremum of <m>f</m> on each
 <m>I_n</m> is <m>M</m>.</p>
 
-  <p>By the Nested Interval Principle, these intervals trap a point <m>c</m>.</p>
+  <p>By the Nested Interval Principle, these intervals trap a point <m>c\in[a,b]</m>.</p>
 
   <p>Now suppose</p>
 
@@ -120,7 +155,7 @@ would also have supremum less than <m>M</m>, which is impossible.</p>
 
   <p><me>\varepsilon=\frac{M-f(c)}{2}&gt;0.</me></p>
 
-  <p>By continuity at <m>c</m>, there is a <m>\delta&gt;0</m> such that</p>
+  <p>By continuity at <m>c</m>, there is a <m>\delta&gt;0</m> such that, for <m>x\in[a,b]</m>,</p>
 
   <p><me>|x-c|&lt;\delta
 \quad\Longrightarrow\quad
@@ -134,25 +169,27 @@ would also have supremum less than <m>M</m>, which is impossible.</p>
 &lt;
 M.</me></p>
 
-  <p>For large <m>n</m>, the interval <m>I_n</m> lies inside <m>(c-\delta,c+\delta)</m>.  On that whole
-interval, <m>f(x)</m> is bounded above by a number smaller than <m>M</m>.</p>
+  <p>For large <m>n</m>, the interval <m>I_n</m> contains <m>c</m> and is shorter than <m>\delta</m>, so it lies inside <m>(c-\delta,c+\delta)</m>.  On that whole
+interval, <m>\frac{f(c)+M}2</m> is an upper bound for <m>f</m>, and it is smaller than <m>M</m>.</p>
 
-  <p>That contradicts the way <m>I_n</m> was chosen: its supremum was supposed to be <m>M</m>.</p>
+  <p>That contradicts the choice of <m>I_n</m>, on which the supremum of <m>f</m> is <m>M</m>.</p>
 
-  <p>Therefore the assumption <m>f(c)&lt;M</m> is impossible.  Hence</p>
+  <p>Therefore the assumption <m>f(c)&lt;M</m> is impossible.  Since <m>M</m> is an upper bound, <m>f(c)\le M</m>.  Hence</p>
 
   <p><me>f(c)=M.</me></p>
 
   <p>So <m>f</m> reaches its absolute maximum.</p>
 
-  <p>The absolute minimum follows by applying the maximum argument to</p>
+  <p>For the absolute minimum, apply the maximum argument to</p>
 
   <p><me>-f.</me></p>
+
+  <p>A point where <m>-f</m> is greatest is a point where <m>f</m> is least.</p>
 
   <figure xml:id="fig-evt-maximum-reached">
     <caption>Continuity on a closed interval forces the supremum of the values to be reached.</caption>
     <image width="75%">
-      <description><p>Continuity on a closed interval forces the supremum of the values to be reached.</p></description><latex-image>
+      <description><p>A curve over the interval from <m>a</m> to <m>b</m> rises slightly to a marked point labeled absolute maximum and then falls until <m>x=b</m>. A dashed horizontal line at height <m>M</m> touches the curve at the marked point and stays above it elsewhere. A dashed vertical line drops from the marked point.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -173,7 +210,7 @@ interval, <m>f(x)</m> is bounded above by a number smaller than <m>M</m>.</p>
 \draw[dashed] (axis cs:1.4,0) -- (axis cs:1.4,3);
 \draw[dashed] (axis cs:0.5,3) -- (axis cs:4.5,3);
 \node[anchor=south] at (axis cs:1.4,3) {absolute maximum};
-\node[anchor=west] at (axis cs:3.0,3) {\(M\)};
+\node[anchor=west] at (axis cs:4.5,3) {\(M\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -184,7 +221,7 @@ interval, <m>f(x)</m> is bounded above by a number smaller than <m>M</m>.</p>
   <subsection xml:id="appsubsec-evt-hypotheses-matter">
     <title>Why the hypotheses matter</title>
 
-  <p>The hypotheses of the Extreme Value Theorem cannot be removed.</p>
+  <p>Each hypothesis of the Extreme Value Theorem is needed, as three examples show.</p>
 
   <paragraphs>
     <title>Missing endpoint</title>
@@ -197,12 +234,11 @@ interval, <m>f(x)</m> is bounded above by a number smaller than <m>M</m>.</p>
 
   <p><me>(0,1)</me></p>
 
-  <p>is continuous on its domain, but it has no absolute maximum and no absolute minimum.</p>
+  <p>is continuous on its domain, and it has no absolute maximum and no absolute minimum.</p>
 
-  <p>The values approach <m>1</m>, but never reach <m>1</m>.  They approach <m>0</m>, but never reach
-<m>0</m>.</p>
+  <p>The values come as close as we like to <m>1</m> and to <m>0</m>, and they reach neither.</p>
 
-  <p>The problem is that the interval is not closed.</p>
+  <p>The interval is not closed: both endpoints are missing.</p>
   </paragraphs>
 
   <paragraphs>
@@ -216,8 +252,8 @@ interval, <m>f(x)</m> is bounded above by a number smaller than <m>M</m>.</p>
 
   <p><me>[0,\infty)</me></p>
 
-  <p>is continuous and the interval is closed, but the interval is not bounded.  The function
-has a minimum value <m>0</m>, but no maximum.</p>
+  <p>is continuous, and the interval is closed and unbounded.  The function
+has the minimum value <m>0</m> and no maximum.</p>
   </paragraphs>
 
   <paragraphs>
@@ -231,17 +267,57 @@ x, \amp 0\le x&lt;1,\\
 0, \amp x=1.
 \end{cases}</me></p>
 
-  <p>The function is defined on the closed bounded interval <m>[0,1]</m>, but it is not
-continuous at <m>1</m>.  Its values get arbitrarily close to <m>1</m>, but no input gives value
+  <p>The function is defined on the closed bounded interval <m>[0,1]</m>, and it is discontinuous at <m>1</m>.  Its values come as close to <m>1</m> as we like, and no input gives the value
 <m>1</m>.</p>
 
   <p>So <m>g</m> has no absolute maximum.</p>
 
   <note xml:id="note-sec-d-4-extreme-value-theorem-proof-outline-26">
     <title>Closed, bounded, continuous</title>
-      <p>Each word in the Extreme Value Theorem protects against a different failure.</p>
+      <p>In the Extreme Value Theorem the interval <m>[a,b]</m> is closed and bounded, and <m>f</m> is continuous on it.  Each of these three conditions rules out one of the examples above.</p>
   </note>
   </paragraphs>
+
+  <exercise xml:id="checkpoint-d-4-halving-to-the-maximum">
+    <title>Halving toward a maximum</title>
+    <introduction><p>Use the bisection from the proof that the maximum is reached. At each step, keep a half on which the supremum of the function is still <m>M</m>.</p></introduction>
+    <task>
+      <statement><p>Let <m>f(x)=4x-x^2=4-(x-2)^2</m> on <m>[0,3]</m>. Find <m>M</m>. Carry out two bisections, giving the supremum of <m>f</m> on both halves each time. Which point do the intervals close in on?</p></statement>
+      <hint>
+        <p>
+          Read the highest point of the graph from the form <m>4-(x-2)^2</m>. The function increases before this point and decreases after it.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Bisect <m>[0,3]</m>. On a half that misses the highest point, the supremum is the value at the endpoint nearest to it. Keep the half where the supremum equals <m>M</m>.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Check that each interval you keep contains the point where <m>f</m> equals <m>M</m>, and that its length is half the length of the one before.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement><p>Repeat the process for the function <m>g</m> above, with <m>g(x)=x</m> for <m>0\le x&lt;1</m> and <m>g(1)=0</m>. Which point is trapped, what is <m>g</m> there, and which line of the proof fails?</p></statement>
+      <hint>
+        <p>
+          Find the supremum <m>M</m> of <m>g</m> on <m>[0,1]</m> first, and ask whether <m>g</m> takes this value anywhere.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Compare the suprema of <m>g</m> on the two halves of <m>[0,1]</m>, keep the correct half, and repeat. Which point stays in every interval you keep?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Reread the paragraph of the proof that assumes <m>f(c)&lt;M</m>. Put in your <m>c</m> and <m>g(c)</m>, and test the claimed inequality at points close to <m>c</m>.
+        </p>
+      </hint>
+    </task>
+  </exercise>
   </subsection>
 
 </section>

@@ -4,18 +4,16 @@
   <introduction><p>An integral over an infinite interval, or with an unbounded integrand near an endpoint or interior point, is defined using limits of integrals over finite nonsingular intervals. It converges when every required limit is finite. This section develops comparison tests and distinguishes absolute convergence from convergence caused by cancellation.</p></introduction><subsection xml:id="subsec-infinite-intervals">
     <title>Infinite intervals</title>
 
-  <p>Start with an infinite interval.</p>
-
   <p>The expression</p>
 
   <p><me>\int_1^\infty \frac{1}{x^2}\,dx</me></p>
 
-  <p>asks for the area under <m>1/x^2</m> from <m>x=1</m> onward forever.  We cannot add area all
-the way to infinity in one step.  Instead, we stop at a finite number <m>t</m>, compute</p>
+  <p>asks for the area under <m>1/x^2</m> over all <m>x\ge1</m>.  The definite integral is defined on
+bounded intervals, so we stop at a finite number <m>t</m>, compute</p>
 
   <p><me>\int_1^t \frac{1}{x^2}\,dx,</me></p>
 
-  <p>and then let <m>t</m> move farther and farther to the right.</p>
+  <p>and then let <m>t</m> move to the right without bound.</p>
 
   <p>For <m>t&gt;1</m>,</p>
 
@@ -68,14 +66,14 @@ the way to infinity in one step.  Instead, we stop at a finite number <m>t</m>, 
 \qquad\text{and}\qquad
 \frac1{x^2}</me></p>
 
-  <p>approach <m>0</m>.  But only <m>1/x^2</m> approaches <m>0</m> fast enough to have finite total
-area on the infinite interval.</p>
+  <p>approach <m>0</m>.  The function <m>1/x^2</m> does so fast enough to have finite total area on the
+infinite interval, and <m>1/x</m> does not.</p>
 
   <figure xml:id="fig-one-over-x-vs-one-over-x-squared">
     <caption>Both curves approach <m>0</m>, but the tail of <m>1/x</m> has infinite area while the tail of <m>1/x^2</m> has finite area.</caption>
             <sidebyside widths="48% 48%" valign="bottom">
     <image xml:id="fig-one-over-x-vs-one-over-x-squared-panel-1">
-      <description><p>Panel 1 of 2. Both curves approach <m>0</m>, but the tail of <m>1/x</m> has infinite area while the tail of <m>1/x^2</m> has finite area.</p></description><latex-image>
+      <description><p>Panel 1 of 2. The graph of y = 1 over x squared from x = 0.75 to 6, with the region from x = 1 to 6 shaded and labeled finite area. The curve falls to one quarter at x = 2 and is close to the axis beyond x = 4.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -99,7 +97,7 @@ area on the infinite interval.</p>
       </latex-image>
     </image>
     <image xml:id="fig-one-over-x-vs-one-over-x-squared-panel-2">
-      <description><p>Panel 2 of 2. Both curves approach <m>0</m>, but the tail of <m>1/x</m> has infinite area while the tail of <m>1/x^2</m> has finite area.</p></description><latex-image>
+      <description><p>Panel 2 of 2. The graph of y = 1 over x on the same axes, with the region from x = 1 to 6 shaded and labeled area keeps growing. The curve falls to one half at x = 2 and stays visibly above the axis at x = 6.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -125,7 +123,7 @@ area on the infinite interval.</p>
     </sidebyside>
   </figure>
 
-  <p>This example motivates the definition.</p>
+  <p>These two calculations lead to the definition.</p>
 
   <note xml:id="note-sec-11-7-improper-integrals-133">
     <title>Improper integral on an infinite interval</title>
@@ -165,21 +163,60 @@ diverges.</p>
 
 
   <exercise xml:id="checkpoint-11-7-infinite-interval">
-        <title>Why is an integral to infinity a limit?</title>
-        <statement>
+        <title>How far out must you go?</title>
+        <introduction>
           <p>
-            We cannot add area all the way to infinity in one step. In your own words, why do we stop at a finite <m>t</m>, compute <m>\int_a^t f(x)\,dx</m>, and then let <m>t\to\infty</m>, and why can that limit be finite even though the region never ends?
+            Compare the areas under <m>\frac1{x^2}</m> and <m>\frac1x</m> from <m>1</m> to <m>t</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            The word <em>improper</em> means the integral lies outside the original definition and must be interpreted as a limit. A tail can be infinite in extent and still have finite area if it becomes thin fast enough.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find the value of <m>t</m> at which <m>\int_1^t\frac{dx}{x^2}</m> reaches <m>99</m> percent of <m>\int_1^\infty\frac{dx}{x^2}</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Write <m>\int_1^t\frac{dx}{x^2}</m> as a formula in <m>t</m>. What does it approach as <m>t\to\infty</m>?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Set the finite area equal to <m>99</m> percent of the infinite one, and solve for <m>t</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              As a check, compute the area of the tail beyond your <m>t</m>. It should be the remaining one percent of the total.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Find the value of <m>t</m> at which <m>\int_1^t\frac{dx}x</m> reaches <m>10</m>, and the value at which it reaches <m>20</m>. What happens to the area if you continue?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Which function is an antiderivative of <m>\frac1x</m> for <m>x&gt;0</m>? Write the area as a formula in <m>t</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Set the area equal to each target, and undo the function with its inverse.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Your second value of <m>t</m> should be the square of the first. Is there any target that the area never reaches?
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   <example xml:id="ex-sec-11-7-improper-integrals-1">
-    <title>an infinite interval in both directions</title>
+    <title>Area <m>\pi</m> under <m>\frac1{1+x^2}</m></title>
     <p>Evaluate</p>
 
   <p><me>\int_{-\infty}^{\infty} \frac{1}{1+x^2}\,dx.</me></p>
@@ -230,27 +267,71 @@ diverges.</p>
 \int_{-\infty}^{\infty} \frac{1}{1+x^2}\,dx=\pi.
 </me></p>
 
-  <p>This integral appears in probability.  It is also a reminder that finite area can stretch
-across an infinite line.</p>
+  <p>The region extends across the whole line and has area <m>\pi</m>, the area of a unit disk.  Dividing
+the function by <m>\pi</m> makes the total area <m>1</m>, and the result is a probability density called the
+Cauchy distribution.</p>
+    </example>
+
+  <example xml:id="ex-11-7-escape-velocity">
+    <title>Escape velocity from a work integral</title>
+    <p>How fast must a body leave the surface of the Earth to coast away and never return?  Ignore air
+resistance, and let the body have mass <m>m</m>.</p>
+
+  <p>The Earth has radius <m>R=6.37\times10^6\text{ m}</m>, and the weight of the body at the surface is <m>mg</m>
+with <m>g=9.8\text{ m/s}^2</m>.  Gravity weakens with the square of the distance <m>x</m> from the center.  The
+force that equals <m>mg</m> at <m>x=R</m> is therefore</p>
+
+  <p><me>F(x)=\frac{mgR^2}{x^2}.</me></p>
+
+  <p>By <xref ref="sec-10-5-work-and-energy"/>, lifting the body from <m>x=R</m> to <m>x=t</m> takes the work</p>
+
+  <p><me>W(t)=\int_R^t\frac{mgR^2}{x^2}\,dx
+=
+mgR^2\left(\frac1R-\frac1t\right).</me></p>
+
+  <p>To get arbitrarily far away takes the improper integral</p>
+
+  <p><me>\int_R^\infty\frac{mgR^2}{x^2}\,dx
+=
+\lim_{t\to\infty}mgR^2\left(\frac1R-\frac1t\right)
+=
+mgR.</me></p>
+
+  <p>This is a finite amount of work for an infinite distance.  It equals the work needed to lift the body
+through one Earth radius if its weight stayed <m>mg</m> all the way.</p>
+
+  <p>The body can pay for this work with its initial kinetic energy <m>\frac12mv^2</m>.  Setting
+<m>\frac12mv^2=mgR</m>, the mass cancels:</p>
+
+  <p><me>v=\sqrt{2gR}
+=
+\sqrt{2(9.8)(6.37\times10^6)}
+\approx
+1.12\times10^4\text{ m/s},</me></p>
+
+  <p>about <m>11.2\text{ km/s}</m>.  The units agree, since <m>\sqrt{(\text{m/s}^2)\cdot\text{m}}=\text{m/s}</m>.
+On the Moon, <m>g=1.62\text{ m/s}^2</m> and <m>R=1.74\times10^6\text{ m}</m>, and the same formula gives about
+<m>2.4\text{ km/s}</m>.</p>
     </example>
   </subsection>
 
   <subsection xml:id="subsec-infinite-discontinuities">
     <title>Infinite discontinuities</title>
 
-  <p>The interval can be finite and the integral can still be improper.</p>
+  <p>An integral over a finite interval is improper when the integrand is unbounded there.</p>
 
   <p>Consider</p>
 
   <p><me>\int_0^1 \frac{1}{\sqrt{x}}\,dx.</me></p>
 
-  <p>The interval <m>[0,1]</m> is finite, but the integrand is not defined at <m>x=0</m>, and</p>
+  <p>The interval <m>[0,1]</m> is finite.  The integrand is undefined at <m>x=0</m>, and</p>
 
   <p><me>\frac{1}{\sqrt{x}}\to\infty
 \qquad\text{as}\qquad
 x\to0^+.</me></p>
 
-  <p>So we approach the endpoint by a limit:</p>
+  <p>Start the integral at a point <m>t&gt;0</m>, where the integrand is bounded, and let <m>t</m> approach the
+endpoint:</p>
 
   <p><me>\int_0^1 \frac{1}{\sqrt{x}}\,dx
 =
@@ -274,7 +355,8 @@ x\to0^+.</me></p>
 \int_0^1 \frac{1}{\sqrt{x}}\,dx=2.
 </me></p>
 
-  <p>The graph shoots upward near <m>0</m>, but the spike is narrow enough to have finite area.</p>
+  <p>The graph rises without bound near <m>0</m>, and the spike narrows fast enough to have finite
+area.</p>
 
   <p>Now compare</p>
 
@@ -306,9 +388,9 @@ x\to0^+.</me></p>
 </me></p>
 
   <figure xml:id="fig-infinite-discontinuity-comparison">
-    <caption>A function may become infinite near an endpoint and still have finite area.  The rate of blowup matters.</caption>
+    <caption>Both functions are unbounded near <m>0</m>.  The area under <m>1/\sqrt x</m> on <m>(0,1]</m> is finite, and the area under <m>1/x</m> is infinite.  The rate of growth decides.</caption>
     <image width="75%">
-      <description><p>A function may become infinite near an endpoint and still have finite area.  The rate of blowup matters.</p></description><latex-image>
+      <description><p>Two graphs on the interval from 0 to 1 that meet at the point (1, 1) and rise without bound near the vertical axis. The solid curve, 1 over the square root of x, is marked convergent. The dashed curve, 1 over x, lies above it and is marked divergent.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -363,22 +445,50 @@ x\to0^+.</me></p>
   <p>Both pieces must converge.  If either one diverges, the original integral diverges.</p>
 
 
-  <exercise xml:id="checkpoint-11-7-singularity">
-        <title>Why can a finite interval still be improper?</title>
+  <exercise xml:id="checkpoint-11-7-spot-improper">
+        <title>Find the hidden singularity</title>
         <statement>
           <p>
-            The integral <m>\int_0^1 x^{-1/2}\,dx</m> lives on a finite interval, but the integrand blows up at <m>0</m>. In your own words, why must we still approach the endpoint by a limit, and why can a tall spike still enclose finite area?
+            Which of these integrals is improper?
           </p>
         </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>\displaystyle\int_0^2\frac{dx}{x^2-4x+3}</m></p></statement>
+            <feedback><p>Yes. The denominator is <m>(x-1)(x-3)</m>, which is zero at <m>x=1</m>, inside the interval. The integral must be split there.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\displaystyle\int_0^2\frac{dx}{x-3}</m></p></statement>
+            <feedback><p>The denominator is zero at <m>x=3</m>, which lies outside <m>[0,2]</m>. The integrand is continuous on the interval of integration.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\displaystyle\int_0^2\frac{dx}{\sqrt{5-x^2}}</m></p></statement>
+            <feedback><p>The root is zero at <m>x=\sqrt5\approx2.24</m>, beyond the upper limit. On <m>[0,2]</m> the quantity under the root is at least <m>1</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\displaystyle\int_0^2\frac{dx}{x^2-x+1}</m></p></statement>
+            <feedback><p>The discriminant is <m>1-4=-3</m>, so the denominator has no real zeros, and the integrand is continuous everywhere.</p></feedback>
+          </choice>
+        </choices>
         <hint>
           <p>
-            The original definite integral assumes a bounded integrand on a closed interval. A vertical asymptote is a second kind of improperness. Narrow spikes can have finite area even when they are infinitely tall.
+            Find the zeros of each denominator and compare them with the interval <m>[0,2]</m>. Include its interior points.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Factor each quadratic or compute its discriminant. For the square root, compare <m>\sqrt5</m> with <m>2</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For your choice, name the point where the integrand is unbounded. Check its behavior by evaluating the integrand close to that point on each side.
           </p>
         </hint>
       </exercise>
 
   <example xml:id="ex-sec-11-7-improper-integrals-2">
-    <title>a singularity inside the interval</title>
+    <title>A spike inside the interval</title>
     <p>Decide whether</p>
 
   <p><me>\int_{-1}^{1} \frac{1}{\sqrt{|x|}}\,dx</me></p>
@@ -417,13 +527,37 @@ x\to0^+.</me></p>
 \int_{-1}^{1} \frac{1}{\sqrt{|x|}}\,dx=4.
 </me></p>
     </example>
+
+  <exercise xml:id="checkpoint-11-7-singularity">
+        <title>With and without the square root</title>
+        <statement>
+          <p>
+            Both integrals below have a singularity at the right endpoint. Write each one as a limit, and evaluate it or show that it diverges.
+          </p>
+          <p><me>\int_0^4\frac{dx}{\sqrt{4-x}}\qquad\text{and}\qquad\int_0^4\frac{dx}{4-x}</me></p>
+        </statement>
+        <hint>
+          <p>
+            Stop at <m>t&lt;4</m> and let <m>t\to4^-</m>. Write both integrals this way before you compute.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Substituting <m>u=4-x</m> contributes a minus sign. The power <m>u^{-1/2}</m> and the power <m>u^{-1}</m> follow different antiderivative rules.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            In each formula, what happens to the term with <m>4-t</m> as <m>t\to4^-</m>? Compare your two conclusions with the <m>p</m>-integral test at a singular endpoint.
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-convergence-divergence-improper">
     <title>Convergence and divergence</title>
 
-  <p>The words <em>convergent</em> and <em>divergent</em> describe the limiting process, not the
-antiderivative.</p>
+  <p>The words <em>convergent</em> and <em>divergent</em> describe the limit of the accumulated amount.</p>
 
   <p>An improper integral converges if the limiting accumulated amount approaches a finite
 number.  It diverges if the limiting accumulated amount does not approach a finite
@@ -437,8 +571,8 @@ number.</p>
 \text{divergent means no finite accumulated amount.}
 </me></p>
 
-  <p>The antiderivative may exist on every finite subinterval and the improper integral may
-still diverge.</p>
+  <p>An improper integral may diverge even when the integrand has a simple antiderivative on every
+finite subinterval.</p>
 
   <p>For example,</p>
 
@@ -456,21 +590,36 @@ still diverge.</p>
 
 
   <exercise xml:id="checkpoint-11-7-converge-versus-antiderivative">
-        <title>Why can an antiderivative exist on every finite piece while the improper integral diverges?</title>
-        <statement>
+        <title>Bounded totals</title>
+        <statement correct="no">
           <p>
-            For every finite <m>t&gt;1</m>, <m>\int_1^t(1/x)\,dx=\ln t</m> exists, but <m>\int_1^\infty(1/x)\,dx</m> diverges. In your own words, why do the words <em>convergent</em> and <em>divergent</em> describe the limiting accumulated amount, not the existence of an antiderivative?
+            True or false: if <m>f</m> is continuous on <m>[0,\infty)</m> and <m>\left|\int_0^tf(x)\,dx\right|\le1</m> for every <m>t&gt;0</m>, then <m>\int_0^\infty f(x)\,dx</m> converges.
           </p>
         </statement>
+        <feedback>
+          <p>
+            Try <m>f(x)=\cos x</m>. What is the accumulated amount at time <m>t</m>, and does it approach one number?
+          </p>
+        </feedback>
         <hint>
           <p>
-            Convergence means the running total approaches a finite number. An antiderivative on each compact subinterval is not the same as a finite total for the whole improper accumulation.
+            Name the running total <m>A(t)=\int_0^tf(x)\,dx</m>. What does convergence ask of <m>A(t)</m>, and what does the inequality ask of it?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Test a function that changes sign again and again. Compute its running total and check the bound.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            In your example, does <m>A(t)</m> settle near one number as <m>t</m> grows? Decide whether the example fits the statement or contradicts it.
           </p>
         </hint>
       </exercise>
 
   <example xml:id="ex-sec-11-7-improper-integrals-3">
-    <title>exponential decay</title>
+    <title>Exponential decay on <m>[0,\infty)</m></title>
     <p>Evaluate</p>
 
   <p><me>\int_0^\infty e^{-x}\,dx.</me></p>
@@ -499,12 +648,15 @@ still diverge.</p>
 \int_0^\infty e^{-x}\,dx=1.
 </me></p>
 
-  <p>Exponential decay wins easily against an infinite interval.</p>
+  <p>The convergence is fast.  By <m>t=10</m> the accumulated area is already
+<m>1-e^{-10}\approx0.99995</m>.</p>
     </example>
 
   <example xml:id="ex-sec-11-7-improper-integrals-4">
-    <title>a mean waiting time</title>
-    <p>Evaluate</p>
+    <title>A mean waiting time</title>
+    <p>Suppose the waiting time for a bus, in units of ten minutes, has probability density <m>e^{-x}</m> for
+<m>x\ge0</m>.  Its mean, by <xref ref="sec-10-7-average-value-and-probability"/>, weights each time <m>x</m> by the
+density.  Evaluate</p>
 
   <p><me>\int_0^\infty x e^{-x}\,dx.</me></p>
 
@@ -542,7 +694,8 @@ v=-e^{-x}.</me></p>
 
   <p><me>e^{-t}\to0</me></p>
 
-  <p>and</p>
+  <p>and, by L'Hôpital's rule (<xref ref="sec-6-6-indeterminate-forms-and-l-hospital-s-rule"/>) applied to
+<m>\frac t{e^t}</m>,</p>
 
   <p><me>te^{-t}\to0.</me></p>
 
@@ -552,23 +705,41 @@ v=-e^{-x}.</me></p>
 \int_0^\infty x e^{-x}\,dx=1.
 </me></p>
 
-  <p>This integral appears as an expected value for an exponential waiting-time model.  The
-calculus statement is simple: the tail decays fast enough that the total weighted area is
-finite.</p>
+  <p>The mean wait is one unit, or ten minutes.  Arbitrarily long waits are possible in this model, and
+the density decays fast enough that they add a finite amount to the mean.</p>
     </example>
+
+  <aside xml:id="aside-11-7-factorials">
+    <title>An integral that produces factorials</title>
+    <p>
+      Replace <m>x</m> in the last example by a power, and set <m>I_n=\int_0^\infty x^ne^{-x}\,dx</m>. For <m>n&gt;0</m>, integrate by parts with <m>u=x^n</m> and <m>dv=e^{-x}\,dx</m>. The boundary term <m>-x^ne^{-x}</m> is zero at <m>0</m> and tends to <m>0</m> at infinity, so
+    </p>
+    <p><me>I_n=n\int_0^\infty x^{n-1}e^{-x}\,dx=nI_{n-1}.</me></p>
+    <p>
+      Start from <m>I_0=1</m>. Then <m>I_1=1</m>, <m>I_2=2</m>, <m>I_3=6</m>, <m>I_4=24</m>, and in general
+    </p>
+    <p><me>\int_0^\infty x^ne^{-x}\,dx=n!.</me></p>
+    <p>
+      The left side also makes sense when <m>n</m> is a fraction, so it gives a meaning to factorials between the whole numbers. For <m>n=\frac12</m>, substitute <m>x=s^2</m> and integrate by parts once more:
+    </p>
+    <p><me>\int_0^\infty\sqrt x\,e^{-x}\,dx=\int_0^\infty s\cdot2se^{-s^2}\,ds=\int_0^\infty e^{-s^2}\,ds.</me></p>
+    <p>
+      An aside in <xref ref="sec-11-9-chapter-review-and-discovery-problems"/> shows that this last integral is <m>\frac{\sqrt\pi}2</m>. So the natural value of <m>\left(\frac12\right)!</m> is <m>\frac{\sqrt\pi}2\approx0.886</m>. The step from whole numbers to fractions brings in <m>\pi</m>. Leonhard Euler described an integral of this kind to Christian Goldbach in a letter of January 1730. Its modern form is called the gamma function.
+    </p>
+  </aside>
   </subsection>
 
   <subsection xml:id="subsec-comparison-tests-improper-integrals">
     <title>Comparison tests for improper integrals</title>
 
-  <p>Many improper integrals cannot be evaluated exactly.  But convergence is often easier
-than exact value.</p>
+  <p>Many improper integrals have no elementary value.  Deciding whether they converge is often much
+easier.</p>
 
   <p>For example,</p>
 
   <p><me>\int_1^\infty e^{-x^2}\,dx</me></p>
 
-  <p>has no elementary antiderivative.  Still, it converges.  For <m>x\ge1</m>,</p>
+  <p>involves a function with no elementary antiderivative, and it converges.  For <m>x\ge1</m>,</p>
 
   <p><me>x^2\ge x,</me></p>
 
@@ -604,27 +775,14 @@ than exact value.</p>
       <p>also diverges.</p>
   </note>
 
-  <p>The phrase “for all sufficiently large <m>x</m>” means that the comparison only needs to
-hold eventually.  A finite beginning of the interval cannot decide whether an infinite
-tail has finite area.</p>
+  <p>The phrase “for all sufficiently large <m>x</m>” means that the comparison has to hold from some point
+on.  The part of the interval before that point contributes a finite area, so the tail decides
+convergence.  The same test applies at a singular endpoint, with the inequality required near that
+endpoint.</p>
 
-
-  <exercise xml:id="checkpoint-11-7-comparison">
-        <title>Why can comparison decide convergence without finding a value?</title>
-        <statement>
-          <p>
-            The integral <m>\int_1^\infty e^{-x^2}\,dx</m> has no elementary antiderivative, yet it converges because <m>e^{-x^2}\le e^{-x}</m> for <m>x\ge1</m>. In your own words, why is a smaller nonnegative area finite when a larger comparison area is finite, and why are the <m>p</m>-integrals a useful comparison family?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            If you already know a larger nonnegative tail has finite area, a smaller tail cannot have infinite area. The power <m>1/x^p</m> is a catalog of tails whose convergence is settled, so you can match an unknown tail to a known one.
-          </p>
-        </hint>
-      </exercise>
 
   <example xml:id="ex-sec-11-7-improper-integrals-5">
-    <title>convergence without an antiderivative</title>
+    <title>Convergence and a tail estimate without an antiderivative</title>
     <p>Show that</p>
 
   <p><me>\int_1^\infty e^{-x^2}\,dx</me></p>
@@ -658,11 +816,21 @@ tail has finite area.</p>
 \text{ converges.}
 </me></p>
 
-  <p>We have proved convergence without finding an elementary antiderivative.</p>
+  <p>The comparison also shows that the value is at most <m>e^{-1}\approx0.37</m>.  A stronger comparison
+measures the tail.  For <m>x\ge4</m>, <m>x^2\ge4x</m>, so</p>
+
+  <p><me>\int_4^\infty e^{-x^2}\,dx
+\le
+\int_4^\infty e^{-4x}\,dx
+=
+\frac{e^{-16}}4\approx3\times10^{-8}.</me></p>
+
+  <p>So the integral over the finite interval <m>[1,4]</m>, which a numerical method gives as about
+<m>0.1394</m>, already agrees with the improper integral to seven decimal places.</p>
     </example>
 
   <example xml:id="ex-sec-11-7-improper-integrals-6">
-    <title>divergence by comparison</title>
+    <title>Divergence by comparison with <m>\frac1x</m></title>
     <p>Show that</p>
 
   <p><me>\int_1^\infty \frac{1+\cos^2 x}{x}\,dx</me></p>
@@ -695,10 +863,74 @@ Therefore</p>
 \text{ diverges.}
 </me></p>
 
-  <p>Comparison needs nonnegative functions.  If signs cancel, the situation is more delicate.
-The warning examples in the next section show why.</p>
+  <p>The comparison test requires nonnegative functions.  The last subsection treats integrands that
+change sign.</p>
 
   </example>
+
+  <exercise xml:id="checkpoint-11-7-comparison">
+        <title>An inequality that points the wrong way</title>
+        <statement>
+          <p>
+            A student wants to decide whether <m>\displaystyle\int_1^\infty\frac{dx}{x+\sqrt x}</m> converges and writes: “Since <m>\frac1{x+\sqrt x}\le\frac1x</m> and <m>\int_1^\infty\frac{dx}x</m> diverges, the integral diverges.” Why does this argument prove nothing? Find a comparison that settles the question.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Look for another positive function below <m>\frac1x</m> on <m>[1,\infty)</m> whose integral you already know. What does the student's argument say about it?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            A proof of convergence needs a larger function with finite area. A proof of divergence needs a smaller function with infinite area. Compare <m>x+\sqrt x</m> with <m>x</m> for large <m>x</m> to choose.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For <m>x\ge1</m>, compare <m>\sqrt x</m> with <m>x</m> to find an upper bound for the denominator. Taking reciprocals reverses the inequality.
+          </p>
+        </hint>
+      </exercise>
+  <aside xml:id="aside-11-7-painted-horn">
+    <title>A horn you can fill and cannot paint</title>
+    <p>
+      Rotate the curve <m>y=\frac1x</m>, <m>x\ge1</m>, about the <m>x</m>-axis. The result is an endless horn.
+    </p>
+    <image width="70%">
+      <description><p>A horn seen from the side. Its wide circular mouth of radius 1 stands at x = 1, and its outline follows y = 1 over x above the axis and y = negative 1 over x below it, narrowing toward the axis as x increases to the right.</p></description>
+      <latex-image>
+\begin{tikzpicture}[xscale=0.95,yscale=1.35]
+\fill[NavyBlue!18] plot[domain=1:8,samples=80] (\x,{1/\x}) -- plot[domain=8:1,samples=80] (\x,{-1/\x}) -- cycle;
+\draw[-&gt;] (0,0) -- (8.8,0) node[right] {\(x\)};
+\draw[-&gt;] (0,-1.25) -- (0,1.4) node[above] {\(y\)};
+\draw[thick,NavyBlue] plot[domain=1:8,samples=80] (\x,{1/\x});
+\draw[thick,NavyBlue] plot[domain=1:8,samples=80] (\x,{-1/\x});
+\draw[thick,NavyBlue,fill=NavyBlue!8] (1,0) ellipse (0.17 and 1);
+\draw[BrickRed] (3,0) ellipse (0.07 and 0.3333);
+\draw[thick,BrickRed] (3,0) -- (3,0.3333);
+\draw (1,0) -- (0,0);
+\draw (0.07,1) -- (-0.07,1) node[left] {\(1\)};
+\node[below] at (0.72,0) {\(1\)};
+\node[below] at (3,-0.36) {\(x\)};
+\node[above,BrickRed] at (3.15,0.36) {radius \(\frac1x\)};
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      Its volume is a sum of disks of radius <m>\frac1x</m>:
+    </p>
+    <p><me>V=\int_1^\infty\pi\left(\frac1x\right)^2dx=\pi.</me></p>
+    <p>
+      Its surface area, by <xref ref="sec-10-8-arc-length-and-surface-area-of-revolution"/>, is
+    </p>
+    <p><me>S=\int_1^\infty2\pi\cdot\frac1x\sqrt{1+\frac1{x^4}}\,dx\ge2\pi\int_1^\infty\frac{dx}x=\infty.</me></p>
+    <p>
+      So <m>\pi</m> cubic units of paint fill the horn, while the wall of the horn has infinite area. How can the paint inside touch all of an infinite wall? The layer of paint at position <m>x</m> has thickness at most <m>\frac1x</m>, and it thins out along the horn. A coat of paint of one fixed thickness, spread over infinite area, would need infinite volume. The two facts describe different coats.
+    </p>
+    <p>
+      Evangelista Torricelli found a solid of this kind in the 1640s, before calculus existed, and a finite volume with infinite length astonished the mathematicians and philosophers of the time.
+    </p>
+  </aside>
 
   <note xml:id="note-sec-11-7-improper-integrals-136">
     <title>Limit Comparison Test for improper integrals</title>
@@ -713,10 +945,11 @@ The warning examples in the next section show why.</p>
       <p>either both converge or both diverge.</p>
   </note>
 
-  <p>The reason is that, far out in the tail, <m>f</m> behaves like a constant multiple of <m>g</m>.  A
-constant multiple changes the size of the area, but not whether the total area is finite.</p>
+  <p>The reason is that, far out in the tail, <m>f</m> lies between two constant multiples of <m>g</m>, for
+example <m>\frac L2g</m> and <m>2Lg</m>.  A positive constant factor changes the size of the area and keeps it
+finite or infinite, so direct comparison gives both conclusions.</p>
     <example xml:id="ex-sec-11-7-improper-integrals-7">
-    <title>a rational tail</title>
+    <title>A rational tail that behaves like <m>\frac3x</m></title>
     <p>Determine whether</p>
 
   <p><me>\int_1^\infty \frac{3x^2+1}{x^3+5}\,dx</me></p>
@@ -739,7 +972,7 @@ constant multiple changes the size of the area, but not whether the total area i
 \lim_{x\to\infty}
 \frac{x(3x^2+1)}{x^3+5}.</me></p>
 
-  <p>The highest powers dominate:</p>
+  <p>Divide the numerator and the denominator by <m>x^3</m>:</p>
 
   <p><me>\lim_{x\to\infty}
 \frac{3x^3+x}{x^3+5}
@@ -763,7 +996,7 @@ constant multiple changes the size of the area, but not whether the total area i
     </example>
 
   <example xml:id="ex-sec-11-7-improper-integrals-8">
-    <title>a convergent rational tail</title>
+    <title>A rational tail that behaves like <m>\frac2{x^2}</m></title>
     <p>Determine whether</p>
 
   <p><me>\int_1^\infty \frac{2x+1}{x^3+4}\,dx</me></p>
@@ -897,7 +1130,7 @@ t\to0^+.</me></p>
 </me></p>
 
   <table xml:id="tab-sec-11-7-improper-integrals-2">
-    <title>The  p -integrals</title><tabular halign="left" width="100%">
+    <title>Two thresholds for <m>\frac1{x^p}</m></title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><alert>Integral</alert></cell>
         <cell><alert>Converges when</alert></cell>
@@ -917,22 +1150,34 @@ t\to0^+.</me></p>
     </tabular>
   </table>
 
-  <p>The two thresholds point in opposite directions because the danger is different.</p>
+  <p>The two thresholds point in opposite directions because the two integrals are infinite in
+different directions.</p>
 
   <p>On</p>
 
   <p><me>[1,\infty),</me></p>
 
-  <p>the danger is the infinite length of the interval. For the power family, convergence requires <m>p&gt;1</m>.</p>
+  <p>the interval has infinite length, and the function must decay fast enough. For the power family, convergence requires <m>p&gt;1</m>.</p>
 
   <p>On</p>
 
   <p><me>(0,1],</me></p>
 
-  <p>the danger is the endpoint <m>0</m>. For the power family, convergence requires <m>p&lt;1</m>. These thresholds apply to powers, not to every function that is smaller than <m>1/x</m>: for example, <m>\int_e^T dx/(x\ln x)=\ln(\ln T)</m> diverges as <m>T\to\infty</m>, even though <m>1/(x\ln x)</m> decays faster than <m>1/x</m>.</p>
+  <p>the function has infinite height near <m>0</m>, and it must grow slowly enough. For the power family, convergence requires <m>p&lt;1</m>.</p>
+
+  <p>A reflection connects the two cases.  For <m>0&lt;p&lt;1</m>, the curve <m>y=x^{-p}</m> is also the curve
+<m>x=y^{-1/p}</m>.  The region under it over <m>(0,1]</m> consists of the unit square and, above the square, a
+spike.  Turned on its side, the spike is a tail:</p>
+
+  <p><me>\int_0^1\frac{dx}{x^p}=1+\int_1^\infty\frac{dy}{y^{1/p}}.</me></p>
+
+  <p>The tail is finite because its exponent <m>\frac1p</m> is greater than <m>1</m>.  Both sides equal
+<m>\frac1{1-p}</m>.</p>
+
+  <p>These thresholds describe powers.  Other functions need their own test.  For example, <m>1/(x\ln x)</m> decays faster than <m>1/x</m>, and <m>\int_e^T dx/(x\ln x)=\ln(\ln T)</m> still grows without bound as <m>T\to\infty</m>.</p>
 
   <example xml:id="ex-sec-11-7-improper-integrals-9">
-    <title>Example</title>
+    <title>A <m>p</m>-integral on an infinite interval</title>
     <p>Determine whether</p>
 
   <p><me>\int_2^\infty \frac{1}{x\sqrt{x}}\,dx</me></p>
@@ -953,11 +1198,14 @@ t\to0^+.</me></p>
 
   <p><me>\frac32&gt;1,</me></p>
 
-  <p>the integral converges.</p>
+  <p>the integral converges.  Starting at <m>2</m> in place of <m>1</m> removes a finite area and does not affect
+convergence.  The antiderivative <m>-2x^{-1/2}</m> gives the value</p>
+
+  <p><me>\lim_{t\to\infty}\left(\frac2{\sqrt2}-\frac2{\sqrt t}\right)=\sqrt2.</me></p>
     </example>
 
   <example xml:id="ex-sec-11-7-improper-integrals-10">
-    <title>Example</title>
+    <title>A <m>p</m>-integral at a singular endpoint</title>
     <p>Determine whether</p>
 
   <p><me>\int_0^1 \frac{1}{x^{4/3}}\,dx</me></p>
@@ -972,11 +1220,15 @@ t\to0^+.</me></p>
 
   <p><me>\frac43\ge1,</me></p>
 
-  <p>the integral diverges.</p>
+  <p>the integral diverges.  The accumulated area confirms this:</p>
+
+  <p><me>\int_t^1x^{-4/3}\,dx=3\left(t^{-1/3}-1\right)\to\infty
+\qquad\text{as}\qquad
+t\to0^+.</me></p>
     </example>
 
   <example xml:id="ex-sec-11-7-improper-integrals-11">
-    <title>comparison with a <m>p</m>-integral</title>
+    <title>Comparison with a <m>p</m>-integral</title>
     <p>Determine whether</p>
 
   <p><me>\int_1^\infty \frac{dx}{x^2+\sqrt{x}}</me></p>
@@ -1002,12 +1254,61 @@ t\to0^+.</me></p>
 \text{ converges.}
 </me></p>
 
-  <p>The exact value is not needed.  We only need enough information to know that the
-tail has finite accumulated area.</p>
-
-
-
+  <p>The comparison also bounds the value: it is at most <m>\int_1^\infty\frac{dx}{x^2}=1</m>.</p>
     </example>
+
+  <exercise xml:id="checkpoint-11-7-both-ends">
+        <title>Improper at both ends</title>
+        <introduction>
+          <p>
+            The integral <m>\displaystyle\int_0^\infty\frac{dx}{\sqrt x\,(1+x)}</m> has a singular endpoint and an infinite interval.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Split it at <m>x=1</m>, and compare each piece with a <m>p</m>-integral to show that it converges.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Near <m>x=0</m> the factor <m>1+x</m> is close to <m>1</m>. For large <m>x</m> it is close to <m>x</m>. Which power of <m>x</m> describes the integrand in each case?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Turn this into inequalities. On <m>(0,1]</m> use <m>1+x\ge1</m>, and on <m>[1,\infty)</m> use <m>1+x\ge x</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Read <m>p</m> from each bound. The test at a singular endpoint and the test at infinity ask for opposite inequalities on <m>p</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Find its value.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Look for a substitution that removes the square root and turns <m>1+x</m> into a sum of two squares.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              With <m>u=\sqrt x</m> we have <m>x=u^2</m> and <m>dx=2u\,du</m>. Cancel the common factor, and find the new limits.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Evaluate the arctangent with a limit at infinity. Your value must be less than the sum of the two <m>p</m>-integrals from the first part.
+            </p>
+          </hint>
+        </task>
+      </exercise>
   </subsection>
 
 
@@ -1032,7 +1333,23 @@ tail has finite accumulated area.</p>
     </latex-image></image></figure>
     <p>This example also produces a singular oscillation: substituting <m>t=1/x</m> on truncated intervals shows that <m>\int_0^1 \sin(1/x)/x\,dx=\int_1^\infty\sin t/t\,dt</m>. Thus it converges conditionally at zero. By contrast, <m>\int_1^\infty\sin x\,dx</m> diverges because <m>\cos1-\cos T</m> has no limit. Oscillation by itself does not ensure convergence.</p>
     <warning xml:id="warn-conditional-not-principal-value"><title>Keep the two tails separate</title><p>Conditional convergence still requires each improper piece to converge. The symmetric values <m>\int_{-R}^R\sin x\,dx=0</m> do not make <m>\int_{-\infty}^\infty\sin x\,dx</m> convergent. Such a symmetric limiting procedure is called a <em>Cauchy principal value</em>; it is a different definition.</p></warning>
-    <exercise xml:id="exr-conditional-improper"><title>Classify oscillatory integrals</title><statement><p>Classify <m>\int_1^\infty\cos x/x\,dx</m>, <m>\int_1^\infty\cos x/x^2\,dx</m>, and <m>\int_0^1\sin(1/x)\,dx</m> as absolutely convergent, conditionally convergent, or divergent.</p></statement><hint><p>The first is conditional: integrate by parts using the bounded antiderivative <m>\sin x</m>, and adapt the lobe lower bound for <m>|\cos x|</m>. The other two are absolute; bound by <m>1/x^2</m> and by <m>1</m>, respectively.</p></hint></exercise>
+    <exercise xml:id="exr-conditional-improper"><title>Classify oscillatory integrals</title><statement><p>Classify <m>\int_1^\infty\cos x/x\,dx</m>, <m>\int_1^\infty\cos x/x^2\,dx</m>, and <m>\int_0^1\sin(1/x)\,dx</m> as absolutely convergent, conditionally convergent, or divergent.</p></statement>
+          <hint>
+            <p>
+              First replace each integrand by its absolute value and look for a simple upper bound. In the third integral, the interval is finite.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Where no upper bound gives convergence, integrate by parts with the bounded antiderivative <m>\sin x</m>. Examine the boundary term and the new integral as the upper limit grows.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              To decide about <m>\int_1^\infty\frac{|\cos x|}x\,dx</m>, find a lower bound for <m>|\cos x|</m> on an interval around each multiple of <m>\pi</m>. Add the pieces, as the section does for the sine.
+            </p>
+          </hint>
+</exercise>
   <p>Identify each infinite limit or singular point. Define the integral by one-sided limits on its separate pieces, and test each limit for convergence. The next section collects common errors in these steps.</p>
   </subsection>
 

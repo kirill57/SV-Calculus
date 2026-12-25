@@ -21,7 +21,9 @@ on:
 jobs:
     build:
         runs-on: ubuntu-latest
-        container: oscarlevin/pretext-full
+        # PreTeXt now publishes its image under this name.  The older oscarlevin/pretext-full
+        # has no Asymptote, which the sphere in Section 14.3 needs.
+        container: pretextbook/pretext-full:1.18
 
         steps:
             - name: Checkout source
@@ -38,6 +40,9 @@ jobs:
             - name: install local ptx files
               run: pretext --version
 
+            # tools/ptx.py runs the PreTeXt CLI with a fix for a Runestone file that
+            # PreTeXt 2.53.0 rejects.  Return to plain "pretext build" once a release
+            # accepts that file.
             - name: build deploy targets
               run: |
                 version="$(pretext --version)"
@@ -45,10 +50,10 @@ jobs:
                 minor="$(echo $version | cut -d '.' -f 2)"
                 if [ "$major" -ge 2 -a "$minor" -ge 5 ]; then
                     echo "PreTeXt version is 2.5 or greater; using new build command"
-                    pretext build --deploys
+                    python tools/ptx.py build --deploys
                 else
                     echo "PreTeXt version is less than 2.5, using old build command"
-                    pretext build
+                    python tools/ptx.py build
                 fi
             - name: stage deployment
               run: pretext deploy --stage-only

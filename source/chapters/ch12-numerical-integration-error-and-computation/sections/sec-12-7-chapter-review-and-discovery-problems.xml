@@ -5,7 +5,7 @@
     <title>Chapter map</title>
 
   <table xml:id="tab-sec-12-7-chapter-review-and-discovery-problems-0">
-    <title>Chapter map</title><tabular halign="left" width="100%">
+    <title>Five methods and what controls their errors</title><tabular halign="left" width="100%">
       <col width="33.3%"/><col width="33.3%"/><col width="33.4%"/><row bottom="minor">
         <cell><p><alert>method</alert></p></cell>
         <cell><p><alert>main idea</alert></p></cell>
@@ -45,21 +45,82 @@ needs a bounded fourth derivative.  Newton’s fast convergence needs a simple r
 a good starting point.  Numerical differentiation is sensitive to roundoff because it
 subtracts nearly equal numbers.</p>
 
-  <p>A method can still produce a number when its hypotheses fail.  The guarantee is what
-may fail.</p>
+  <p>When the hypotheses fail, a method still produces a number, and that number may be good.  The
+guarantee is what we lose.</p>
 
   <exercise xml:id="checkpoint-12-7-replace-then-control-error">
-        <title>What common idea unites the chapter’s methods?</title>
-        <statement>
+        <title>Test all the methods on <m>x^2</m></title>
+        <introduction>
           <p>
-            Midpoint, trapezoid, Simpson, finite differences, and Newton’s method all replace a difficult object by a simpler local picture. In your own words, what is that common idea, and why is controlling the error as important as producing the approximation?
+            Each method in the table replaces a graph by a simpler one. When the graph already has the simpler shape, the method is exact.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Local information can produce global understanding only if we know how large the replacement error might be.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Approximate <m>\int_0^1x^2\,dx=\frac13</m> with one midpoint rectangle, one trapezoid, and one parabola (<m>n=2</m>). Which rule is exact?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The midpoint rectangle uses the value at <m>\frac12</m>. The trapezoid uses the values at <m>0</m> and <m>1</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For the parabola, use the values at <m>0</m>, <m>\frac12</m>, and <m>1</m> with weights <m>1,4,1</m> and the factor <m>\frac{b-a}6</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check that your parabola value is one third of the trapezoid value plus two thirds of the midpoint value. Then compare each rule with <m>\frac13</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              For <m>f(x)=x^2</m>, find the forward and centered differences at <m>a=3</m> as formulas in <m>h</m>. Which one is exact?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Write <m>\frac{f(3+h)-f(3)}h</m> for the forward difference and <m>\frac{f(3+h)-f(3-h)}{2h}</m> for the centered one.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Expand the squares and collect terms before you divide. In the centered difference, which terms appear in both expansions?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compare each formula with <m>f'(3)</m>. An exact formula agrees with it for every <m>h</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              For which differentiable functions with a real root does one Newton step always land exactly on the root, whatever the starting point? How do the midpoint and trapezoidal rules behave on the same functions?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Newton's method replaces the graph by a tangent line and finds the zero of that line. When does the tangent line coincide with the graph?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write a formula for such a function, and carry out one Newton step from an arbitrary <m>x_0</m>. Which condition does the division require?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Apply one midpoint rectangle and one trapezoid to the same formula on <m>[a,b]</m>, and compare both with the exact integral.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -195,8 +256,8 @@ D_h^0f(a)=\frac{f(a+h)-f(a-h)}{2h}
 
   <p><me>D_h^0f(a)=f'(a)+O(h^2).</me></p>
 
-  <p>The centered difference is usually more accurate for the same step size, but no finite
-difference formula escapes roundoff error when <m>h</m> becomes too small.</p>
+  <p>The centered difference is usually more accurate for the same step size.  Every finite
+difference formula loses accuracy to roundoff when <m>h</m> becomes too small.</p>
   </paragraphs>
 
   <paragraphs>
@@ -244,7 +305,7 @@ x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.
     <title>Common mistakes</title>
 
   <table xml:id="tab-sec-12-7-chapter-review-and-discovery-problems-1">
-    <title>Common mistakes</title><tabular halign="left" width="100%">
+    <title>Seven mistakes and their corrections</title><tabular halign="left" width="100%">
       <col width="50%"/><col width="50%"/><row bottom="minor">
         <cell><p><alert>mistake</alert></p></cell>
         <cell><p><alert>correction</alert></p></cell>
@@ -270,7 +331,7 @@ x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.
         <cell><p>Smaller <m>h</m> reduces truncation error but can increase roundoff error.</p></cell>
       </row>
       <row bottom="minor">
-        <cell><p>Stopping Newton’s method only because the step is small.</p></cell>
+        <cell><p>Stopping Newton’s method as soon as the step is small.</p></cell>
         <cell><p>A small step should be paired with a small residual.</p></cell>
       </row>
       <row>
@@ -281,15 +342,30 @@ x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.
   </table>
 
   <exercise xml:id="checkpoint-12-7-number-versus-guarantee">
-        <title>What is the difference between a method producing a number and a theorem guaranteeing accuracy?</title>
-        <statement>
+        <title>No bound, no convergence?</title>
+        <statement correct="no">
           <p>
-            A numerical rule can still return a decimal when its error-bound hypotheses fail. In your own words, what exactly fails in that situation, and why should stabilization of a table not be confused with a proof?
+            If <m>f</m> is continuous on <m>[a,b]</m> and <m>f''</m> is unbounded near an endpoint, then the trapezoidal approximations <m>T_n</m> cannot approach <m>\int_a^bf(x)\,dx</m>.
           </p>
         </statement>
+        <feedback>
+          <p>
+            An error bound is a sufficient condition for accuracy. When its hypothesis fails, the theorem is silent, and the approximations may still converge.
+          </p>
+        </feedback>
         <hint>
           <p>
-            The guarantee is what may fail, not necessarily the approximation. Close successive values are evidence, not a theorem.
+            Separate two claims: the error bound applies, and the error approaches zero. Does the second claim need the first?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Test the statement on <m>\int_0^1\sqrt x\,dx</m>, whose integrand has this kind of endpoint. The Simpson values in <xref ref="sec-12-6-computing-experiments" text="title"/> give a first impression, and a few trapezoidal values are quick to compute.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Write <m>T_n</m> as the average of the left and right Riemann sums. What do you know about these sums for a continuous function?
           </p>
         </hint>
       </exercise>
@@ -394,8 +470,8 @@ than <m>10^{-6}</m>?</p>
         <p>Then determine whether the midpoint rule overestimates or underestimates.</p>
       </li>
       <li>
-        <p>Explain why the standard midpoint, trapezoidal, and Simpson error bounds do not
-apply directly to</p>
+        <p>Explain which hypotheses of the midpoint, trapezoidal, and Simpson error bounds fail
+for</p>
           <p><me>\int_0^1 \sqrt{x}\,dx.</me></p>
       </li>
       <li>
@@ -422,7 +498,7 @@ f'(a)+\frac16 f'''(a)h^2+\rho(h),\qquad \frac{\rho(h)}{h^2}\to0.</me></p>
       <li>
         <p>Explain why the quotient</p>
           <p><me>\frac{\sqrt{1+h}-1}{h}</me></p>
-        <p>can be numerically unstable when <m>h</m> is very small.  Then rewrite it in a more
+        <p>can be numerically unstable when <m>h</m> is close to <m>0</m>.  Then rewrite it in a more
 stable form.</p>
       </li>
       <li>
@@ -442,7 +518,7 @@ stable form.</p>
           <p><me>f(x)=(x-2)^2.</me></p>
         <p>Show that Newton’s method gives</p>
           <p><me>x_{n+1}=\frac{x_n+2}{2}</me></p>
-        <p>when <m>x_n\neq2</m>.  Explain why the convergence is only linear.</p>
+        <p>when <m>x_n\neq2</m>.  Explain why the convergence is linear.</p>
       </li>
       <li>
         <p>Let</p>
@@ -471,17 +547,83 @@ misleading stopping test.</p>
     </ol></p>
 
   <exercise xml:id="checkpoint-12-7-newton-needs-monitoring">
-        <title>What extra discipline does Newton’s method need as an algorithm?</title>
-        <statement>
+        <title>Diagnose three Newton runs</title>
+        <introduction>
           <p>
-            The tangent-line idea is simple, but the computational version asks when to stop and whether the root is simple. In your own words, why should both residual and step size be monitored, and what does linear rather than quadratic convergence suggest?
+            Three programs applied Newton's method and recorded the sizes of the successive steps <m>|x_n-x_{n-1}|</m>:
+            <me>\begin{array}{c|cccc}
+\text{run A} \amp 2\cdot10^{-1} \amp 3\cdot10^{-2} \amp 7\cdot10^{-4} \amp 4\cdot10^{-7}\\
+\text{run B} \amp 0.4000 \amp 0.2000 \amp 0.1000 \amp 0.0500\\
+\text{run C} \amp 1.0000 \amp 1.0000 \amp 1.0000 \amp 1.0000
+\end{array}</me>
           </p>
-        </statement>
-        <hint>
-          <p>
-            A small residual or a small step can each mislead. Slow convergence may mean a multiple root or a bad starting point.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Match each run with its description: a cycle, convergence to a double root, convergence to a simple root.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              In each run, compare the exponents or the ratios of consecutive steps.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Near a simple root the error is roughly squared at each step. Near a root of multiplicity <m>m</m> it is multiplied by about <m>1-\frac1m</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              In a cycle the points return to earlier values. What does this say about the step sizes? Each description belongs to exactly one run.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Run C came from <m>f(x)=x^3-2x+2</m> with <m>x_0=0</m>. Compute two steps by hand to confirm the diagnosis. What would the residuals have shown?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Start with <m>f'(x)=3x^2-2</m>, and evaluate <m>f</m> and <m>f'</m> at <m>x_0</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Repeat the step from <m>x_1</m>. If your diagnosis from the first part is right, where should <m>x_2</m> land?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Evaluate <m>|f|</m> at the points you visited. Would a residual test ever tell the program to stop?
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              How should each of runs A and B be continued?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Return to your matching in the first part. Which run already has fast convergence, and which one converges slowly for a known reason?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For the fast run, use its pattern to estimate the size of the next step. For the slow run, look for the formula in this chapter that uses the multiplicity.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              A small step is one kind of evidence. Which second quantity should each run check before it stops?
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -502,8 +644,8 @@ misleading stopping test.</p>
         <p>What additional information would make this numerical answer more trustworthy?</p>
       </li>
       <li>
-        <p>Why can a table of increasingly stable approximations be convincing but still not a
-proof?</p>
+        <p>A table of increasingly stable approximations is convincing evidence.  What is missing
+before it becomes a proof?</p>
       </li>
       <li>
         <p>Why does Simpson’s Rule require an even number of subintervals?</p>
@@ -522,8 +664,8 @@ quadratic interpolation?</p>
         <p>Why does Simpson’s error bound involve <m>f^{(4)}</m>?</p>
       </li>
       <li>
-        <p>If <m>f''</m> is unbounded on an interval, does that mean numerical integration cannot
-be used?  What exactly fails?</p>
+        <p>If <m>f''</m> is unbounded on an interval, can numerical integration still be used?
+Which statement about it is lost?</p>
       </li>
       <li>
         <p>Why is numerical integration usually more forgiving than numerical differentiation?</p>
@@ -535,7 +677,7 @@ be used?  What exactly fails?</p>
         <p>What are truncation error and roundoff error?</p>
       </li>
       <li>
-        <p>Why is smaller <m>h</m> not always better for finite differences?</p>
+        <p>Why does a finite difference have a best step size <m>h</m>?</p>
       </li>
       <li>
         <p>Why should Newton’s method usually monitor both the residual and the step size?</p>
@@ -560,13 +702,56 @@ it?</p>
     </ol></p>
 
   <exercise xml:id="checkpoint-12-7-integration-versus-differentiation">
-        <title>Why is numerical integration usually more forgiving than numerical differentiation?</title>
-        <statement>
+        <title>The same measurement error, two operations</title>
+        <introduction>
           <p>
-            Integration averages values over an interval. Differentiation subtracts nearby values and divides by a small step. In your own words, why do those two personalities lead to different computational warnings?
+            An instrument records <m>f(x)</m> on <m>[0,10]</m> with an error of at most <m>0.01</m> in every reading. The spacing of the readings is <m>h</m>. Ignore truncation error, and follow only the errors of the readings.
           </p>
-        </statement>
-        <hint><p>Averaging can reduce noise. Subtracting nearly equal values and dividing by a small step magnifies roundoff and measurement noise. For a sufficiently smooth function, shrinking the step reduces truncation error, so these competing errors require a balance.</p></hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              How far can the measurement errors move the trapezoidal value for <m>\int_0^{10}f(x)\,dx</m>? Does the answer depend on <m>h</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Write each reading as the true value plus an error of at most <m>0.01</m>. The trapezoidal sum then splits into two sums.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The trapezoidal weights are <m>\frac h2,h,\ldots,h,\frac h2</m>. What is their sum?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              In the worst case every error has full size and the same sign. Test your bound with one trapezoid, <m>h=10</m>, and with two, <m>h=5</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              How far can they move a centered difference for <m>f'(5)</m>? Evaluate the bound for <m>h=0.1</m> and for <m>h=0.01</m>, and compare with the integral.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Two readings are subtracted, and the result is divided by <m>2h</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The worst case occurs when the two errors have opposite signs. Write the bound as a formula in <m>h</m> before you insert numbers.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              What does dividing <m>h</m> by ten do to this bound? What did it do to your bound in the first part?
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -624,9 +809,8 @@ small versus large numbers of evaluations?</p>
 Start with <m>n=4</m> and compute Simpson approximations to</p>
           <p><me>\int_0^1 e^{-x^2}\,dx.</me></p>
         <p>Double <m>n</m> until two successive approximations differ by less than <m>10^{-8}</m>.
-Report the final approximation and the value of <m>n</m>.  Explain why the difference
-between successive approximations is evidence, not a guaranteed error bound by
-itself.</p>
+Report the final approximation and the value of <m>n</m>.  Explain what kind of evidence the difference
+between successive approximations gives, and what more a guaranteed error bound would need.</p>
       </li>
       <li>
         <p><alert>Noisy derivative data.</alert>
@@ -672,8 +856,8 @@ should include:</p>
       </li>
       <li>
         <p><alert>A computation can be right for the wrong reason.</alert>
-Find an example where two different numerical methods give close answers, but the
-common answer is not very accurate.  Explain how this can happen.</p>
+Find an example where two different numerical methods give close answers, and both answers are
+far from the true value.  Explain how this can happen.</p>
       </li>
     </ol></p>
 

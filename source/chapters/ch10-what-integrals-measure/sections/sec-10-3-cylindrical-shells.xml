@@ -4,8 +4,8 @@
   <introduction><p>Rotating a strip parallel to the axis produces a thin cylindrical shell. Its volume is approximately circumference times height times thickness:</p><p><me>\text{shell volume}\approx2\pi(\text{radius})(\text{height})(\text{thickness}).</me></p><p>Integrating these contributions gives the shell method. The radius is the distance from the strip to the rotation axis.</p></introduction><subsection xml:id="subsec-thin-shell-unwrapped">
     <title>A thin shell unwrapped</title>
 
-  <p>Imagine a very thin metal can with radius <m>r</m>, height <m>h</m>, and thickness
-<m>\Delta r</m>.  If we cut the side wall and flatten it, it becomes almost a rectangle.</p>
+  <p>Imagine the side wall of a metal can with radius <m>r</m>, height <m>h</m>, and small thickness
+<m>\Delta r</m>.  If we cut the wall from top to bottom and flatten it, it becomes almost a rectangle.</p>
 
   <p>The rectangle has height</p>
 
@@ -48,21 +48,65 @@
 <m>(\Delta r)^2</m>, which becomes negligible compared with <m>\Delta r</m> as the shell
 gets thinner.</p>
 
-  <p>That is the same pattern we have seen before.  The integral keeps the first-order
-small piece and lets the higher-order error disappear in the limit.</p>
+  <p>The neglected terms stay small even after we add them.  If <m>n</m> shells of thickness <m>\Delta r</m> cover
+a wall of total thickness <m>w=n\,\Delta r</m>, their extra terms add up to</p>
+
+  <p><me>n\cdot\pi h(\Delta r)^2=\pi h w\,\Delta r,</me></p>
+
+  <p>which tends to <m>0</m> with <m>\Delta r</m>.  The integral keeps the first-order small piece, and the
+higher-order error disappears in the limit.</p>
 
   <exercise xml:id="checkpoint-10-3-unwrapped-shell">
-        <title>Why is a thin shell approximately circumference times height times thickness?</title>
-        <statement>
+        <title>How good is the flattened can?</title>
+        <introduction>
           <p>
-            Cutting a thin cylindrical wall and flattening it produces a rectangle of width about <m>2\pi r</m>. In your own words, why is that a good approximation, and why does the extra term involving <m>(\Delta r)^2</m> disappear in the integral?
+            A cylindrical wall has inner radius <m>r=10</m> cm, height <m>h=20</m> cm, and thickness <m>\Delta r=0.1</m> cm.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Inner and outer circumferences differ, but the difference is higher-order small. The integral keeps the first-order piece and lets the error vanish in the limit.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Compute the volume of the wall from the shell approximation <m>2\pi rh\,\Delta r</m> and from the exact difference of two cylinders. What is the relative error?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The exact volume is an outer cylinder minus an inner cylinder. The outer radius is <m>r+\Delta r</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Take the common factor <m>\pi h</m> out of the difference before you round anything.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The relative error is the size of the difference divided by the exact volume. Expect a small fraction, because the wall is thin compared with the radius.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              The formula circumference times height times thickness becomes exact if the circumference is measured at one particular radius between <m>r</m> and <m>r+\Delta r</m>. Which one?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Expand the exact volume <m>\pi(r+\Delta r)^2h-\pi r^2h</m> and collect the terms that remain.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Factor <m>2\pi h\,\Delta r</m> out of the result. The bracket that remains is the radius you want.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Test your radius with the numbers from the first part. Circumference times height times thickness should reproduce the exact volume.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -126,11 +170,11 @@ V=2\pi\int_a^b xH(x)\,dx
 V=2\pi\int_a^b |x-c|\,H(x)\,dx.
 </me></p>
 
-  <p>If <m>x-c</m> does not change sign on the interval, the absolute value is usually removed
-by writing the radius as a positive expression.</p>
+  <p>In a computation, replace <m>|x-c|</m> by whichever of <m>x-c</m> and <m>c-x</m> is positive on the
+interval.</p>
 
   <example xml:id="ex-sec-10-3-cylindrical-shells-1">
-    <title>rotating a region under a parabola</title>
+    <title>The region under <m>y=4-x^2</m> around the <m>y</m>-axis</title>
     <p>Find the volume formed by rotating the region under</p>
 
   <p><me>y=4-x^2</me></p>
@@ -174,7 +218,7 @@ by writing the radius as a positive expression.</p>
   <figure xml:id="fig-shell-parabola">
     <caption>A vertical strip rotated around the <m>y</m>-axis makes a cylindrical shell.</caption>
     <image width="75%">
-      <description><p>A vertical strip rotated around the <m>y</m>-axis makes a cylindrical shell.</p></description><latex-image>
+      <description><p>The region under the parabola <m>y=4-x^2</m> from <m>x=0</m> to <m>x=2</m> is shaded. A thin vertical strip near <m>x=1.25</m> has its height labeled <m>4-x^2</m> and its distance from the <m>y</m>-axis labeled as the radius <m>x</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -205,9 +249,52 @@ by writing the radius as a positive expression.</p>
     </image>
   </figure>
 
-  <p>The shell formula is not a new principle.  It is the same slicing idea with a different
-cross-sectional piece.</p>
+  <p>Flat slices confirm the answer.  At height <m>y</m> the solid has a disk slice of radius
+<m>\sqrt{4-y}</m>, and <m>\pi\int_0^4(4-y)\,dy=8\pi</m>.  Shells and disks follow the same plan with
+different small pieces: a thin round wall, or a thin flat slice.</p>
     </example>
+
+  <exercise xml:id="checkpoint-10-3-around-another-line">
+        <title>Around the line <m>x=2</m></title>
+        <statement>
+          <p>
+            The region under <m>y=x^2</m> for <m>0\le x\le1</m> is rotated around the vertical line <m>x=2</m>. Which integral gives the volume?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>\displaystyle2\pi\int_0^1(2-x)x^2\,dx</m></p></statement>
+            <feedback><p>Yes. The strip at <m>x</m> lies to the left of the axis at distance <m>2-x</m>. The volume is <m>\frac{5\pi}{6}</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\displaystyle2\pi\int_0^1x\cdot x^2\,dx</m></p></statement>
+            <feedback><p>The radius <m>x</m> is the distance to the <m>y</m>-axis. The axis here is the line <m>x=2</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\displaystyle2\pi\int_0^1(x-2)x^2\,dx</m></p></statement>
+            <feedback><p>On this interval <m>x-2</m> is negative, so the integral is negative. A radius is a distance, so take the positive expression.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\displaystyle2\pi\int_0^1(2+x)x^2\,dx</m></p></statement>
+            <feedback><p>The distance <m>2+x</m> is measured from the line <m>x=-2</m>, on the other side of the region.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Take one vertical strip at position <m>x</m>. It is parallel to the axis of rotation, so it sweeps out a shell.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The radius of the shell is the distance from the strip to the line <m>x=2</m>. Find this distance for the strips at <m>x=0</m> and <m>x=1</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Evaluate the radius factor of each choice at <m>x=0</m> and <m>x=1</m>, and compare with your two distances.
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-when-shells-beat-washers">
@@ -216,10 +303,10 @@ cross-sectional piece.</p>
   <p>The washer method uses slices perpendicular to the axis of rotation.  The shell method
 uses slices parallel to the axis of rotation.</p>
 
-  <p>That one choice can turn a difficult setup into a simple one.</p>
+  <p>The choice between them can turn a long setup into a short one.</p>
 
   <table xml:id="tab-sec-10-3-cylindrical-shells-2">
-    <title>When shells beat washers</title><tabular halign="left" width="100%">
+    <title>Axis, slice direction, and method</title><tabular halign="left" width="100%">
       <col width="33.3%"/><col width="33.3%"/><col width="33.4%"/><row bottom="minor">
         <cell><p><alert>axis of rotation</alert></p></cell>
         <cell><p><alert>slice direction</alert></p></cell>
@@ -260,21 +347,60 @@ uses slices parallel to the axis of rotation.</p>
 
 
   <exercise xml:id="checkpoint-10-3-parallel-slices">
-        <title>Why do slices parallel to the axis make shells instead of washers?</title>
-        <statement>
+        <title>One strip, two axes</title>
+        <introduction>
           <p>
-            Disks and washers come from slices perpendicular to the axis of rotation. In your own words, why does a strip parallel to that axis sweep out a thin cylindrical wall, and how does that one choice of direction change the small piece?
+            In the region under <m>y=4-x^2</m> for <m>0\le x\le2</m>, take the thin vertical strip at <m>x=1</m>, with width <m>dx</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            A strip perpendicular to the axis rotates in place and traces a disk or washer. A strip parallel to the axis is carried around the axis and traces a cylinder.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Rotate the strip around the <m>y</m>-axis. Name the shape it sweeps out, give its radius and height, and write its small volume.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The strip is parallel to the <m>y</m>-axis. Picture its path as it swings once around that axis.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The radius is the distance from the strip to the axis. The height is the length of the strip, which the formula for the region gives at <m>x=1</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Cut the shape open and flatten it. Its small volume is circumference times height times thickness.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Rotate the same strip around the <m>x</m>-axis and answer the same questions.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The strip is now perpendicular to the axis and touches it at one end. Picture its path again.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Decide which dimension of the new shape is the length of the strip and which dimension is <m>dx</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write the small volume as the area of one face times the thickness. Compare it with your volume from the first part: the same strip can give different volumes.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   <example xml:id="ex-sec-10-3-cylindrical-shells-2">
-    <title>shells avoid splitting</title>
+    <title>The region under <m>y=1/x</m>: one shell integral, two washer integrals</title>
     <p>Rotate the region under</p>
 
   <p><me>y=\frac1x</me></p>
@@ -296,7 +422,7 @@ uses slices parallel to the axis of rotation.</p>
   <figure xml:id="fig-shell-1-over-x">
     <caption>The shell height is <m>1/x</m>, so <m>x\cdot(1/x)=1</m>.  The shell setup is especially simple.</caption>
     <image width="75%">
-      <description><p>The shell height is <m>1/x</m>, so <m>x\cdot(1/x)=1</m>.  The shell setup is especially simple.</p></description><latex-image>
+      <description><p>The region under the curve <m>y=1/x</m> from <m>x=1</m> to <m>x=3</m> is shaded. A vertical strip at <m>x=2</m> has height labeled <m>1/x</m> and distance from the <m>y</m>-axis labeled as the radius <m>x</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -325,11 +451,11 @@ uses slices parallel to the axis of rotation.</p>
     </image>
   </figure>
 
-  <p>Washers are possible, but they are less direct.  A horizontal slice must be described
+  <p>Washers are possible and take more work, because a horizontal slice must be described
 in terms of <m>y</m>.</p>
 
-  <p>The region has top value <m>y=1</m> and bottom value <m>y=0</m>.  But the right boundary
-changes its description:</p>
+  <p>The heights run from <m>y=0</m> to <m>y=1</m>, and the right boundary changes its description
+along the way:</p>
 
   <p><me>\begin{cases}
 0\le y\le \frac13: \amp \text{the slice runs from }x=1\text{ to }x=3,\\[2mm]
@@ -345,37 +471,123 @@ changes its description:</p>
 +
 \pi\int_{1/3}^1\left(\left(\frac1y\right)^2-1^2\right)\,dy.</me></p>
 
-  <p>This gives the same answer, but the shell method sees the region in one piece.</p>
+  <p>These two integrals also add to <m>4\pi</m>.  The shell method describes the whole region with
+one formula.</p>
 
   <p><me>
 \text{A good method is the one that describes the small piece simply.}
 </me></p>
     </example>
+
+  <exercise xml:id="checkpoint-10-3-when-shells">
+        <title>A hump that shells handle easily</title>
+        <introduction>
+          <p>
+            The region under <m>y=\sin(x^2)</m> from <m>x=0</m> to <m>x=\sqrt\pi</m> is rotated around the <m>y</m>-axis.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Set up the shell integral and evaluate it.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              A vertical strip at <m>x</m> has radius <m>x</m> and a height given by the curve. Multiply circumference, height, and thickness.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The factor <m>x</m> from the circumference is what the substitution <m>u=x^2</m> needs. Change the limits along with the variable.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check the size: the solid fits inside a cylinder of radius <m>\sqrt\pi</m> and height <m>1</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              What would you have to do before you could write the washer integral?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Washers need slices perpendicular to the axis. Draw a horizontal line at height <m>y</m> between <m>0</m> and <m>1</m> and see where it meets the hump.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              A washer needs its two radii as functions of <m>y</m>. Which equation has to be solved to find them?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Find both solutions between <m>0</m> and <m>\sqrt\pi</m>. The symmetry of the sine about <m>\frac\pi2</m> helps with the second one.
+            </p>
+          </hint>
+        </task>
+      </exercise>
+
+  <aside xml:id="aside-10-3-napkin-ring">
+    <title>The ring that forgets the size of its ball</title>
+    <p>
+      Drill a round hole straight through the center of a ball and keep the ring that remains, like a wooden napkin ring. Suppose the ring is <m>h</m> tall. How much material does it contain? The height alone decides the answer. A ring one inch tall cut from a large bead and a ring one inch tall cut from a ball the size of the Earth have the same volume.
+    </p>
+    <image width="72%">
+      <description><p>Cross sections of two drilled balls, side by side. The small ball leaves a thick ring and the large ball leaves a thin ring. Both rings, shaded, have the same height h, marked by two horizontal dashed lines.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+\draw[dashed, gray] (-1.6,0.9) -- (8.6,0.9);
+\draw[dashed, gray] (-1.6,-0.9) -- (8.6,-0.9);
+% small ball
+\draw[gray] (0,0) circle (1.3);
+\fill[NavyBlue!35] (0.938,-0.9) arc[start angle=-43.81, end angle=43.81, radius=1.3] -- cycle;
+\fill[NavyBlue!35] (-0.938,0.9) arc[start angle=136.19, end angle=223.81, radius=1.3] -- cycle;
+\draw[thick] (0.938,-0.9) arc[start angle=-43.81, end angle=43.81, radius=1.3] -- cycle;
+\draw[thick] (-0.938,0.9) arc[start angle=136.19, end angle=223.81, radius=1.3] -- cycle;
+% large ball
+\draw[gray] (5.3,0) circle (2.4);
+\fill[NavyBlue!35] (7.525,-0.9) arc[start angle=-22.02, end angle=22.02, radius=2.4] -- cycle;
+\fill[NavyBlue!35] (3.075,0.9) arc[start angle=157.98, end angle=202.02, radius=2.4] -- cycle;
+\draw[thick] (7.525,-0.9) arc[start angle=-22.02, end angle=22.02, radius=2.4] -- cycle;
+\draw[thick] (3.075,0.9) arc[start angle=157.98, end angle=202.02, radius=2.4] -- cycle;
+\draw[&lt;-&gt;] (2.2,-0.9) -- (2.2,0.9);
+\node[left] at (2.2,0) {\(h\)};
+\node at (0,0) {hole};
+\node at (5.3,0) {hole};
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      Let the ball have radius <m>R</m> and the hole radius <m>a</m>. A shell at distance <m>x</m> from the axis of the hole has height <m>2\sqrt{R^2-x^2}</m>, so
+    </p>
+    <p><me>V=2\pi\int_a^R x\cdot2\sqrt{R^2-x^2}\,dx.</me></p>
+    <p>
+      Substitute <m>u=R^2-x^2</m>, with <m>du=-2x\,dx</m>:
+    </p>
+    <p><me>V=2\pi\int_0^{R^2-a^2}\sqrt u\,du=\frac{4\pi}{3}\left(R^2-a^2\right)^{3/2}.</me></p>
+    <p>
+      The inner wall of the ring has height <m>h=2\sqrt{R^2-a^2}</m>. Hence
+    </p>
+    <p><me>V=\frac{4\pi}{3}\left(\frac h2\right)^3=\frac{\pi h^3}{6},</me></p>
+    <p>
+      and both <m>R</m> and <m>a</m> are gone. A larger ball needs a wider hole, which leaves a thinner ring, and the two effects cancel. When <m>a=0</m> there is no hole, so every ring of height <m>h</m> has the volume of a ball of diameter <m>h</m>. The one-inch ring cut from the Earth would hold about half a cubic inch of material, spread around the planet in a wall thinner than an atom.
+    </p>
+  </aside>
   </subsection>
 
   <subsection xml:id="subsec-comparing-shells-washers-same-solid">
     <title>Comparing two methods on the same solid</title>
 
-  <p>Different methods should agree when they describe the same solid.  The setup may
-look different, but the volume is the same physical quantity.</p>
-
-
-  <exercise xml:id="checkpoint-10-3-method-not-meaning">
-        <title>Why can shells and washers give the same volume?</title>
-        <statement>
-          <p>
-            The two methods add different-looking pieces. In your own words, why is the method not the meaning, and why should two correct descriptions of the same solid agree?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            One adds thin cylindrical walls. The other adds thin cross-sectional washers. Both are ways of assembling the same three-dimensional object.
-          </p>
-        </hint>
-      </exercise>
+  <p>Two correct setups for the same solid give the same volume.  The integrals look different
+because they add different pieces, and comparing their values is a strong check.</p>
 
   <example xml:id="ex-sec-10-3-cylindrical-shells-3">
-    <title>rotating the region between <m>y=x</m> and <m>y=x^2</m></title>
+    <title>Between <m>y=x</m> and <m>y=x^2</m>, by shells and by washers</title>
     <p>Rotate the region between</p>
 
   <p><me>y=x</me></p>
@@ -462,18 +674,72 @@ r(y)=y.</me></p>
 
   </example>
   <note xml:id="note-sec-10-3-cylindrical-shells-61">
-    <title>The method is not the meaning</title>
-      <p>Shells and washers are two ways to add the same solid.  One adds thin cylindrical
+    <title>Two methods, one volume</title>
+      <p>Shells and washers are two ways to assemble the same solid.  One adds thin cylindrical
 walls.  The other adds thin cross-sectional washers.  If both describe the same solid
 correctly, they give the same volume.</p>
   </note>
+
+  <exercise xml:id="checkpoint-10-3-method-not-meaning">
+        <title>Finish the washer calculation</title>
+        <introduction>
+          <p>
+            Shells gave the volume <m>4\pi</m> for the region under <m>y=\frac1x</m>, <m>1\le x\le3</m>, rotated around the <m>y</m>-axis. The washer setup for the same solid is
+          </p>
+          <p><me>V=\pi\int_0^{1/3}(3^2-1^2)\,dy+\pi\int_{1/3}^1\left(\frac1{y^2}-1\right)\,dy.</me></p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Evaluate both integrals and confirm the total.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The first integrand is a constant. Multiply it by the length of its interval.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              In the second integrand, write <m>\frac1{y^2}</m> as a power of <m>y</m> and integrate term by term. Differentiate your antiderivative to check its signs.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              At the lower limit, <m>\frac1y</m> is the reciprocal of a fraction. The two results should add to the volume that shells gave.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Which part of the solid does each integral measure?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The limits of each integral are heights. At which height does the first integral stop and the second begin?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Each integrand is a difference of squares of two radii. Read off the outer and the inner radius in each one.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Follow the outer radius from the bottom of the solid to the top. Where is it constant, and where does it change? Use this to describe each part.
+            </p>
+          </hint>
+        </task>
+      </exercise>
     </subsection>
 
   <subsection xml:id="subsec-shells-horizontal-axis">
     <title>Shells around a horizontal axis</title>
 
-  <p>Shells are not only for rotation around the <m>y</m>-axis.  If a horizontal strip rotates
-around a horizontal axis, it also makes a shell.</p>
+  <p>Shells work around a horizontal axis as well.  A horizontal strip is parallel to such an axis,
+so rotating it sweeps out a shell.</p>
 
   <p>For example, suppose a region is described using <m>y</m>, and a horizontal strip has
 length <m>L(y)</m>.  If the region is rotated around the <m>x</m>-axis, then the shell radius is
@@ -504,22 +770,8 @@ V=2\pi\int_c^d |y-k|\,L(y)\,dy.
   <p>Only the variable changes.</p>
 
 
-  <exercise xml:id="checkpoint-10-3-when-shells">
-        <title>When do shells beat washers?</title>
-        <statement>
-          <p>
-            A washer setup may require splitting a region or inverting a function, while shells keep the original <m>x</m>-description. In your own words, why is the better method the one that makes a typical piece easy to describe, not the one whose name you remember first?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Match slice direction to the axis: parallel slices give shells, perpendicular slices give disks or washers. Choose the pairing that avoids an awkward rewrite.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-10-3-cylindrical-shells-4">
-    <title>horizontal shells</title>
+    <title>Horizontal shells for a region that straddles the axis</title>
     <p>Rotate the region between</p>
 
   <p><me>x=y^2</me></p>
@@ -534,13 +786,12 @@ V=2\pi\int_c^d |y-k|\,L(y)\,dy.
 
   <p><me>(2-y^2)-y^2=2-2y^2.</me></p>
 
-  <p>But rotating the whole region around the <m>x</m>-axis using horizontal shells requires
-care, because the strip above the <m>x</m>-axis and the strip below the <m>x</m>-axis make
-the same shell radius.  If we integrate from <m>-1</m> to <m>1</m> using <m>2\pi y</m>, the positive
-and negative shell radii would cancel, which makes no physical sense.</p>
+  <p>The strip at height <m>y</m> and the strip at height <m>-y</m> are at the same distance <m>|y|</m> from the
+axis, so they sweep out the same shell.  Integrating <m>2\pi y(2-2y^2)</m> from <m>-1</m> to <m>1</m> would give
+<m>0</m>, because <m>y</m> is negative on the lower half and a radius must be positive.</p>
 
-  <p>Instead, use symmetry.  The upper half <m>(0\le y\le1)</m> rotates to produce the whole
-solid.  Its shell radius is <m>y</m>.  Therefore</p>
+  <p>Symmetry settles both points.  The upper half <m>(0\le y\le1)</m> rotates to produce the whole
+solid, and its shell radius is <m>y</m>.  Therefore</p>
 
   <p><me>V=2\pi\int_0^1 y(2-2y^2)\,dy.</me></p>
 
@@ -554,14 +805,42 @@ solid.  Its shell radius is <m>y</m>.  Therefore</p>
 
   <p><me>V=2\pi\left(1-\frac12\right)=\pi.</me></p>
 
+  <p>Disks agree.  The upper boundary of the region is <m>y=\sqrt x</m> up to <m>x=1</m> and
+<m>y=\sqrt{2-x}</m> after that, so the volume is <m>\pi\int_0^1x\,dx+\pi\int_1^2(2-x)\,dx=\frac{\pi}{2}+\frac{\pi}{2}=\pi</m>.</p>
+
   </example>
   <warning xml:id="warn-sec-10-3-cylindrical-shells-62">
-    <title>Warning</title>
-      <p>A radius is a distance, so it is nonnegative.  If strips on opposite sides of the axis produce overlapping shells, do not add their volumes twice. Symmetry may let one half generate the whole solid, as above. In a nonsymmetric region, find the combined shell height at each radius, counting overlaps only once, or use perpendicular disk or washer slices.</p>
+    <title>Count each shell once</title>
+      <p>A radius is a distance, so it is nonnegative.  If strips on opposite sides of the axis produce overlapping shells, count the overlap once. Symmetry may let one half generate the whole solid, as above. In a nonsymmetric region, find the combined shell height at each radius, counting overlaps only once, or use perpendicular disk or washer slices.</p>
   </warning>
 
-  <p>Shells give one more way to choose the small piece.  The next section changes the
-quantity being measured.  Instead of adding volume, we add matter.</p>
+  <exercise xml:id="checkpoint-10-3-count-once">
+        <title>Repairing the radius with an absolute value</title>
+        <statement correct="no">
+          <p>
+            The region between <m>x=y^2</m> and <m>x=2-y^2</m>, <m>-1\le y\le1</m>, is rotated around the <m>x</m>-axis. A student writes the shell radius as the distance <m>|y|</m>. True or false: the volume of the solid is <m>\displaystyle2\pi\int_{-1}^{1}|y|\,(2-2y^2)\,dy</m>.
+          </p>
+        </statement>
+        <feedback><p>The radius is now positive, and every shell is counted twice, once from the strip at <m>y</m> and once from the strip at <m>-y</m>. The integral equals <m>2\pi</m>, and the solid has volume <m>\pi</m>.</p></feedback>
+        <hint>
+          <p>
+            Follow the strip at <m>y=\frac12</m> once around the <m>x</m>-axis and describe its shell. Then do the same for the strip at <m>y=-\frac12</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Go through the integral from <m>-1</m> to <m>1</m> and ask how many times each part of the solid is added.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Compute the volume independently with disks. For <m>0\le x\le1</m> the disk has radius <m>\sqrt x</m>, and the rest of the solid is a mirror image. Compare with the value of the given integral.
+          </p>
+        </hint>
+      </exercise>
+
+  <p>Shells give one more way to choose the small piece.  The next section keeps the method and
+changes the quantity: in place of volume, we add mass.</p>
     </subsection>
 
 

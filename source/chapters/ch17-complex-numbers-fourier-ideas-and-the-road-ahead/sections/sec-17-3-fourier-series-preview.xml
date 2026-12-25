@@ -1,7 +1,7 @@
 <section xml:id="sec-17-3-fourier-series-preview">
   <title>Fourier series preview</title>
 
-  <introduction><p>A Fourier series represents a periodic function using a constant and sine and cosine terms at integer multiples of a basic frequency. Integrals determine the coefficients by measuring these components. This section derives those formulas and works through examples; full convergence theory requires further results.</p></introduction><subsection xml:id="subsec-building-periodic-function-from-waves">
+  <introduction><p>A Fourier series represents a periodic function using a constant and sine and cosine terms at integer multiples of a basic frequency. Integrals measure how much of each wave is present. This section derives the coefficient formulas, computes the series of a square wave and a triangular wave, and quotes the convergence theorem that a later course proves.</p></introduction><subsection xml:id="subsec-building-periodic-function-from-waves">
     <title>Building a periodic function from waves</title>
 
   <p>A function <m>f</m> is <em>periodic</em> with period <m>2\pi</m> if</p>
@@ -49,16 +49,16 @@ present.</p>
 
   <p><me>\sim</me></p>
 
-  <p>means that the displayed series has the Fourier coefficients of <m>f</m>. It does not by itself establish convergence to <m>f(t)</m> at every point. That requires a separate convergence theorem.</p>
+  <p>means that the displayed series has the Fourier coefficients of <m>f</m>. Whether the series converges to <m>f(t)</m> at a given point is a separate question, answered by a convergence theorem stated later in this section.</p>
 
-  <p>Still, the guiding picture is simple:</p>
+  <p>The guiding picture is this:</p>
 
   <p><em>complicated periodic motion can often be approximated by adding simple waves.</em></p>
 
   <figure xml:id="fig-fourier-wave-mixture">
     <caption>Adding a few sine and cosine waves already creates a more complicated periodic shape.</caption>
     <image width="75%">
-      <description><p>Adding a few sine and cosine waves already creates a more complicated periodic shape.</p></description><latex-image>
+      <description><p>The graph of <m>\sin t+0.45\sin(2t)+0.25\cos(3t)</m> over two periods. In each period the curve has one high peak near height 1, a shallow ripple just below the axis, and one deep valley near height <m>-1.5</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.84\textwidth,
@@ -69,14 +69,17 @@ present.</p>
     xlabel={\(t\)},
     ylabel={},
     xtick={-6.283,-3.1416,0,3.1416,6.283},
-    xticklabels={\(-2\pi\),\(-\pi\),\(0\),\(\pi\),\(2\pi\)},
+    xticklabels={\(-2\pi\),\(-\pi\),,\(\pi\),\(2\pi\)},
+    xticklabel style={yshift=-9pt},
     ytick={-2,-1,0,1,2},
+    yticklabels={\(-2\),,,\(1\),\(2\)},
     grid=both,
     grid style={line width=.1pt, draw=gray!25},
 ]
+\node[anchor=west, font=\small] at (axis cs:0.05,-1) {\(-1\)};
 \addplot[very thick, domain=-6.283:6.283, samples=600]
   {sin(deg(x)) + 0.45*sin(deg(2*x)) + 0.25*cos(deg(3*x))};
-\node[anchor=west] at (axis cs:-5.8,1.7)
+\node[anchor=west] at (axis cs:0.25,1.75)
   {\(\sin t+0.45\sin(2t)+0.25\cos(3t)\)};
 \end{axis}
 \end{tikzpicture}
@@ -84,19 +87,59 @@ present.</p>
     </image>
   </figure>
 
-  <p>This is why Fourier series belong after vibrations.  One oscillator gives one wave.
-Many oscillators, or one complicated periodic signal, give a mixture.</p>
+  <p>One oscillator gives one wave.  Many oscillators, or one complicated periodic signal, give a mixture.</p>
 
   <exercise xml:id="checkpoint-17-3-waves-not-powers">
-        <title>Why do Fourier series use waves instead of powers?</title>
-        <statement>
+        <title>Read the recipe of a wave</title>
+        <introduction>
           <p>
-            Taylor series build functions from powers near a center. Fourier series build periodic functions from sines and cosines over a cycle. In your own words, why is that a different question, and why does the symbol <m>\sim</m> warn that having a Fourier series is not automatically the same as equaling it everywhere?
+            Let <m>P(t)=2-3\cos t+\frac12\sin(4t)</m>.
           </p>
-        </statement>
-        <hint>
-          <p>Fourier coefficients describe frequency components rather than derivatives at a point. Convergence of the resulting series requires separate conditions, particularly at discontinuities.</p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Match <m>P</m> with the form <m>\frac{a_0}{2}+\sum(a_n\cos nt+b_n\sin nt)</m> and list every nonzero coefficient. How many full oscillations does the fastest wave make between <m>0</m> and <m>2\pi</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Match term by term. The index <m>n</m> of a coefficient is the number that multiplies <m>t</m> inside its wave.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The constant term of the form is <m>\frac{a_0}{2}</m>. Set it equal to the constant in <m>P</m>, and solve for <m>a_0</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Put your coefficients back into the form to recover <m>P</m>. For the count, find the length of one wave of the fastest term and see how often it fits into <m>2\pi</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              The Taylor polynomial <m>T_3(t)=t-\frac{t^3}{6}</m> approximates <m>\sin t</m> near <m>0</m>. Compute <m>T_3(2\pi)</m> and compare it with <m>\sin2\pi</m>. Then compare <m>P(2\pi)</m> with <m>P(0)</m>. Which kind of building block suits a function that repeats?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Substitute <m>t=2\pi</m> into <m>T_3</m>, with <m>(2\pi)^3\approx248.05</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Evaluate each wave in <m>P</m> at <m>0</m> and at <m>2\pi</m>. How many full cycles has it completed in between?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Let <m>t</m> grow far beyond <m>2\pi</m>. Compare how a nonconstant polynomial behaves with how a sum of a few waves behaves.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -124,27 +167,11 @@ dot product zero.</p>
 
   <p>we say the functions are <em>orthogonal</em> on <m>[-\pi,\pi]</m>.</p>
 
-  <p>This language is geometric.  The functions are being treated like vectors, but with
-infinitely many coordinates.</p>
-
-
-  <exercise xml:id="checkpoint-17-3-orthogonality">
-        <title>Why do integrals measure how much of each wave is present?</title>
-        <statement>
-          <p>
-            On <m>[-\pi,\pi]</m>, the inner product of two functions is an integral, and distinct sine and cosine waves are orthogonal. In your own words, why is that the analogue of a dot product, and why does orthogonality let you extract one coefficient without the others interfering?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Perpendicular vectors have dot product zero, so projection onto one direction ignores the others. Integrating a function against one wave is the same idea: the other waves contribute signed area zero over a full period.
-          </p>
-        </hint>
-      </exercise>
+  <p>This language is geometric.  A dot product multiplies matching coordinates and adds.  The integral does the same with the values <m>f(t)</m> and <m>g(t)</m>, one pair for every <m>t</m>, so functions behave like vectors with infinitely many coordinates.</p>
 
   <example xml:id="ex-sec-17-3-fourier-series-preview-1">
-    <title>Example</title>
-    <p>The functions <m>\sin t</m> and <m>\sin(2t)</m> are orthogonal on <m>[-\pi,\pi]</m>, because</p>
+    <title><m>\sin t</m> is perpendicular to <m>\sin(2t)</m></title>
+    <p>The functions <m>\sin t</m> and <m>\sin(2t)</m> are orthogonal on <m>[-\pi,\pi]</m>.  We will show that</p>
 
   <p><me>\int_{-\pi}^{\pi} \sin t\sin(2t)\,dt=0.</me></p>
 
@@ -168,7 +195,7 @@ infinitely many coordinates.</p>
 -
 \frac12\int_{-\pi}^{\pi}\cos(3t)\,dt.</me></p>
 
-  <p>Both integrals are zero over a full symmetric period.  Hence</p>
+  <p>Each integral covers whole periods of a cosine, so each is zero.  Hence</p>
 
   <p><me>
 \int_{-\pi}^{\pi}\sin t\sin(2t)\,dt=0.
@@ -177,7 +204,7 @@ infinitely many coordinates.</p>
   <figure xml:id="fig-orthogonality-product-signed-area">
     <caption>The product <m>\sin t\sin(2t)</m> has signed area zero over <m>[-\pi,\pi]</m>.</caption>
     <image width="75%">
-      <description><p>The product <m>\sin t\sin(2t)</m> has signed area zero over <m>[-\pi,\pi]</m>.</p></description><latex-image>
+      <description><p>The graph of <m>\sin t\sin(2t)</m> from <m>-\pi</m> to <m>\pi</m>, symmetric about the vertical axis. It has two humps above the axis between <m>-\frac\pi2</m> and <m>\frac\pi2</m>, and one hump of the same size below the axis on each side of them.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.84\textwidth,
@@ -195,17 +222,17 @@ infinitely many coordinates.</p>
 ]
 \addplot[very thick, domain=-3.1416:3.1416, samples=500]
   {sin(deg(x))*sin(deg(2*x))};
-\node[anchor=west] at (axis cs:-2.9,0.82)
-  {\(\sin t\,\sin(2t)\)};
-\node[anchor=west] at (axis cs:0.35,-0.78)
-  {positive and negative signed areas cancel};
+\node[anchor=south] at (rel axis cs:0.5,1.03)
+  {\(\sin t\,\sin(2t)\): positive and negative signed areas cancel};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
     </image>
   </figure>
 
-  <p>The same cancellation happens systematically.  If <m>m</m> and <m>n</m> are positive integers,
+  </example>
+
+  <p>The same cancellation happens for every pair of different waves.  If <m>m</m> and <m>n</m> are positive integers,
 then</p>
 
   <p><me>\int_{-\pi}^{\pi}\cos(mt)\cos(nt)\,dt=0
@@ -232,9 +259,9 @@ then</p>
 
   <p><me>\int_{-\pi}^{\pi}1^2\,dt=2\pi.</me></p>
 
-  <p>These facts are the engine of Fourier coefficients.</p>
+  <p>These facts produce the coefficient formulas.</p>
 
-  <p>Suppose, at least formally, that</p>
+  <p>Suppose, formally, that</p>
 
   <p><me>f(t)
 \sim
@@ -244,7 +271,7 @@ then</p>
 \bigl(a_n\cos(nt)+b_n\sin(nt)\bigr).</me></p>
 
   <p>Multiply both sides by <m>\cos(mt)</m> and integrate from <m>-\pi</m> to <m>\pi</m>.  Orthogonality
-kills every term except the matching cosine term:</p>
+removes every term except the matching cosine term:</p>
 
   <p><me>\int_{-\pi}^{\pi} f(t)\cos(mt)\,dt
 =
@@ -286,7 +313,6 @@ a_0=
 \int_{-\pi}^{\pi} f(t)\,dt.
 </me></p>
 
-  </example>
   <note xml:id="note-sec-17-3-fourier-series-preview-61">
     <title>Fourier coefficients on <m>[-\pi,\pi]</m></title>
       <p>For a <m>2\pi</m>-periodic function <m>f</m> that is integrable over one period, the Fourier coefficients are</p>
@@ -310,21 +336,89 @@ b_n=
 </me></p>
   </note>
 
-  <p>The formulas use integrals because integrals are dot products for functions.</p>
+  <p>The formulas use integrals because integrals are dot products for functions.  The number <m>\frac{a_0}{2}</m> is the average value of <m>f</m> over one period.</p>
 
-  <p>For finite trigonometric polynomials, this derivation is exact.  For infinite Fourier
-series, one must justify the limiting step.  That is part of Fourier analysis.  The preview
-idea remains:</p>
+  <p>For finite trigonometric polynomials, this derivation is exact.  It also holds for an infinite series that converges uniformly, by the result on integrals in <xref ref="sec-16-8-uniform-convergence-preview"/>.  For other functions the formulas serve as the definition of the coefficients.  In every case the idea is the same:</p>
 
   <p><me>
 \text{integrate against a wave to measure the amount of that wave.}
 </me></p>
+
+  <exercise xml:id="checkpoint-17-3-orthogonality">
+        <title>Pull out one coefficient</title>
+        <statement>
+          <p>
+            Let <m>f(t)=5\sin t-2\sin(3t)+\cos t</m>. Without finding any antiderivative, evaluate
+          </p>
+          <p><me>\int_{-\pi}^{\pi}f(t)\sin(3t)\,dt,\qquad \int_{-\pi}^{\pi}f(t)\cos t\,dt,\qquad \int_{-\pi}^{\pi}f(t)\sin(2t)\,dt.</me></p>
+          <p>
+            How is the first computation like finding the second coordinate of the vector <m>(5,-2,1)</m> by a dot product with <m>(0,1,0)</m>?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Distribute the second factor, such as <m>\sin(3t)</m>, over the three terms of <m>f</m>, and treat each product as a separate integral.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Two different waves integrate to zero over <m>[-\pi,\pi]</m>. The section also gives the integral of the square of a wave. Decide which products survive in each case.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Write out the dot product of <m>(5,-2,1)</m> with <m>(0,1,0)</m> beside your first integral. Match the coordinates with the coefficients of <m>f</m>, and look for the one extra factor.
+          </p>
+        </hint>
+      </exercise>
+
+  <exercise xml:id="checkpoint-17-3-symmetry-shortcut">
+        <title>Coefficients that vanish by symmetry</title>
+        <statement>
+          <p>
+            Let <m>f(t)=t^2</m> for <m>-\pi\le t\le\pi</m>, repeated with period <m>2\pi</m>. Which statement about its Fourier coefficients follows from symmetry alone?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>b_n=0</m> for every <m>n\ge1</m></p></statement>
+            <feedback><p>Yes. The function <m>t^2</m> is even and <m>\sin(nt)</m> is odd, so each product is odd and its integral over <m>[-\pi,\pi]</m> is zero.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>a_n=0</m> for every <m>n\ge1</m></p></statement>
+            <feedback><p>That happens for odd functions. Here <m>t^2\cos(nt)</m> is even, and the two halves of the integral add.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>a_0=0</m></p></statement>
+            <feedback><p>The number <m>\frac{a_0}{2}</m> is the average value of <m>f</m>, and <m>t^2</m> is positive except at <m>0</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>All coefficients with <m>n</m> even are zero</p></statement>
+            <feedback><p>The square wave below has this pattern for another reason. For <m>t^2</m> a computation gives <m>a_2=1</m>.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Decide whether <m>t^2</m>, <m>\cos(nt)</m>, and <m>\sin(nt)</m> are even or odd.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Each coefficient is an integral of a product over <m>[-\pi,\pi]</m>. Find the symmetry of <m>t^2\cos(nt)</m> and of <m>t^2\sin(nt)</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            An odd function integrates to zero over <m>[-\pi,\pi]</m>. An even one gives twice its integral over <m>[0,\pi]</m>, and only a computation shows its value.
+          </p>
+        </hint>
+      </exercise>
     </subsection>
 
   <subsection xml:id="subsec-square-waves-gibbs-phenomenon">
     <title>Square waves and Gibbs phenomenon</title>
 
-  <p>Fourier’s idea becomes surprising when the target function has corners or jumps.</p>
+  <p>Smooth waves can also build a function that jumps.</p>
 
   <p>Consider the <m>2\pi</m>-periodic square wave</p>
 
@@ -421,29 +515,33 @@ S_N(t)
   <figure xml:id="fig-square-wave-fourier-partial-sums">
     <caption>Fourier partial sums approximate a square wave by adding sine waves.  Near each jump, ripples remain.</caption>
     <image width="75%">
-      <description><p>Fourier partial sums approximate a square wave by adding sine waves.  Near each jump, ripples remain.</p></description><latex-image>
+      <description><p>A dashed square wave equal to <m>-1</m> on the left half and <m>1</m> on the right half, with three approximations. The first is a single sine wave. The second ripples around the square wave, and the third stays closer to it, with narrower ripples. Near each jump the ripples still overshoot.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.86\textwidth,
     height=0.50\textwidth,
-    xmin=-3.1416, xmax=3.1416,
+    xmin=-3.7, xmax=3.8,
     ymin=-1.6, ymax=1.6,
     axis lines=middle,
     xlabel={\(t\)},
     ylabel={},
     xtick={-3.1416,-1.5708,0,1.5708,3.1416},
-    xticklabels={\(-\pi\),\(-\frac{\pi}{2}\),\(0\),\(\frac{\pi}{2}\),\(\pi\)},
+    xticklabels={,\(-\frac{\pi}{2}\),,\(\frac{\pi}{2}\),},
     ytick={-1,0,1},
+    yticklabels={,,\(1\)},
     grid=both,
     grid style={line width=.1pt, draw=gray!25},
-    legend style={draw=none, at={(0.02,0.98)}, anchor=north west}
+    legend style={draw=none, at={(0.12,0.98)}, anchor=north west}
 ]
+\node[anchor=north east] at (axis cs:-3.1416,0) {\(-\pi\)};
+\node[anchor=north west] at (axis cs:3.1416,0) {\(\pi\)};
+\node[anchor=west] at (axis cs:0.05,-1) {\(-1\)};
 % square wave
-\addplot[thick, dashed, domain=-3.1416:0, samples=2] {-1};
-\addplot[thick, dashed, domain=0:3.1416, samples=2] {1};
-\addplot[thick, dashed] coordinates {(-3.1416,1) (-3.1416,-1)};
-\addplot[thick, dashed] coordinates {(0,-1) (0,1)};
-\addplot[thick, dashed] coordinates {(3.1416,1) (3.1416,-1)};
+\addplot[forget plot, thick, dashed, domain=-3.1416:0, samples=2] {-1};
+\addplot[forget plot, thick, dashed, domain=0:3.1416, samples=2] {1};
+\addplot[forget plot, thick, dashed] coordinates {(-3.1416,1) (-3.1416,-1)};
+\addplot[forget plot, thick, dashed] coordinates {(0,-1) (0,1)};
+\addplot[forget plot, thick, dashed] coordinates {(3.1416,1) (3.1416,-1)};
 
 % partial sums
 \addplot[very thick, domain=-3.1416:3.1416, samples=900]
@@ -461,11 +559,9 @@ S_N(t)
     </image>
   </figure>
 
-  <p>The approximation improves away from the jumps.  But near a jump, something strange
-happens.  The partial sums overshoot the top level and undershoot the bottom level.</p>
+  <p>The approximation improves away from the jumps.  Near each jump, the partial sums overshoot the top level and undershoot the bottom level.</p>
 
-  <p>As we add more terms, the ripples get narrower.  But the first overshoot near the jump
-does not simply disappear.  It approaches a persistent limiting size.</p>
+  <p>As more terms are added, the ripples get narrower and crowd toward the jump.  The height of the first overshoot approaches a fixed positive size, about <m>9\%</m> of the jump.</p>
 
   <p>This is called the <em>Gibbs phenomenon</em>.</p>
 
@@ -476,43 +572,226 @@ more terms makes the overshoot region narrower, but the overshoot height approac
 a persistent limiting size.</p>
   </note>
 
-  <p>There is also a convergence warning at the jump itself.  The square wave jumps from
-<m>-1</m> to <m>1</m> at <m>t=0</m>.  The Fourier series does not choose the left value or the right
-value.  It converges to the midpoint:</p>
+  <example xml:id="ex-17-3-gibbs-height">
+    <title>The overshoot is a Riemann sum</title>
+    <p>Where is the first peak of <m>S_N</m>, and how high is it? Let <m>n=N+1</m> be the number of terms. Since <m>2\sin t\cos((2k+1)t)=\sin((2k+2)t)-\sin(2kt)</m>, the derivative telescopes after multiplication by <m>\sin t</m>:</p>
+    <p><me>S_N'(t)=\frac4\pi\sum_{k=0}^{n-1}\cos((2k+1)t)=\frac2\pi\cdot\frac{\sin(2nt)}{\sin t},\qquad 0&lt;t&lt;\pi.</me></p>
+    <p>It is positive for <m>0&lt;t&lt;\frac{\pi}{2n}</m> and changes sign at <m>t=\frac{\pi}{2n}</m>, so the first peak is there. To find its height, put</p>
+    <p><me>x_k=\frac{(2k+1)\pi}{2n},\qquad k=0,1,\ldots,n-1.</me></p>
+    <p>These are the midpoints of the <m>n</m> equal subintervals of <m>[0,\pi]</m>, each of width <m>\Delta x=\frac{\pi}{n}</m>. Since <m>\frac{1}{2k+1}=\frac{\pi}{2n\,x_k}=\frac{\Delta x}{2x_k}</m>, the partial sum becomes</p>
+    <p><me>S_N\!\left(\frac{\pi}{2n}\right)=\frac4\pi\sum_{k=0}^{n-1}\frac{\sin((2k+1)\frac{\pi}{2n})}{2k+1}=\frac2\pi\sum_{k=0}^{n-1}\frac{\sin x_k}{x_k}\,\Delta x.</me></p>
+    <p>This is <m>\frac2\pi</m> times a midpoint sum. As <m>n\to\infty</m> it converges to</p>
+    <p><me>\frac2\pi\int_0^\pi\frac{\sin x}{x}\,dx\approx\frac2\pi(1.85194)\approx1.1790,</me></p>
+    <p>where the integrand is given the value <m>1</m> at <m>x=0</m>. The target level is <m>1</m>, so the overshoot approaches <m>0.179</m>, about <m>9\%</m> of the jump from <m>-1</m> to <m>1</m>.</p>
+    <p>The limit is reached quickly. With <m>7</m> terms the value at <m>\frac{\pi}{14}</m> is <m>1.1807</m>, and with <m>21</m> terms the value at <m>\frac{\pi}{42}</m> is <m>1.1792</m>. The peak keeps its height while its location <m>\frac{\pi}{2n}</m> slides toward the jump.</p>
+  </example>
+
+  <p>At the jump itself, every term <m>\sin(nt)</m> is zero.  The square wave jumps from
+<m>-1</m> to <m>1</m> at <m>t=0</m>, and the series converges there to the midpoint:</p>
 
   <p><me>\frac{-1+1}{2}=0.</me></p>
 
-  <p>More generally, for a sufficiently well-behaved periodic function, the Fourier series
-converges at a jump to the average of the left-hand and right-hand limits.</p>
+  <p>More generally, the Fourier series of a function made of finitely many smooth pieces converges at a jump to the average of the left-hand and right-hand limits.  Here is a precise statement, whose proof belongs to a course in Fourier analysis.  Dirichlet proved the first theorem of this kind in 1829.</p>
 
-  <p>The Fourier partial sums overshoot near a jump even as their values converge away from it. This behavior must be distinguished from pointwise convergence.</p>
+  <note xml:id="note-17-3-convergence-theorem">
+    <title>Convergence of Fourier series</title>
+      <p>Suppose that <m>f</m> has period <m>2\pi</m> and that one period can be cut into finitely many intervals such that, inside each one, <m>f</m> and <m>f'</m> are continuous and have finite one-sided limits at the ends.  Then the Fourier series of <m>f</m> converges for every <m>t</m>, and its sum is</p>
+        <p><me>\frac12\left(\lim_{s\to t^-}f(s)+\lim_{s\to t^+}f(s)\right).</me></p>
+      <p>Wherever <m>f</m> is continuous, the sum is <m>f(t)</m>.</p>
+  </note>
+
+  <p>Convergence at every point and the overshoot are compatible.  For each fixed <m>t</m> the ripples eventually pass by <m>t</m> on their way to the jump, and the partial sums settle at <m>t</m>.</p>
 
   <exercise xml:id="checkpoint-17-3-gibbs-honesty">
-        <title>What does Gibbs phenomenon admit about jumps?</title>
-        <statement>
+        <title>One bad point for every partial sum</title>
+        <introduction>
           <p>
-            For the square-wave example, Fourier partial sums overshoot near a jump and converge at the jump to the average of the two sides. Explain why this prevents uniform convergence and how it differs from Taylor representation.
+            Let <m>S_N</m> be a partial sum of the square wave series, and let <m>Q</m> be the square wave.
           </p>
-        </statement>
-        <hint>
-          <p>
-            The jump is still visible in the approximation; the series does not pretend the function is continuous. Taylor series need local derivatives at a center, while Fourier coefficients are averages over a whole period.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Show that for every <m>N</m> there is a point <m>t>0</m> with <m>|S_N(t)-Q(t)|>0.9</m>. Only the continuity of <m>S_N</m> and the value <m>S_N(0)</m> are needed.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Every term of <m>S_N</m> is a sine. Find <m>S_N(0)</m>, and write down <m>Q(t)</m> for small positive <m>t</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Apply the definition of continuity to <m>S_N</m> at <m>0</m>. Choose the tolerance so that a value within it is more than <m>0.9</m> away from <m>Q(t)</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write the final inequality for a specific small <m>t&gt;0</m>. The point <m>t</m> may depend on <m>N</m>, and the argument must work for every <m>N</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              The series converges to <m>Q(t)</m> at every <m>t</m>. Is the convergence uniform?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              State what uniform convergence demands of the largest error over all <m>t</m> as <m>N\to\infty</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compare this demand with the inequality in the first part, which holds for every <m>N</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For a second argument, recall which property a uniform limit inherits from continuous functions, and look at the graph of <m>Q</m>.
+            </p>
+          </hint>
+        </task>
       </exercise>
+
+  <aside xml:id="aside-17-3-square-wave-and-leibniz">
+    <title>A square wave remembers Leibniz</title>
+    <p>
+      The square wave series knows some famous numbers. At <m>t=\frac{\pi}{2}</m> the wave is continuous with value <m>1</m>, and the sines <m>\sin\frac{\pi}{2},\sin\frac{3\pi}{2},\sin\frac{5\pi}{2},\ldots</m> alternate between <m>1</m> and <m>-1</m>. The convergence theorem gives
+    </p>
+    <p><me>1=\frac4\pi\left(1-\frac13+\frac15-\frac17+\cdots\right),
+\qquad\text{so}\qquad
+\frac{\pi}{4}=1-\frac13+\frac15-\frac17+\cdots.</me></p>
+    <p>
+      This is the Leibniz series, which came from the arctangent in <xref ref="ch16-power-series-taylor-polynomials-and-taylor-series"/>. Two different expansions meet at the same number.
+    </p>
+    <p>
+      Other points of the wave give other sums. At <m>t=\frac{\pi}{4}</m> each sine has absolute value <m>\frac{1}{\sqrt2}</m>, and the signs come in pairs:
+    </p>
+    <p><me>1=\frac4\pi\cdot\frac{1}{\sqrt2}\left(1+\frac13-\frac15-\frac17+\frac19+\frac1{11}-\cdots\right),</me></p>
+    <p>
+      so the sum in parentheses is <m>\frac{\pi}{2\sqrt2}\approx1.1107</m>. Try <m>t=\frac{\pi}{3}</m>, where every third term vanishes. The surviving terms are <m>1-\frac15+\frac17-\frac1{11}+\frac1{13}-\cdots</m>. What is their sum? The answer is <m>\frac{\pi}{2\sqrt3}\approx0.9069</m>.
+    </p>
+  </aside>
+
+  <example xml:id="ex-17-3-triangular-wave">
+    <title>A triangular wave and the sum of all <m>1/k^2</m></title>
+    <p>Let <m>f(t)=|t|</m> for <m>-\pi\le t\le\pi</m>, repeated with period <m>2\pi</m>. The graph is continuous, with corners at the multiples of <m>\pi</m>.</p>
+    <p>The function is even, so <m>b_n=0</m>. The constant coefficient is</p>
+    <p><me>a_0=\frac2\pi\int_0^\pi t\,dt=\pi.</me></p>
+    <p>For <m>n\ge1</m>, integrate by parts:</p>
+    <p><me>a_n=\frac2\pi\int_0^\pi t\cos(nt)\,dt
+=\frac2\pi\left(\left[\frac{t\sin(nt)}{n}\right]_0^\pi-\frac1n\int_0^\pi\sin(nt)\,dt\right)
+=-\frac2\pi\cdot\frac{1-(-1)^n}{n^2}.</me></p>
+    <p>So <m>a_n=0</m> for even <m>n</m>, and <m>a_n=-\frac{4}{\pi n^2}</m> for odd <m>n</m>. Since <m>f</m> is continuous, the convergence theorem gives</p>
+    <p><me>|t|=\frac{\pi}{2}-\frac4\pi\left(\cos t+\frac{\cos(3t)}{9}+\frac{\cos(5t)}{25}+\cdots\right),\qquad -\pi\le t\le\pi.</me></p>
+    <p>The coefficients shrink like <m>\frac1{n^2}</m>, faster than the <m>\frac1n</m> of the square wave, because a corner is gentler than a jump. By the Weierstrass M-test (<xref ref="thm-weierstrass-m-test"/>) the convergence is uniform, so there is no Gibbs overshoot. Away from its corners, <m>f</m> has slope <m>1</m> or <m>-1</m>, and differentiating the series term by term produces the square wave series.</p>
+    <p>Now set <m>t=0</m>:</p>
+    <p><me>0=\frac{\pi}{2}-\frac4\pi\left(1+\frac19+\frac1{25}+\cdots\right),
+\qquad\text{so}\qquad
+1+\frac1{3^2}+\frac1{5^2}+\cdots=\frac{\pi^2}{8}.</me></p>
+    <p>This also gives the sum <m>S</m> of all reciprocal squares. That series converges and its terms are positive, so the even and odd squares may be added separately. The even squares contribute <m>\frac14+\frac1{16}+\frac1{36}+\cdots=\frac14S</m>, so the odd squares contribute <m>\frac34S=\frac{\pi^2}{8}</m>, and</p>
+    <p><me>S=1+\frac14+\frac19+\frac1{16}+\cdots=\frac{\pi^2}{6}.</me></p>
+    <p>This is Euler’s celebrated sum. A numerical check: <m>1+\frac19+\frac1{25}+\frac1{49}\approx1.172</m>, on its way to <m>\frac{\pi^2}{8}\approx1.234</m>.</p>
+  </example>
+
+  <exercise xml:id="checkpoint-17-3-sawtooth">
+        <title>The series of a sawtooth</title>
+        <introduction>
+          <p>
+            Let <m>f(t)=t</m> for <m>-\pi&lt;t&lt;\pi</m>, repeated with period <m>2\pi</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find all the Fourier coefficients of <m>f</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Check whether <m>f</m> is even or odd. The symmetry settles one whole family of coefficients.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For the other family, double the integral over <m>[0,\pi]</m> and integrate by parts with <m>u=t</m>. The leftover integral of <m>\cos(nt)</m> over <m>[0,\pi]</m> is quick to evaluate.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Use <m>\cos(n\pi)=(-1)^n</m> to simplify. As a check on the sign, <m>t\sin t</m> is positive on <m>(0,\pi)</m>, which decides the sign of <m>b_1</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              The function <m>f</m> is given by the smooth formula <m>t</m>, yet its coefficients shrink only like <m>\frac1n</m>. What feature of the repeated graph explains this? What does the series converge to at <m>t=\pi</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Sketch three periods of <m>f</m>, and look at the places where one period meets the next.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The section computed a series with coefficients like <m>\frac1n</m> and one with coefficients like <m>\frac1{n^2}</m>. Compare the graphs of those two waves with yours.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              At <m>t=\pi</m>, find the limits of <m>f</m> from the left and from the right, and apply the convergence theorem. Then put <m>t=\pi</m> into each sine term to confirm the sum.
+            </p>
+          </hint>
+        </task>
+      </exercise>
+
+  <aside xml:id="aside-17-3-flute-and-violin">
+    <title>Why a flute and a violin sound different</title>
+    <p>
+      A flute and a violin play the same note, so both sound waves repeat at the same rate. The shapes of the waves differ. A softly played flute gives something close to a pure sine. A bowed string sticks to the bow and slips, over and over, and its pull on the violin’s bridge is close to a sawtooth. Two simple models are
+    </p>
+    <p><me>u(t)=\sin t+0.1\sin2t,\qquad
+w(t)=\sin t+\frac{\sin2t}{2}+\frac{\sin3t}{3}+\cdots.</me></p>
+    <image width="80%">
+      <description><p>Two graphs over two periods. The first, for u, is a nearly perfect sine wave. The second, for w, is a sawtooth: it falls along a straight line during each period and jumps back up at the multiples of two pi.</p></description>
+      <latex-image>
+\begin{tikzpicture}
+\begin{axis}[name=top,width=0.88\textwidth,height=0.27\textwidth,xmin=0,xmax=12.8,ymin=-1.9,ymax=1.9,axis lines=middle,xtick={6.283,12.566},xticklabels={},ytick=\empty,xlabel={},clip=false]
+\addplot[thick,NavyBlue,domain=0:12.566,samples=300]{sin(deg(x))+0.1*sin(deg(2*x))};
+\node[anchor=west,font=\small] at (axis cs:13.0,0) {\(u(t)\)};
+\end{axis}
+\begin{axis}[at={(top.south west)},anchor=north west,yshift=-0.35cm,width=0.88\textwidth,height=0.27\textwidth,xmin=0,xmax=12.8,ymin=-1.9,ymax=1.9,axis lines=middle,xtick={6.283,12.566},xticklabels={\(2\pi\),\(4\pi\)},xticklabel style={anchor=north west},ytick=\empty,xlabel={},clip=false]
+\addplot[thick,BrickRed] coordinates {(0,1.5708)(6.283,-1.5708)(6.283,1.5708)(12.566,-1.5708)};
+\node[anchor=west,font=\small] at (axis cs:13.0,0) {\(w(t)\)};
+\end{axis}
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      The power of a sound is proportional to the average of the square of its wave. Square a finite sum <m>\sum b_n\sin nt</m> and integrate over a period. By orthogonality every mixed product disappears:
+    </p>
+    <p><me>\int_{-\pi}^{\pi}\Bigl(\sum b_n\sin nt\Bigr)^2dt=\pi\sum b_n^2.</me></p>
+    <p>
+      So each wave carries a share of the power proportional to <m>b_n^2</m>. In <m>u</m>, the lowest wave carries <m>\frac{1}{1.01}\approx99\%</m>. In <m>w</m>, where the same rule holds for the infinite sum, the total is <m>\sum\frac1{n^2}=\frac{\pi^2}{6}</m>, and the lowest wave carries only <m>\frac{6}{\pi^2}\approx61\%</m>. The rest lies in the higher waves, and the ear hears it as brightness.
+    </p>
+    <p>
+      The first five waves of <m>w</m> already hold <m>89\%</m> of the power. Compressed audio formats such as MP3 use this kind of economy: they split short stretches of sound into frequencies and spend few digits, or none, on the parts the ear would miss.
+    </p>
+  </aside>
 
   </subsection>
 
   <subsection xml:id="subsec-why-fourier-after-taylor">
-    <title>Why Fourier series belong after Taylor series</title>
+    <title>Taylor series and Fourier series side by side</title>
 
-  <p>Taylor series and Fourier series are cousins.  Both try to build complicated functions
-from simple functions.</p>
-
-  <p>But they have different personalities.</p>
+  <p>Taylor series and Fourier series both build complicated functions from simple ones.  They draw on different information about the function.</p>
 
   <table xml:id="tab-sec-17-3-fourier-series-preview-3">
-    <title>Why Fourier series belong after Taylor series</title><tabular halign="left" width="100%">
+    <title>Two ways to build a function</title><tabular halign="left" width="100%">
       <col width="20%"/><col width="45%"/><col width="35%"/><row bottom="minor">
         <cell><p><alert>series type</alert></p></cell>
         <cell><p><alert>building blocks</alert></p></cell>
@@ -551,10 +830,7 @@ from simple functions.</p>
 
   <p>So Taylor series are local.  Fourier series are global over a period.</p>
 
-  <p>This also explains why Fourier series can handle jumps better than Taylor series.  A
-Taylor series is tied to local differentiability at a center.  A Fourier series is built from
-waves and measures average alignment over an interval.  It can still make sense when
-the function has corners or jumps.</p>
+  <p>This also explains how a Fourier series copes with jumps.  A Taylor series needs derivatives of every order at its center.  A Fourier series needs only integrals over a period, and those exist for functions with corners and jumps.</p>
 
   <p>Euler’s formula compresses the real waves into complex exponentials:</p>
 
@@ -576,29 +852,70 @@ c_n=
 
   <p>Here a complex-valued integrand is integrated coordinate by coordinate: <m>\int(u+iv)=\int u+i\int v</m>. The two-sided Fourier sum means the limit of the symmetric partial sums <m>\sum_{n=-N}^{N}c_ne^{int}</m> as <m>N\to\infty</m>, when that limit exists.</p>
 
-  <p>This form belongs more naturally to a later course, but the meaning is already visible:</p>
+  <p>The two forms carry the same information.  Expanding <m>e^{-int}=\cos(nt)-i\sin(nt)</m> in the integral gives, for <m>n\ge1</m>,</p>
+
+  <p><me>c_0=\frac{a_0}{2},\qquad c_n=\frac{a_n-ib_n}{2},\qquad c_{-n}=\frac{a_n+ib_n}{2}.</me></p>
+
+  <p>In words:</p>
 
   <p><me>
 \text{complex exponentials are rotating waves, and Fourier series add rotating waves.}
 </me></p>
 
   <p>The chapter began with a rotating exponential, reached vibrating springs, and then
-combined many waves.  One more bridge remains.  The Fundamental Theorem of
-Calculus was the hinge of single-variable calculus.  It also has a second life: it is the
-first example of a boundary theorem.</p>
+combined many waves.  The next section returns to the Fundamental Theorem of Calculus and reads it as the first in a family of theorems about boundaries.</p>
 
   <exercise xml:id="checkpoint-17-3-local-versus-global">
-        <title>Why do Fourier series belong after Taylor series?</title>
-        <statement>
+        <title>A small change far away</title>
+        <introduction>
           <p>
-            Taylor coefficients come from derivatives at one point. Fourier coefficients come from integrals over a period. In your own words, why is one viewpoint local and the other global over a cycle, and how does Euler’s formula compress the real waves into complex exponentials?
+            Change the square wave <m>Q</m> on the short interval <m>2\le t\le2.1</m>, where its value was <m>1</m>, by setting it equal to <m>0</m> there.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Local matching is the Taylor personality. Measuring frequencies over a whole loop is the Fourier personality. Since <m>e^{int}=\cos(nt)+i\sin(nt)</m>, the two real families become one complex family.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              What happens to the Taylor series of <m>Q</m> centered at <m>\frac{\pi}{2}\approx1.57</m>? What happens to the coefficient <m>a_0</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Taylor coefficients come from derivatives at the center. Which values of the function enter a derivative at <m>\frac{\pi}{2}</m>?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Find a small interval around <m>\frac{\pi}{2}</m> that avoids the changed piece, and describe <m>Q</m> on it.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The coefficient <m>a_0</m> is <m>\frac1\pi</m> times the integral over a whole period. Symmetry gives its old value. Compute how much signed area the change adds or removes.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Write <m>3\cos2t+4\sin2t</m> as <m>c_2e^{2it}+c_{-2}e^{-2it}</m>. How are <m>c_2</m> and <m>c_{-2}</m> related, and why must they be?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Replace the waves with <m>\cos2t=\frac12(e^{2it}+e^{-2it})</m> and <m>\sin2t=\frac{1}{2i}(e^{2it}-e^{-2it})</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Collect the factors of <m>e^{2it}</m> and of <m>e^{-2it}</m> separately, and use <m>\frac1i=-i</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check at <m>t=0</m>: the sum <m>c_2+c_{-2}</m> must equal the value of the wave there. Then compare the imaginary parts of the two coefficients, given that the wave is real.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>

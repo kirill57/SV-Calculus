@@ -22,7 +22,7 @@ value at the midpoint:</p>
   <figure xml:id="fig-midpoint-single-interval">
     <caption>The midpoint rule uses one rectangle whose height is taken at the midpoint.</caption>
     <image width="75%">
-      <description><p>The midpoint rule uses one rectangle whose height is taken at the midpoint.</p></description><latex-image>
+      <description><p>A rising curve over the interval from <m>a</m> to <m>b</m>, with a shaded rectangle on the same base. The top edge of the rectangle passes through the point <m>(m,f(m))</m> of the curve, so the rectangle is higher than the curve on the left half and lower on the right half.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.70\textwidth,
@@ -43,7 +43,7 @@ value at the midpoint:</p>
 \addplot[very thick, domain=0.3:1.9, samples=120] {1+0.35*x+0.45*x^2};
 \addplot[only marks, mark=*] coordinates {(1.1,{1+0.35*1.1+0.45*1.1^2})};
 \draw[dashed] (axis cs:1.1,0) -- (axis cs:1.1,{1+0.35*1.1+0.45*1.1^2});
-\node[anchor=west] at (axis cs:1.1,{1+0.35*1.1+0.45*1.1^2}) {\(f(m)\)};
+\node[anchor=north west] at (axis cs:1.1,{1+0.35*1.1+0.45*1.1^2}) {\(f(m)\)};
 \node at (axis cs:1.1,0.65) {midpoint rectangle};
 \end{axis}
 \end{tikzpicture}
@@ -51,29 +51,14 @@ value at the midpoint:</p>
     </image>
   </figure>
 
-  <p>Why use the midpoint instead of an endpoint?  The midpoint balances the interval.  If the
+  <p>Why use the midpoint?  It balances the interval.  If the
 function is increasing, a left rectangle underestimates and a right rectangle overestimates.
-The midpoint often cancels part of those errors.</p>
+The midpoint rectangle is too high on one half of the interval and too low on the other, and the two errors cancel at least in part.</p>
 
-  <p>For a line, the cancellation is perfect.</p>
-
-
-  <exercise xml:id="checkpoint-12-2-midpoint-geometry">
-        <title>Why is a midpoint rectangle often better than a left or right one?</title>
-        <statement>
-          <p>
-            On one interval, the midpoint rule uses height <m>f\bigl((a+b)/2\bigr)</m>. In your own words, why does that choice often cancel part of the error of endpoint rectangles, and why is the rule exact for every line?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            If a function is increasing, a left rectangle underestimates and a right rectangle overestimates. The midpoint height of a line is exactly its average height.
-          </p>
-        </hint>
-      </exercise>
+  <p>For a line, the cancellation is complete.</p>
 
   <example xml:id="ex-sec-12-2-midpoint-and-trapezoidal-rules-1">
-    <title>midpoint rule is exact for a line</title>
+    <title>One midpoint rectangle integrates <m>2x+1</m> exactly</title>
     <p>Let</p>
 
   <p><me>f(x)=2x+1</me></p>
@@ -99,6 +84,59 @@ The midpoint often cancels part of those errors.</p>
   <p>This happens for every linear function on every interval.  The midpoint height of a line
 is exactly the average height of the line.</p>
     </example>
+
+  <exercise xml:id="checkpoint-12-2-midpoint-geometry">
+        <title>Left, right, and middle heights</title>
+        <introduction>
+          <p>
+            Work on the interval <m>[1,3]</m> with a single rectangle of width <m>2</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              For <m>f(x)=x^2</m>, find the area of the rectangle whose height is taken at the left endpoint, at the right endpoint, and at the midpoint. Compare each with <m>\int_1^3x^2\,dx=\frac{26}{3}</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The three heights are <m>f(1)</m>, <m>f(3)</m>, and <m>f(2)</m>. All three rectangles have the same width.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write <m>\frac{26}3</m> as a decimal, subtract it from each area, and keep the sign of each error.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The graph rises on <m>[1,3]</m>. Which rectangle must be too small, and which must be too large? Your signs should agree.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Repeat for the line <m>g(x)=3x-1</m>, whose integral over <m>[1,3]</m> is <m>10</m>. What do you notice about the left and right errors, and how does that explain the midpoint result?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Compute <m>g(1)</m>, <m>g(3)</m>, and <m>g(2)</m>, and multiply each by the width.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write the left and right errors with their signs, and add them.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              On a line, the midpoint height is the average of the two endpoint heights. What does the same average do to the two errors?
+            </p>
+          </hint>
+        </task>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-geometry-trapezoidal-rule">
@@ -127,7 +165,7 @@ is exactly the average height of the line.</p>
   <figure xml:id="fig-trapezoid-single-interval">
     <caption>The trapezoidal rule replaces the graph by the secant line over the interval.</caption>
     <image width="75%">
-      <description><p>The trapezoidal rule replaces the graph by the secant line over the interval.</p></description><latex-image>
+      <description><p>A rising concave-up curve over the interval from <m>a</m> to <m>b</m>. A dashed secant line joins its endpoints, and the trapezoid below the secant is shaded. The secant runs above the curve between the endpoints.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.70\textwidth,
@@ -160,7 +198,7 @@ is exactly the average height of the line.</p>
   (1.9,{1+0.35*1.9+0.45*1.9^2})
 };
 \node at (axis cs:1.1,0.70) {trapezoid};
-\node[anchor=west] at (axis cs:1.05,2.6) {secant line};
+\node[anchor=south east] at (axis cs:1.15,2.35) {secant line};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -170,15 +208,25 @@ is exactly the average height of the line.</p>
   <p>The trapezoidal rule is also exact for a line, because the secant line is the graph itself.</p>
 
   <exercise xml:id="checkpoint-12-2-trapezoid-geometry">
-        <title>What geometric object is the trapezoidal rule using?</title>
+        <title>Distance from two speedometer readings</title>
         <statement>
           <p>
-            The trapezoidal rule connects <m>(a,f(a))</m> to <m>(b,f(b))</m> by a secant line. In your own words, why is the resulting area the width times the average of the two heights, and why is that exact when the graph itself is a line?
+            A cyclist's speed is <m>3</m> m/s at <m>t=2</m> s and <m>7</m> m/s at <m>t=5</m> s. Estimate the distance traveled between these times with one trapezoid. Check your answer with a rectangle whose height is the speed halfway along the secant line. Which condition on the cyclist's acceleration guarantees that the estimate is exact?
           </p>
         </statement>
         <hint>
           <p>
-            A trapezoid with parallel vertical sides of heights <m>f(a)</m> and <m>f(b)</m> has area <m>(b-a)\cdot\frac{f(a)+f(b)}{2}</m>. For a line, the secant is the graph.
+            Distance is the area under the speed graph. The parallel sides of the trapezoid are the two speeds. What is its width?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The secant line reaches the average of the two speeds at the middle of the time interval. Use this height for the rectangle, and compare the two areas.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The trapezoid replaces the speed graph by its secant line. When do the two coincide, and what does this say about the slope of the speed graph?
           </p>
         </hint>
       </exercise>
@@ -232,7 +280,7 @@ T_n=
   <figure xml:id="fig-composite-midpoint-exp">
     <caption>The composite midpoint rule adds midpoint rectangles over smaller subintervals.</caption>
     <image width="75%">
-      <description><p>The composite midpoint rule adds midpoint rectangles over smaller subintervals.</p></description><latex-image>
+      <description><p>The decreasing graph of <m>y=e^{-x^2}</m> on <m>[0,1]</m> with four shaded rectangles of width <m>0.25</m>. The top edge of each rectangle crosses the curve at the middle of its base.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -253,17 +301,55 @@ T_n=
 \draw[fill=gray!14, draw=gray!55] (axis cs:0.5,0) rectangle (axis cs:0.75,0.676633846161729);
 \draw[fill=gray!14, draw=gray!55] (axis cs:0.75,0) rectangle (axis cs:1.0,0.4650431881340563);
 \addplot[very thick, domain=0:1, samples=150] {exp(-x^2)};
-\node[anchor=west] at (axis cs:0.42,0.92) {\(y=e^{-x^2}\)};
+\node[anchor=west] at (axis cs:0.55,0.90) {\(y=e^{-x^2}\)};
 \node[anchor=west] at (axis cs:0.42,0.22) {four midpoint rectangles};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
     </image>
   </figure>
+
+  <example xml:id="ex-12-2-pond-area">
+    <title>The area of a pond from five widths</title>
+    <p>A surveyor stretches a line <m>80</m> m long from one end of a pond to the other and measures the width of the pond across the line every <m>20</m> m:</p>
+    <p><me>\begin{array}{c|ccccc}
+x\text{ (meters)} \amp 0 \amp 20 \amp 40 \amp 60 \amp 80\\
+\hline
+w(x)\text{ (meters)} \amp 0 \amp 34 \amp 42 \amp 30 \amp 0
+\end{array}</me></p>
+    <p>The area is <m>A=\int_0^{80}w(x)\,dx</m>.  There are <m>n=4</m> subintervals with <m>\Delta x=20</m> m, so</p>
+    <p><me>T_4=20\left[\tfrac12(0)+34+42+30+\tfrac12(0)\right]=20(106)=2120\text{ m}^2.</me></p>
+    <p>As a check on size, a rectangle <m>80</m> m by <m>42</m> m has area <m>3360</m> square meters.  The pond fills about <m>63</m> percent of it, which is reasonable for a rounded shape.</p>
+    <p>If soundings give an average depth of <m>1.5</m> m, the pond holds about <m>2120\cdot1.5=3180</m> cubic meters of water.</p>
+  </example>
+
+  <exercise xml:id="checkpoint-12-2-missing-half-weights">
+        <title>Find the error in a trapezoidal sum</title>
+        <statement>
+          <p>
+            A force is recorded every <m>0.5</m> m, from <m>x=0</m> to <m>x=2</m>: <m>2,\ 3,\ 5,\ 4,\ 6</m> newtons. A student estimates the work as <m>T_4=0.5(2+3+5+4+6)=10</m> joules. Find the mistake, compute <m>T_4</m>, and explain the size of the difference.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            How many trapezoids use the reading at <m>x=0.5</m>? How many use the reading at <m>x=0</m>?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Write the areas of the four trapezoids separately and add them. Each area contains the average of two neighboring readings.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            How much extra weight did the student give to each outer reading? Multiply the extra total by <m>0.5</m>, and compare it with the difference between the two estimates.
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-example-approx-e-minus-x-squared">
-    <title>Example: approximating a non-elementary integral</title>
+    <title>Both rules on <m>\int_0^1 e^{-x^2}\,dx</m></title>
 
   <p>Approximate</p>
 
@@ -286,7 +372,7 @@ T_n=
   <p>The needed function values are:</p>
 
   <table xml:id="tab-sec-12-2-midpoint-and-trapezoidal-rules-4">
-    <title>Example: approximating a non-elementary integral</title><tabular halign="left" width="100%">
+    <title>Sample values of <m>e^{-x^2}</m> for <m>n=4</m></title><tabular halign="left" width="100%">
       <col width="25.0%"/><col width="25.0%"/><col width="25.0%"/><col width="25.0%"/><row bottom="minor">
         <cell><p><alert>subinterval</alert></p></cell>
         <cell><p><m>\overline{x}_i</m></p></cell>
@@ -360,8 +446,8 @@ T_4\approx 0.742984.
 
   <p><me>T_4&lt;I&lt;M_4.</me></p>
 
-  <p>This straddling is useful, but it is not guaranteed for every function.  To understand when
-an approximation is above or below the true value, we need to look at concavity.</p>
+  <p>The two approximations lie on opposite sides of the true value.  Concavity tells us when an
+approximation is certain to lie above or below.</p>
   </subsection>
 
   <subsection xml:id="subsec-error-patterns-from-concavity">
@@ -379,11 +465,13 @@ graph by a horizontal line at the midpoint height.</p>
   <p>on an interval, the graph is concave up.  It bends upward.  The secant line lies above the
 graph, so the trapezoid overestimates the integral.</p>
 
-  <p>For the same concave-up graph, the midpoint rectangle underestimates the integral.  The
-curve spends more area above the midpoint height than below it.</p>
+  <p>For the same concave-up graph, the midpoint rectangle underestimates the integral.  To see
+why, tilt the top edge of the rectangle about the point <m>(m,f(m))</m> until it lies along the tangent line there.
+The area stays the same, because the triangle gained on one side equals the triangle lost on the other.  A concave-up graph lies
+above its tangent lines, so the integral is larger than this area.</p>
 
   <example xml:id="ex-sec-12-2-midpoint-and-trapezoidal-rules-2">
-    <title>concave up</title>
+    <title>One trapezoid and one rectangle for <m>x^2</m></title>
     <p>Let</p>
 
   <p><me>f(x)=x^2</me></p>
@@ -405,6 +493,7 @@ curve spends more area above the midpoint height than below it.</p>
   <p><me>M_1&lt;I&lt;T_1.</me></p>
 
   <p>The graph is concave up, and the error signs match the picture.</p>
+    </example>
 
   <p>If</p>
 
@@ -415,10 +504,9 @@ curve spends more area above the midpoint height than below it.</p>
   <p><me>T_n&lt;I&lt;M_n</me></p>
 
   <p>when the concavity stays down on the whole interval.</p>
-    </example>
 
   <example xml:id="ex-sec-12-2-midpoint-and-trapezoidal-rules-3">
-    <title>concave down</title>
+    <title>The order reverses for <m>1-x^2</m></title>
     <p>Let</p>
 
   <p><me>f(x)=1-x^2</me></p>
@@ -439,11 +527,13 @@ curve spends more area above the midpoint height than below it.</p>
 
   <p><me>T_1&lt;I&lt;M_1.</me></p>
 
+  </example>
+
   <figure xml:id="fig-trapezoid-concavity-error">
     <caption>For concave-up graphs, trapezoids lie above the curve.  For concave-down graphs, trapezoids lie below.</caption>
             <sidebyside widths="48% 48%" valign="bottom">
     <image xml:id="fig-trapezoid-concavity-error-panel-1">
-      <description><p>Panel 1 of 2. For concave-up graphs, trapezoids lie above the curve.  For concave-down graphs, trapezoids lie below.</p></description><latex-image>
+      <description><p>Panel 1 of 2. The concave-up curve <m>y=x^2</m> on <m>[0,1]</m> with the dashed secant line from <m>(0,0)</m> to <m>(1,1)</m>. The shaded trapezoid below the secant extends above the curve, so it is too large.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -468,7 +558,7 @@ curve spends more area above the midpoint height than below it.</p>
       </latex-image>
     </image>
     <image xml:id="fig-trapezoid-concavity-error-panel-2">
-      <description><p>Panel 2 of 2. For concave-up graphs, trapezoids lie above the curve.  For concave-down graphs, trapezoids lie below.</p></description><latex-image>
+      <description><p>Panel 2 of 2. The concave-down curve <m>y=1-x^2</m> on <m>[0,1]</m> with the dashed secant line from <m>(0,1)</m> to <m>(1,0)</m>. The shaded trapezoid below the secant stays under the curve, so it is too small.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -495,13 +585,11 @@ curve spends more area above the midpoint height than below it.</p>
     </sidebyside>
   </figure>
 
-  </example>
-
   <note xml:id="note-sec-12-2-midpoint-and-trapezoidal-rules-79">
     <title>Concavity error pattern</title>
-      <p>Assume <m>f</m> is twice differentiable and the concavity does not change on <m>[a,b]</m>.</p>
+      <p>Assume <m>f</m> is twice differentiable and its concavity stays the same on all of <m>[a,b]</m>.</p>
         <table xml:id="tab-sec-12-2-midpoint-and-trapezoidal-rules-5">
-    <title>Concavity error pattern</title><tabular halign="left" width="100%">
+    <title>Direction of the error for each shape</title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><alert>shape</alert></cell>
         <cell><alert>trapezoidal rule</alert></cell>
@@ -522,10 +610,10 @@ curve spends more area above the midpoint height than below it.</p>
   </table>
   </note>
     <paragraphs>
-    <title>Warning: changing concavity</title>
+    <title>When the concavity changes</title>
 
-  <p>If the function changes concavity on the interval, these simple over-under rules may not
-apply to the whole interval.</p>
+  <p>If the concavity changes, the table applies separately on each piece where it is constant.
+The errors on different pieces have opposite signs, and the sign of the total depends on which piece dominates.</p>
 
   <p>For example,</p>
 
@@ -539,25 +627,86 @@ apply to the whole interval.</p>
 
   <p><me>x=\frac{1}{\sqrt2}.</me></p>
 
-  <p>So on <m>[0,1]</m>, the graph is concave down at first and concave up later.  We should not
-expect one global concavity picture to explain all of the error.</p>
+  <p>So on <m>[0,1]</m>, the graph is concave down at first and concave up later.  The trapezoids run low on
+the first part and high on the second.  In the computation above the first part dominated, which is why <m>T_4</m> came out low.</p>
 
-  <p>In that case, use error bounds.</p>
+  <p>When the concavity changes, an error bound gives more reliable information than the picture.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-12-2-concavity-error">
-        <title>How does concavity decide overestimate versus underestimate?</title>
-        <statement>
+        <title>Trap <m>\ln2</m> between the two rules</title>
+        <introduction>
           <p>
-            Suppose <m>f''</m> does not change sign on <m>[a,b]</m>. In your own words, why does a concave-up graph make the trapezoidal rule overestimate and the midpoint rule underestimate, and why can that pattern fail if concavity changes?
+            The number <m>\ln2</m> equals <m>\int_1^2\frac1x\,dx</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            A secant lies above a concave-up graph. The midpoint rectangle sits at a height that, for the same shape, leaves more area above it than below. Changing concavity mixes the two pictures.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Compute <m>T_2</m> and <m>M_2</m> for this integral, to four decimal places.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The trapezoids use <m>x=1,\ 1.5,\ 2</m>. The rectangles use <m>x=1.25</m> and <m>x=1.75</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              In <m>T_2</m> the two outer values get half weight. In <m>M_2</m> all values have equal weight. Multiply each weighted sum by the width of a subinterval.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Keep extra digits until the end, and then round. The two results should agree to within a few hundredths, and both should be close to a calculator value of <m>\ln2</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Which of the two numbers is certainly above <m>\ln2</m>, and which is certainly below? Give the reason, and state how closely the pair locates <m>\ln2</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Find the sign of the second derivative of <m>\frac1x</m> on <m>[1,2]</m>. What does it say about the shape of the graph?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Sketch the graph with one chord and with the tangent line at one midpoint. Which of them lies above the curve, and which lies below?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              To keep the guarantee after rounding, round the upper number up and the lower number down. Subtract to see how closely they locate <m>\ln2</m>.
+            </p>
+          </hint>
+        </task>
       </exercise>
+
+  <aside xml:id="aside-12-2-trapezoids-and-factorials">
+    <title>Trapezoids that estimate <m>10!</m></title>
+    <p>
+      Apply the trapezoidal rule to <m>\int_1^n\ln x\,dx</m> with subintervals of width <m>1</m>. The samples are <m>\ln1,\ln2,\ldots,\ln n</m>, and adding logarithms multiplies the numbers:
+    </p>
+    <p><me>T=\ln2+\ln3+\cdots+\ln(n-1)+\tfrac12\ln n=\ln(n!)-\tfrac12\ln n.</me></p>
+    <p>
+      The exact integral is <m>n\ln n-n+1</m>. The graph of <m>\ln x</m> is concave down, so every trapezoid runs low:
+    </p>
+    <p><me>\ln(n!)-\tfrac12\ln n\lt n\ln n-n+1.</me></p>
+    <p>
+      Take exponentials of both sides:
+    </p>
+    <p><me>n!\lt e\sqrt n\left(\frac ne\right)^n.</me></p>
+    <p>
+      For <m>n=10</m> the right side is about <m>3{,}902{,}561</m>, while <m>10!=3{,}628{,}800</m>. An area has estimated a product of ten factors within <m>8</m> percent.
+    </p>
+    <p>
+      Replacing the constant <m>e\approx2.718</m> by <m>\sqrt{2\pi}\approx2.507</m> gives <m>3{,}598{,}696</m>, within one percent of <m>10!</m>. That is Stirling's formula <m>n!\approx\sqrt{2\pi n}\,(n/e)^n</m>, whose proof belongs to a later course. For an estimate of <m>n!</m> from below, use midpoint rectangles centered at <m>1,2,\ldots,n</m>. Which integral do they approximate?
+    </p>
+  </aside>
 
   </subsection>
 
@@ -592,20 +741,62 @@ measures how far the graph is from being linear.</p>
 
   <p><me>\frac{1}{n^2}.</me></p>
 
-  <p>Doubling the number of subintervals divides these bounds by <m>4</m>. The actual errors need not change by exactly that factor.</p>
+  <p>Doubling the number of subintervals divides these bounds by <m>4</m>. For smooth functions the actual errors usually shrink by nearly the same factor.</p>
 
   <p>The midpoint bound is half the trapezoidal bound when the same <m>K</m>, <m>a</m>, <m>b</m>, and
-<m>n</m> are used.  This does not mean the midpoint rule is always exactly twice as accurate,
-but it explains why midpoint approximations often perform very well.</p>
+<m>n</m> are used.  The actual errors often follow this pattern, with opposite signs.  For <m>\int_0^1 e^{-x^2}\,dx</m> with <m>n=4</m>,
+the midpoint value was high by about <m>0.0019</m> and the trapezoidal value was low by about <m>0.0038</m>.</p>
+
+  <exercise xml:id="checkpoint-12-2-shrink-the-bound">
+        <title>Buying two more decimal places</title>
+        <statement>
+          <p>
+            With <m>n=10</m> subintervals, the trapezoidal error bound for a certain integral is <m>0.02</m>. Which is the smallest of these values of <m>n</m> that brings the bound down to <m>0.0002</m>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice>
+            <statement><p><m>n=20</m></p></statement>
+            <feedback><p>Doubling <m>n</m> divides the bound by <m>2^2=4</m>, which gives <m>0.005</m>. The target asks for division by <m>100</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>n=40</m></p></statement>
+            <feedback><p>This divides the bound by <m>4^2=16</m>, which gives <m>0.00125</m>. More subintervals are needed.</p></feedback>
+          </choice>
+          <choice correct="yes">
+            <statement><p><m>n=100</m></p></statement>
+            <feedback><p>Yes. Ten times as many subintervals divide the bound by <m>10^2=100</m>, and <m>0.02/100=0.0002</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>n=1000</m></p></statement>
+            <feedback><p>This would be needed if the bound were proportional to <m>1/n</m>. Here the bound is proportional to <m>1/n^2</m>, so <m>n=1000</m> divides it by <m>10{,}000</m>.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            By what factor must the bound shrink?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The bound contains <m>\frac1{n^2}</m>. If <m>n</m> is multiplied by <m>c</m>, by what number is the bound divided?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Compute the new bound for each listed <m>n</m>, starting from <m>0.02</m> at <m>n=10</m>. Choose the smallest <m>n</m> that reaches <m>0.0002</m>.
+          </p>
+        </hint>
+      </exercise>
 
   <paragraphs>
     <title>Idea of the proof</title>
 
-  <p>On a subinterval <m>[c,d]</m>, let <m>L</m> be the line through the endpoint values. For an interior point <m>x</m>, choose <m>C</m> so that <m>f(t)-L(t)-C(t-c)(t-d)</m> vanishes at <m>c,x,d</m>. Applying Rolle’s Theorem twice gives <m>C=f''(\xi)/2</m>. Hence <m>|f(x)-L(x)|\le K(x-c)(d-x)/2</m>. Integrating this bound, with <m>\Delta x=d-c</m>, shows that the one-interval trapezoid error is at most</p>
+  <p>On a subinterval <m>[c,d]</m>, let <m>L</m> be the line through the endpoint values. For an interior point <m>x</m>, choose <m>C</m> so that <m>f(t)-L(t)-C(t-c)(t-d)</m> vanishes at <m>c,x,d</m>. Applying Rolle’s Theorem twice gives <m>C=f''(\xi)/2</m>. Hence <m>|f(x)-L(x)|\le K(x-c)(d-x)/2</m>. With <m>\Delta x=d-c</m>, a direct calculation gives <m>\int_c^d(x-c)(d-x)\,dx=\frac{(\Delta x)^3}{6}</m>. So the one-interval trapezoid error is at most</p>
 
-  <p><me>\frac{K(\Delta x)^3}{12},</me></p>
+  <p><me>\frac{K(\Delta x)^3}{12}.</me></p>
 
-  <p>For the midpoint <m>m=(c+d)/2</m>, the quadratic remainder argument from <xref ref="subsec-newton-convergence-good-start" text="title"/> gives <m>|f(x)-f(m)-f'(m)(x-m)|\le K(x-m)^2/2</m>. The linear term integrates to zero by symmetry. Integrating the bound gives a one-interval midpoint error at most</p>
+  <p>For the midpoint <m>m=(c+d)/2</m>, the quadratic remainder argument from <xref ref="subsec-newton-convergence-good-start" text="title"/> gives <m>|f(x)-f(m)-f'(m)(x-m)|\le K(x-m)^2/2</m>. The linear term integrates to zero by symmetry. Since <m>\int_c^d(x-m)^2\,dx=\frac{(\Delta x)^3}{12}</m>, the one-interval midpoint error is at most</p>
 
   <p><me>\frac{K(\Delta x)^3}{24}.</me></p>
 
@@ -623,12 +814,10 @@ n\cdot \frac{K}{12}\left(\frac{b-a}{n}\right)^3
 
   <p>for the trapezoidal rule.  The midpoint calculation is the same, with <m>24</m> in place of
 <m>12</m>.</p>
-
-  <p>Both constants come from integrating the quadratic bounds just obtained.</p>
   </paragraphs>
 
   <example xml:id="ex-sec-12-2-midpoint-and-trapezoidal-rules-6">
-    <title>how many subintervals are enough?</title>
+    <title>How many midpoint rectangles guarantee an error below <m>0.0005</m>?</title>
     <p>Use the midpoint rule to approximate</p>
 
   <p><me>\int_0^1 e^{-x^2}\,dx</me></p>
@@ -645,7 +834,7 @@ n\cdot \frac{K}{12}\left(\frac{b-a}{n}\right)^3
 
   <p><me>f''(x)=(4x^2-2)e^{-x^2}.</me></p>
 
-  <p>On <m>[0,1]</m>, a simple bound is</p>
+  <p>On <m>[0,1]</m> the first factor lies between <m>-2</m> and <m>2</m>, and the second lies between <m>0</m> and <m>1</m>.  Therefore</p>
 
   <p><me>|f''(x)|\le 2.</me></p>
 
@@ -687,15 +876,73 @@ n=13
 
   <p>subintervals are enough to guarantee midpoint error less than <m>0.0005</m>.</p>
 
-  <p>The actual error may be smaller.  The bound is a guarantee, not a prediction of the exact
-error.</p>
+  <p>The bound is a guarantee, and the actual error may be smaller.  Here <m>M_{13}\approx0.747006</m>, with an
+error of about <m>0.0002</m>.  For the trapezoidal rule the same calculation asks for <m>\frac1{6n^2}&lt;0.0005</m>, so <m>n=19</m>.</p>
     </example>
+
+  <aside xml:id="aside-12-2-periodic-functions">
+    <title>When the humble trapezoidal rule wins</title>
+    <p>
+      Integrate a smooth function with period <m>2\pi</m> over one full period, for example
+    </p>
+    <p><me>I=\int_0^{2\pi}e^{\cos x}\,dx\approx7.9549265.</me></p>
+    <image width="62%">
+      <description><p>The graph of <m>e^{\cos x}</m> over one period, high at both ends and low in the middle, with four trapezoids joining the points at <m>0</m>, <m>\pi/2</m>, <m>\pi</m>, <m>3\pi/2</m>, and <m>2\pi</m>. The trapezoids run below the curve near the ends of the period and above it near the middle.</p></description>
+      <latex-image>
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.86\textwidth, height=0.46\textwidth,
+    xmin=0, xmax=6.8, ymin=0, ymax=3.2,
+    axis lines=left, xlabel={\(x\)}, ylabel={},
+    xtick={0,1.570796,3.141593,4.712389,6.283185},
+    xticklabels={\(0\),\(\frac{\pi}{2}\),\(\pi\),\(\frac{3\pi}{2}\),\(2\pi\)},
+    ytick={1,2,3}, grid=both,
+    grid style={line width=.1pt, draw=gray!25},
+]
+\addplot[fill=NavyBlue!15, draw=NavyBlue!60] coordinates
+  {(0,0) (0,2.71828) (1.570796,1) (1.570796,0)};
+\addplot[fill=NavyBlue!15, draw=NavyBlue!60] coordinates
+  {(1.570796,0) (1.570796,1) (3.141593,0.36788) (3.141593,0)};
+\addplot[fill=NavyBlue!15, draw=NavyBlue!60] coordinates
+  {(3.141593,0) (3.141593,0.36788) (4.712389,1) (4.712389,0)};
+\addplot[fill=NavyBlue!15, draw=NavyBlue!60] coordinates
+  {(4.712389,0) (4.712389,1) (6.283185,2.71828) (6.283185,0)};
+\addplot[very thick, domain=0:6.283185, samples=160] {exp(cos(deg(x)))};
+\addplot[only marks, mark=*, BrickRed] coordinates
+  {(0,2.71828) (1.570796,1) (3.141593,0.36788) (4.712389,1) (6.283185,2.71828)};
+\node at (axis cs:3.141593,1.9) {\(y=e^{\cos x}\)};
+\end{axis}
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      The two endpoint values agree, so <m>T_4</m> needs only four function values:
+    </p>
+    <p><me>T_4=\frac\pi2\left(e+1+e^{-1}+1\right)\approx7.98932.</me></p>
+    <p>
+      Its error is <m>0.034</m>. With <m>n=8</m> the error is <m>1.3\times10^{-6}</m>, and with <m>n=12</m> it is below <m>10^{-11}</m>. A <m>1/n^2</m> pattern would give only a ninefold improvement from <m>n=4</m> to <m>n=12</m>.
+    </p>
+    <p>
+      To see why, test <m>T_4</m> on pure waves, whose integrals are all <m>0</m>. At the points <m>0,\frac\pi2,\pi,\frac{3\pi}2</m> the samples are
+    </p>
+    <p><me>\begin{array}{c|cccc|c}
+ \amp 0 \amp \pi/2 \amp \pi \amp 3\pi/2 \amp \text{sum}\\
+\hline
+\cos x \amp 1 \amp 0 \amp -1 \amp 0 \amp 0\\
+\cos 2x \amp 1 \amp -1 \amp 1 \amp -1 \amp 0\\
+\cos 3x \amp 1 \amp 0 \amp -1 \amp 0 \amp 0\\
+\cos 4x \amp 1 \amp 1 \amp 1 \amp 1 \amp 4
+\end{array}</me></p>
+    <p>
+      The first wave to fool the rule is <m>\cos4x</m>. With <m>n</m> points it is <m>\cos nx</m>. Periodic functions can be written as sums of such waves, as <xref ref="sec-17-3-fourier-series-preview"/> explains. The smoother the function, the fainter its high-frequency waves. In <m>e^{\cos x}</m> they fade so fast that very little error remains.
+    </p>
+  </aside>
 
   <paragraphs>
     <title>Why the hypotheses matter</title>
 
-  <p>The error bounds above assume that <m>f''</m> is continuous and bounded on <m>[a,b]</m>.  If
-that fails, the formulas may not apply.</p>
+  <p>The error bounds above assume that <m>f''</m> is continuous on <m>[a,b]</m>, which makes it bounded there.
+Without a bound on <m>f''</m>, the formulas give no guarantee.</p>
 
   <p>For example,</p>
 
@@ -711,22 +958,21 @@ that fails, the formulas may not apply.</p>
 
   <p>for <m>x&gt;0</m>, and this becomes unbounded as <m>x\to0^+</m>.</p>
 
-  <p>The midpoint and trapezoidal rules can still be used to approximate the integral, but the
-standard <m>K</m>-bound above cannot be used on <m>[0,1]</m>, because there is no finite number
-<m>K</m> with</p>
+  <p>The midpoint and trapezoidal rules still approximate the integral.  The bounds above say
+nothing on <m>[0,1]</m>, because no finite number <m>K</m> satisfies</p>
 
   <p><me>|f''(x)|\le K</me></p>
 
   <p>on the whole interval.</p>
 
   <warning xml:id="warn-sec-12-2-midpoint-and-trapezoidal-rules-81">
-    <title>Warning</title>
-      <p>A numerical rule may still produce numbers when its error-bound hypotheses fail.</p>
-      <p>The formula for the guarantee is what fails, not necessarily the approximation itself.</p>
+    <title>A number without a guarantee</title>
+      <p>A numerical rule still produces a number when the hypotheses of its error bound fail.</p>
+      <p>The guarantee is lost.  The approximation itself may be good or poor.</p>
   </warning>
 
-  <p>This warning matters in applications.  Before using an error bound, check the interval,
-the continuity of the derivatives, and whether the integral is proper.</p>
+  <p>Before using an error bound, check the interval, the continuity of the derivatives, and
+whether the integral is proper.</p>
 
   <p>The midpoint and trapezoidal rules approximate a curve by flat or straight pieces.  The
 next rule asks a natural question:</p>
@@ -739,17 +985,56 @@ next rule asks a natural question:</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-12-2-error-bound-hypotheses">
-        <title>What does an error bound guarantee, and when does the formula fail?</title>
-        <statement>
+        <title>The square root on two intervals</title>
+        <introduction>
           <p>
-            The midpoint and trapezoidal bounds shrink like <m>1/n^2</m> and are controlled by a bound on <m>|f''|</m>. In your own words, why is a bound not a prediction of the exact error, and why can the rules still be used on <m>\int_0^1\sqrt{x}\,dx</m> even though those particular bounds do not apply?
+            For <m>f(x)=\sqrt x</m>, use <m>f''(x)=-\dfrac1{4x^{3/2}}</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Curvature measures how far the graph is from linear. If <m>f''</m> is unbounded, the guarantee fails. The approximation itself may still produce useful numbers.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find the smallest valid <m>K</m> on <m>[1,4]</m>, and use it to bound the error of <m>T_6</m> for <m>\int_1^4\sqrt x\,dx</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              <m>K</m> must be at least <m>|f''(x)|</m> for every <m>x</m> in the interval. At which end of <m>[1,4]</m> is <m>\frac1{4x^{3/2}}</m> largest?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Insert <m>K</m>, <m>b-a=3</m>, and <m>n=6</m> into <m>\frac{K(b-a)^3}{12n^2}</m>. The length is cubed, and <m>n</m> is squared.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For a check, compute <m>T_6</m> and the exact integral, which is <m>\frac{14}3</m>. The actual error must stay within your bound.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              On <m>[0,1]</m> the trapezoidal rule gives <m>T_4\approx0.6433</m>, and the exact value is <m>\frac23</m>. What is the error? Which step of the previous calculation breaks down on this interval?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Compute the error first. Write <m>\frac23</m> with four decimal places and subtract.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Then repeat the first step of the bound on the new interval. What happens to <m>f''(x)</m> as <m>x\to0^+</m>?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Separate two statements: how close <m>T_4</m> is, and what the bound can promise. Which of them depends on a finite <m>K</m>?
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>

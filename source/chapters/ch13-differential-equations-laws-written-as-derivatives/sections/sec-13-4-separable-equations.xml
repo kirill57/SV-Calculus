@@ -1,7 +1,7 @@
 <section xml:id="sec-13-4-separable-equations">
   <title>Separable equations</title>
 
-  <introduction><p>A separable differential equation has the form <m>y\prime=g(t)h(y)</m>. On intervals where <m>h(y)\ne0</m>, divide by <m>h(y)</m> and integrate to obtain an implicit relation between <m>t</m> and <m>y</m>. Check the zeros of <m>h</m> separately, since they may give equilibrium solutions lost by division.</p></introduction><subsection xml:id="subsec-separating-variables">
+  <introduction><p>A separable differential equation has the form <m>y'=g(t)h(y)</m>. On intervals where <m>h(y)\ne0</m>, divide by <m>h(y)</m> and integrate to obtain an implicit relation between <m>t</m> and <m>y</m>. Check the zeros of <m>h</m> separately, since they may give equilibrium solutions lost by division.</p></introduction><subsection xml:id="subsec-separating-variables">
     <title>Separating variables</title>
 
   <p>Start with the differential equation</p>
@@ -31,9 +31,13 @@ the current output <m>y</m>.</p>
 
   <p><me>|y|=e^C e^{x^2/2}.</me></p>
 
-  <p>The sign of <m>y</m> can be absorbed into the constant, so the nonzero solutions are</p>
+  <p>So <m>y=\pm e^C e^{x^2/2}</m>, and <m>\pm e^C</m> is a nonzero constant.  Calling this constant
+<m>C</m> again, we write the nonzero solutions as</p>
 
   <p><me>y=Ce^{x^2/2}.</me></p>
+
+  <p>The case <m>y=0</m>, which we set aside before dividing, is also a solution.  It corresponds to
+<m>C=0</m>.</p>
 
   <p>Now apply an initial condition.  If</p>
 
@@ -73,8 +77,7 @@ xy.</me></p>
 </me></p>
   </note>
 
-  <p>The separation notation is compact, but it is not meaningless symbol pushing.  It is the
-chain rule in disguise.</p>
+  <p>The separation notation is compact, and the chain rule justifies it.</p>
 
   <p>Suppose</p>
 
@@ -104,7 +107,49 @@ G'(x).</me></p>
 
   <p><me>H(y(x))=G(x)+C.</me></p>
 
-  <p>That is exactly what separation and integration produced.</p>
+  <p>This is the relation that separation and integration produced.</p>
+
+  <exercise xml:id="checkpoint-13-4-why-separation-works">
+        <title>The equation that will not separate</title>
+        <statement>
+          <p>
+            Three of these equations can be written in the form <m>y'=g(x)h(y)</m>. Which one cannot?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>y'=x+y</m></p></statement>
+            <feedback><p>Yes. If <m>x+y=g(x)h(y)</m>, then <m>g(0)h(0)=0</m>, so one of the two factors is zero. But <m>g(0)h(1)=1</m> and <m>g(1)h(0)=1</m> require both to be nonzero. The method of <xref ref="sec-13-6-first-order-linear-equations"/> solves this equation.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>y'=e^{x+y}</m></p></statement>
+            <feedback><p>The exponential turns the sum into a product: <m>e^{x+y}=e^xe^y</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>y'=xy+x</m></p></statement>
+            <feedback><p>Factor out <m>x</m>: <m>xy+x=x(y+1)</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>y'=\dfrac{1+x^2}{y}</m></p></statement>
+            <feedback><p>This is <m>(1+x^2)\cdot\frac1y</m>, a function of <m>x</m> times a function of <m>y</m>.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Try to write each right side as a function of <m>x</m> alone times a function of <m>y</m> alone.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Exponent rules and common factors both count as factoring. Try them on every equation before you decide.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For a product <m>g(x)h(y)</m>, the slope at <m>y=1</m> divided by the slope at <m>y=2</m> is the same for every <m>x</m>. Compute this ratio at <m>x=1</m> and <m>x=2</m> to test each equation.
+          </p>
+        </hint>
+      </exercise>
 
   <paragraphs>
     <title>Workflow</title>
@@ -134,8 +179,33 @@ G'(x).</me></p>
       </li>
     </ol></p>
 
-  <p>The last step is easy to forget and important.</p>
+  <p>The last step recovers solutions that the division excluded.  The next equation shows how
+much they can matter.</p>
   </paragraphs>
+
+  <exercise xml:id="checkpoint-13-4-logarithm-solution">
+        <title>Separate, solve, and check</title>
+        <statement>
+          <p>
+            Solve <m>y'=e^{x-y}</m> with <m>y(0)=\ln2</m>. Give <m>y</m> explicitly, state the interval on which the solution lives, and verify it by substitution.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Split <m>e^{x-y}</m> into an exponential in <m>x</m> and an exponential in <m>y</m>. Then separate the variables.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Integrate both sides, and let <m>y(0)=\ln2</m> fix the constant before you solve for <m>y</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For the interval, ask where the input of your logarithm is positive. For the check, differentiate your <m>y</m> and compare with <m>\frac{e^x}{e^y}</m>.
+          </p>
+        </hint>
+      </exercise>
 
   <paragraphs>
     <title>Warning: division can lose solutions</title>
@@ -180,15 +250,56 @@ that make that expression zero.  They often give equilibrium solutions.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-13-4-division-loses-solutions">
-        <title>Why can dividing by an expression involving <m>y</m> lose solutions?</title>
-        <statement>
-          <p>For <m>y\prime=y(1-y)</m>, dividing by <m>y(1-y)</m> excludes <m>y=0</m> and <m>y=1</m>. Explain why these are equilibrium solutions and how to check such excluded cases.</p>
-        </statement>
-        <hint>
+        <title>A starting value the formula cannot reach</title>
+        <introduction>
           <p>
-            Values that make the divided expression zero are candidates for equilibrium solutions. Check them separately before discarding them.
+            Consider <m>y'=2x(y-1)^2</m>.
           </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Separate and integrate to find a family of solutions containing a constant <m>C</m>. Then find the member with <m>y(0)=2</m> and the largest interval around <m>x=0</m> on which it is defined.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Divide by <m>(y-1)^2</m> to separate. The integral in <m>y</m> is a power rule with exponent <m>-2</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Solve for <m>y-1</m> by taking the reciprocal of the whole other side, constant included. Then use <m>y(0)=2</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The solution stops where its denominator is zero. Find the nearest such points on each side of <m>x=0</m>, and confirm that your formula gives <m>2</m> at <m>x=0</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Which single starting value <m>y(0)=y_0</m> is matched by no choice of <m>C</m>? What is the solution with that starting value?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Look at the fraction in your family. Its numerator is a nonzero constant. Which value can the fraction never take?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Translate that into a height <m>y</m> that the family never reaches. Compare it with the height you excluded when you divided by <m>(y-1)^2</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For a solution that starts at this height, compute the slope <m>2x(y-1)^2</m> there. Which function has this starting value and this slope at every <m>x</m>?
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -265,23 +376,9 @@ y(t)=y_0e^{kt}.
   </table>
 
 
-  <exercise xml:id="checkpoint-13-4-why-separation-works">
-        <title>What does it mean to separate variables?</title>
-        <statement>
-          <p>
-            Some equations can be rearranged so that all <m>y</m> factors sit with <m>dy</m> and all <m>x</m> factors sit with <m>dx</m>. In your own words, why does that rearrangement turn a differential equation into an integral statement, and what role does the Fundamental Theorem then play?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            After separation, both sides can be integrated. A law for a derivative becomes an integral relation, and then a solution curve.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-13-4-separable-equations-3">
-    <title>radioactive decay</title>
-    <p>A radioactive sample has mass <m>M(t)</m>, measured in grams, and satisfies</p>
+    <title>The half-life of a radioactive sample</title>
+    <p>A radioactive sample has mass <m>M(t)</m>, measured in grams with <m>t</m> in days, and satisfies</p>
 
   <p><me>M'=-0.03M,
 \qquad
@@ -291,7 +388,7 @@ M(0)=80.</me></p>
 
   <p><me>M(t)=80e^{-0.03t}.</me></p>
 
-  <p>The mass decays toward <m>0</m>, but never reaches <m>0</m> in finite time.</p>
+  <p>The mass decays toward <m>0</m> and stays positive at every finite time.</p>
 
   <p>To find the half-life, solve</p>
 
@@ -319,11 +416,12 @@ M(0)=80.</me></p>
 t\approx23.1.
 </me></p>
 
-  <p>The half-life is about <m>23.1</m> time units.</p>
+  <p>The half-life is about <m>23.1</m> days.  As a check, <m>M(23.1)=80e^{-0.693}\approx40.0</m> grams,
+half of the starting mass.</p>
     </example>
 
   <example xml:id="ex-sec-13-4-separable-equations-4">
-    <title>variable relative growth</title>
+    <title>A relative growth rate that keeps increasing</title>
     <p>Solve</p>
 
   <p><me>y'=ty,
@@ -348,8 +446,8 @@ y(0)=3.</me></p>
 y=3e^{t^2/2}.
 </me></p>
 
-  <p>Here the relative growth rate is not constant.  It is <m>t</m>.  The exponent is therefore the
-accumulated growth rate:</p>
+  <p>Here the relative growth rate changes with time: at time <m>t</m> it equals <m>t</m>.  The
+exponent is the accumulated growth rate:</p>
 
   <p><me>\int_0^t s\,ds=\frac{t^2}{2}.</me></p>
 
@@ -359,6 +457,30 @@ accumulated growth rate:</p>
 \text{amount}=\text{initial amount}\cdot e^{\text{accumulated relative rate}}.
 </me></p>
     </example>
+
+  <exercise xml:id="checkpoint-13-4-accumulated-relative-rate">
+        <title>A colony that grows, then shrinks</title>
+        <statement>
+          <p>
+            A colony of <m>500</m> insects has relative growth rate <m>0.1-0.02t</m> per week, so <m>y'=(0.1-0.02t)y</m> with <m>y(0)=500</m>. Find <m>y(t)</m>. When is the colony largest, and how large is it then? At what later time is it back to <m>500</m>?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Read <m>\frac{y'}{y}</m> as the relative growth rate. Integrate this rate from <m>0</m> to <m>t</m> to find the exponent of the solution.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Look for the time when <m>y'</m> changes from positive to negative. Since <m>y&gt;0</m>, the factor <m>0.1-0.02t</m> alone decides.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The colony is back to <m>500</m> when the exponent returns to zero. On the graph of the relative rate, the areas above and below the axis should cancel at that time.
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-cooling-and-mixing">
@@ -413,22 +535,9 @@ T(t)=T_s+(T_0-T_s)e^{-kt}.
 t\to\infty.</me></p>
 
 
-  <exercise xml:id="checkpoint-13-4-approach-to-equilibrium">
-        <title>Why do cooling and mixing share the same mathematical skeleton?</title>
-        <statement>
-          <p>
-            Equations of the form <m>Q'=-k(Q-Q_{\text{eq}})</m> appear for temperature, salt in a tank, and other adjustment models. In your own words, why does the quantity approach equilibrium exponentially, and why does it typically never reach that equilibrium in finite time?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            The remaining difference from equilibrium is multiplied by a decaying exponential. The difference can be made as small as desired, but the exponential is never exactly zero.
-          </p>
-        </hint>
-      </exercise>
 
   <example xml:id="ex-sec-13-4-separable-equations-5">
-    <title>coffee cooling</title>
+    <title>When does the coffee reach <m>40^\circ\text{C}</m>?</title>
     <p>A cup of coffee is initially</p>
 
   <p><me>80^\circ\text{C}.</me></p>
@@ -482,7 +591,7 @@ T(t)=20+60e^{-0.08t}.
   <figure xml:id="fig-cooling-separable">
     <caption>Newton’s law of cooling gives exponential approach to the surrounding temperature.</caption>
     <image width="75%">
-      <description><p>Newton’s law of cooling gives exponential approach to the surrounding temperature.</p></description><latex-image>
+      <description><p>A curve that starts at height <m>80</m>, falls steeply at first and then more slowly, and approaches a dotted horizontal line at <m>20</m>. A dashed horizontal line at <m>40</m> meets the curve at a dot labeled <m>t\approx13.7</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -511,11 +620,37 @@ T(t)=20+60e^{-0.08t}.
     </image>
   </figure>
 
-  <p>Mixing can produce the same kind of equation.</p>
     </example>
 
+  <aside xml:id="aside-13-4-milk-now-or-later">
+    <title>Milk now or milk later?</title>
+    <p>
+      Your coffee is at <m>90^\circ\text{C}</m>, the room is at <m>20^\circ\text{C}</m>, and the milk waits in the refrigerator at <m>5^\circ\text{C}</m>. A phone call will take ten minutes, and you want the drink as warm as possible afterward. Do you add the milk before the call or after it?
+    </p>
+    <p>
+      Suppose the final drink is <m>80\%</m> coffee and <m>20\%</m> milk, so mixing gives a weighted average of temperatures. Suppose also that Newton's law holds with <m>k=0.05</m> per minute in both cases, so ten minutes multiply the difference from the room by <m>e^{-0.5}\approx0.6065</m>.
+    </p>
+    <p>
+      Milk first: mixing gives <m>0.8(90)+0.2(5)=73</m>, and cooling gives
+    </p>
+    <p><me>20+53(0.6065)\approx52.1^\circ\text{C}.</me></p>
+    <p>
+      Milk last: cooling gives <m>20+70(0.6065)\approx62.46</m>, and mixing gives
+    </p>
+    <p><me>0.8(62.46)+0.2(5)\approx51.0^\circ\text{C}.</me></p>
+    <p>
+      Milk first wins by about a degree. Redo the calculation with letters. If the milk makes up a fraction <m>q</m> of the drink and has temperature <m>M</m>, everything cancels except
+    </p>
+    <p><me>(\text{milk first})-(\text{milk last})=q\,(T_s-M)\left(1-e^{-kt}\right).</me></p>
+    <p>
+      The starting temperature of the coffee is absent from the result. Milk colder than the room should go in at once, because the room then spends the ten minutes warming the milk's share of the drink. Milk at room temperature can go in at any time.
+    </p>
+  </aside>
+
+  <p>Mixing problems lead to the same kind of equation.</p>
+
   <example xml:id="ex-sec-13-4-separable-equations-6">
-    <title>flushing salt from a tank</title>
+    <title>Flushing salt from a tank</title>
     <p>A tank contains <m>100</m> liters of well-mixed salt water.  Initially there are <m>10</m> grams of
 salt in the tank.  Pure water flows in at <m>5</m> liters per minute, and the well-mixed
 solution flows out at the same rate.</p>
@@ -576,8 +711,8 @@ S(t)=10e^{-t/20}.
 t=20\ln10\approx46.1\text{ minutes}.
 </me></p>
 
-  <p>The tank never becomes perfectly salt-free in finite time, but the amount of salt can be
-made as small as desired.</p>
+  <p>Some salt remains at every finite time, and waiting long enough makes the amount as small as
+desired.</p>
 
   </example>
   <note xml:id="note-sec-13-4-separable-equations-118">
@@ -593,17 +728,142 @@ Q(t)=Q_{\text{eq}}+\bigl(Q(0)-Q_{\text{eq}}\bigr)e^{-kt}.
 
   <p>Cooling, charging circuits, simple mixing, and many adjustment models share this same
 mathematical skeleton.</p>
+
+  <exercise xml:id="checkpoint-13-4-approach-to-equilibrium">
+        <title>Equal times, equal factors</title>
+        <statement>
+          <p>
+            Juice at <m>4^\circ\text{C}</m> is left in a room at <m>24^\circ\text{C}</m>. After <m>10</m> minutes it has warmed to <m>12^\circ\text{C}</m>. Assuming Newton's law, predict its temperature after <m>20</m> minutes without finding <m>k</m>. Then find <m>k</m> and the time at which the juice reaches <m>23^\circ\text{C}</m>. Does the model ever give <m>24^\circ\text{C}</m>?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Follow the difference between the room and the juice. Under Newton's law it shrinks by the same factor in equal times.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Find the difference at the start and after <m>10</m> minutes, and the factor between them. The next ten minutes apply this factor again.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For <m>k</m>, set <m>e^{-10k}</m> equal to your factor. Then ask how large the difference is at <m>23^\circ\text{C}</m>. For the last question, can an exponential equal zero?
+          </p>
+        </hint>
+      </exercise>
+
+  <p>A draining tank obeys a different separable law, and it does reach its equilibrium.</p>
+
+  <example xml:id="ex-sec-13-4-water-clock">
+    <title>Building a water clock</title>
+    <p>
+      Water leaves a small hole at the bottom of a vessel. Torricelli's law says that the outflow is proportional to the square root of the depth <m>y</m> above the hole. Can falling water keep time?
+    </p>
+    <p>
+      <em>A cylinder.</em> The cross-section is constant, so the depth itself obeys <m>y'=-k\sqrt y</m>. Take <m>y(0)=36</m> cm and <m>k=0.2</m>, with <m>t</m> in minutes. Separating,
+    </p>
+    <p><me>\frac{dy}{\sqrt y}=-0.2\,dt,
+\qquad
+2\sqrt y=12-0.2t,
+\qquad
+y=(6-0.1t)^2.</me></p>
+    <p>
+      The tank is empty at <m>t=60</m> minutes. At <m>t=30</m>, half of the time, the depth is <m>3^2=9</m> cm, only a quarter of the original. The level falls fast at first and slowly at the end, so equal marks on the side would not measure equal times.
+    </p>
+    <p>
+      Check: <m>y'=2(6-0.1t)(-0.1)=-0.2(6-0.1t)</m>, which equals <m>-0.2\sqrt y</m> as long as <m>6-0.1t\ge0</m>. After <m>t=60</m> the formula would rise again, and the true solution stays at the equilibrium <m>y=0</m>, the value that was excluded when we divided by <m>\sqrt y</m>.
+    </p>
+    <p>
+      <em>A better shape.</em> Let the vessel have circular cross-sections, with radius <m>x</m> at height <m>y</m>. When the level changes by a small amount <m>dy</m>, the volume of water changes by <m>\pi x^2\,dy</m>, so
+    </p>
+    <p><me>\pi x^2\,\frac{dy}{dt}=-K\sqrt y.</me></p>
+    <p>
+      We want the level to fall at a constant rate, <m>dy/dt=-c</m>. Substitute and solve for <m>y</m>:
+    </p>
+    <p><me>\pi x^2c=K\sqrt y,
+\qquad
+y=\left(\frac{\pi c}{K}\right)^2x^4.</me></p>
+    <p>
+      A bowl whose profile is <m>y=ax^4</m> is a clock with evenly spaced marks. One of the oldest surviving water clocks, from the temple of Karnak in Egypt and dated to the 14th century BCE, has sloping sides, which already make the fall more even than a cylinder would.
+    </p>
+    <figure xml:id="fig-water-clock">
+      <caption>Water levels at ten-minute intervals.  In a cylinder the marks crowd together near the bottom.  In a bowl with profile <m>y=ax^4</m> they are evenly spaced.</caption>
+      <image width="75%">
+        <description><p>Two vessels side by side with water levels marked every ten minutes from 0 to 60. In the cylinder on the left the gaps between levels shrink toward the bottom. In the bowl on the right, which has a flat bottom and steep sides, the levels are equally spaced.</p></description>
+        <latex-image>
+\begin{tikzpicture}[every node/.style={font=\small}]
+\begin{scope}
+\fill[NavyBlue!12] (-1.1,0) rectangle (1.1,3.6);
+\foreach \i in {0,1,2,3,4,5} {
+  \pgfmathsetmacro{\h}{3.6*(1-\i/6)*(1-\i/6)}
+  \draw[NavyBlue,thick] (-1.1,\h) -- (1.1,\h);
+}
+\draw[very thick] (-1.1,4) -- (-1.1,0) -- (-0.08,0);
+\draw[very thick] (0.08,0) -- (1.1,0) -- (1.1,4);
+\foreach \i/\l in {0/0,1/10,2/20,3/30,4/40} {
+  \pgfmathsetmacro{\h}{3.6*(1-\i/6)*(1-\i/6)}
+  \node[right] at (1.15,\h) {\(\l\)};
+}
+\node[right] at (1.15,0) {\(60\)};
+\node[below] at (0,-0.35) {cylinder};
+\end{scope}
+\begin{scope}[xshift=5.6cm]
+\fill[NavyBlue!12] plot[domain=-1.6:1.6,samples=80] (\x,{3.6*(\x/1.6)^4}) -- cycle;
+\foreach \i in {0,1,2,3,4,5} {
+  \pgfmathsetmacro{\h}{3.6*(1-\i/6)}
+  \pgfmathsetmacro{\w}{1.6*sqrt(sqrt(1-\i/6))}
+  \draw[NavyBlue,thick] (-\w,\h) -- (\w,\h);
+}
+\draw[very thick] plot[domain=-1.643:-0.08,samples=80] (\x,{3.6*(\x/1.6)^4});
+\draw[very thick] plot[domain=0.08:1.643,samples=80] (\x,{3.6*(\x/1.6)^4});
+\foreach \i/\l in {0/0,1/10,2/20,3/30,4/40,5/50,6/60} {
+  \pgfmathsetmacro{\h}{3.6*(1-\i/6)}
+  \node[right] at (1.75,\h) {\(\l\)};
+}
+\node[below] at (0,-0.35) {profile \(y=ax^4\)};
+\end{scope}
+\end{tikzpicture}
+        </latex-image>
+      </image>
+    </figure>
+  </example>
+
+  <exercise xml:id="checkpoint-13-4-half-empty-tank">
+        <title>When is the tank half empty?</title>
+        <statement>
+          <p>
+            A cylindrical tank drains by Torricelli's law and is empty after <m>60</m> minutes, so its depth is <m>y=y_0\left(1-\frac{t}{60}\right)^2</m>. When is half of the water gone? Compare with a tank whose depth decays exponentially and also has <m>1\%</m> of its water left after <m>54</m> minutes: does that tank ever become empty?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            In a cylinder the volume is proportional to the depth. Which fraction must <m>\left(1-\frac t{60}\right)^2</m> equal?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Take square roots before you solve for <m>t</m>, and keep the root that gives a time between <m>0</m> and <m>60</m> minutes.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The tank drains fastest when it is full, so your time should be under <m>30</m> minutes. For the comparison, follow both tanks after minute <m>54</m>: which depth formula can equal zero?
+          </p>
+        </hint>
+      </exercise>
     </subsection>
 
   <subsection xml:id="subsec-implicit-solutions-separable">
     <title>Implicit solutions</title>
 
-  <p>Separation does not always lead to a clean formula</p>
+  <p>Separation often leads to a formula</p>
 
   <p><me>y=\text{something involving }x.</me></p>
 
-  <p>Sometimes the best answer is an equation that <m>x</m> and <m>y</m> satisfy together.  Such an
-answer is called an implicit solution.</p>
+  <p>Sometimes the integrated equation is hard to solve for <m>y</m>, and the best answer is the
+equation that <m>x</m> and <m>y</m> satisfy together.  Such an answer is called an implicit
+solution.</p>
 
   <p>Consider</p>
 
@@ -637,8 +897,9 @@ y(0)=0.</me></p>
 y+\frac{y^3}{3}=\frac{x^2}{2}.
 </me></p>
 
-  <p>This equation is a perfectly meaningful solution.  It tells us which points <m>(x,y)</m>
-lie on the solution curve.</p>
+  <p>This equation describes the solution completely: it tells us which points <m>(x,y)</m>
+lie on the solution curve.  For each <m>x</m> there is exactly one such <m>y</m>, because
+<m>y+y^3/3</m> is an increasing function of <m>y</m> that takes every real value.</p>
 
   <p>We can also check it without solving for <m>y</m>.  Differentiate both sides with respect to
 <m>x</m>:</p>
@@ -659,7 +920,7 @@ lie on the solution curve.</p>
 
   <p><me>y'=\frac{x}{1+y^2}.</me></p>
 
-  <p>So the implicit equation really does describe a solution of the differential equation.</p>
+  <p>So the implicit equation describes a solution of the differential equation.</p>
 
   <note xml:id="note-sec-13-4-separable-equations-119">
     <title>Implicit solution</title>
@@ -670,7 +931,7 @@ leave <m>x</m> and <m>y</m> tied together.</p>
   </note>
 
   <example xml:id="ex-sec-13-4-separable-equations-7">
-    <title>a family of hyperbolas</title>
+    <title>Choosing a branch of a hyperbola</title>
     <p>Solve</p>
 
   <p><me>y'=\frac{x}{y},
@@ -721,16 +982,15 @@ y=\sqrt{x^2+4}.
 
   <p><me>y'=\frac{x}{y}</me></p>
 
-  <p>does not make sense when <m>y=0</m>.  The selected branch never reaches <m>y=0</m>, so the
-solution stays safely inside the domain of the equation.</p>
+  <p>is undefined where <m>y=0</m>.  On the selected branch <m>y\ge2</m>, so the solution stays inside
+the domain of the equation for every <m>x</m>.</p>
     </example>
 
   <paragraphs>
     <title>Domains still matter</title>
 
-  <p>Solving a differential equation is not just manipulating symbols until a formula appears.
-A solution must live on an interval where the function is differentiable and the equation
-makes sense.</p>
+  <p>A solution is a function on an interval.  On that interval the function must be
+differentiable and the equation must make sense.</p>
 
   <p>For</p>
 
@@ -748,7 +1008,7 @@ makes sense.</p>
 
   <p><me>x=0.</me></p>
 
-  <p>A formula without a domain is not yet a complete solution.</p>
+  <p>A complete answer gives the formula and its interval.</p>
 
   <note xml:id="note-sec-13-4-separable-equations-120">
     <title>What separable equations give us</title>
@@ -757,25 +1017,64 @@ chapter back to the Fundamental Theorem:</p>
         <p><em>a law for a derivative <m>\Longrightarrow</m> an integral relation <m>\Longrightarrow</m> a solution curve.</em></p>
   </note>
 
-  <p>The next separable model has two equilibrium solutions instead of one.  It grows almost
-exponentially at first, slows as it approaches a limit, and has a characteristic
-slow–fast–slow shape.</p>
+  <p>The next separable model has two equilibrium solutions.  A small starting value grows almost
+exponentially at first and then slows as it approaches a limit, so its graph climbs slowly,
+then quickly, then slowly again.</p>
 
   <p>That model is the logistic equation.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-13-4-implicit-and-domain">
-        <title>When is an implicit equation a legitimate solution?</title>
-        <statement>
+        <title>Follow the curve through one point</title>
+        <introduction>
           <p>
-            Separation may produce a relation such as <m>y+y^3/3=x^2/2</m> instead of a formula <m>y=f(x)</m>. In your own words, why can that still be a solution, and why is a formula without a domain still incomplete?
+            Consider <m>y'=-\dfrac xy</m> with <m>y(3)=-4</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Differentiating the implicit relation can recover the differential equation. A solution must live on an interval where the function is differentiable and the original equation makes sense.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Separate and integrate to find an implicit solution. Check it by differentiating implicitly.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Multiply by <m>y</m> and by <m>dx</m> so that each variable has its own side.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Integrate both sides, clear the fractions, and let the point <m>(3,-4)</m> fix the constant.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              To check, differentiate your equation with <m>y</m> as a function of <m>x</m> and solve for <m>y'</m>. The original equation should return.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Which part of this curve is the solution? Write it as a function of <m>x</m>, state its interval, and explain why the interval stops where it does.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Solving for <m>y</m> brings in a square root with two possible signs. The starting value selects one.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Find where the input of the square root reaches zero. What is <m>y</m> there, and what happens to <m>-\frac xy</m>?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check that your function gives <m>-4</m> at <m>x=3</m> and that <m>x=3</m> lies inside your interval.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>

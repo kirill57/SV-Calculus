@@ -1,13 +1,15 @@
 # Single-Variable Calculus: PreTeXt edition
 
-The latest complete source and live-HTML audit is documented in [qa/AUDIT-2026-10-17.md](qa/AUDIT-2026-10-17.md), with detailed correction journals and validation receipts. The [live book](https://kirill57.github.io/SV-Calculus/single-variable-calculus.html) records its published source commit in [audit-build.json](https://kirill57.github.io/SV-Calculus/audit-build.json).
+The latest language, checkpoint, and enrichment audit is documented in [qa/AUDIT-2026-12-22.md](qa/AUDIT-2026-12-22.md); its writing rules are in [STYLE-GUIDE.md](STYLE-GUIDE.md).
+
+The previous complete source and live-HTML audit is documented in [qa/AUDIT-2026-10-17.md](qa/AUDIT-2026-10-17.md), with detailed correction journals and validation receipts. The [live book](https://kirill57.github.io/SV-Calculus/single-variable-calculus.html) records its published source commit in [audit-build.json](https://kirill57.github.io/SV-Calculus/audit-build.json).
 
 The earlier audit is retained in [qa/PRETEXT-AUDIT-REPORT.md](qa/PRETEXT-AUDIT-REPORT.md). The ten selected additions are documented in [qa/SELECTED-TOPICS-REPORT.md](qa/SELECTED-TOPICS-REPORT.md), and the subsequent language revisions in [qa/LANGUAGE-AUDIT.md](qa/LANGUAGE-AUDIT.md). [qa/MISSING-TOPICS.md](qa/MISSING-TOPICS.md) lists the four remaining proposals. The separate original LaTeX edition was preserved.
 
 
 The main source file is `source/main.ptx`.  This includes the other chapters of the book.
 
-To compile the book as an accessible website, run `pretext build web` in a terminal from any directory of this project.
+To compile the book as an accessible website, run `pretext build web` in a terminal from any directory of this project. If the build stops with "Unicode strings with encoding declaration are not supported", run `python tools/ptx.py build web` from the project root instead; [tools/ptx.py](tools/ptx.py) explains why.
 
 To preview your output, run `pretext view web`.
 

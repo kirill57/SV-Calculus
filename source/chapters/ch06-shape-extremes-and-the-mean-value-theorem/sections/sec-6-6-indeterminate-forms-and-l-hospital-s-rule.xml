@@ -3,7 +3,7 @@
   <title>Indeterminate forms and l’Hospital’s Rule</title>
 
   <introduction><p>The last section used limits to find asymptotes and end behavior.  Some of those limits
-can be read from algebra.  Others resist direct substitution.</p>
+can be read from algebra.  In others, direct substitution gives no value.</p>
 
   <p>Consider</p>
 
@@ -13,10 +13,10 @@ can be read from algebra.  Others resist direct substitution.</p>
 
   <p><me>\frac{\ln 1}{1-1}=\frac00.</me></p>
 
-  <p>That expression is not a number.  It is a warning: both numerator and denominator
-are approaching <m>0</m>, and we need more information.</p>
+  <p>The symbol <m>\frac00</m> has no value.  It records that the numerator and the denominator
+both approach <m>0</m>, so the limit depends on how fast each one does.</p>
 
-  <p>The derivative gives that information.</p>
+  <p>Derivatives measure those speeds.</p>
 
   </introduction><subsection xml:id="subsec-forms-zero-zero-infty-infty">
     <title>The forms <m>0/0</m> and <m>\infty/\infty</m></title>
@@ -31,7 +31,7 @@ g(x)\to0.</me></p>
 
   <p><me>\frac{f(x)}{g(x)}</me></p>
 
-  <p>may approach many different things.</p>
+  <p>can approach any number, grow without bound, or have no limit at all.</p>
 
   <p>For example, as <m>x\to0</m>,</p>
 
@@ -45,10 +45,10 @@ g(x)\to0.</me></p>
 
   <p><me>\frac{5x}{x}\to5.</me></p>
 
-  <p>All four quotients have the formal shape <m>0/0</m>, but their limits behave differently.</p>
+  <p>All four quotients have the form <m>0/0</m>, and the four results are different.</p>
 
   <p><me>
-0/0 \text{ is not an answer.  It is a signal that more work is needed.}
+\text{The form } 0/0 \text{ says: compare how fast the two parts approach } 0.
 </me></p>
 
   <p>A quotient has the indeterminate form <m>\infty/\infty</m> if</p>
@@ -57,7 +57,7 @@ g(x)\to0.</me></p>
 \qquad\text{and}\qquad
 |g(x)|\to\infty.</me></p>
 
-  <p>Again, the form alone does not decide the limit.</p>
+  <p>Again, the form alone leaves the limit open.</p>
 
   <p>As <m>x\to\infty</m>,</p>
 
@@ -69,19 +69,29 @@ g(x)\to0.</me></p>
 
   <p><me>\frac{x^2}{x}\to\infty.</me></p>
 
-  <p>The numerator and denominator both grow without bound in all three examples, but
-the ratios are different.</p>
+  <p>The numerator and denominator both grow without bound in all three examples, and
+the ratios behave in three different ways.</p>
 
   <exercise xml:id="checkpoint-6-6-indeterminate-is-a-signal">
-        <title>Why is the form <m>0/0</m> a signal rather than an answer?</title>
+        <title>One form, four outcomes</title>
         <statement>
           <p>
-            Direct substitution can produce <m>0/0</m> or <m>\infty/\infty</m>. In your own words, why does that form not decide the limit, and what does it mean to say that many different limits can share the same formal shape?
+            Construct four quotients <m>\dfrac{f(x)}{g(x)}</m> in which <m>f(x)\to0</m> and <m>g(x)\to0</m> as <m>x\to0</m>. Make the first approach <m>7</m>, the second approach <m>0</m>, and the third tend to <m>+\infty</m> from both sides. Make the fourth have different limits from the left and from the right.
           </p>
         </statement>
         <hint>
           <p>
-            Compare <m>x/x</m>, <m>x^2/x</m>, and <m>x/x^2</m> as <m>x\to0</m>. The algebra of the ratio, not the shared vanishing, decides the limit.
+            Start with quotients of powers of <m>x</m>. Cancel, and look at the power that is left over.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            A constant multiple controls a finite limit. For the third quotient, the leftover power in the denominator must have the same sign on both sides of <m>0</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For the fourth, use a function whose formula changes at <m>0</m>, such as <m>|x|</m>. Then confirm that every numerator and every denominator approaches <m>0</m>.
           </p>
         </hint>
       </exercise>
@@ -101,7 +111,7 @@ the ratios are different.</p>
 \qquad
 1-1=0.</me></p>
 
-  <p>But near <m>x=1</m>, local linear approximation says</p>
+  <p>Near <m>x=1</m>, local linear approximation says</p>
 
   <p><me>\ln x
 \approx
@@ -119,24 +129,25 @@ the ratios are different.</p>
 
   <p><me>\ln x\approx x-1.</me></p>
 
-  <p>So the quotient should satisfy</p>
+  <p>So for <m>x</m> near <m>1</m>,</p>
 
   <p><me>\frac{\ln x}{x-1}\approx \frac{x-1}{x-1}=1.</me></p>
 
-  <p>Thus</p>
+  <p>This suggests</p>
 
   <p><me>\lim_{x\to1}\frac{\ln x}{x-1}=1.</me></p>
 
+  <p>A numerical check agrees: at <m>x=1.01</m> the quotient is about <m>0.995</m>.</p>
+
   <p>This is the idea behind l’Hospital’s Rule.</p>
 
-  <p>When both functions vanish at the same point, their leading linear parts may decide
-the limiting ratio:</p>
+  <p>When both functions are zero at the same point <m>a</m>, their linear approximations there are</p>
 
   <p><me>f(x)\approx f'(a)(x-a),</me></p>
 
   <p><me>g(x)\approx g'(a)(x-a).</me></p>
 
-  <p>Then</p>
+  <p>The common factor <m>x-a</m> cancels, and the ratio of the slopes is left:</p>
 
   <p><me>\frac{f(x)}{g(x)}
 \approx
@@ -144,18 +155,68 @@ the limiting ratio:</p>
 =
 \frac{f'(a)}{g'(a)}.</me></p>
 
-  <p>This reasoning is not a proof in every case, because sometimes the first derivatives
-also vanish or the point is approached from infinity.  But it gives the right reason for
-the rule.</p>
+  <p>When <m>g'(a)\neq0</m>, one line makes this exact.  Since <m>f(a)=g(a)=0</m>, for <m>x\neq a</m> near <m>a</m>,</p>
+
+  <p><me>\frac{f(x)}{g(x)}
+=
+\frac{\dfrac{f(x)-f(a)}{x-a}}{\dfrac{g(x)-g(a)}{x-a}}
+\longrightarrow
+\frac{f'(a)}{g'(a)}
+\qquad\text{as }x\to a.</me></p>
+
+  <p>The rule in the next subsection covers more: cases where the first derivatives are also zero, cases where both functions grow without bound, and limits as <m>x\to\pm\infty</m>.</p>
 
   <exercise xml:id="checkpoint-6-6-derivatives-reveal-ratio">
-        <title>Why can derivatives reveal a limiting ratio?</title>
-        <statement>
+        <title>A limit from two slopes</title>
+        <introduction>
           <p>
-            When both <m>f</m> and <m>g</m> vanish at the same point, their leading linear parts may decide the quotient. In your own words, why does local linear approximation suggest that <m>f/g</m> behaves like <m>f'/g'</m> near that point, and why is that the idea behind l’Hospital’s Rule?
+            Two differentiable functions satisfy <m>f(2)=0</m>, <m>g(2)=0</m>, <m>f'(2)=6</m>, and <m>g'(2)=-3</m>. No formulas are given.
           </p>
-        </statement>
-        <hint><p>If <m>f(a)=g(a)=0</m> and <m>g\prime(a)\ne0</m>, the local linear models have the common factor <m>x-a</m>, leaving the ratio of slopes. This explains the simplest case; l’Hospital’s Rule handles other cases under its stated hypotheses.</p></hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Use tangent lines to estimate <m>f(2.01)</m> and <m>g(2.01)</m>, and estimate their ratio. Then find <m>\lim_{x\to2}\dfrac{f(x)}{g(x)}</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Write the tangent line to each function at <m>x=2</m>. Both lines pass through height <m>0</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Substitute <m>x=2.01</m> into each line, then divide. Watch what happens to the small step <m>0.01</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Repeat with <m>x=2.001</m>. The ratio should stay the same, and l’Hospital’s Rule should confirm it.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Change one fact: now <m>f(2)=1</m>. What happens to <m>\dfrac{f(x)}{g(x)}</m> as <m>x\to2^+</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Look at the form first. What does the numerator approach now, and what does the denominator approach?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For <m>x</m> slightly larger than <m>2</m>, use <m>g'(2)</m> to find the sign of <m>g(x)</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Estimate the quotient at <m>x=2.01</m> and at <m>x=2.001</m> with the tangent line for <m>g</m>. Watch both the sign and the size.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -167,7 +228,7 @@ the rule.</p>
     <title>l’Hospital’s Rule</title>
       <p>Suppose <m>f</m> and <m>g</m> are differentiable near <m>a</m>, except possibly at <m>a</m>, and suppose</p>
         <p><me>g'(x)\neq0</me></p>
-      <p>near <m>a</m>.  If</p>
+      <p>for every <m>x\neq a</m> near <m>a</m>.  If</p>
         <p><me>\lim_{x\to a}f(x)=0
 \qquad\text{and}\qquad
 \lim_{x\to a}g(x)=0,</me></p>
@@ -175,7 +236,7 @@ the rule.</p>
         <p><me>|f(x)|\to\infty
 \qquad\text{and}\qquad
 |g(x)|\to\infty,</me></p>
-      <p>then, provided the limit on the right exists,</p>
+      <p>then, provided the limit on the right exists as a finite number or is <m>\infty</m> or <m>-\infty</m>,</p>
         <p><me>
 \lim_{x\to a}\frac{f(x)}{g(x)}
 =
@@ -185,14 +246,13 @@ the rule.</p>
 <m>x\to-\infty</m>, when the corresponding hypotheses hold.</p>
   </note>
 
-  <p>The rule says that, for the indeterminate forms <m>0/0</m> and <m>\infty/\infty</m>, we may
-replace the ratio of functions by the ratio of derivatives.</p>
+  <p>For the indeterminate forms <m>0/0</m> and <m>\infty/\infty</m>, we may
+replace the ratio of functions by the ratio of derivatives.  Differentiate the numerator and the denominator separately; the quotient rule plays no part here.</p>
 
-  <p>It does <em>not</em> say that every quotient has the same limit as the quotient of its
-derivatives.</p>
+  <p>The form has to be checked first.  For a quotient of any other form, the ratio of derivatives can have a different limit, as we will see at the end of the section.</p>
 
   <example xml:id="ex-sec-6-6-indeterminate-forms-and-l-hospital-s-rule-1">
-    <title>Example</title>
+    <title>The slope of <m>e^x</m> at <m>0</m>, seen again</title>
     <p>Find</p>
 
   <p><me>\lim_{x\to0}\frac{e^x-1}{x}.</me></p>
@@ -220,10 +280,12 @@ derivatives.</p>
   <p><me>e^x\approx1+x</me></p>
 
   <p>near <m>x=0</m>.</p>
+
+  <p>The order of the logic matters here.  This limit is the derivative of <m>e^x</m> at <m>0</m>, and <xref ref="sec-5-6-derivatives-of-exponential-and-logarithmic-functions"/> needed its value to find the derivative of <m>e^x</m> in the first place.  In the same way, the rule gives <m>\lim_{x\to0}\frac{\sin x}{x}=\lim_{x\to0}\cos x=1</m>, a limit on which the derivative of the sine is built.  For these two limits the rule is a way to recall the value, and the proof is the earlier one.</p>
     </example>
 
   <example xml:id="ex-sec-6-6-indeterminate-forms-and-l-hospital-s-rule-2">
-    <title>Example</title>
+    <title>Applying the rule twice to <m>\frac{1-\cos x}{x^2}</m></title>
     <p>Find</p>
 
   <p><me>\lim_{x\to0}\frac{1-\cos x}{x^2}.</me></p>
@@ -248,12 +310,12 @@ derivatives.</p>
 \lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12.
 </me></p>
 
-  <p>The first application did not finish the problem.  It made a new quotient.  Since the
-new quotient was still indeterminate, a second application was allowed.</p>
+  <p>The first application produced a new quotient.  Since the
+new quotient also had the form <m>0/0</m>, a second application was allowed.  At <m>x=0.1</m> the original quotient is about <m>0.4996</m>, close to the limit.</p>
     </example>
 
   <example xml:id="ex-sec-6-6-indeterminate-forms-and-l-hospital-s-rule-3">
-    <title>Example</title>
+    <title>An exponential outruns a square</title>
     <p>Find</p>
 
   <p><me>\lim_{x\to\infty}\frac{x^2}{e^x}.</me></p>
@@ -279,8 +341,50 @@ Apply l’Hospital’s Rule:</p>
 \lim_{x\to\infty}\frac{x^2}{e^x}=0.
 </me></p>
 
-  <p>The exponential eventually outruns the polynomial.</p>
+  <p>Two differentiations turn the square into a constant and leave the exponential unchanged.</p>
     </example>
+
+  <example xml:id="ex-6-6-air-resistance-fading">
+    <title>Letting air resistance fade to zero</title>
+    <p>
+      An object is dropped from rest. In a simple model with air resistance, its downward velocity after <m>t</m> seconds is
+    </p>
+    <p><me>v=\frac{9.8\left(1-e^{-kt}\right)}{k}\text{ meters per second},</me></p>
+    <p>
+      where the constant <m>k>0</m> measures the strength of the resistance. Without air, the velocity is <m>9.8t</m>. A good model should agree with this as the resistance fades. At <m>k=0</m> the formula reads <m>\frac00</m>, so we take a limit.
+    </p>
+    <p>
+      Fix the time <m>t</m> and treat <m>k</m> as the variable. The form is <m>0/0</m>. Differentiating the numerator and the denominator with respect to <m>k</m> gives
+    </p>
+    <p><me>\lim_{k\to0^+}\frac{9.8\left(1-e^{-kt}\right)}{k}
+=
+\lim_{k\to0^+}\frac{9.8\,t\,e^{-kt}}{1}
+=
+9.8\,t.</me></p>
+    <p>
+      The models agree. For a numerical check, take <m>t=2</m> seconds and <m>k=0.01</m>: the formula gives about <m>19.4</m> meters per second, just below <m>9.8\cdot2=19.6</m>, as it should with a little resistance.
+    </p>
+  </example>
+
+  <aside xml:id="aside-6-6-rule-that-was-bought">
+    <title>The rule that was bought</title>
+    <p>
+      In 1694 the Marquis de l’Hospital, a French nobleman and a capable mathematician, offered the young Johann Bernoulli <m>300</m> livres a year. In return Bernoulli would work on the problems that the marquis sent him, report his discoveries, and keep them from everyone else. Two years later l’Hospital published <em>Analyse des infiniment petits</em>, the first textbook of differential calculus. It contained the rule for <m>0/0</m>. The preface thanked the Bernoulli brothers in general terms. After l’Hospital died, Johann Bernoulli claimed the rule as his own, and their letters, printed in 1955, bore him out.
+    </p>
+    <p>
+      The book’s first example of the rule looks forbidding. With the marquis’s constant <m>a</m> set equal to <m>1</m>, it asks for
+    </p>
+    <p><me>\lim_{x\to1}\frac{\sqrt{2x-x^4}-\sqrt[3]{x}}{1-x^{3/4}}.</me></p>
+    <p>
+      At <m>x=1</m> the numerator is <m>1-1</m> and the denominator is <m>1-1</m>. Differentiate each one:
+    </p>
+    <p><me>\frac{d}{dx}\left(\sqrt{2x-x^4}-x^{1/3}\right)=\frac{2-4x^3}{2\sqrt{2x-x^4}}-\frac{1}{3x^{2/3}}
+\;\longrightarrow\;-1-\frac13=-\frac43,</me></p>
+    <p><me>\frac{d}{dx}\left(1-x^{3/4}\right)=-\frac{3}{4x^{1/4}}\;\longrightarrow\;-\frac34.</me></p>
+    <p>
+      The limit is <m>\left(-\frac43\right)\div\left(-\frac34\right)=\frac{16}{9}</m>. Two derivatives have replaced a long struggle with the roots.
+    </p>
+  </aside>
   </subsection>
 
   <subsection xml:id="subsec-lhospital-proof-idea">
@@ -292,7 +396,7 @@ form uses a slightly stronger version called Cauchy’s Mean Value Theorem.</p>
   <theorem xml:id="thm-sec-6-6-indeterminate-forms-and-l-hospital-s-rule-104">
     <title>Cauchy’s Mean Value Theorem</title>
     <statement>
-      <p><m>a&lt;b</m>.</p><p>Assume <m>f</m> and <m>g</m> are continuous on <m>[a,b]</m> and differentiable on <m>(a,b)</m>.
+      <p>Let <m>a&lt;b</m>, and assume <m>f</m> and <m>g</m> are continuous on <m>[a,b]</m> and differentiable on <m>(a,b)</m>.
 Then there is some <m>c\in(a,b)</m> such that</p>
         <p><me>\bigl(f(b)-f(a)\bigr)g'(c)
 =
@@ -325,23 +429,23 @@ Then there is some <m>c\in(a,b)</m> such that</p>
 
   <p><me>H'(c)=0.</me></p>
 
-  <p>Differentiating <m>H</m> gives exactly</p>
+  <p>Differentiating <m>H</m> and using <m>H'(c)=0</m> gives</p>
 
   <p><me>\bigl(f(b)-f(a)\bigr)g'(c)
 =
 \bigl(g(b)-g(a)\bigr)f'(c).</me></p>
 
-  <p>That is Cauchy’s theorem.</p>
+  <p>This is Cauchy’s theorem.  The choice <m>g(x)=x</m> gives back the Mean Value Theorem.</p>
   </paragraphs>
 
   <paragraphs>
     <title>How it proves the <m>0/0</m> case</title>
 
-  <p>In the finite-input <m>0/0</m> case, extend the functions to <m>a</m>, if necessary, by their limits. They are then continuous at <m>a</m>, with</p>
+  <p>In the finite-input <m>0/0</m> case, the values of <m>f</m> and <m>g</m> at <m>a</m> have no effect on the limit. Set them equal to the limits there:</p>
 
-  <p><me>f(a)=0, \qquad g(a)=0,</me></p>
+  <p><me>f(a)=0, \qquad g(a)=0.</me></p>
 
-  <p>and <m>x</m> is close to <m>a</m>.  Apply Cauchy’s Mean Value Theorem on the interval
+  <p>Both functions are then continuous at <m>a</m>.  Take <m>x\neq a</m> close to <m>a</m>.  Since <m>g'</m> has no zero between <m>a</m> and <m>x</m>, Rolle’s Theorem rules out <m>g(x)=g(a)</m>, so <m>g(x)\neq0</m> and the quotients below are defined.  Apply Cauchy’s Mean Value Theorem on the interval
 from <m>a</m> to <m>x</m>.  There is a point <m>c</m> between <m>a</m> and <m>x</m> such that</p>
 
   <p><me>\frac{f(x)-f(a)}{g(x)-g(a)}
@@ -360,11 +464,13 @@ from <m>a</m> to <m>x</m>.  There is a point <m>c</m> between <m>a</m> and <m>x<
 
   <p>As <m>x\to a</m>, the point <m>c</m> is squeezed toward <m>a</m>.  Therefore, if</p>
 
-  <p><me>\frac{f'(c)}{g'(c)}\to L,</me></p>
+  <p><me>\frac{f'(x)}{g'(x)}\to L \quad\text{as } x\to a,</me></p>
 
-  <p>then</p>
+  <p>then <m>f'(c)/g'(c)\to L</m> as well, and</p>
 
   <p><me>\frac{f(x)}{g(x)}\to L.</me></p>
+
+  <p>The argument is the same when <m>L</m> is <m>\infty</m> or <m>-\infty</m>.</p>
 
   <p>So</p>
 
@@ -372,9 +478,61 @@ from <m>a</m> to <m>x</m>.  There is a point <m>c</m> between <m>a</m> and <m>x<
 =
 \lim_{x\to a}\frac{f'(x)}{g'(x)}.</me></p>
 
-  <p>This proves the main idea for the <m>0/0</m> case.  The <m>\infty/\infty</m> case and endpoint
-versions require more care, but the same Mean Value Theorem idea is behind them.</p>
+  <p>This proves the <m>0/0</m> case at a finite point.  One-sided limits follow from the same argument on one side of <m>a</m>.  A <m>0/0</m> limit as <m>x\to\pm\infty</m> becomes a one-sided limit at <m>0</m> after the substitution <m>x=1/t</m>.  The <m>\infty/\infty</m> case takes a longer argument that uses the same theorem.</p>
   </paragraphs>
+
+  <exercise xml:id="checkpoint-6-6-one-point-for-both">
+        <title>One point that serves both functions</title>
+        <introduction>
+          <p>
+            Let <m>f(x)=x^3</m> and <m>g(x)=x^2</m> on <m>[1,2]</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find the number <m>c</m> in <m>(1,2)</m> promised by Cauchy’s Mean Value Theorem.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Write the conclusion of Cauchy’s theorem: the quotient of the two changes equals the quotient of the two derivatives at <m>c</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compute the changes of <m>f</m> and <m>g</m> on <m>[1,2]</m>. Cancel a factor of <m>c</m> on the other side and solve.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Confirm that <m>c</m> lies in <m>(1,2)</m>. Substitute it into <m>f'(c)/g'(c)</m> and compare with the quotient of the changes.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Now apply the ordinary Mean Value Theorem to <m>f</m> and to <m>g</m> separately, and find the two points it gives. Why does dividing those two equations fall short of Cauchy’s theorem?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Write one equation for each function, with its own unknown: <m>c_1</m> for <m>f</m> and <m>c_2</m> for <m>g</m>. The interval has length <m>1</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Solve both, keeping three decimals. Compare the two points with each other and with your <m>c</m> from the first part.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Divide the two equations and look at the quotient of derivatives. At how many points is it evaluated, and what does Cauchy’s theorem promise?
+            </p>
+          </hint>
+        </task>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-other-indeterminate-forms">
@@ -395,7 +553,7 @@ Other indeterminate forms can often be rewritten into one of those two forms.</p
 \qquad
 \infty^0.</me></p>
 
-  <p>Each one needs algebra before l’Hospital’s Rule can be used.</p>
+  <p>Each one is first rewritten as a quotient, and then l’Hospital’s Rule can be used.</p>
 
   <paragraphs>
     <title>A <m>0\cdot\infty</m> form</title>
@@ -439,7 +597,7 @@ Other indeterminate forms can often be rewritten into one of those two forms.</p
 \lim_{x\to0^+}x\ln x=0.
 </me></p>
 
-  <p>The product approaches <m>0</m>, even though one factor approaches <m>-\infty</m>.</p>
+  <p>One factor approaches <m>-\infty</m>, and the other approaches <m>0</m> fast enough to win.</p>
   </paragraphs>
 
   <paragraphs>
@@ -480,7 +638,7 @@ over a common denominator:</p>
 \lim_{x\to0}\left(\frac1x-\frac1{e^x-1}\right)=\frac12.
 </me></p>
 
-  <p>The subtraction hides a cancellation.  Algebra exposes it.</p>
+  <p>The two infinite parts cancel, and the difference that remains is <m>\frac12</m>.  At <m>x=0.01</m> the two terms are <m>100</m> and about <m>99.5008</m>.</p>
   </paragraphs>
 
   <paragraphs>
@@ -501,7 +659,7 @@ over a common denominator:</p>
 
   <p><me>\ln y=x\ln x.</me></p>
 
-  <p>We just found that</p>
+  <p>We have already found that</p>
 
   <p><me>\lim_{x\to0^+}x\ln x=0.</me></p>
 
@@ -519,7 +677,7 @@ over a common denominator:</p>
 \lim_{x\to0^+}x^x=1.
 </me></p>
 
-  <p>The expression <m>0^0</m> by itself did not decide the answer.  The limiting process did.</p>
+  <p>The form <m>0^0</m> left the answer open.  A small base pulls the power toward <m>0</m>, a small exponent pulls it toward <m>1</m>, and here the exponent wins.</p>
   </paragraphs>
 
   <paragraphs>
@@ -563,9 +721,9 @@ over a common denominator:</p>
 
   <p><me>\lim_{x\to\infty}\ln y=1.</me></p>
 
-  <p>Therefore</p>
+  <p>Since the exponential function is continuous,</p>
 
-  <p><me>\lim_{x\to\infty}y=e.</me></p>
+  <p><me>\lim_{x\to\infty}y=e^1=e.</me></p>
 
   <p>Thus</p>
 
@@ -573,21 +731,112 @@ over a common denominator:</p>
 \lim_{x\to\infty}\left(1+\frac1x\right)^x=e.
 </me></p>
 
-  <p>This familiar limit now appears as a logarithmic indeterminate form.</p>
+  <p>The base approaches <m>1</m> while the exponent grows without bound, and the two effects balance at <m>e\approx2.718</m>.</p>
   </paragraphs>
 
-  <exercise xml:id="checkpoint-6-6-other-forms-need-rewriting">
-        <title>Why must other indeterminate forms be rewritten as quotients?</title>
+<exercise xml:id="checkpoint-6-6-which-form-is-decided">
+        <title>Which form settles the limit?</title>
         <statement>
           <p>
-            Forms such as <m>0\cdot\infty</m>, <m>\infty-\infty</m>, <m>0^0</m>, and <m>1^\infty</m> are also indeterminate. In your own words, why does l’Hospital’s Rule not apply to them directly, and what is the point of algebraically turning them into a <m>0/0</m> or <m>\infty/\infty</m> quotient first?
+            Three of these forms are indeterminate. One of them determines the limit by itself. Which one?
           </p>
         </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>\infty+\infty</m></p></statement>
+            <feedback><p>Yes. If both terms grow past every number, their sum does too, so the limit is <m>\infty</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>1^\infty</m></p></statement>
+            <feedback><p>The number <m>1</m> raised to any power is <m>1</m>, but in this form the base only approaches <m>1</m>. The limit of <m>\left(1+\frac1x\right)^x</m> is <m>e</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\infty-\infty</m></p></statement>
+            <feedback><p>Two quantities that both grow without bound can stay any distance apart. Compare <m>(x+5)-x</m> with <m>x^2-x</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>0\cdot\infty</m></p></statement>
+            <feedback><p>Zero times any number is <m>0</m>, but here the first factor only approaches <m>0</m>. As <m>x\to\infty</m>, <m>\frac1x\cdot 5x</m> has this form and equals <m>5</m>.</p></feedback>
+          </choice>
+        </choices>
         <hint>
           <p>
-            The rule is a statement about quotients whose numerator and denominator both vanish or both blow up. Other forms need a rewrite before that hypothesis is even available.
+            A form is indeterminate when two examples of it can have different limits. Try to build two such examples for each choice.
           </p>
         </hint>
+        <hint>
+          <p>
+            Read each symbol as a behavior: <m>\infty</m> grows without bound, <m>1</m> stands for a quantity approaching <m>1</m>, and <m>0</m> for a quantity shrinking to <m>0</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For each form, ask whether its two parts compete or work together. Competing parts leave the outcome open.
+          </p>
+        </hint>
+      </exercise>
+
+  <exercise xml:id="checkpoint-6-6-other-forms-need-rewriting">
+        <title>Name the form, rewrite it, find the limit</title>
+        <introduction>
+          <p>
+            For each limit, name the indeterminate form. Then rewrite the expression so that the limit can be found.
+          </p>
+        </introduction>
+        <task>
+          <statement><p><m>\displaystyle\lim_{x\to\infty}x\sin\frac1x</m></p></statement>
+          <hint>
+            <p>
+              Find the limit of each factor separately to name the form.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Substitute <m>u=\dfrac1x</m> to turn the product into a quotient. What does <m>u</m> approach?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compare the quotient with the basic trigonometric limits you know. Check with a calculator in radian mode at <m>x=100</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement><p><m>\displaystyle\lim_{x\to0^+}(1+3x)^{1/x}</m></p></statement>
+          <hint>
+            <p>
+              Find the limits of the base and of the exponent separately to name the form.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Set <m>y=(1+3x)^{1/x}</m> and take logarithms, which brings the exponent down and gives a quotient. Find the limit of <m>\ln y</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Undo the logarithm at the end. Compare your result with the value of the expression at <m>x=0.001</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement><p><m>\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+6x}-x\right)</m></p></statement>
+          <hint>
+            <p>
+              Find what each of the two terms does as <m>x\to\infty</m> to name the form.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Multiply and divide by <m>\sqrt{x^2+6x}+x</m>. The numerator becomes a difference of squares.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Divide the new numerator and denominator by <m>x</m>, then take the limit. A calculator value at <m>x=500</m> should be close to your answer.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -595,7 +844,7 @@ over a common denominator:</p>
   <subsection xml:id="subsec-comparing-growth-rates">
     <title>Comparing growth rates</title>
 
-  <p>l’Hospital’s Rule gives a clean way to compare common growth rates.</p>
+  <p>l’Hospital’s Rule compares the growth of logarithms, powers, and exponentials.</p>
 
   <paragraphs>
     <title>Logarithms grow slower than powers</title>
@@ -620,6 +869,29 @@ over a common denominator:</p>
 \ln x \text{ grows slower than } x^p \text{ for every } p&gt;0.
 </me></p>
   </paragraphs>
+
+  <aside xml:id="aside-6-6-logarithm-of-the-universe">
+    <title>The logarithm of every atom in the universe</title>
+    <p>
+      The observable universe is estimated to contain about <m>10^{80}</m> atoms. The natural logarithm of that number is
+    </p>
+    <p><me>\ln\left(10^{80}\right)=80\ln10\approx184.</me></p>
+    <p>
+      A number with <m>81</m> digits has become a number with three. Now set the logarithm against a weak power, <m>x^{0.01}</m>, the hundredth root of <m>x</m>. The limit says that the power must win in the end. When?
+    </p>
+    <p><me>\begin{array}{c|cccc}
+x \amp 10^{80} \amp 10^{100} \amp 10^{200} \amp 10^{300}\\
+\hline
+\ln x \amp 184 \amp 230 \amp 461 \amp 691\\
+x^{0.01} \amp 6.3 \amp 10 \amp 100 \amp 1000
+\end{array}</me></p>
+    <p>
+      The power falls behind near <m>x=2.75</m> and takes the lead back near <m>x=10^{281}</m>. A graph drawn on any ordinary scale shows the logarithm far ahead and pulling away. The limit describes inputs far beyond every graph and every table.
+    </p>
+    <p>
+      This slowness is why we can write large numbers at all. A whole number <m>N</m> takes about <m>\log_{10}N</m> decimal digits, so multiplying it by a million adds only six symbols to the page.
+    </p>
+  </aside>
 
   <paragraphs>
     <title>Powers grow slower than exponentials</title>
@@ -663,18 +935,42 @@ e^x</me></p>
   <p>as <m>x\to\infty</m>, for <m>p&gt;0</m>.  The symbol <m>\ll</m> means “grows much more slowly
 than” in this limiting sense.</p>
 
-  <p>This hierarchy will return when we study infinite series and Taylor approximation.
-Growth rate decides convergence, error size, and which terms dominate.</p>
+  <p>This hierarchy will return when we study infinite series and Taylor approximation, where
+growth rates decide convergence and the size of errors.</p>
   </paragraphs>
+
+  <exercise xml:id="checkpoint-6-6-late-overtaking">
+        <title>When does <m>e^x</m> overtake <m>x^{10}</m>?</title>
+        <statement>
+          <p>
+            Use a calculator to compare <m>e^x</m> with <m>x^{10}</m> at <m>x=10</m>, <m>x=30</m>, and <m>x=40</m>. Between which two of these inputs does the exponential take the lead for good? Then find <m>\lim_{x\to\infty}\dfrac{x^{10}}{e^x}</m>. How many applications of l’Hospital’s Rule does it take, and what is the numerator after the last one?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Record each value as a power of ten and mark the larger one at every input. The lead changes where your marks change.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Each differentiation lowers the power of <m>x</m> by one and leaves <m>e^x</m> alone. Confirm the form <m>\infty/\infty</m> before every step.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The numerator collects a new factor with each derivative: first <m>10</m>, then <m>9</m>. Follow the pattern until no power of <m>x</m> remains, and count the steps.
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-lhospital-cannot-be-used">
-    <title>When l’Hospital’s Rule cannot be used</title>
+    <title>Checking the conditions of l’Hospital’s Rule</title>
 
-  <p>l’Hospital’s Rule is easy to misuse.  The first check is always the form.</p>
+  <p>Before differentiating, check the form.  After differentiating, check that the new quotient has a limit.  The next two examples show what happens when each check fails.</p>
 
   <paragraphs>
-    <title>Not an indeterminate form</title>
+    <title>A quotient that already has a limit</title>
 
   <p>Consider</p>
 
@@ -684,7 +980,7 @@ Growth rate decides convergence, error size, and which terms dominate.</p>
 
   <p><me>\frac{1}{1}=1.</me></p>
 
-  <p>This is not <m>0/0</m> or <m>\infty/\infty</m>.  The limit is <m>1</m>.</p>
+  <p>The denominator approaches <m>1</m>, so the limit is <m>1</m>.</p>
 
   <p>If we incorrectly differentiate numerator and denominator, we get</p>
 
@@ -693,13 +989,13 @@ Growth rate decides convergence, error size, and which terms dominate.</p>
   <p>which is the wrong answer.</p>
 
   <p><me>
-\text{Do not use l'Hospital's Rule unless the quotient has form }0/0
+\text{l'Hospital's Rule is for quotients of the form }0/0
 \text{ or }\infty/\infty.
 </me></p>
   </paragraphs>
 
   <paragraphs>
-    <title>Derivative quotient has no limit</title>
+    <title>A derivative quotient with no limit</title>
 
   <p>Sometimes l’Hospital’s Rule gives no conclusion, even though the original limit exists.</p>
 
@@ -725,25 +1021,62 @@ Growth rate decides convergence, error size, and which terms dominate.</p>
 
   <p><me>\lim_{x\to\infty}\frac{x+\sin x}{x}=1.</me></p>
 
-  <p>But the quotient of derivatives is</p>
+  <p>The quotient of derivatives is</p>
 
   <p><me>\frac{1+\cos x}{1}=1+\cos x,</me></p>
 
   <p>which has no limit as <m>x\to\infty</m>.</p>
 
-  <p>There is no contradiction.  l’Hospital’s Rule says that if the derivative quotient has a
-limit, then the original quotient has that same limit.  It does not say that the derivative
-quotient must have a limit whenever the original quotient does.</p>
+  <p>l’Hospital’s Rule says that if the derivative quotient has a
+limit, then the original quotient has that same limit.  Here the derivative quotient has none, so the rule gives no information, and the direct argument settles the question.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-6-6-when-lhospital-fails">
-        <title>When can l’Hospital’s Rule not be used, or give no conclusion?</title>
+        <title>One application too many</title>
         <statement>
           <p>
-            Differentiating a quotient that is not indeterminate can produce the wrong limit. Even for an indeterminate quotient, the derivative ratio may fail to have a limit while the original quotient still does. In your own words, why is the rule a one-way implication, and what must we check before using it?
+            A student writes
+          </p>
+          <p><me>\lim_{x\to1}\frac{x^3+x-2}{x^2-3x+2}
+=\lim_{x\to1}\frac{3x^2+1}{2x-3}
+=\lim_{x\to1}\frac{6x}{2}=3.</me></p>
+          <p>
+            What is the correct value, and what went wrong?
           </p>
         </statement>
-        <hint><p>Check the indeterminate form, differentiability, and the nonvanishing denominator derivative on the punctured interval. Under the theorem’s hypotheses, a limit of the derivative quotient gives a limit of the original quotient. The converse does not follow from the theorem.</p></hint>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p>The limit is <m>-4</m>. The second step used the rule on a quotient that is no longer <m>0/0</m>.</p></statement>
+            <feedback><p>Yes. At <m>x=1</m> the middle quotient is <m>\frac{4}{-1}</m>, so its limit is <m>-4</m>, and there is nothing left to differentiate.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The limit is <m>3</m>, and every step is correct.</p></statement>
+            <feedback><p>Substitute <m>x=1</m> in the middle quotient. Is its form <m>0/0</m>?</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The limit does not exist, because the first quotient is <m>\frac00</m> at <m>x=1</m>.</p></statement>
+            <feedback><p>The form <m>0/0</m> leaves the limit open. Factoring out <m>x-1</m> or using the rule once gives a finite value.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The first step is wrong, because the quotient rule should have been used.</p></statement>
+            <feedback><p>l’Hospital’s Rule differentiates the numerator and the denominator separately, so the first step is correct.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Before each use of the rule, substitute <m>x=1</m> in the numerator and in the denominator. Name the form you get.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The rule was used twice. Decide for each use whether its hypotheses hold.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Find the limit by another method: factor <m>x-1</m> out of the original numerator and denominator, cancel, and substitute.
+          </p>
+        </hint>
       </exercise>
 
   </subsection>
@@ -754,13 +1087,12 @@ quotient must have a limit whenever the original quotient does.</p>
   <p>l’Hospital’s Rule turns some hard limits into derivative limits.  It works because, near
 a point, differentiable functions are controlled by their local linear parts.</p>
 
-  <p>But every theorem in this chapter has boundaries.  Fermat’s theorem needs an interior
+  <p>Every theorem in this chapter comes with conditions.  Fermat’s theorem needs an interior
 point and differentiability.  The Mean Value Theorem needs continuity and
-differentiability.  The second derivative test can be silent.  l’Hospital’s Rule needs an
-indeterminate form and a derivative quotient that settles.</p>
+differentiability.  The second derivative test needs <m>f''(c)\neq0</m>.  l’Hospital’s Rule needs an
+indeterminate form and a derivative quotient that has a limit.</p>
 
-  <p>The next warning examples collect those boundaries, because knowing when a theorem
-cannot be used is part of knowing the theorem.</p>
+  <p>The next section collects examples in which one of these conditions fails.</p>
   </subsection>
 
 

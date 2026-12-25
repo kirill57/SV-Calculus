@@ -1,10 +1,10 @@
 <section xml:id="sec-7-3-linear-approximation-in-applications">
   <title>Linear approximation in applications</title>
 
-  <introduction><p>A small measurement error in an input produces a corresponding change in the output. If <m>f</m> is differentiable near <m>a</m>, the tangent-line approximation gives</p><p><me>f(a+\Delta x)-f(a)\approx f\prime(a)\Delta x.</me></p><p>Thus the derivative estimates how sensitive the output is to an input change. We will apply this to measurement errors and explain the limitations of the approximation.</p></introduction><subsection xml:id="subsec-estimating-hard-numbers-quickly">
+  <introduction><p>A small measurement error in an input produces a corresponding change in the output. If <m>f</m> is differentiable near <m>a</m>, the tangent-line approximation gives</p><p><me>f(a+\Delta x)-f(a)\approx f'(a)\Delta x.</me></p><p>Thus the derivative estimates how sensitive the output is to an input change. We will apply this to measurement errors and see how far the approximation can be trusted.</p></introduction><subsection xml:id="subsec-estimating-hard-numbers-quickly">
     <title>Estimating hard numbers quickly</title>
 
-  <p>Some numbers are hard to compute exactly, but close to numbers we know well.</p>
+  <p>Some numbers are hard to compute exactly and lie close to numbers we know well.</p>
 
   <p>For example, <m>\sqrt{26}</m> is close to <m>\sqrt{25}</m>.  Since</p>
 
@@ -46,16 +46,16 @@
 
   <p><me>\sqrt{26}\approx 5.1.</me></p>
 
-  <p>This is close.  In fact,</p>
+  <p>To test the estimate, square it:</p>
 
-  <p><me>5.1^2=26.01,</me></p>
+  <p><me>5.1^2=26.01.</me></p>
 
-  <p>so <m>5.1</m> is slightly larger than <m>\sqrt{26}</m>.</p>
+  <p>So <m>5.1</m> is slightly larger than <m>\sqrt{26}</m>.  The graph of <m>\sqrt x</m> bends downward, below its tangent line, and this is why the estimate is a little high.</p>
 
   <figure xml:id="fig-linear-approx-sqrt26">
     <caption>Near <m>x=25</m>, the tangent line to <m>y=\sqrt{x}</m> gives a quick estimate of <m>\sqrt{x}</m>.</caption>
     <image width="75%">
-      <description><p>Near <m>x=25</m>, the tangent line to <m>y=\sqrt{x}</m> gives a quick estimate of <m>\sqrt{x}</m>.</p></description><latex-image>
+      <description><p>The curve <m>y=\sqrt{x}</m> for <m>x</m> from 20 to 30 and its tangent line at the point <m>(25,5)</m>. At <m>x=26</m> an open circle marks the tangent-line value 5.1. The curve lies slightly below the line.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -97,11 +97,10 @@ L(x)=f(a)+f'(a)(x-a).
         <p><me>f(x)\approx L(x).</me></p>
   </note>
 
-  <p>The word “close” matters.  A tangent line is a local model.  It is meant for nearby
-inputs.</p>
+  <p>A tangent line is a local model, meant for nearby inputs.</p>
 
   <example xml:id="ex-sec-7-3-linear-approximation-in-applications-1">
-    <title>Example</title>
+    <title>The cube root of <m>65</m> from the cube root of <m>64</m></title>
     <p>Use linear approximation to estimate</p>
 
   <p><me>\sqrt[3]{65}.</me></p>
@@ -148,10 +147,54 @@ inputs.</p>
 =
 \frac{193}{48}
 \approx 4.0208.</me></p>
+
+  <p>A calculator gives <m>\sqrt[3]{65}\approx4.0207</m>, so the estimate is off by about <m>0.0001</m>.</p>
     </example>
 
+  <exercise xml:id="checkpoint-7-3-sine-of-31-degrees">
+    <title>Sine of 31 degrees, by hand</title>
+    <statement>
+      <p>
+        You know that <m>\sin30^\circ=\frac12</m> and <m>\cos30^\circ=\frac{\sqrt3}{2}\approx0.8660</m>. Which number is the tangent-line estimate of <m>\sin31^\circ</m>?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement><p><m>0.5151</m></p></statement>
+        <feedback><p>Yes: <m>0.5+0.8660\cdot\frac{\pi}{180}\approx0.5+0.0151</m>. The true value is about <m>0.5150</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>1.3660</m></p></statement>
+        <feedback><p>This uses <m>h=1</m>. The derivative of <m>\sin x</m> is <m>\cos x</m> when <m>x</m> is in radians, so convert the one-degree step. Notice also that no sine can exceed <m>1</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>0.5087</m></p></statement>
+        <feedback><p>This uses the slope <m>\sin30^\circ=\frac12</m>. The slope of the sine graph is the cosine.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>0.4849</m></p></statement>
+        <feedback><p>The sign is reversed. Sine increases between <m>30^\circ</m> and <m>31^\circ</m>, so the estimate must be larger than <m>\frac12</m>.</p></feedback>
+      </choice>
+    </choices>
+    <hint>
+      <p>
+        Use the tangent line to the sine at <m>30^\circ</m>. The estimate is the known value plus the slope times the step.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        The derivative of the sine is the cosine when angles are in radians. Convert the step of one degree before you multiply.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Check direction and size. Does the sine rise or fall after <m>30^\circ</m>, and how far can it move in one degree?
+      </p>
+    </hint>
+  </exercise>
+
   <paragraphs>
-    <title>A warning about going too far</title>
+    <title>How far can the tangent line be trusted?</title>
 
   <p>Linear approximation is local.  For</p>
 
@@ -169,7 +212,7 @@ inputs.</p>
 
   <p><me>L(0.05)=1.05.</me></p>
 
-  <p>That is useful.</p>
+  <p>The error is less than <m>0.003</m>.</p>
 
   <p>At <m>x=0.9</m>,</p>
 
@@ -179,28 +222,67 @@ inputs.</p>
 
   <p><me>L(0.9)=1.9.</me></p>
 
-  <p>That is not useful.  The tangent line knew the function near <m>0</m>, not near the
-vertical asymptote at <m>x=1</m>.</p>
+  <p>Now the error is larger than <m>8</m>.  The tangent line carries information about <m>f</m> near <m>0</m>, and the
+vertical asymptote at <m>x=1</m> is beyond its reach.</p>
 
   <note xml:id="note-sec-7-3-linear-approximation-in-applications-90">
     <title>Local means local</title>
-      <p>A tangent line is a good model only while the graph has not had time to bend much.</p>
+      <p>A tangent line is a good model as long as the graph has bent only a little.</p>
   </note>
   </paragraphs>
 
   <exercise xml:id="checkpoint-7-3-local-means-local">
-        <title>Why does <q>local</q> mean the tangent line is only a nearby model?</title>
-        <statement>
-          <p>
-            A linearization can estimate a nearby hard number quickly, but going too far from the known point makes the estimate worse. In your own words, why does the quality of the approximation depend on remaining close to the expansion point?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            A tangent line is a good model only while the graph has not had time to bend much.
-          </p>
-        </hint>
-      </exercise>
+    <title>An exact formula for the error</title>
+    <introduction>
+      <p>
+        Let <m>f(x)=\dfrac{1}{1-x}</m> with linearization <m>L(x)=1+x</m> at <m>x=0</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Show that <m>f(x)-L(x)=\dfrac{x^2}{1-x}</m> for <m>x\ne1</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Write <m>f(x)-L(x)</m> with both formulas, and keep <m>1+x</m> in parentheses.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Put <m>1+x</m> over the denominator <m>1-x</m>. The product of the two factors is a difference of squares.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Test the identity at <m>x=-1</m> by computing both sides.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Compute the error at <m>x=0.1</m> and at <m>x=0.5</m>. The step became <m>5</m> times as long. By what factor did the error grow? Which two parts of the formula produce this factor?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Substitute each input into the error formula from the first part.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Divide the larger error by the smaller one. Then find the growth factor of the numerator and the growth factor of the denominator separately.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Combine the two separate factors. Together they should reproduce the total factor.
+        </p>
+      </hint>
+    </task>
+  </exercise>
 
   </subsection>
 
@@ -238,7 +320,7 @@ vertical asymptote at <m>x=1</m>.</p>
 </me></p>
 
   <example xml:id="ex-sec-7-3-linear-approximation-in-applications-3">
-    <title>error in the volume of a sphere</title>
+    <title>Volume error for a ball measured to within <m>0.02</m> cm</title>
     <p>A spherical ball has radius measured as</p>
 
   <p><me>r=3.00\text{ cm},</me></p>
@@ -283,13 +365,12 @@ vertical asymptote at <m>x=1</m>.</p>
 |\Delta V|\lesssim 0.72\pi\approx 2.26\text{ cm}^3.
 </me></p>
 
-  <p>The symbol <m>\lesssim</m> means “approximately less than or equal to.”  This is an
-estimated error bound, not an exact one.</p>
+  <p>The symbol <m>\lesssim</m> means “approximately less than or equal to.”  The bound is an estimate.  The exact change from <m>r=3</m> to <m>r=3.02</m> is <m>\frac43\pi\left(3.02^3-3^3\right)\approx2.28\text{ cm}^3</m>, so the estimate is off by less than one percent.</p>
 
   <figure xml:id="fig-sphere-shell-differential">
     <caption>For a sphere, <m>dV=4\pi r^2\,dr</m>: surface area times a small change in radius.</caption>
     <image width="75%">
-      <description><p>For a sphere, <m>dV=4\pi r^2\,dr</m>: surface area times a small change in radius.</p></description><latex-image>
+      <description><p>Two concentric circles, the cross-section of a ball of radius <m>r</m> surrounded by a thin shell of thickness <m>dr</m>.</p></description><latex-image>
 \begin{tikzpicture}[scale=1.15, every node/.style={font=\small}]
   % Cross-section circles
   \draw[fill=gray!10, thick] (0,0) circle (1.6);
@@ -344,18 +425,28 @@ estimated error bound, not an exact one.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-7-3-derivative-as-multiplier">
-        <title>Why is the derivative the multiplier of a small input change?</title>
-        <statement>
-          <p>
-            Local linear approximation says <m>\Delta y\approx f'(a)\Delta x</m>. In your own words, why does that make <m>f'(a)</m> a converter from a small input error into a small output error, and why is this the practical meaning of the derivative in measurement?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            The tangent line is the first model of how output responds to input. Differentials are the same idea written as <m>dy=f'(x)\,dx</m>.
-          </p>
-        </hint>
-      </exercise>
+    <title>How carefully must the radius be measured?</title>
+    <statement>
+      <p>
+        For a ball of radius <m>3</m> centimeters, a small radius error is multiplied by <m>36\pi</m> on its way to the volume. You want the volume correct to within <m>1</m> cubic centimeter. How accurate must the radius be? A second ball has radius <m>6</m> centimeters and the same volume tolerance. Is its radius allowed more error, less error, or the same?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        The volume error is about <m>V'(r)</m> times the radius error. For a ball, <m>V'(r)=4\pi r^2</m>.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Require that the multiplier times <m>|\Delta r|</m> is at most <m>1</m>, and solve for <m>|\Delta r|</m>. Repeat with the larger radius.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Check the second tolerance against the first. How does the multiplier change when the radius doubles?
+      </p>
+    </hint>
+  </exercise>
 
   </subsection>
 
@@ -384,7 +475,7 @@ compares the error to the size of the quantity itself.</p>
 \frac{|dy|}{|y|}.</me></p>
 
   <example xml:id="ex-sec-7-3-linear-approximation-in-applications-5">
-    <title>error in the area of a disk</title>
+    <title>Percentage error in the area of a disk</title>
     <p>A circular disk has measured radius</p>
 
   <p><me>r=24\text{ cm},</me></p>
@@ -491,18 +582,102 @@ y=Cx^n \amp \dfrac{dy}{y}=n\dfrac{dx}{x}
   </paragraphs>
 
   <exercise xml:id="checkpoint-7-3-relative-versus-absolute-error">
-        <title>Why is relative error a different question from absolute error?</title>
-        <statement>
-          <p>
-            Absolute error keeps the units of the quantity. Relative error compares the error to the size of the quantity itself. In your own words, why can a small absolute error still be a large relative error, or the reverse, and why do power laws make relative error especially readable?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            An error of one centimeter is huge for a bacterium and tiny for a planet. For <m>y=cx^n</m>, relative error in <m>y</m> is about <m>|n|</m> times relative error in <m>x</m>.
-          </p>
-        </hint>
-      </exercise>
+    <title>A marathon course and a bolt</title>
+    <statement>
+      <p>
+        A marathon course of <m>42{,}195</m> meters is measured to within <m>42</m> meters. The diameter of an <m>8</m> millimeter bolt is measured to within <m>0.5</m> millimeter. Which measurement has the smaller absolute error, and which has the smaller relative error? Then estimate the percentage error in the cross-sectional area of the bolt.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        For absolute errors, write both in the same unit. For relative errors, divide each error by the quantity it belongs to.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        The area of a disk is a constant times the square of its diameter <m>D</m>. Compute <m>dA</m>, divide by <m>A</m>, and see which multiple of <m>\dfrac{dD}{D}</m> appears.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Compare your estimate with the exact change in area when the diameter is <m>8.5</m> millimeters. The two percentages should be close.
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise xml:id="checkpoint-7-3-narrower-artery">
+    <title>A slightly narrower artery</title>
+    <introduction>
+      <p>
+        In a simple model, the flow of blood through an artery at fixed pressure is <m>Q=Cr^4</m>, where <m>r</m> is the inner radius of the artery and <m>C</m> is a constant.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          A deposit reduces the radius by <m>5\%</m>. Use differentials to estimate the percentage change in flow. Then compute the exact change.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Compute the differential <m>dQ</m> and divide it by <m>Q</m>. The constant <m>C</m> should cancel.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          A reduction makes <m>\dfrac{dr}{r}</m> negative. For the exact change, find the factor that multiplies the radius, and raise it to the power in the formula for <m>Q</m>.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          The estimate and the exact change should have the same sign and differ by less than two percentage points.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement>
+        <p>
+          By what percentage must the radius shrink to cut the flow in half?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          This change is too large for a linear estimate. Let <m>k</m> be the factor that multiplies the radius, and write the new flow as a fraction of the old one.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Set that fraction equal to one half and solve for <m>k</m>. Taking the square root twice gives a fourth root.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          The question asks for the part of the radius that is lost, <m>1-k</m>. Check <m>k</m> by multiplying it by itself four times.
+        </p>
+      </hint>
+    </task>
+  </exercise>
+
+  <aside xml:id="aside-7-3-measuring-the-earth">
+    <title>Measuring the Earth with a stick</title>
+    <p>
+      Around <m>240</m> BCE Eratosthenes was librarian at Alexandria. Later writers report what he did. At noon on the summer solstice the Sun stood directly above Syene, a town far to the south, and shone to the bottom of a deep well. At the same moment in Alexandria an upright rod cast a short shadow, and the Sun’s rays made an angle of <m>7.2^\circ</m> with the rod. The distance between the towns was taken to be <m>5000</m> stadia.
+    </p>
+    <p>
+      The Sun is so far away that its rays reach both towns nearly parallel. The angle <m>7.2^\circ</m> is therefore also the angle between the two towns as seen from the center of the Earth. It is <m>\frac{7.2}{360}=\frac{1}{50}</m> of a full turn, so the circumference is
+    </p>
+    <p><me>C=50\cdot5000=250{,}000\text{ stadia}.</me></p>
+    <p>
+      How good must the angle be? For a distance <m>s</m> and an angle <m>\alpha</m> in degrees, <m>C=360\,s\,\alpha^{-1}</m>. This is a power law with exponent <m>-1</m>, so
+    </p>
+    <p><me>\left|\frac{dC}{C}\right|\approx\left|\frac{d\alpha}{\alpha}\right|=\frac{0.1}{7.2}\approx1.4\%</me></p>
+    <p>
+      when the angle is off by <m>0.1^\circ</m>, one fifth of the width of the Sun’s own disk. That is about <m>3500</m> stadia.
+    </p>
+    <p>
+      The length of his stadion is uncertain, so the answer in kilometers is uncertain too. You can repeat the method with modern numbers: walking <m>111</m> kilometers north raises the North Star by one degree, and <m>360\cdot111\approx40{,}000</m> kilometers.
+    </p>
+  </aside>
 
   </subsection>
 
@@ -527,22 +702,9 @@ y=Cx^n \amp \dfrac{dy}{y}=n\dfrac{dx}{x}
 error.  A small value of <m>|f'(x)|</m> means the output is less sensitive to input error.</p>
 
 
-  <exercise xml:id="checkpoint-7-3-sensitivity">
-        <title>Why does a large <m>|f'|</m> mean high sensitivity?</title>
-        <statement>
-          <p>
-            The derivative has units of output per input. In your own words, why does a steep graph turn a small measurement error into a large output error, and why might a surveyor’s angle error matter more at some elevations than at others?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Sensitivity is <m>|f'(x)|</m>. Where the function is steep, the output is more easily disturbed by input error.
-          </p>
-        </hint>
-      </exercise>
 
   <example xml:id="ex-sec-7-3-linear-approximation-in-applications-7">
-    <title>measuring height using an angle</title>
+    <title>The height of a tower from an angle</title>
     <p>A surveyor stands</p>
 
   <p><me>100\text{ m}</me></p>
@@ -595,13 +757,14 @@ A one-degree error is</p>
 \approx
 57.9\text{ m}.</me></p>
 
-  <p>The horizontal distance is the same. The angle error is the same.  The sensitivity is not
-the same.  Near a vertical angle, the tangent function changes very quickly.</p>
+  <p>The horizontal distance and the angle error are the same in both cases.  The sensitivity at <m>80^\circ</m> is more than sixteen times the sensitivity at <m>45^\circ</m>, because the tangent function climbs steeply as the line of sight approaches the vertical.</p>
+
+  <p>For so steep a function, one degree is already a large step.  The exact heights are <m>100\tan79^\circ\approx514.5</m>, <m>100\tan80^\circ\approx567.1</m>, and <m>100\tan81^\circ\approx631.4</m> meters.  The height changes by about <m>52.7</m> meters in one direction and <m>64.2</m> meters in the other, and the linear estimate <m>57.9</m> lies between them.</p>
 
   <figure xml:id="fig-angle-height-sensitivity">
-    <caption>The model <m>H=100\tan\theta</m> becomes very sensitive when <m>\theta</m> is large.</caption>
+    <caption>The model <m>H=100\tan\theta</m> grows more sensitive as <m>\theta</m> approaches <m>90^\circ</m>.</caption>
     <image width="75%">
-      <description><p>The model <m>H=100\tan\theta</m> becomes very sensitive when <m>\theta</m> is large.</p></description><latex-image>
+      <description><p>A right triangle. The surveyor is at the lower left, 100 meters from the base of a vertical tower of height <m>H</m>. The line of sight to the top of the tower makes the angle <m>\theta</m> with the ground.</p></description><latex-image>
 \begin{tikzpicture}[scale=0.85, every node/.style={font=\small}]
   % Ground and tower
   \draw[thick] (0,0) -- (7,0);
@@ -636,6 +799,81 @@ the same.  Near a vertical angle, the tangent function changes very quickly.</p>
 into errors in <m>y</m>.</p>
   </note>
 
+  <exercise xml:id="checkpoint-7-3-sensitivity">
+    <title>Where should the surveyor stand?</title>
+    <introduction>
+      <p>
+        A tower of height <m>H</m> is measured from a distance <m>d</m>, so <m>H=d\tan\theta</m>. The distance is known exactly, and the angle carries a small error <m>d\theta</m>, in radians.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Use <m>\sec^2\theta=1+\tan^2\theta</m> to show that <m>dH=\left(d+\dfrac{H^2}{d}\right)d\theta</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Differentiate <m>H=d\tan\theta</m> with respect to <m>\theta</m> while <m>d</m> stays constant.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Apply the given identity. Then replace <m>\tan\theta</m> by <m>H/d</m>, which comes from the same formula.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Distribute the factor <m>d</m>. Both terms in the parentheses should have the units of a length.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement>
+        <p>
+          The tower is fixed, and the surveyor chooses <m>d</m>. Which distance makes the multiplier <m>d+\dfrac{H^2}{d}</m> smallest? What is the angle of elevation there?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Treat the multiplier as a function of <m>d</m> with <m>H</m> constant. Set its derivative equal to <m>0</m> and keep the positive solution.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Use the second derivative to confirm the kind of extremum. Then put your distance into <m>\tan\theta=H/d</m> to find the angle.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Compare the multiplier at your distance with its values at <m>d=\frac H2</m> and at <m>d=2H</m>. Yours should be the smallest.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement>
+        <p>
+          In the example, a tower about <m>567</m> meters high was seen at <m>80^\circ</m> from <m>100</m> meters away, and one degree of error cost about <m>58</m> meters. What would one degree cost from the best distance?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Put the best distance from the second part into the multiplier, with <m>H=567</m>.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Convert one degree to radians before you multiply.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          The best distance should cost less than the <m>58</m> meters of the example. Compare the two costs as a ratio.
+        </p>
+      </hint>
+    </task>
+  </exercise>
+
   <p>Linear approximation gives us three related calculations:</p>
 
   <p><me>\begin{array}{ccl}
@@ -644,7 +882,7 @@ into errors in <m>y</m>.</p>
 \text{estimate sensitivity} \amp:\amp \left|\dfrac{\Delta y}{\Delta x}\right|\approx |f'(x)|.
 \end{array}</me></p>
 
-  <p>The input-change estimate requires <m>f\prime(x)\ne0</m>. So far we have mostly used the first and third.  The second one is about to become a
+  <p>The input-change estimate requires <m>f'(x)\ne0</m>. So far we have mostly used the first and third.  The second one is about to become a
 method for solving equations.</p>
 
   <p>If <m>f(x)</m> is not zero, how far should we move <m>x</m> so that <m>f(x)</m> becomes zero?

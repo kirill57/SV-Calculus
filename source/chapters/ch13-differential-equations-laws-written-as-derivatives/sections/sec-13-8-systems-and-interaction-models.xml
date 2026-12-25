@@ -4,12 +4,12 @@
   <introduction><p>When the state has several components, their rates form a system of differential equations. A spring can be described by position and velocity; interacting populations require one variable for each population. The equations couple those components through their rates of change.</p></introduction><subsection xml:id="subsec-two-populations">
     <title>Two populations</title>
 
-  <p>A single population model may look like</p>
+  <p>A single population can follow a law such as</p>
 
   <p><me>P'=rP.</me></p>
 
-  <p>That can describe a species living alone with plentiful resources.  But species do not
-usually live alone.  They compete, cooperate, eat, flee, and depend on one another.</p>
+  <p>That can describe a species living alone with plentiful resources.  Most species live among
+others: they compete, cooperate, eat, flee, and depend on one another.</p>
 
   <p>Let</p>
 
@@ -46,7 +46,7 @@ is</p>
   <p>The first equation says that rabbits reproduce, but are eaten.  The second says that wolves
 decline without food, but benefit from encounters with rabbits.</p>
 
-  <p>This is not one equation.  It is a system.</p>
+  <p>Two rate equations for two unknown functions form a system.</p>
 
   <note xml:id="note-sec-13-8-systems-and-interaction-models-67">
     <title>System of differential equations</title>
@@ -63,8 +63,8 @@ unknown functions.</p>
   </note>
 
   <p>The equations are coupled.  The derivative <m>R'</m> depends on <m>W</m>, and the derivative
-<m>W'</m> depends on <m>R</m>.  We cannot solve one equation first and then the other.  The two
-populations move together.</p>
+<m>W'</m> depends on <m>R</m>.  Neither equation can be solved before the other, because each one
+needs the other's solution.  The two populations move together.</p>
 
   <paragraphs>
     <title>Equilibria</title>
@@ -122,16 +122,68 @@ R=60.</me></p>
   <p>means the two populations balance each other in the model.</p>
   </paragraphs>
 
-  <exercise xml:id="checkpoint-13-8-coupled-equations">
-        <title>Why do two interacting populations require a system?</title>
+  <exercise xml:id="checkpoint-13-8-read-the-signs">
+        <title>Who helps whom?</title>
         <statement>
           <p>
-            A single equation <m>P'=rP</m> uses one number as the state. Rabbits and wolves need two. In your own words, why are the equations coupled, and why can you not solve one population first and then the other?
+            In each system, <m>x</m> and <m>y</m> are the sizes of two populations. Which system describes two species that both benefit from meeting each other?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>x'=-0.1x+0.02xy,\quad y'=-0.2y+0.01xy</m></p></statement>
+            <feedback><p>Yes. Both <m>xy</m> terms are positive, so every encounter raises both rates. The other terms show that each species declines without its partner.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>x'=0.5x-0.01xy,\quad y'=0.3y-0.02xy</m></p></statement>
+            <feedback><p>Both encounter terms are negative. These two species compete.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>x'=0.5x-0.01xy,\quad y'=-0.3y+0.02xy</m></p></statement>
+            <feedback><p>Encounters lower <m>x'</m> and raise <m>y'</m>: here <m>y</m> eats <m>x</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>x'=0.5x,\quad y'=0.3y</m></p></statement>
+            <feedback><p>Both populations grow, and neither equation mentions the other species. This system is two separate problems.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Encounters enter through the product <m>xy</m>. Find this term in each equation.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Decide what a positive and a negative coefficient of <m>xy</m> mean for the species whose rate is on the left.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The terms without <m>xy</m> describe each species alone. Set them aside, list the two encounter signs for every system, and compare each list with <q>both benefit</q>.
+          </p>
+        </hint>
+      </exercise>
+
+  <exercise xml:id="checkpoint-13-8-coupled-equations">
+        <title>Where two competitors balance</title>
+        <statement>
+          <p>
+            Two species compete for the same food: <m>x'=x(0.5-0.01y)</m> and <m>y'=y(0.3-0.02x)</m>. Find every equilibrium with <m>x,y\ge0</m>. Then compute <m>x'</m> and <m>y'</m> at <m>(x,y)=(20,45)</m>. Which species is winning at that moment, and why can the law for <m>x</m> not be solved without knowing <m>y(t)</m>?
           </p>
         </statement>
         <hint>
           <p>
-            Each derivative depends on both unknowns. The two populations move together, so a solution is a pair of functions on the same time interval.
+            At an equilibrium both rates are zero at once. Each rate is a product, so one of its factors must be zero.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Work through the cases: both populations zero, exactly one zero, neither zero. In each case test whether both equations can hold.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            At <m>(20,45)</m>, compute the brackets first and read the signs of the two rates. For the last question, list what you need in order to compute <m>x'</m> a moment later.
           </p>
         </hint>
       </exercise>
@@ -224,7 +276,7 @@ R&lt;60,\ W&gt;40 \amp - \amp - \amp \text{left and down}
   <figure xml:id="fig-predator-prey-phase-plane">
     <caption>A predator-prey system is read in the phase plane.  The point <m>(R(t),W(t))</m> moves according to the vector <m>(R',W')</m>. The plotted orbit is a numerical trajectory from <m>(80,20)</m>. Its asymmetric shape comes from the stated equations.</caption>
     <image width="75%">
-      <description><p>A predator-prey system is read in the phase plane.  The point <m>(R(t),W(t))</m> moves according to the vector <m>(R',W')</m>. The plotted orbit is a numerical trajectory from <m>(80,20)</m>. Its asymmetric shape comes from the stated equations.</p></description><latex-image>
+      <description><p>Rabbits on the horizontal axis and wolves on the vertical axis. A closed egg-shaped orbit surrounds the equilibrium point <m>(60,40)</m>, reaching from about <m>25</m> to <m>120</m> rabbits and from about <m>19</m> to <m>73</m> wolves. Dashed lines <m>R=60</m> and <m>W=40</m> cross at the equilibrium. Arrows outside the orbit show counterclockwise motion.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -570,14 +622,14 @@ R&lt;60,\ W&gt;40 \amp - \amp - \amp \text{left and down}
 
 % direction arrows
 \draw[-&gt;, thick] (axis cs:25,20) -- (axis cs:38,12);
-\draw[-&gt;, thick] (axis cs:90,20) -- (axis cs:104,31);
-\draw[-&gt;, thick] (axis cs:95,65) -- (axis cs:80,75);
+\draw[-&gt;, thick] (axis cs:98,14) -- (axis cs:113,22);
+\draw[-&gt;, thick] (axis cs:103,68) -- (axis cs:87,76);
 \draw[-&gt;, thick] (axis cs:25,65) -- (axis cs:12,54);
 
-\node[anchor=west] at (axis cs:63,7) {\(R=60\)};
-\node[anchor=west] at (axis cs:5,42) {\(W=40\)};
-\node[anchor=west] at (axis cs:72,18) {prey abundant};
-\node[anchor=west] at (axis cs:72,12) {predators rise};
+\node[anchor=west] at (axis cs:61,80) {\(R=60\)};
+\node[anchor=west] at (axis cs:3,44) {\(W=40\)};
+\node[anchor=west] at (axis cs:64,11) {prey abundant};
+\node[anchor=west] at (axis cs:64,5) {predators rise};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -590,8 +642,8 @@ R&lt;60,\ W&gt;40 \amp - \amp - \amp \text{left and down}
 increase.  More wolves reduce the rabbits.  With fewer rabbits, wolves decline.  Then the
 rabbits can recover.</p>
 
-  <p>The equations do not describe one population rising or falling by itself.  They describe
-a moving point in the plane.</p>
+  <p>The equations describe a moving point in the plane, and the two populations are its
+coordinates.</p>
 
   <paragraphs>
     <title>A numerical glimpse</title>
@@ -631,8 +683,8 @@ the point initially moves mostly to the right and slightly upward.</p>
 
   <p>Both populations are decreasing.  The point moves left and down.</p>
 
-  <p>This is the system version of a direction field.  Instead of little line segments with a
-slope, we draw little arrows with two components.</p>
+  <p>This is the system version of a direction field.  A direction field uses line segments with
+a slope.  A phase plane uses arrows with two components.</p>
 
   <note xml:id="note-sec-13-8-systems-and-interaction-models-68">
     <title>Phase plane</title>
@@ -646,24 +698,182 @@ slope, we draw little arrows with two components.</p>
       <p>A solution traces a curve in this plane as time passes.</p>
   </note>
 
-  <p>The phase plane does not usually give exact formulas for <m>R(t)</m> and <m>W(t)</m>.  It gives
-the shape of the interaction.</p>
-
-  <p>That is often the first thing we need.</p>
+  <p>The phase plane shows the shape of the interaction.  That is often the first thing we need,
+since exact formulas for <m>R(t)</m> and <m>W(t)</m> are usually out of reach.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-13-8-phase-plane">
-        <title>What does a phase plane show that a pair of time graphs does not?</title>
-        <statement>
+        <title>Follow the moving point</title>
+        <introduction>
           <p>
-            For a system, the state is a point <m>(x,y)</m>, and the right-hand side supplies an arrow at each point. In your own words, why is a solution a moving point in that plane, and what information is missing from the phase-plane picture?
+            Use the rabbit and wolf system <m>R'=R(0.8-0.02W)</m>, <m>W'=W(-0.6+0.01R)</m> and <xref ref="fig-predator-prey-phase-plane"/>.
           </p>
-        </statement>
-        <hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              At the point <m>(R,W)=(100,50)</m>, compute the velocity <m>(R',W')</m> and take one Euler step with <m>h=0.1</m>. In which direction does the point move?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Substitute both populations into each law, and compute the brackets first.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Update both populations from the same starting point: <m>R+hR'</m> and <m>W+hW'</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The sign of <m>R'</m> gives left or right, and the sign of <m>W'</m> gives up or down. Compare with the counterclockwise motion in <xref ref="fig-predator-prey-phase-plane"/>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Why does the orbit reach its highest point exactly on the line <m>R=60</m>? Read the largest wolf population from the figure. Then name one fact about the cycle that the figure leaves out.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              At the highest point of the orbit, <m>W</m> has a maximum. Which of the two rates must be zero there?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Set that rate equal to zero and use <m>W&gt;0</m> to solve for <m>R</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Read the height of the orbit on the vertical axis. For the last question, check which variables have an axis and which variable of the model has none.
+            </p>
+          </hint>
+        </task>
+      </exercise>
+
+  <example xml:id="ex-sec-13-8-conserved-quantity">
+    <title>Why the predator-prey orbit closes</title>
+    <p>
+      We have no exact formulas for <m>R(t)</m> and <m>W(t)</m>, and yet we can find an equation for the orbit itself. Where the orbit is the graph of <m>W</m> as a function of <m>R</m>, the chain rule gives
+    </p>
+    <p><me>\frac{dW}{dR}=\frac{W'}{R'}=\frac{W(-0.6+0.01R)}{R(0.8-0.02W)}.</me></p>
+    <p>
+      Time has disappeared, and the equation is separable:
+    </p>
+    <p><me>\left(\frac{0.8}{W}-0.02\right)dW=\left(0.01-\frac{0.6}{R}\right)dR.</me></p>
+    <p>
+      Integrating and collecting everything on one side, we find that
+    </p>
+    <p><me>H(R,W)=0.01R-0.6\ln R+0.02W-0.8\ln W</me></p>
+    <p>
+      is constant along every orbit. We can confirm this directly from the system:
+    </p>
+    <p><md>
+      <mrow>H' \amp= \left(0.01-\frac{0.6}R\right)R'+\left(0.02-\frac{0.8}W\right)W'</mrow>
+      <mrow> \amp= (0.01R-0.6)(0.8-0.02W)+(0.02W-0.8)(0.01R-0.6)=0.</mrow>
+    </md></p>
+    <p>
+      For the orbit that starts at <m>(80,20)</m>, the constant is <m>H(80,20)\approx-3.826</m>. The rabbit population is largest and smallest where <m>R'=0</m>, that is, where <m>W=40</m>. Setting <m>W=40</m> in <m>H=-3.826</m> gives an equation for <m>R</m> alone,
+    </p>
+    <p><me>0.01R-0.6\ln R\approx-1.675,</me></p>
+    <p>
+      with the two solutions <m>R\approx24.5</m> and <m>R\approx119.6</m>. These are the left and right ends of the orbit in <xref ref="fig-predator-prey-phase-plane"/>.
+    </p>
+    <p>
+      Two one-variable facts show that the orbit is a closed loop. First, <m>0.01R-0.6\ln R</m> decreases until <m>R=60</m> and increases afterward, so between the two ends it stays below <m>-1.675</m>. Then <m>0.02W-0.8\ln W</m> must make up the difference with a value above <m>-3.826+1.675=-2.151</m>. Second, <m>0.02W-0.8\ln W</m> falls from <m>\infty</m> to its minimum, <m>-2.151</m> at <m>W=40</m>, and then rises to <m>\infty</m>. It therefore takes the required value exactly twice, once below <m>W=40</m> and once above.
+    </p>
+    <p>
+      The lower and upper halves meet at the two ends and form a loop. The velocity <m>(R',W')</m> is zero only at an equilibrium, and no equilibrium lies on the loop, so the speed has a positive minimum there. The point travels around the loop again and again.
+    </p>
+  </example>
+
+  <aside xml:id="aside-13-8-adriatic-fish-market">
+    <title>The fish market that started a theory</title>
+    <p>
+      During the First World War, fishing in the northern Adriatic fell off. The zoologist Umberto D'Ancona studied records from the fish markets of Trieste, Fiume, and Venice and found that sharks and other predators had made up a larger share of the catch in those years. Why should less fishing favor the predators? He put the question to the mathematician Vito Volterra, soon to be his father-in-law, who answered in 1926 with the equations of this section.
+    </p>
+    <p>
+      The answer comes from averages. Divide the rabbit equation by <m>R</m>:
+    </p>
+    <p><me>(\ln R)'=\frac{R'}R=0.8-0.02W.</me></p>
+    <p>
+      Integrate over one full cycle of length <m>T</m>. Since <m>R</m> returns to its starting value, the left side gives <m>0</m>, so
+    </p>
+    <p><me>0=0.8\,T-0.02\int_0^TW\,dt,
+\qquad
+\frac1T\int_0^TW\,dt=\frac{0.8}{0.02}=40.</me></p>
+    <p>
+      The average number of wolves over a cycle is the equilibrium number, however wide the cycle swings. In the same way the average number of rabbits is <m>0.6/0.01=60</m>.
+    </p>
+    <p>
+      Now let hunting (or fishing) remove both species at the relative rate <m>0.2</m>. The coefficient <m>0.8</m> drops to <m>0.6</m>, and <m>0.6</m> rises to <m>0.8</m>. The averages become
+    </p>
+    <p><me>\text{predators: }\frac{0.6}{0.02}=30,
+\qquad
+\text{prey: }\frac{0.8}{0.01}=80.</me></p>
+    <p>
+      Moderate harvesting of both species helps the prey and hurts the predators. The war ran the experiment in reverse. The same argument warns farmers: a spray that kills an insect pest together with the insects that eat it can leave more of the pest than before.
+    </p>
+  </aside>
+
+  <exercise xml:id="checkpoint-13-8-epidemic-peak">
+        <title>When does an epidemic turn around?</title>
+        <introduction>
           <p>
-            Time is the parameter that traces the curve; it need not appear as an axis. The picture shows the shape of the interaction more than exact formulas for <m>x(t)</m> and <m>y(t)</m>.
+            In a town of <m>1000</m> people, let <m>S(t)</m> be the number who can still catch a disease and <m>I(t)</m> the number who are infectious, with <m>t</m> in days. A standard model is
           </p>
-        </hint>
+          <p><me>S'=-0.0005\,SI,
+\qquad
+I'=0.0005\,SI-0.2\,I.</me></p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              What does each of the three terms describe? Compute <m>S'</m> and <m>I'</m> when <m>S=990</m> and <m>I=10</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The same product appears in both equations with opposite signs. What event removes a person from <m>S</m> and adds one to <m>I</m>?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The last term contains <m>I</m> alone. What happens each day to a fixed fraction of the infectious people?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compute the product term once and use it in both rates. As a check, <m>S'+I'</m> should equal <m>-0.2I</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Factor <m>I'</m> to find the value of <m>S</m> at which the number of infectious people stops rising. If some of the <m>1000</m> people were immune from the start, how many would have to be immune so that a few cases never grow into an epidemic?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Take out the factor <m>I</m>. Since <m>I&gt;0</m>, the sign of the bracket decides whether <m>I</m> rises or falls.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Set the bracket equal to zero to find the critical <m>S</m>. Then test one value above it and one below.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For the second question, the number of susceptible people must already be on the falling side at the start. Everyone else in the town is immune.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -692,8 +902,7 @@ the shape of the interaction.</p>
 
   <p><me>(x,y).</me></p>
 
-  <p>The right side is not a function of one variable.  It is built from functions of two
-variables:</p>
+  <p>The right side is built from functions of two variables:</p>
 
   <p><me>F(x,y)
 \qquad\text{and}\qquad
@@ -741,7 +950,7 @@ G(x,y).</me></p>
 
   <p><me>y^2+v^2</me></p>
 
-  <p>stays constant.  Indeed,</p>
+  <p>stays constant.  To see this, differentiate:</p>
 
   <p><me>\frac{d}{dt}(y^2+v^2)=2yy'+2vv'.</me></p>
 
@@ -762,7 +971,7 @@ v'=-y:</me></p>
   <figure xml:id="fig-oscillator-phase-plane">
     <caption>The simple oscillator becomes a first-order system in the position-velocity plane.</caption>
     <image width="75%">
-      <description><p>The simple oscillator becomes a first-order system in the position-velocity plane.</p></description><latex-image>
+      <description><p>Position <m>y</m> on the horizontal axis and velocity <m>v</m> on the vertical axis. Small arrows circulate clockwise around the origin. Two circles centered at the origin, one solid with radius <m>2</m> and one dashed with radius <m>1.2</m>, follow the arrows.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     axis equal image,
@@ -773,6 +982,8 @@ v'=-y:</me></p>
     axis lines=middle,
     xlabel={position \(y\)},
     ylabel={velocity \(v\)},
+    xlabel style={anchor=west},
+    ylabel style={anchor=south},
     xtick={-3,-2,-1,0,1,2,3},
     ytick={-3,-2,-1,0,1,2,3},
     grid=both,
@@ -803,15 +1014,15 @@ v'=-y:</me></p>
 }
 \addplot[very thick, domain=0:360, samples=240] ({2*cos(x)}, {2*sin(x)});
 \addplot[very thick, dashed, domain=0:360, samples=240] ({1.2*cos(x)}, {1.2*sin(x)});
-\node[anchor=west] at (axis cs:1.6,1.6) {\(y^2+v^2=\text{constant}\)};
+\node[anchor=west] at (axis cs:3.3,1.6) {\(y^2+v^2=\text{constant}\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
     </image>
   </figure>
 
-  <p>This is a different kind of graph from <m>y(t)</m> versus <m>t</m>.  It does not show time on an
-axis.  It shows the state of the system.  Time is the parameter that traces the curve.</p>
+  <p>A graph of <m>y(t)</m> against <m>t</m> puts time on an axis.  This graph shows the state of the
+system, and time is the parameter that traces the curve.</p>
 
   <note xml:id="note-sec-13-8-systems-and-interaction-models-69">
     <title>The bridge</title>
@@ -821,10 +1032,39 @@ axis.  It shows the state of the system.  Time is the parameter that traces the 
 functions of several variables.</p>
   </note>
 
-  <p>This is where single-variable calculus begins to lean toward the next subject.  The
+  <aside xml:id="aside-13-8-romeo-and-juliet">
+    <title>Romeo and Juliet as a system</title>
+    <p>
+      In 1988 Steven Strogatz published a one-page classroom example. Let <m>R(t)</m> measure Romeo's feelings for Juliet and <m>J(t)</m> hers for him, with positive values for love and negative values for dislike. Juliet echoes Romeo: she warms to him when he loves her. Romeo is contrary: the more she loves him, the more he cools. With positive constants <m>a</m> and <m>b</m>,
+    </p>
+    <p><me>R'=-aJ,
+\qquad
+J'=bR.</me></p>
+    <p>
+      Differentiate the first equation and substitute the second:
+    </p>
+    <p><me>R''=-aJ'=-ab\,R,
+\qquad\text{so}\qquad
+R''+\omega^2R=0
+\quad\text{with}\quad
+\omega=\sqrt{ab}.</me></p>
+    <p>
+      Their romance is a mass on a spring. If <m>a=b=1</m> and the story opens with <m>R(0)=1</m>, <m>J(0)=0</m>, then
+    </p>
+    <p><me>R(t)=\cos t,
+\qquad
+J(t)=\sin t.</me></p>
+    <p>
+      Both are positive only for a quarter of each cycle, starting with <m>0&lt;t&lt;\frac\pi2</m>. For the other three quarters at least one of them is unhappy, and the cycle repeats forever.
+    </p>
+    <p>
+      Suppose Romeo also grows cautious about his own feelings: <m>R'=-J-0.2R</m>, <m>J'=R</m>. Compute the derivative of <m>R^2+J^2</m>. What happens to the romance in the end?
+    </p>
+  </aside>
+
+  <p>Here single-variable calculus begins to lean toward the next subject.  The
 derivative of one function was enough for motion on a line.  Motion in a plane needs two
-coordinate functions.  Interactions need functions of several variables.  The geometry of
-change begins to expand.</p>
+coordinate functions.  Interactions need functions of several variables.</p>
 
   <p>Before leaving differential equations, we should collect the warnings that protect the
 methods we have used: solutions can be lost by division, numerical methods can invent
@@ -832,17 +1072,56 @@ false behavior, and the same differential equation can describe many different h
 until an initial condition chooses one.</p>
 
   <exercise xml:id="checkpoint-13-8-bridge-to-multivariable">
-        <title>Why do systems lead naturally to multivariable calculus?</title>
-        <statement>
+        <title>A damped spring in the phase plane</title>
+        <introduction>
           <p>
-            Even the oscillator <m>y''+\omega^2 y=0</m> can be rewritten as a first-order system for <m>(y,v)</m>. In your own words, why does that change the meaning of state from one number to a point, and what new kind of function then appears on the right-hand side?
+            The damped oscillator <m>y''+0.4y'+4.04y=0</m> has state <m>(y,v)</m> with <m>v=y'</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            The right-hand side is built from functions of several variables. Parametrized curves and vector fields are the geometry of that moving point.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Write the equation as a first-order system. Then compute the velocity vector <m>(y',v')</m> at the states <m>(1,0)</m> and <m>(0,-2)</m>, and say in words what the mass is doing in each state.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The first equation is the definition of <m>v</m>. For the second, solve the original equation for <m>y''</m> and write it with <m>y</m> and <m>v</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Substitute each state into both equations. Keep track of the signs when <m>v</m> is negative.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The first entry of the vector is the velocity and the second is the acceleration. For each state, say where the mass is, which way it moves, and which forces act.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Compute the derivative of <m>4.04y^2+v^2</m> along a solution. Does the point <m>(y,v)</m> circle forever, spiral inward, or spiral outward?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Differentiate with the chain rule, then replace <m>y'</m> and <m>v'</m> using your system.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The terms with the product <m>yv</m> should cancel. What sign does the remaining term have?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The curves on which <m>4.04y^2+v^2</m> is constant are ellipses around the origin. Does the point move to larger ones, move to smaller ones, or stay on one?
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>

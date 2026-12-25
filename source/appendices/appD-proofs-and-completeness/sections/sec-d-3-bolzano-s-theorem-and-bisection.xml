@@ -1,8 +1,7 @@
 <section xml:id="sec-d-3-bolzano-s-theorem-and-bisection">
   <title>Bolzano’s Theorem and Bisection</title>
 
-  <introduction><p>The Intermediate Value Theorem says that a continuous graph cannot jump over a
-height.  A special and extremely useful case is the root case.</p>
+  <introduction><p>The Intermediate Value Theorem says that a continuous function on an interval takes every value between any two of its values.  The special case of the value <m>0</m> locates roots.</p>
 
   <p>If a continuous function changes sign, then it must be zero somewhere in between.</p>
 
@@ -22,12 +21,12 @@ f(b)&gt;0,</me></p>
     </statement>
   </theorem>
 
-  <p>This is the Intermediate Value Theorem with the intermediate value <m>0</m>.</p>
+  <p>This is the Intermediate Value Theorem with the intermediate value <m>0</m>.  The general theorem follows from it: to reach a height <m>H</m> between <m>f(a)</m> and <m>f(b)</m>, apply Bolzano’s Theorem to the continuous function <m>f(x)-H</m>.</p>
 
   <figure xml:id="fig-bolzano-crossing">
     <caption>A continuous graph that goes from negative to positive must cross the <m>x</m>-axis.</caption>
     <image width="75%">
-      <description><p>A continuous graph that goes from negative to positive must cross the <m>x</m>-axis.</p></description><latex-image>
+      <description><p>An increasing S-shaped curve. At <m>x=a</m> a dot marks a point below the horizontal axis, and at <m>x=b</m> a dot marks a point above it. The curve crosses the axis at a marked point labeled <m>c</m> between them.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.76\textwidth,
@@ -38,7 +37,7 @@ f(b)&gt;0,</me></p>
     xlabel={\(x\)},
     ylabel={\(f(x)\)},
     xtick={0.8,3.4},
-    xticklabels={\(a\),\(b\)},
+    xticklabels={,\(b\)},
     ytick={-1,0,1},
     grid=both,
     grid style={line width=.1pt, draw=gray!25},
@@ -47,8 +46,10 @@ f(b)&gt;0,</me></p>
 \addplot[only marks, mark=*] coordinates {(0.8,-1.66335) (3.4,1.66335)};
 \draw[dashed] (axis cs:0.8,0) -- (axis cs:0.8,-1.66335);
 \draw[dashed] (axis cs:3.4,0) -- (axis cs:3.4,1.66335);
-\node[anchor=west, fill=white, inner sep=1pt] at (axis cs:2.1,0) {\(c\)};
-\node[anchor=west] at (axis cs:2.45,1.25) {continuous graph};
+\addplot[only marks, mark=*] coordinates {(2.1,0)};
+\node[anchor=north west] at (axis cs:2.1,0) {\(c\)};
+\node[anchor=south] at (axis cs:0.8,0) {\(a\)};
+\node[anchor=east] at (axis cs:2.8,1.25) {continuous graph};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -65,6 +66,8 @@ f(b)&gt;0,</me></p>
 \qquad\text{and}\qquad
 f(b)&gt;0.</me></p>
 
+  <p>If the signs are reversed, apply the argument to <m>-f</m>, which has the same zeros.</p>
+
   <p>Set</p>
 
   <p><me>L_1=a,
@@ -75,7 +78,7 @@ R_1=b.</me></p>
 
   <p><me>[L_1,R_1]</me></p>
 
-  <p>has a sign change.</p>
+  <p>has a sign change: <m>f</m> is negative at its left endpoint and positive at its right endpoint.</p>
 
   <p>Now bisect the interval.  Let</p>
 
@@ -87,7 +90,7 @@ R_1=b.</me></p>
 
   <p><me>f(M_1)=0,</me></p>
 
-  <p>then we have found a root.</p>
+  <p>then we have found a root, and the proof is complete.</p>
 
   <p>If</p>
 
@@ -119,7 +122,7 @@ R_2=R_1.</me></p>
 
   <p>Repeat this process.</p>
 
-  <p>Unless we find a root exactly at a midpoint, we create nested intervals</p>
+  <p>Unless we find a root exactly at a midpoint, we create nested closed intervals</p>
 
   <p><me>[L_1,R_1]\supset [L_2,R_2]\supset [L_3,R_3]\supset\cdots</me></p>
 
@@ -139,31 +142,31 @@ f(R_n)\ge0</me></p>
 
   <p><me>R_n-L_n\to0.</me></p>
 
-  <p>By the Nested Interval Principle, the intervals trap one number <m>c</m>.  Thus</p>
+  <p>By the Nested Interval Principle, the intervals trap one number <m>c</m>.  Both <m>L_n</m> and <m>R_n</m> lie within <m>R_n-L_n</m> of <m>c</m>.  Thus</p>
 
   <p><me>L_n\to c
 \qquad\text{and}\qquad
 R_n\to c.</me></p>
 
-  <p>Since <m>f</m> is continuous,</p>
+  <p>The point <m>c</m> lies in <m>[a,b]</m>, and <m>f</m> is continuous at <m>c</m>, so</p>
 
   <p><me>f(L_n)\to f(c)
 \qquad\text{and}\qquad
 f(R_n)\to f(c).</me></p>
 
-  <p>But</p>
+  <p>Limits preserve weak inequalities.  Since</p>
 
   <p><me>f(L_n)\le0</me></p>
 
-  <p>for every <m>n</m>, so the limit satisfies</p>
+  <p>for every <m>n</m>, the limit satisfies</p>
 
   <p><me>f(c)\le0.</me></p>
 
-  <p>Also,</p>
+  <p>Since</p>
 
   <p><me>f(R_n)\ge0</me></p>
 
-  <p>for every <m>n</m>, so the limit satisfies</p>
+  <p>for every <m>n</m>, the limit also satisfies</p>
 
   <p><me>f(c)\ge0.</me></p>
 
@@ -171,13 +174,53 @@ f(R_n)\to f(c).</me></p>
 
   <p><me>f(c)=0.</me></p>
 
-  <p>That proves Bolzano’s Theorem.</p>
+  <p>Since <m>f(a)&lt;0&lt;f(b)</m>, the point <m>c</m> is different from <m>a</m> and from <m>b</m>, so <m>c\in(a,b)</m>.  That proves Bolzano’s Theorem.</p>
+
+  <p>Three facts carried the argument: halving makes the lengths tend to <m>0</m>, completeness supplies the point <m>c</m>, and continuity transfers the signs at the endpoints to <m>f(c)</m>.</p>
 
   <note xml:id="note-sec-d-3-bolzano-s-theorem-and-bisection-40">
     <title>The proof is also an algorithm</title>
       <p>The same bisection process that proves the root exists also gives numerical
 approximations to the root.</p>
   </note>
+
+  <exercise xml:id="checkpoint-d-3-rational-bisection">
+    <title>Bisection with rational numbers only</title>
+    <statement><p>Suppose that only rational numbers exist. The function <m>f(x)=x^2-2</m> is still continuous at every point, with <m>f(1)=-1</m> and <m>f(2)=2</m>, and no rational number satisfies <m>f(c)=0</m>. Start the proof with the interval <m>[1,2]</m>. Which step fails?</p></statement>
+    <choices randomize="yes">
+      <choice>
+        <statement><p>Some midpoint is irrational, so the process stops.</p></statement>
+        <feedback><p>The average of two rational numbers is rational. Starting from <m>1</m> and <m>2</m>, every midpoint is a fraction whose denominator is a power of <m>2</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p>At some step neither half has a sign change.</p></statement>
+        <feedback><p>At each midpoint <m>f(M)</m> is positive or negative, since it is never <m>0</m>. Whichever sign it has, one of the halves has a sign change.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p>The lengths of the intervals stop shrinking.</p></statement>
+        <feedback><p>The lengths are <m>\frac1{2^{n-1}}</m> in either number system, and they tend to <m>0</m>.</p></feedback>
+      </choice>
+      <choice correct="yes">
+        <statement><p>The nested intervals trap no number of the system.</p></statement>
+        <feedback><p>Yes. Among real numbers they trap <m>\sqrt2</m>, which is irrational. The Nested Interval Principle rests on completeness, and the rational numbers are not complete.</p></feedback>
+      </choice>
+    </choices>
+    <hint>
+      <p>
+        Follow the proof with actual numbers: the first interval is <m>[1,2]</m>, and the first midpoint is <m>1.5</m>, with <m>f(1.5)=0.25</m>. Continue for two more steps.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        The proof rests on three facts: halving shrinks the lengths, completeness supplies a point, and continuity transfers the signs. Ask which of them remain true when only fractions exist.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Which real number do your intervals close in on? Compare each choice with what happened in your steps.
+      </p>
+    </hint>
+  </exercise>
   </subsection>
 
   <subsection xml:id="appsubsec-bisection-error">
@@ -197,7 +240,7 @@ is at most half an interval length away.  Therefore the midpoint error is at mos
 </me></p>
 
   <example xml:id="ex-sec-d-3-bolzano-s-theorem-and-bisection-1">
-    <title>Example</title>
+    <title>Four bisections toward the root of <m>x^3-x-1</m></title>
     <p>Use bisection to locate a root of</p>
 
   <p><me>p(x)=x^3-x-1</me></p>
@@ -278,14 +321,25 @@ is at most half an interval length away.  Therefore the midpoint error is at mos
 
   <p><me>\frac{0.0625}{2}=0.03125.</me></p>
 
-  <p>More bisections improve the guarantee.</p>
+  <p>The root is <m>1.324717\ldots</m>, so the actual error is about <m>0.019</m>, inside the bound.  Each further bisection halves the bound.</p>
     </example>
+
+  <aside xml:id="aside-d-3-phone-book">
+    <title>A phone book and thirty questions</title>
+    <p>A phone book lists one billion people in alphabetical order, and you are looking for one of them. Open the book in the middle and ask: does the name come before or after this page? The answer discards half of the book. Repeat with the half that remains. After <m>k</m> questions about <m>\frac{10^9}{2^k}</m> names are left, and</p>
+    <p><me>2^{30}=1{,}073{,}741{,}824&gt;10^9,</me></p>
+    <p>so thirty questions are enough.</p>
+    <p>Bisection for a root plays the same game. The sign of <m>f</m> at the midpoint answers the question: left half or right half? In the example above, the chosen halves of <m>[1,2]</m> were left, right, left, right. Write <m>0</m> for left and <m>1</m> for right, and read the list as binary digits after the point:</p>
+    <p><me>1.0101_{\text{two}}=1+\frac02+\frac14+\frac08+\frac1{16}=1.3125.</me></p>
+    <p>This is the left endpoint of the last interval. Bisection writes down the root in base two, one digit per step. Since <m>2^{10}=1024</m> is close to <m>1000</m>, ten steps give about three decimal places.</p>
+    <p>How many questions would find one person among eight billion?</p>
+  </aside>
   </subsection>
 
   <subsection xml:id="appsubsec-bolzano-continuity-matters">
     <title>Why continuity matters</title>
 
-  <p>Bolzano’s Theorem fails without continuity.</p>
+  <p>Without continuity, the conclusion of Bolzano’s Theorem can be false.</p>
 
   <p>Define</p>
 
@@ -301,7 +355,7 @@ is at most half an interval length away.  Therefore the midpoint error is at mos
 \qquad\text{and}\qquad
 J(1)=1&gt;0.</me></p>
 
-  <p>But there is no <m>c\in[-1,1]</m> with</p>
+  <p>Yet there is no <m>c\in[-1,1]</m> with</p>
 
   <p><me>J(c)=0.</me></p>
 
@@ -310,7 +364,7 @@ J(1)=1&gt;0.</me></p>
   <figure xml:id="fig-bolzano-fails-jump">
     <caption>A jump discontinuity can change sign without crossing <m>0</m>.</caption>
     <image width="75%">
-      <description><p>A jump discontinuity can change sign without crossing <m>0</m>.</p></description><latex-image>
+      <description><p>A step graph. For <m>x&lt;0</m> it is a horizontal line at height <m>-1</m> ending in an open circle at <m>(0,-1)</m>. For <m>x\ge0</m> it is a horizontal line at height <m>1</m> starting at a filled dot at <m>(0,1)</m>. The label skipped 0 sits beside the origin, which the graph passes over.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.68\textwidth,
@@ -322,9 +376,11 @@ J(1)=1&gt;0.</me></p>
     ylabel={\(J(x)\)},
     xtick={-1,0,1},
     ytick={-1,0,1},
+    yticklabels={,,\(1\)},
     grid=both,
     grid style={line width=.1pt, draw=gray!25},
 ]
+\node[anchor=west] at (axis cs:0.06,-1) {\(-1\)};
 \addplot[very thick, domain=-1.35:-0.04, samples=2] {-1};
 \addplot[very thick, domain=0:1.35, samples=2] {1};
 \addplot[only marks, mark=*, mark options={fill=white}, mark size=3pt, thick] coordinates {(0,-1)};
@@ -337,7 +393,48 @@ J(1)=1&gt;0.</me></p>
     </image>
   </figure>
 
-  <p>The theorem is a no-jump theorem.</p>
+  <p>Continuity rules out such jumps.</p>
+
+  <exercise xml:id="checkpoint-d-3-reciprocal-bisection">
+    <title>Bisection applied to a reciprocal</title>
+    <introduction><p>Let <m>f(x)=\frac1x</m> for <m>x\ne0</m>, and let <m>f(0)=1</m>. Then <m>f(-1)=-1&lt;0</m> and <m>f(2)=\frac12&gt;0</m>.</p></introduction>
+    <task>
+      <statement><p>Start with <m>[-1,2]</m> and carry out three bisections. List the three intervals.</p></statement>
+      <hint>
+        <p>
+          Find the midpoint of <m>[-1,2]</m> and the sign of <m>f</m> there. Keep the half whose endpoints have values of opposite signs.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Repeat with the interval you kept. For <m>x\ne0</m>, the sign of <m>\frac1x</m> is the sign of <m>x</m>, so each decision is quick.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Check your list: each interval has half the length of the one before it, a negative left endpoint, and a positive right endpoint.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement><p>Which number <m>c</m> do the intervals trap if the process continues? Is it a root? Which step of the proof of Bolzano’s Theorem fails?</p></statement>
+      <hint>
+        <p>
+          Every chosen interval has a negative left endpoint and a positive right endpoint, and the lengths shrink to <m>0</m>. Which number lies in all of them?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Evaluate <m>f</m> at that number from its definition, and compare the value with <m>0</m>.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Follow <m>f(L_n)</m> and <m>f(R_n)</m> as the endpoints approach <m>c</m>. Then find the step of the proof that makes a claim about these two sequences.
+        </p>
+      </hint>
+    </task>
+  </exercise>
   </subsection>
 
 </section>

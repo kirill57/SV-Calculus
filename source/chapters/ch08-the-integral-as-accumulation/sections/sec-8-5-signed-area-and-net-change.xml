@@ -8,11 +8,9 @@
   <p>Each term has two parts.  The width <m>\Delta x_j</m> is positive when we move from left to
 right.  The height <m>f(x_j^*)</m> can be positive, zero, or negative.</p>
 
-  <p>That one fact changes the meaning of area.</p>
-
   <p>If the graph lies above the <m>x</m>-axis, the rectangles contribute positively.  If the graph
-lies below the <m>x</m>-axis, the rectangles contribute negatively.  So the definite integral is
-not ordinary area first.  It is <em>signed accumulation</em>.</p>
+lies below the <m>x</m>-axis, the rectangles contribute negatively.  So the definite integral
+measures <em>signed accumulation</em>.</p>
 
   <p><me>
 \int_a^b f(x)\,dx
@@ -22,8 +20,8 @@ not ordinary area first.  It is <em>signed accumulation</em>.</p>
 \text{area below the axis}.
 </me></p>
 
-  <p>Ordinary area is never negative.  A definite integral can be negative, because it is designed
-to remember direction.</p>
+  <p>Ordinary area is at least zero.  A definite integral can be negative, because it keeps track
+of direction.</p>
 
   </introduction><subsection xml:id="subsec-area-above-axis">
     <title>Area above the axis</title>
@@ -50,27 +48,13 @@ area is a rectangle:</p>
 motion problem, this might mean forward displacement.  In a density problem, it might
 mean mass.  In a power problem, it might mean energy used.</p>
 
-  <p>The same rectangle picture from the beginning of the book is still present:</p>
+  <p>This is the rectangle picture from the beginning of the book:</p>
 
   <p><me>\text{height}\cdot\text{width}
 =
 \text{rate}\cdot\text{input step}.</me></p>
 
-  <p>The integral adds infinitely many such pieces.</p>
-
-  <exercise xml:id="checkpoint-8-5-signed-accumulation">
-        <title>Why is a definite integral signed accumulation rather than ordinary area?</title>
-        <statement>
-          <p>
-            In a Riemann sum the widths are positive when we move left to right, but the heights can be negative. In your own words, why does that make the integral equal to area above the axis minus area below, and why can an integral be negative when ordinary area cannot?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Ordinary area is never negative. A definite integral is designed to remember direction, just as velocity remembers forward and backward motion.
-          </p>
-        </hint>
-      </exercise>
+  <p>The integral is the limit of sums of such pieces.</p>
 
   </subsection>
 
@@ -81,8 +65,8 @@ mean mass.  In a power problem, it might mean energy used.</p>
 
   <p><me>f(x)\le 0</me></p>
 
-  <p>on <m>[a,b]</m>, all the small rectangles have negative height.  The ordinary geometric area
-between the graph and the axis is positive, but the integral is negative.</p>
+  <p>on <m>[a,b]</m>, each small rectangle has negative or zero height.  The integral is then the
+negative of the ordinary geometric area between the graph and the axis.</p>
 
   <p>For example,</p>
 
@@ -94,9 +78,7 @@ between the graph and the axis is positive, but the integral is negative.</p>
 
   <p>The ordinary area of the rectangle is <m>12</m>.  The signed area is <m>-12</m>.</p>
 
-  <p>This is not a defect.  It is the point.</p>
-
-  <p>If <m>v(t)=-3</m> meters/second for <m>4</m> seconds, then the object moves <m>12</m> meters in
+  <p>The sign carries information.  If <m>v(t)=-3</m> meters/second for <m>4</m> seconds, then the object moves <m>12</m> meters in
 the negative direction.  Its displacement is</p>
 
   <p><me>-12\text{ meters}.</me></p>
@@ -119,7 +101,7 @@ the axis on <m>[1,3]</m>.</p>
   <figure xml:id="fig-signed-area-linear">
     <caption>The integral counts area below the axis negatively and area above the axis positively.</caption>
     <image width="75%">
-      <description><p>The integral counts area below the axis negatively and area above the axis positively.</p></description><latex-image>
+      <description><p>The line <m>y=x-1</m> from 0 to 3. A shaded triangle below the axis from 0 to 1 is labeled minus one half, and a larger shaded triangle above the axis from 1 to 3 is labeled plus 2.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -139,9 +121,9 @@ the axis on <m>[1,3]</m>.</p>
 \draw[fill=gray!15, draw=none]
   (axis cs:1,0) -- (axis cs:3,0) -- (axis cs:3,2) -- cycle;
 \addplot[very thick, domain=0:3, samples=2] {x-1};
-\node[anchor=north] at (axis cs:0.45,-0.12) {\(-\frac12\)};
+\node[inner sep=1pt] at (axis cs:0.24,-0.33) {\(-\frac12\)};
 \node[anchor=south] at (axis cs:2.2,0.45) {\(+2\)};
-\node[anchor=west] at (axis cs:2.4,1.4) {\(y=x-1\)};
+\node[anchor=east] at (axis cs:2.3,1.6) {\(y=x-1\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -172,6 +154,79 @@ the axis on <m>[1,3]</m>.</p>
 
   <p>The integral is positive, even though part of the graph is below the axis, because the
 positive part is larger than the negative part.</p>
+
+  <exercise xml:id="checkpoint-8-5-signed-accumulation">
+        <title>Read three integrals from one graph</title>
+        <introduction>
+          <p>
+            The graph of <m>f</m> on <m>[0,8]</m> is a semicircle of radius <m>2</m> above the axis, followed by two line segments that meet at <m>(6,-3)</m>.
+          </p>
+          <image width="60%">
+            <description><p>A graph over the interval from 0 to 8. A semicircle above the axis runs from (0,0) to (4,0) with top at (2,2). A line then falls from (4,0) to (6,-3) and another rises to (8,0).</p></description>
+            <latex-image>
+\begin{tikzpicture}[scale=0.85]
+\draw[gray!25] (0,-3) grid (8,2);
+\fill[NavyBlue!20] (0,0) arc[start angle=180, end angle=0, radius=2] -- cycle;
+\fill[BrickRed!20] (4,0) -- (6,-3) -- (8,0) -- cycle;
+\draw[->] (-0.3,0) -- (8.6,0) node[right] {\(x\)};
+\draw[->] (0,-3.3) -- (0,2.6) node[above] {\(y\)};
+\draw[very thick] (0,0) arc[start angle=180, end angle=0, radius=2] -- (6,-3) -- (8,0);
+\node[below left, font=\small] at (0,0) {\(0\)};
+\node[below, font=\small] at (2,0) {\(2\)};
+\node[below left, font=\small] at (4.1,0) {\(4\)};
+\node[above, font=\small] at (6,0) {\(6\)};
+\node[above, font=\small] at (8,0) {\(8\)};
+\node[left, font=\small] at (0,2) {\(2\)};
+\node[left, font=\small] at (0,-3) {\(-3\)};
+\end{tikzpicture}
+            </latex-image>
+          </image>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find <m>\displaystyle\int_0^4f(x)\,dx</m>, <m>\displaystyle\int_4^8f(x)\,dx</m>, and <m>\displaystyle\int_0^8f(x)\,dx</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Split the interval at <m>x=4</m>, where the graph meets the axis. Each part of the region has a familiar shape.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Find the area of a half disk and the area of a triangle. The side of the axis decides the sign of each integral.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Add the first two integrals for the third. Check both sizes by counting the grid squares that each shaded part covers.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              What is the ordinary area of the shaded region? Compare it with the integral over <m>[0,8]</m>, and explain the difference.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Ordinary area counts every part of the region as positive. Start from the sizes of your first two values in the first part.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Let <m>P</m> be the area above the axis and <m>N</m> the area below. Write the ordinary area and the integral over <m>[0,8]</m> with <m>P</m> and <m>N</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compare the sizes of <m>P</m> and <m>N</m>. What does this do to each of your two expressions?
+            </p>
+          </hint>
+        </task>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-cancellation-meaning">
@@ -196,7 +251,7 @@ positive part is larger than the negative part.</p>
 =
 0.</me></p>
 
-  <p>But the graph is not zero.  The function does not vanish.  The integral is zero because the
+  <p>The function is nonzero at every point except <m>x=0</m>.  The integral is zero because the
 negative and positive contributions balance exactly.</p>
 
   <note xml:id="note-sec-8-5-signed-area-and-net-change-37">
@@ -205,23 +260,90 @@ negative and positive contributions balance exactly.</p>
       <p>It may also be zero because positive and negative accumulation cancel.</p>
   </note>
 
-  <p>This distinction is crucial in motion.</p>
+  <p>Motion shows the difference.  If a car travels <m>40</m> miles east and then <m>40</m> miles
+west, its displacement is <m>0</m>, the same as for a parked car, and it has traveled <m>80</m> miles.</p>
 
-  <p>If a car travels <m>40</m> miles east and then <m>40</m> miles west, its displacement is <m>0</m>.  But
-it did not stay still.  It traveled <m>80</m> miles.</p>
-
-  <p>The signed integral measures net change.  It does not measure total activity.</p>
+  <p>The signed integral measures net change.  Total activity needs a second integral, which we
+build next.</p>
 
   <exercise xml:id="checkpoint-8-5-two-reasons-for-zero">
-        <title>Why can an integral be zero for two different reasons?</title>
-        <statement>
+        <title>A tank that returns to its starting level</title>
+        <introduction>
           <p>
-            The integral of <m>x</m> from <m>-1</m> to <m>1</m> is zero, even though the graph is not the zero function. In your own words, why might an integral vanish because nothing accumulated, and why might it vanish because positive and negative accumulation cancelled?
+            A tank holds <m>20</m> liters at time <m>t=0</m>. Water flows through a single pipe at the rate <m>r(t)=t-3</m> liters per minute, with <m>t</m> in minutes. A positive rate means that water enters the tank, and a negative rate means that it leaves.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              At what time does the tank hold the least water, and how much does it hold then?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Look at the sign of <m>r(t)</m>. The tank loses water while the rate is negative and gains water while it is positive.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The least amount occurs where the loss turns into a gain. The change up to that time is the signed area of a triangle.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Add the signed change to the starting amount. Check that the result is below <m>20</m> liters.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Find the time <m>T>0</m> at which the tank is back to <m>20</m> liters. How much water has moved through the pipe by then, counting both directions?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The tank is back at <m>20</m> liters when the net change since <m>t=0</m> is zero. Draw the two triangles between the graph and the axis.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write the area of the triangle above the axis in terms of <m>T</m>. Set it equal to the area of the triangle below the axis.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For the water moved in both directions, add the sizes of the two areas. Check <m>T</m> with the symmetry of the picture about the point where the graph crosses the axis.
+            </p>
+          </hint>
+        </task>
+      </exercise>
+
+  <exercise xml:id="checkpoint-8-5-zero-without-cancellation">
+        <title>Zero with no negative part</title>
+        <statement correct="yes">
+          <p>
+            Let <m>f</m> be continuous on <m>[0,10]</m> with <m>f(x)\ge0</m> for every <m>x</m>. If <m>\displaystyle\int_0^{10}f(x)\,dx=0</m>, then <m>f(x)=0</m> for every <m>x</m> in <m>[0,10]</m>.
           </p>
         </statement>
+        <feedback>
+          <p>
+            With <m>f\ge0</m> there is no negative area, so cancellation is ruled out as the reason for the zero. Ask what a single positive value would force nearby.
+          </p>
+        </feedback>
         <hint>
           <p>
-            A car that travels forty miles east and forty miles west has displacement zero, but it did not stay still. The signed integral measures net change, not total activity.
+            Try to build a counterexample. Suppose <m>f(c)=2</m> at some point <m>c</m>, and ask whether the integral could still be <m>0</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            What does continuity say about the values of <m>f</m> close to <m>c</m>? Sketch the region under the graph there.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Fit a thin rectangle under the graph near <m>c</m>. Then decide what the rest of the interval can contribute when <m>f(x)\ge0</m>.
           </p>
         </hint>
       </exercise>
@@ -259,7 +381,7 @@ it did not stay still.  It traveled <m>80</m> miles.</p>
   <figure xml:id="fig-piecewise-velocity-signed-area">
     <caption>The signed rectangle areas are <m>2</m>, <m>-2</m>, and <m>3</m>.  Their sum is the displacement.</caption>
     <image width="75%">
-      <description><p>The signed rectangle areas are <m>2</m>, <m>-2</m>, and <m>3</m>.  Their sum is the displacement.</p></description><latex-image>
+      <description><p>A velocity graph with height 2 from 0 to 1, height minus 1 from 1 to 3, and height 3 from 3 to 4. The three shaded rectangles are labeled plus 2, minus 2, and plus 3.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -267,9 +389,11 @@ it did not stay still.  It traveled <m>80</m> miles.</p>
     xmin=0, xmax=4.35,
     ymin=-1.6, ymax=3.5,
     axis lines=middle,
+    axis on top,
     xlabel={\(t\)},
     ylabel={\(v(t)\)},
     xtick={0,1,3,4},
+    xticklabel style={anchor=north west, inner sep=2pt},
     ytick={-1,0,2,3},
     grid=both,
     grid style={line width=.1pt, draw=gray!25},
@@ -328,15 +452,25 @@ it did not stay still.  It traveled <m>80</m> miles.</p>
   <p><me>\text{How much ground did the object cover?}</me></p>
 
   <exercise xml:id="checkpoint-8-5-displacement-versus-distance">
-        <title>Why does integrating velocity give displacement, while integrating speed gives distance?</title>
+        <title>A particle that turns around</title>
         <statement>
           <p>
-            <m>\int_a^b v(t)\,dt</m> is net change in position. <m>\int_a^b |v(t)|\,dt</m> is total distance traveled. In your own words, why does the absolute value remove cancellation, and why must we always ask what the sign of the integrand means?
+            A particle moves along a line with velocity <m>v(t)=4-2t</m> meters per second for <m>0\le t\le5</m> seconds. Use triangles to find <m>\displaystyle\int_0^5v(t)\,dt</m> and <m>\displaystyle\int_0^5|v(t)|\,dt</m>. Where does the particle finish, compared with its starting point? When is it farthest to the right, and how far is that?
           </p>
         </statement>
         <hint>
           <p>
-            Net signed accumulation is positive contributions minus negative ones. Total accumulation is the same two contributions added.
+            Sketch the line <m>v(t)=4-2t</m>. Find the time where it crosses the axis and its height at each end of <m>[0,5]</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Both integrals use the same two triangles. One integral adds signed areas and the other adds their sizes.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The particle moves right while <m>v</m> is positive. Find the moment when the direction changes and the displacement up to that moment. Compare it with the final position.
           </p>
         </hint>
       </exercise>
@@ -357,11 +491,11 @@ Negative values decrease it.</p>
 
   <p>measures the <em>net change</em>.  Positive and negative contributions may cancel.</p>
 
-  <p>But</p>
+  <p>The integral</p>
 
   <p><me>\int_a^b |f(x)|\,dx</me></p>
 
-  <p>measures the <em>total size of the accumulated change</em>, ignoring direction.</p>
+  <p>measures the <em>total size of the accumulated change</em>, with direction left out.</p>
 
   <p>For the earlier example <m>f(x)=x-1</m> on <m>[0,3]</m>, we found</p>
 
@@ -407,22 +541,104 @@ Negative values decrease it.</p>
 </me></p>
   </note>
 
-  <p>The definite integral is therefore more flexible than ordinary area.  It can measure area,
-displacement, accumulated signed change, or cancellation.  To use it well, we must always
-ask what the sign means.</p>
+  <example xml:id="ex-sec-8-5-forest-carbon-day">
+    <title>One day in the carbon budget of a forest</title>
+    <p>
+      A forest takes in carbon dioxide while the sun shines and releases it all night. Here is a simplified model of a summer day above one square meter of ground, with time <m>t</m> in hours after 6 a.m. During the day, net uptake grows steadily to <m>2</m> grams per hour at noon and falls steadily back to <m>0</m> at 6 p.m. During the night, the release is <m>0.4</m> gram per hour. Counting release as positive, the rate is
+    </p>
+    <p><me>r(t)=
+\begin{cases}
+-\frac t3, \amp 0\le t\le6,\\
+-\frac{12-t}3, \amp 6&lt;t\le12,\\
+0.4, \amp 12&lt;t\le24.
+\end{cases}</me></p>
+    <p>
+      The daytime graph is a triangle below the axis with base <m>12</m> hours and depth <m>2</m> grams per hour:
+    </p>
+    <p><me>\int_0^{12}r(t)\,dt=-\frac12(12)(2)=-12\text{ grams}.</me></p>
+    <p>
+      The night contributes a rectangle above the axis:
+    </p>
+    <p><me>\int_{12}^{24}r(t)\,dt=0.4(12)=4.8\text{ grams}.</me></p>
+    <p>
+      The net change and the total exchange over the day are
+    </p>
+    <p><me>\int_0^{24}r(t)\,dt=-12+4.8=-7.2\text{ grams},
+\qquad
+\int_0^{24}|r(t)|\,dt=12+4.8=16.8\text{ grams}.</me></p>
+    <p>
+      The net integral tells how much the forest keeps: <m>7.2</m> grams of carbon dioxide per square meter have left the air. Carbon makes up <m>\frac{12}{44}</m> of the mass of carbon dioxide, so this is about <m>2</m> grams of stored carbon. The total integral measures how much gas passed between the forest and the air in either direction. As a check on size, the net amount is smaller than the total, as it must be when both signs occur.
+    </p>
+  </example>
+
+  <exercise xml:id="checkpoint-8-5-net-versus-total">
+        <title>Recover the area above the axis</title>
+        <statement>
+          <p>
+            A function <m>f</m> satisfies <m>\displaystyle\int_0^{10}f(x)\,dx=-3</m> and <m>\displaystyle\int_0^{10}|f(x)|\,dx=11</m>. How much area lies between the graph and the axis on the part where the graph is above the axis?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>4</m></p></statement>
+            <feedback><p>Yes. With <m>P</m> the area above and <m>N</m> the area below, <m>P-N=-3</m> and <m>P+N=11</m> give <m>P=4</m> and <m>N=7</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>7</m></p></statement>
+            <feedback><p>This is the area below the axis. The net integral is negative, so the larger of the two areas lies below.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>8</m></p></statement>
+            <feedback><p>Adding the two integrals gives <m>2P=8</m>. One more step finds <m>P</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>11</m></p></statement>
+            <feedback><p>This is the total area on both sides of the axis. The net value <m>-3</m> tells how it is divided.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Let <m>P</m> be the area above the axis and <m>N</m> the area below. Write each integral in terms of <m>P</m> and <m>N</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            You now have two equations in two unknowns. Combine them so that <m>N</m> disappears.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Find <m>N</m> as well and substitute both areas into the two equations. Then check that your answer names the part above the axis.
+          </p>
+        </hint>
+      </exercise>
+
+  <aside xml:id="aside-8-5-random-walk">
+    <title>A walk decided by coin flips</title>
+    <p>
+      Flip a coin. For heads step <m>1</m> meter east, for tails <m>1</m> meter west, and repeat <m>n</m> times. This is called a <em>random walk</em>. The total distance is always <m>n</m> meters. How large is the displacement?
+    </p>
+    <p>
+      Averaged over all outcomes the displacement is <m>0</m>, since east and west are equally likely. To measure its size, square it before averaging. After two flips the four equally likely displacements are <m>2,0,0,-2</m>, and the average square is
+    </p>
+    <p><me>\frac{4+0+0+4}4=2.</me></p>
+    <p>
+      The pattern holds for every <m>n</m>. Write the steps as <m>e_1,\ldots,e_n</m>, each <m>+1</m> or <m>-1</m>. Then
+    </p>
+    <p><me>(e_1+e_2+\cdots+e_n)^2=\left(e_1^2+\cdots+e_n^2\right)+2(e_1e_2+e_1e_3+\cdots).</me></p>
+    <p>
+      Every square is <m>1</m>, so the first bracket is <m>n</m>. A product such as <m>e_1e_2</m> is <m>+1</m> for half of the outcomes and <m>-1</m> for the other half, so it averages to <m>0</m>. The average of the squared displacement is exactly <m>n</m>, and a typical displacement has size <m>\sqrt n</m>: about <m>100</m> meters after <m>10{,}000</m> steps.
+    </p>
+    <p>
+      Molecules of perfume in still air wander the same way, pushed about by collisions. Their typical distance from the bottle grows like the square root of time, so spreading twice as far takes four times as long. How much longer does it take to spread ten times as far?
+    </p>
+  </aside>
+
+  <p>The definite integral can therefore measure area, displacement, or accumulated change of
+either sign.  To interpret it, always ask what the sign of the integrand means.</p>
 
   <p>The next section collects the algebraic rules that make integrals useful.  These rules will
 look familiar because they come from the same place as the integral itself: finite sums.</p>
-
-  <exercise xml:id="checkpoint-8-5-net-versus-total">
-        <title>Why is net change no substitute for total change?</title>
-        <statement>
-          <p>
-            The two formulas <m>\int_a^b f</m> and <m>\int_a^b |f|</m> answer different questions. In your own words, why can the total be strictly larger than the absolute value of the net, and what does that difference tell you about cancellation along the way?
-          </p>
-        </statement>
-        <hint><p>Cancellation is removed when we integrate the absolute value. Write the positive and negative accumulated amounts as <m>P</m> and <m>N</m>. Then the total is <m>P+N</m> and the absolute net is <m>|P-N|</m>; the inequality is strict precisely when both amounts are positive.</p></hint>
-      </exercise>
 
   </subsection>
 

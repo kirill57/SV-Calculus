@@ -1,7 +1,7 @@
 <section xml:id="sec-16-4-taylor-polynomials">
   <title>Taylor polynomials</title>
 
-  <introduction><p>The Taylor polynomial at <m>a</m> matches a function's value and derivatives through a chosen order. Its first-degree case is the tangent-line approximation <m>f(a)+f\prime(a)(x-a)</m>. Higher degrees incorporate higher derivatives. The next section will bound the remainder.</p></introduction><subsection xml:id="subsec-matching-value-and-derivatives">
+  <introduction><p>The Taylor polynomial at <m>a</m> matches a function's value and derivatives through a chosen order. Its first-degree case is the tangent-line approximation <m>f(a)+f'(a)(x-a)</m>. Higher degrees incorporate higher derivatives. The next section will bound the remainder.</p></introduction><subsection xml:id="subsec-matching-value-and-derivatives">
     <title>Matching value and derivatives</title>
 
   <p>Begin with the function</p>
@@ -86,7 +86,7 @@ d=\frac16.</me></p>
   <figure xml:id="fig-taylor-polynomials-exp">
     <caption>Taylor polynomials for <m>e^x</m> match more derivatives at the center <m>0</m>.</caption>
     <image width="75%">
-      <description><p>Taylor polynomials for <m>e^x</m> match more derivatives at the center <m>0</m>.</p></description><latex-image>
+      <description><p>The graph of <m>e^x</m> for <m>-2\le x\le2</m> as a solid curve, with a dashed line for <m>1+x</m>, a dotted parabola for <m>1+x+\frac{x^2}2</m>, and a dash-dotted cubic for <m>1+x+\frac{x^2}2+\frac{x^3}6</m>. All four meet at <m>(0,1)</m>. The higher the degree, the farther the polynomial stays close to <m>e^x</m> on both sides.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -115,7 +115,7 @@ d=\frac16.</me></p>
 \addlegendentry{\(1+x+\frac{x^2}{2}+\frac{x^3}{6}\)}
 
 \addplot[only marks, mark=*] coordinates {(0,1)};
-    \node[anchor=east] at (axis cs:0,1) {center \(0\)};
+    \node[anchor=north west] at (axis cs:0,0.95) {center \(0\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -132,7 +132,7 @@ d=\frac16.</me></p>
 \qquad
 1+x+\frac{x^2}{2}+\frac{x^3}{6}</me></p>
 
-  <p>are not random.  Each one matches more local information about <m>e^x</m> at <m>0</m>.</p>
+  <p>are stages of one construction.  Each one matches one more derivative of <m>e^x</m> at <m>0</m>.</p>
 
   <table xml:id="tab-sec-16-4-taylor-polynomials-1">
     <title>Matching value and derivatives</title><tabular halign="left" width="100%">
@@ -162,18 +162,28 @@ d=\frac16.</me></p>
   <p>This is the pattern Taylor polynomials formalize.</p>
 
   <exercise xml:id="checkpoint-16-4-matching-derivatives">
-        <title>Why does a Taylor polynomial match derivatives at a center?</title>
-        <statement>
-          <p>
-            The tangent line matches value and slope. A Taylor polynomial continues the matching through higher derivatives. In your own words, why is that the right way to build a local polynomial, and what local information is each extra coefficient recording?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Near a point, the first things a smooth function reveals are its value, its rate of change, its bending, and so on. Matching those derivatives makes the polynomial share the function’s local shape.
-          </p>
-        </hint>
-      </exercise>
+    <title>A cart, three measurements, one quadratic</title>
+    <statement>
+      <p>
+        At time <m>t=0</m> a cart has position <m>3</m> m, velocity <m>-2</m> m/s, and acceleration <m>10</m> m/s<m>^2</m>. Find the quadratic <m>P(t)</m> that matches all three, and use it to estimate the position at <m>t=0.1</m> s. Which measurement fixes the coefficient of <m>t^2</m>, and why is that coefficient different from <m>10</m>?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Write <m>P(t)=A+Bt+Ct^2</m>. Position, velocity, and acceleration are <m>P</m>, <m>P'</m>, and <m>P''</m> at <m>t=0</m>.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Differentiate twice and set <m>t=0</m> each time. Which factor does the second derivative put in front of <m>C</m>?
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Check <m>P(0)</m>, <m>P'(0)</m>, and <m>P''(0)</m> against the three measurements. Your estimate should be close to the position that constant velocity would give.
+      </p>
+    </hint>
+  </exercise>
 
   </subsection>
 
@@ -213,7 +223,7 @@ f(a)+f'(a)(x-a)
 3!=6.</me></p>
 
   <example xml:id="ex-sec-16-4-taylor-polynomials-1">
-    <title>approximating a square root</title>
+    <title>Approximating <m>\sqrt{1.1}</m> with a cubic</title>
     <p>Find the cubic Taylor polynomial for</p>
 
   <p><me>f(x)=\sqrt{1+x}</me></p>
@@ -278,8 +288,8 @@ P_3(x)=1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}.
 \sqrt{1.1}\approx 1.0488125.
 </me></p>
 
-  <p>The approximation is good because <m>0.1</m> is close to the center <m>0</m>.  The polynomial
-was built for nearby inputs.</p>
+  <p>A calculator gives <m>\sqrt{1.1}=1.0488088\ldots</m>, so the error is about <m>0.0000037</m>.  The
+approximation is this good because <m>0.1</m> is close to the center <m>0</m>, where the polynomial was built.</p>
     </example>
 
   <paragraphs>
@@ -306,25 +316,78 @@ slightly overestimates.  The negative quadratic term pulls the approximation dow
 
   <p><me>\frac{x^3}{16}</me></p>
 
-  <p>makes a smaller correction to the correction.</p>
+  <p>is smaller still.  For <m>x&gt;0</m> it gives back a little of what the quadratic term took away.</p>
 
-  <p>A Taylor polynomial is not just a formula.  Each coefficient records derivative
-information at the center.</p>
+  <p>Each coefficient of a Taylor polynomial records one derivative of the function at the center.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-16-4-what-each-term-does">
-        <title>What is each Taylor term doing?</title>
-        <statement>
-          <p>
-            For <m>\sqrt{1+x}</m> near <m>0</m>, the linear term follows the tangent, the quadratic term corrects for concavity, and the cubic term corrects the correction. In your own words, why is a Taylor polynomial not just a formula, and why do later terms matter less when you stay close to the center?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Each coefficient is derivative data at one point. Close to the center, higher powers of <m>x-a</m> are small, so the first few matched derivatives dominate the picture.
-          </p>
-        </hint>
-      </exercise>
+    <title>Each term predicts the previous error</title>
+    <statement>
+      <p>
+        For <m>\sqrt{1+x}</m>, use <m>\sqrt{1.1}\approx1.0488088</m> to compute the errors <m>\sqrt{1.1}-P_1(0.1)</m> and <m>\sqrt{1.1}-P_2(0.1)</m>, where <m>P_1(x)=1+\frac x2</m> and <m>P_2(x)=1+\frac x2-\frac{x^2}8</m>. Compare each error with the next term of <m>P_3(x)=1+\frac x2-\frac{x^2}8+\frac{x^3}{16}</m> at <m>x=0.1</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Substitute <m>x=0.1</m> into <m>P_1</m> and <m>P_2</m>, and subtract from <m>\sqrt{1.1}</m> in the stated order. Keep the signs.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        The next term after <m>P_1</m> is the quadratic term, and the next term after <m>P_2</m> is the cubic term. Evaluate both at <m>x=0.1</m>.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Place each error beside its next term. Compare the signs first, then divide the error by the term to compare the sizes.
+      </p>
+    </hint>
+  </exercise>
+
+  <aside xml:id="aside-16-4-marble-in-a-bowl">
+    <title>The largest marble that touches the bottom of the bowl</title>
+    <p>
+      Drop a marble into a bowl whose cross-section is <m>y=x^2</m>. A small marble rolls to the lowest point. A large one gets stuck, touching the bowl on two sides. Which radius is the border?
+    </p>
+    <image width="62%">
+      <description><p>Two copies of the parabola <m>y=x^2</m>. In the left copy a circle of radius one half rests on the lowest point. In the right copy a circle of radius 0.9 touches the parabola at two symmetric points and leaves a gap above the lowest point.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=1.35, every node/.style={font=\small}]
+\begin{scope}
+  \fill[NavyBlue!18] (0,0.5) circle (0.5);
+  \draw[thick, NavyBlue] (0,0.5) circle (0.5);
+  \draw[very thick, domain=-1.42:1.42, samples=80] plot (\x,{\x*\x});
+  \fill[BrickRed] (0,0) circle (1.4pt);
+  \node at (0,0.5) {\(r=\frac12\)};
+  \node[below] at (0,-0.08) {reaches the bottom};
+\end{scope}
+\begin{scope}[xshift=3.6cm]
+  \fill[NavyBlue!18] (0,1.06) circle (0.9);
+  \draw[thick, NavyBlue] (0,1.06) circle (0.9);
+  \draw[very thick, domain=-1.42:1.42, samples=80] plot (\x,{\x*\x});
+  \fill[BrickRed] (0.74833,0.56) circle (1.4pt);
+  \fill[BrickRed] (-0.74833,0.56) circle (1.4pt);
+  \node at (0,1.06) {\(r=0.9\)};
+  \node[below] at (0,-0.08) {stuck on the sides};
+\end{scope}
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      Rest a marble of radius <m>r</m> on the lowest point. The lower half of its outline is <m>y=r-r\sqrt{1-\frac{x^2}{r^2}}</m>. With <m>\sqrt{1+u}\approx1+\frac u2</m> and <m>u=-\frac{x^2}{r^2}</m>,
+    </p>
+    <p><me>y\approx r-r\left(1-\frac{x^2}{2r^2}\right)=\frac{x^2}{2r}.</me></p>
+    <p>
+      Near its lowest point, a circle looks like a parabola. The marble must stay above the bowl, so <m>\frac1{2r}\ge1</m>, and the border is <m>r=\frac12</m>.
+    </p>
+    <p>
+      The exact equations agree. On the circle <m>x^2+(y-r)^2=r^2</m> we have <m>x^2=2ry-y^2</m>. If <m>r\le\frac12</m>, then <m>x^2\le y</m> on the whole circle, and the marble fits. If <m>r>\frac12</m>, the circle also meets the parabola at height <m>y=2r-1>0</m>, so the marble would have to pass through the bowl.
+    </p>
+    <p>
+      What is the largest radius for the narrower bowl <m>y=3x^2</m>? How is it related to the second derivative at <m>0</m>?
+    </p>
+  </aside>
 
   </subsection>
 
@@ -399,28 +462,55 @@ derivative comes from</p>
 
   <p><me>A_k=\frac{f^{(k)}(a)}{k!}.</me></p>
 
-  <p>That is exactly the Taylor coefficient.</p>
+  <p>This is the Taylor coefficient.</p>
   </paragraphs>
 
-
   <exercise xml:id="checkpoint-16-4-why-factorials">
-        <title>Why do the Taylor coefficients involve factorials?</title>
-        <statement>
-          <p>
-            The degree <m>n</m> Taylor polynomial centered at <m>a</m> has coefficients <m>f^{(k)}(a)/k!</m>. In your own words, why does differentiating a power <m>(x-a)^k</m> a total of <m>k</m> times produce a factorial, and why is that factorial needed to match <m>f^{(k)}(a)</m>?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Differentiating <m>c(x-a)^k</m> down to a constant multiplies by <m>k!</m>. To make the constant equal <m>f^{(k)}(a)</m>, the coefficient must already contain the reciprocal factorial.
-          </p>
-        </hint>
-      </exercise>
+    <title>Read a derivative from a coefficient</title>
+    <statement>
+      <p>
+        A function <m>f</m> has the Taylor polynomial <m>T_4(x)=5-(x-2)^2+3(x-2)^3+\frac18(x-2)^4</m> centered at <m>2</m>. What is <m>f'''(2)</m>?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement><p><m>18</m></p></statement>
+        <feedback><p>Yes. Three derivatives turn <m>3(x-2)^3</m> into <m>3\cdot3!=18</m>, and every other term contributes <m>0</m> at <m>x=2</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>3</m></p></statement>
+        <feedback><p>That is the coefficient, which equals <m>\frac{f'''(2)}{3!}</m>. Multiply by <m>3!</m> to recover the derivative.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>\frac12</m></p></statement>
+        <feedback><p>This divides the coefficient by <m>3!</m>. The formula has already divided the derivative by <m>3!</m>, so undo that by multiplying.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>9</m></p></statement>
+        <feedback><p>This multiplies by the exponent once. Differentiating <m>(x-2)^3</m> three times brings down <m>3</m>, then <m>2</m>, then <m>1</m>.</p></feedback>
+      </choice>
+    </choices>
+    <hint>
+      <p>
+        Which term of <m>T_4</m> carries the third derivative at the center? Look at the powers of <m>x-2</m>.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        In a Taylor polynomial the coefficient of <m>(x-a)^k</m> is <m>\frac{f^{(k)}(a)}{k!}</m>. Solve this relation for the derivative.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Check by differentiating <m>T_4</m> three times and setting <m>x=2</m>. Only one term survives.
+      </p>
+    </hint>
+  </exercise>
 
   <example xml:id="ex-sec-16-4-taylor-polynomials-4">
-    <title><m>\ln x</m> centered at <m>1</m></title>
-    <p>The logarithm is not defined at <m>0</m>, so a polynomial centered at <m>0</m> would be a bad
-idea.  But <m>\ln x</m> behaves nicely near <m>x=1</m>.</p>
+    <title>A cubic for <m>\ln x</m> centered at <m>1</m></title>
+    <p>The logarithm is undefined at <m>0</m>, so it has no Taylor polynomial centered there.  The center
+<m>1</m> works well, because every derivative of <m>\ln x</m> is easy to evaluate at <m>1</m>.</p>
 
   <p>Let</p>
 
@@ -470,7 +560,9 @@ T_3(x)
 =
 0.182666\ldots.</me></p>
 
-  <p>This matches the earlier logarithm series in another language.  If we write</p>
+  <p>The calculator value is <m>\ln(1.2)=0.182321\ldots</m>, so the error is about <m>0.0003</m>.</p>
+
+  <p>The polynomial matches the earlier logarithm series.  If we write</p>
 
   <p><me>u=x-1,</me></p>
 
@@ -482,8 +574,61 @@ T_3(x)
 
   <p><me>u-\frac{u^2}{2}+\frac{u^3}{3}.</me></p>
 
-  <p>The center changed the notation, but not the idea.</p>
+  <p>The two forms differ only in the name they give to the displacement from the center.</p>
     </example>
+
+  <exercise xml:id="checkpoint-16-4-find-the-slip">
+    <title>Repair a Taylor polynomial</title>
+    <statement>
+      <p>
+        A student writes this second-order Taylor polynomial for <m>f(x)=\sqrt x</m> at <m>a=4</m>:
+      </p>
+      <p><me>2+\frac1{2\sqrt x}(x-4)-\frac1{4x^{3/2}}(x-4)^2.</me></p>
+      <p>
+        Find two errors, write the correct <m>T_2(x)</m>, and use it to estimate <m>\sqrt{4.1}</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        The coefficients of a polynomial are numbers. Does the student's expression meet this requirement?
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Compare each coefficient with <m>\frac{f^{(k)}(4)}{k!}</m>. Compute <m>f'(4)</m> and <m>f''(4)</m>, using <m>4^{3/2}=8</m>.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Check your estimate of <m>\sqrt{4.1}</m> by squaring it. The square should agree with <m>4.1</m> to four decimals.
+      </p>
+    </hint>
+  </exercise>
+
+  <exercise xml:id="checkpoint-16-4-sine-from-its-peak">
+    <title>Sine seen from its peak</title>
+    <statement>
+      <p>
+        Find the fourth-order Taylor polynomial of <m>\sin x</m> centered at <m>a=\frac\pi2</m>. Which familiar polynomial does it resemble when you write <m>u=x-\frac\pi2</m>, and which identity explains the resemblance?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        List <m>\sin x</m> and its first four derivatives, then evaluate each of them at <m>\frac\pi2</m>.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Divide the <m>k</m>-th value by <m>k!</m> and attach the power <m>\left(x-\frac\pi2\right)^k</m>. Which powers drop out?
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Write the result in terms of <m>u</m> and compare it with the Maclaurin polynomials you know. The addition formula for <m>\sin\left(\frac\pi2+u\right)</m> supplies the identity.
+      </p>
+    </hint>
+  </exercise>
+
   </subsection>
 
   <subsection xml:id="subsec-maclaurin-polynomials">
@@ -505,7 +650,7 @@ M_n(x)=
   <p>Many of the most familiar series begin as Maclaurin polynomials.</p>
 
   <example xml:id="ex-sec-16-4-taylor-polynomials-5">
-    <title><m>e^x</m></title>
+    <title>Maclaurin polynomials of <m>e^x</m></title>
     <p>All derivatives of <m>e^x</m> are <m>e^x</m>, and</p>
 
   <p><me>e^0=1.</me></p>
@@ -521,7 +666,7 @@ M_n(x)=
     </example>
 
   <example xml:id="ex-sec-16-4-taylor-polynomials-6">
-    <title><m>\sin x</m></title>
+    <title>The degree <m>5</m> Maclaurin polynomial of <m>\sin x</m></title>
     <p>The derivatives of <m>\sin x</m> cycle:</p>
 
   <p><me>\sin x,\quad \cos x,\quad -\sin x,\quad -\cos x,\quad \sin x,\ldots.</me></p>
@@ -544,7 +689,7 @@ M_5(x)=x-\frac{x^3}{3!}+\frac{x^5}{5!}.
     </example>
 
   <example xml:id="ex-sec-16-4-taylor-polynomials-7">
-    <title><m>\cos x</m></title>
+    <title>The degree <m>6</m> Maclaurin polynomial of <m>\cos x</m></title>
     <p>For <m>\cos x</m>, the derivative values at <m>0</m> are</p>
 
   <p><me>1,\ 0,\ -1,\ 0,\ 1,\ 0,\ -1,\ldots.</me></p>
@@ -578,12 +723,12 @@ M_6(x)=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}.
     </tabular>
   </table>
 
-  <p>These are still finite polynomials.  We have not yet proved that the corresponding
-infinite series equal the functions.  That distinction matters.</p>
+  <p>These are finite polynomials.  Whether the corresponding infinite series equal the functions is a
+separate question, answered in <xref ref="sec-16-6-taylor-series-for-elementary-functions"/>.</p>
     </example>
 
   <paragraphs>
-    <title>A necessary warning</title>
+    <title>What the construction needs, and what it leaves open</title>
 
   <p>Taylor polynomials require derivatives at the center.</p>
 
@@ -591,26 +736,24 @@ infinite series equal the functions.  That distinction matters.</p>
 
   <p><me>f(x)=|x|</me></p>
 
-  <p>is continuous at <m>0</m>, but it is not differentiable at <m>0</m>.  The left slope is <m>-1</m>, and
-the right slope is <m>1</m>.  There is no single number <m>f'(0)</m>.</p>
+  <p>is continuous at <m>0</m>.  Its left slope there is <m>-1</m> and its right slope is <m>1</m>, so
+<m>f'(0)</m> does not exist.</p>
 
-  <p>So there is no first-degree Taylor polynomial for <m>|x|</m> centered at <m>0</m> that matches
-the derivative.  The needed local data does not exist.</p>
+  <p>A first-order Taylor polynomial at <m>0</m> would need the number <m>f'(0)</m>, so <m>|x|</m> has none.</p>
 
   <note xml:id="note-sec-16-4-taylor-polynomials-80">
     <title>Moral</title>
-      <p>A Taylor polynomial is built from derivatives at a center.  If those derivatives do not
-exist, the polynomial cannot be built in the usual way.</p>
+      <p>A Taylor polynomial is built from derivatives at a center.  It exists exactly when those
+derivatives exist.</p>
   </note>
 
-  <p>There is another warning.  Even when the polynomial exists, it is only a local
-approximation until we understand its error.</p>
+  <p>When the polynomial exists, its accuracy away from the center is a separate question.</p>
 
   <p>For <m>e^x</m>, the polynomial</p>
 
   <p><me>1+x+\frac{x^2}{2}</me></p>
 
-  <p>approximates the function near zero under the relevant remainder estimate. Matching derivatives at one point alone gives no accuracy bound far from that point.</p>
+  <p>is accurate near zero: at <m>x=0.1</m> it gives <m>1.105</m>, and <m>e^{0.1}=1.10517\ldots</m>.  At <m>x=3</m> it gives <m>8.5</m>, and <m>e^3=20.0855\ldots</m>.  Matching derivatives at one point gives, by itself, no accuracy bound at other points.</p>
 
   <p>That is the next question:</p>
 
@@ -618,22 +761,56 @@ approximation until we understand its error.</p>
 \text{How far is \(f(x)\) from its Taylor polynomial?}
 </me></p>
 
-  <p>The answer is the remainder term.  Without it, approximation has no scale.</p>
+  <p>The answer is the remainder term, the subject of the next section.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-16-4-local-not-global">
-        <title>What does a Taylor polynomial match at its center?</title>
-        <statement>
-          <p>
-            Taylor polynomials require derivatives at the center, and even when they exist they are not automatically accurate far away. In your own words, why can <m>|x|</m> have no first-degree Taylor polynomial at <m>0</m>, and why is matching at a point not yet a statement about error on an interval?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Without a derivative, there is no slope to match. With a derivative, contact at a point still says nothing about how large the leftover gap becomes as you move away. That gap is the remainder.
-          </p>
-        </hint>
-      </exercise>
+    <title>How far the matching goes</title>
+    <task>
+      <statement>
+        <p>
+          Let <m>f(x)=x|x|</m>, so that <m>f(x)=x^2</m> for <m>x\ge0</m> and <m>f(x)=-x^2</m> for <m>x&lt;0</m>. Find the first-order Taylor polynomial of <m>f</m> at <m>0</m>. Does the second-order polynomial at <m>0</m> exist?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Find <m>f'(x)</m> for <m>x&gt;0</m> and for <m>x&lt;0</m> from the two formulas. At <m>x=0</m>, compute the limit of the difference quotient.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Write <m>f'</m> as one expression with an absolute value. Which derivative at <m>0</m> does a second-order polynomial need?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Compare the slopes of the graph of <m>f'</m> on the two sides of <m>0</m>. Check that your first-order polynomial has the value and the slope of <m>f</m> at <m>0</m>.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement>
+        <p>
+          The polynomial <m>1-\frac{x^2}2</m> matches <m>\cos x</m> through order <m>3</m> at <m>0</m>. Compute it at <m>x=0.1</m> and at <m>x=3</m>, and compare with <m>\cos(0.1)\approx0.995004</m> and <m>\cos3\approx-0.989992</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Substitute both inputs into the polynomial and subtract the results from the given cosines.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Compare the polynomial value at <m>x=3</m> with the range of the cosine function.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Evaluate the next term of the cosine series, <m>\frac{x^4}{24}</m>, at both inputs. Does its size explain the two errors?
+        </p>
+      </hint>
+    </task>
+  </exercise>
 
   </subsection>
 
