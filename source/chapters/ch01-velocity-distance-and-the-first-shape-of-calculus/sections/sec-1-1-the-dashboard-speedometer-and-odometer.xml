@@ -12,7 +12,7 @@
   <figure xml:id="fig-dashboard">
     <caption>The odometer records accumulated distance. The speedometer records how fast that distance is changing.</caption>
     <image width="75%">
-      <description><p>The odometer records accumulated distance. The speedometer records how fast that distance is changing.</p></description><latex-image>
+      <description><p>A round speedometer dial marked from 0 to 120 with its needle pointing at 60, labeled 60 miles per hour. Beside it, a rectangular odometer window shows 018246.3 and is labeled d of t miles.</p></description><latex-image>
 \begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
   % Speedometer: numbers sit outside the dial so the needle does not cover them.
   \draw[thick] (0,0) circle (1.35);
@@ -43,7 +43,7 @@
 
   <p>denote the velocity at time <m>t</m>, measured in miles per hour.</p>
 
-  <p>The notation <m>d(t)</m> means: the distance depends on the time. When the input is a time <m>t</m>, the output is a distance <m>d(t)</m>. We will soon give this kind of rule a name: a <em>function</em>. For now, the notation lets us keep track of the trip.</p>
+  <p>The notation <m>d(t)</m> says that the distance depends on the time. When the input is a time <m>t</m>, the output is a distance <m>d(t)</m>. For example, <m>d(2)=100</m> means that after <m>2</m> hours the car has traveled <m>100</m> miles. A rule of this kind is called a <em>function</em>, and <xref ref="ch02-numbers-functions-and-models"/> studies functions in detail. Here the notation lets us keep track of the trip.</p>
 
   </introduction><subsection xml:id="subsec-sec-1-1-the-dashboard-speedometer-and-odometer-distance-as-accumulated-motion">
     <title>Distance as accumulated motion</title>
@@ -54,26 +54,71 @@
 
   <p>miles.</p>
 
-  <p>The odometer does not say how the car traveled those <m>100</m> miles. The driver might have gone steadily. Or slowly at first and quickly later. The odometer remembers the total effect, not the moment-by-moment history.</p>
+  <p>Many different trips produce the same change of <m>100</m> miles. The driver might have gone steadily, or slowly at first and quickly later. Two odometer readings record the total and leave out the moment-by-moment history.</p>
 
   <p>If we reset the trip odometer at the start, then <m>d(0)=0</m>. After <m>2</m> hours in this example,</p>
 
   <p><me>d(2)=100.</me></p>
 
-  <p>The distance function <m>d(t)</m> is a memory of the trip.</p>
+  <p>The single number <m>d(2)</m> is one total. The whole function <m>d(t)</m>, with a value for every time <m>t</m>, is a complete memory of the trip.</p>
 
   <exercise xml:id="checkpoint-1-1-distance-as-memory">
-        <title>What does an odometer remember?</title>
-        <statement>
+        <title>Two trips, one total</title>
+        <introduction>
           <p>
-            Two trips can produce the same odometer change even if one is steady and the other is stop-and-go. In your own words, what information does the final distance reading <m>d(T)</m> remember, and what information does it throw away? How does knowing the entire record <m>d(t)</m> give more information?
+            Two drivers each cover <m>100</m> miles in <m>2</m> hours. Their trip odometers, read every half hour, show these distances in miles:
           </p>
-        </statement>
-        <hint>
-          <p>
-            The final value <m>d(T)</m> is one running total. Different trips can have the same final total. The entire function <m>d(t)</m> records how that total changed throughout the trip; when differentiable, it determines speed.
-          </p>
-        </hint>
+          <p><me>\begin{array}{l|ccccc}
+t\text{ (hours)} \amp 0 \amp 0.5 \amp 1 \amp 1.5 \amp 2\\
+\hline
+\text{Driver A} \amp 0 \amp 25 \amp 50 \amp 75 \amp 100\\
+\text{Driver B} \amp 0 \amp 10 \amp 40 \amp 40 \amp 100
+\end{array}</me></p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              During which half hour did Driver B cover the most ground? During which half hour did Driver B's odometer stand still?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Subtract each reading from the next one. Each difference is the distance driven in that half hour.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write Driver B's four differences in a row, each labeled with its half hour. Find the largest entry, and find an entry that shows no motion.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Add your four differences. The total should match Driver B's reading at <m>t=2</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Suppose you were told only that <m>d(2)=100</m> for each driver. Which of the facts from the first part could you still find?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Cover every column of the table except the one for <m>t=2</m>. What is left of each driver's row?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For each fact from the first part, list the readings you used to find it. Which of them are still visible?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Invent a trip with <m>d(2)=100</m> whose busiest half hour is the first one. Does the given information rule it out?
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -95,34 +140,102 @@
 
   <p><me>\frac{d(2)-d(0)}{2-0}.</me></p>
 
-  <p>This number is an average over an interval. It does not say that the car was moving at exactly <m>50</m> miles per hour at every instant. It only says that the total change, spread evenly over two hours, would be <m>50</m> miles per hour.</p>
+  <p>This number is an average over an interval. It says that the total change, spread evenly over the two hours, amounts to <m>50</m> miles in each hour. The speedometer may have shown <m>30</m> at one moment and <m>65</m> at another.</p>
 
-  <p>A speedometer asks a sharper question:</p>
+  <example xml:id="ex-sec-1-1-average-from-clock-times">
+    <title>Average velocity from two odometer readings</title>
+    <p>An odometer reads <m>52{,}310</m> miles at <m>2{:}15</m> and <m>52{,}422</m> miles at <m>4{:}00</m>. Find the average velocity in miles per hour.</p>
+
+    <p>The change in distance is</p>
+
+    <p><me>52{,}422-52{,}310=112\text{ miles}.</me></p>
+
+    <p>The elapsed time is <m>1</m> hour and <m>45</m> minutes. Since <m>45</m> minutes is <m>\frac{45}{60}=0.75</m> of an hour, the change in time is <m>1.75</m> hours. Therefore</p>
+
+    <p><me>\text{average velocity}
+=
+\frac{112\text{ miles}}{1.75\text{ hours}}
+=
+64\text{ miles/hour}.</me></p>
+
+    <p>To check, multiply back: a car that holds <m>64</m> miles/hour for <m>1.75</m> hours travels <m>64\cdot1.75=112</m> miles.</p>
+  </example>
+
+  <p>A speedometer answers a sharper question:</p>
 
   <p><me>\text{How fast is the distance changing right now?}</me></p>
 
-  <p>That word “right now” is where calculus enters.</p>
+  <p>The words “right now” are where calculus enters.</p>
 
   <exercise xml:id="checkpoint-1-1-average-versus-instant">
-        <title>What does an average velocity hide?</title>
+        <title>What must be true of a 50 mph average?</title>
         <statement>
           <p>
-            If a car travels <m>100</m> miles in <m>2</m> hours, the average velocity is <m>50</m> miles per hour. In your own words, why is that number not yet a speedometer reading, and what extra question does the word <q>right now</q> add?
+            A car travels <m>100</m> miles in <m>2</m> hours, so its average velocity is <m>50</m> miles per hour. Which statement must be true?
           </p>
         </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p>A second car that holds a steady <m>50</m> miles per hour for the same <m>2</m> hours also travels <m>100</m> miles.</p></statement>
+            <feedback><p>Yes. An average velocity is the steady velocity that would produce the same total change in the same time.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The speedometer read <m>50</m> at the one-hour mark.</p></statement>
+            <feedback><p>The average uses only the odometer readings at the start and at the end. At the one-hour mark the car may have been parked at a gas station.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The car covered <m>50</m> miles in each of the two hours.</p></statement>
+            <feedback><p>That describes one possible trip. A car that covers <m>30</m> miles in the first hour and <m>70</m> in the second has the same average.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The speedometer stayed at or below <m>50</m> for the whole trip.</p></statement>
+            <feedback><p>Any time spent below <m>50</m> has to be made up by driving above <m>50</m> somewhere else, or the total falls short of <m>100</m> miles.</p></feedback>
+          </choice>
+        </choices>
         <hint>
           <p>
-            An average spreads a total change over a whole interval. A speedometer asks about one instant inside that interval.
+            An average velocity is computed from the total distance and the total time. Compare that with what each statement claims.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For each statement, try to invent a trip that covers <m>100</m> miles in <m>2</m> hours and makes the statement false. One such trip is enough to reject it.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Check every statement against a trip with <m>30</m> miles in the first hour and <m>70</m> miles in the second. This trip leaves the speedometer reading at the one-hour mark open, so choose that reading yourself.
           </p>
         </hint>
       </exercise>
+
+  <aside xml:id="aside-1-1-two-photographs">
+    <title>Two photographs and a speeding ticket</title>
+    <p>
+      A camera photographs a car as it enters a <m>10</m>-mile stretch of highway where the limit is <m>70</m> miles per hour. A second camera photographs the same car as it leaves the stretch, <m>8</m> minutes later. The car's speed was never measured. Can the two photographs prove that the driver was speeding?
+    </p>
+    <p>
+      Eight minutes is <m>\frac{8}{60}=\frac{2}{15}</m> of an hour, so the average velocity was
+    </p>
+    <p><me>\frac{10\text{ miles}}{\frac{2}{15}\text{ hour}}=75\text{ miles/hour}.</me></p>
+    <p>
+      Now imagine that the car had stayed at or below <m>70</m> the whole way. In those <m>8</m> minutes it would have covered at most
+    </p>
+    <p><me>70\cdot\frac{2}{15}=\frac{28}{3}\approx9.33\text{ miles}.</me></p>
+    <p>
+      The cameras are <m>10</m> miles apart, so at some moment the car went faster than <m>70</m>. Two time stamps are evidence enough. Several countries, the United Kingdom and Italy among them, enforce speed limits this way.
+    </p>
+    <p>
+      One question remains. Was there an instant when the speedometer read exactly <m>75</m>? Make a guess and find a reason for it. The Mean Value Theorem in <xref ref="sec-6-3-rolle-s-theorem-and-the-mean-value-theorem"/> settles the matter.
+    </p>
+  </aside>
 
   </subsection>
 
   <subsection xml:id="subsec-sec-1-1-the-dashboard-speedometer-and-odometer-units-already-tell-the-story">
     <title>Units of velocity and distance</title>
 
-  <p>The units point to the mathematics.</p>
+  <p>The units show which operation connects the two quantities. The distance</p>
 
   <p><me>d(t) \quad \text{has units of miles},</me></p>
 
@@ -130,11 +243,11 @@
 
   <p><me>v(t) \quad \text{has units of miles/hour}.</me></p>
 
-  <p>So velocity must be built from distance divided by time. That is why ratios like</p>
+  <p>So velocity must be built from distance divided by time. This is why ratios like</p>
 
   <p><me>\frac{d(b)-d(a)}{b-a}</me></p>
 
-  <p>will appear again and again.</p>
+  <p>appear throughout the book.</p>
 
   <p>The numerator measures change in distance. The denominator measures change in time. Their quotient measures change per unit time.</p>
 
@@ -170,17 +283,78 @@
   <p>So multiplying velocity by time should produce a distance. This is exactly what happens when velocity is constant.</p>
 
   <exercise xml:id="checkpoint-1-1-units-as-instructions">
-        <title>What do the units already tell you to do?</title>
-        <statement>
+        <title>Let the units choose the operation</title>
+        <introduction>
           <p>
-            Distance is measured in miles and velocity in miles per hour. In your own words, why do those units force velocity to be a ratio of a change in distance to a change in time, and why does multiplying velocity by time return a distance?
+            Units work the same way for any rate. A pump delivers water at a constant <m>12</m> gallons per minute.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Treat units as instructions: division by hours makes a rate; multiplication by hours undoes that division.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              How much water does it deliver in <m>5</m> minutes? Write the units in your calculation and cancel them.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The answer must come out in gallons. Which operation on gallons per minute and minutes makes the minutes cancel?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write the rate as a fraction with gallons on top and minutes below. Put the time beside it with its unit, and cancel before you compute.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check the size by filling minute by minute: <m>12</m> gallons in the first minute, <m>12</m> more in the next, and so on.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              A second pump delivers <m>90</m> gallons in <m>6</m> minutes. What is its average rate?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              What unit does a rate of delivery have? The unit tells you which quantity belongs in the numerator.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write the fraction with both units attached, and reduce the numbers.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Multiply your rate by <m>6</m> minutes. The product should return the <m>90</m> gallons.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              For the first question a classmate computes <m>12\div5=2.4</m>. What units does this number carry, and how do the units reveal the mistake?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Repeat the classmate's calculation with the units written beside both numbers.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Dividing by a quantity in minutes sends its unit to the denominator. What is in the denominator already?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compare the resulting unit with the unit that the question asks for. The size is a second clue: how does <m>2.4</m> compare with the delivery in one minute?
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -190,7 +364,7 @@
 
   <p>Suppose we know the whole odometer record <m>d(t)</m>. Can we recover the velocity <m>v(t)</m>?</p>
 
-  <p>For a long interval, we can compute only an average velocity. For example,</p>
+  <p>Over a long interval, two odometer readings give an average velocity. For example,</p>
 
   <p><me>\frac{d(2)-d(0)}{2}</me></p>
 
@@ -212,16 +386,52 @@
 
   <p>Geometrically, this will become the problem of finding the slope of a tangent line.</p>
 
+  <example xml:id="ex-sec-1-1-bolt-splits">
+    <title>Where in the race was Usain Bolt fastest?</title>
+    <p>Usain Bolt set the <m>100</m>-meter world record of <m>9.58</m> seconds in Berlin in 2009. Over the whole race his average velocity was</p>
+
+    <p><me>\frac{100\text{ m}}{9.58\text{ s}}\approx10.44\text{ m/s}.</me></p>
+
+    <p>The race was also timed every <m>20</m> meters. Dividing <m>20</m> meters by each time gives five averages over shorter windows:</p>
+
+    <p><me>\begin{array}{l|ccccc}
+\text{stretch (m)} \amp 0\text{ to }20 \amp 20\text{ to }40 \amp 40\text{ to }60 \amp 60\text{ to }80 \amp 80\text{ to }100\\
+\hline
+\text{time (s)} \amp 2.89 \amp 1.75 \amp 1.67 \amp 1.61 \amp 1.66\\
+\text{average velocity (m/s)} \amp 6.92 \amp 11.43 \amp 11.98 \amp 12.42 \amp 12.05
+\end{array}</me></p>
+
+    <p>The shorter windows show what the single average hides: a start from rest, a peak between <m>60</m> and <m>80</m> meters, and a slight fade at the end. The peak average of <m>12.42</m> meters per second is about <m>44.7</m> kilometers per hour, or <m>27.8</m> miles per hour.</p>
+
+    <p>As a check, the five times add up to <m>2.89+1.75+1.67+1.61+1.66=9.58</m> seconds.</p>
+
+    <p>The figure <m>12.42</m> is still an average, over a window of <m>1.61</m> seconds. To find his velocity at one instant, we would need windows that keep getting shorter.</p>
+  </example>
+
   <exercise xml:id="checkpoint-1-1-distance-to-velocity">
-        <title>How can a whole distance record produce a velocity at one instant?</title>
+        <title>Predict the speedometer at <m>t=2</m></title>
         <statement>
           <p>
-            Starting from a known function <m>d(t)</m>, we look at fractions such as <m>\frac{d(2.001)-d(2)}{2.001-2}</m>. In your own words, what are those fractions measuring, and why should shorter and shorter time intervals be better clues to the velocity at <m>t=2</m>?
+            An odometer record gives these distances in miles, with <m>t</m> in hours:
+          </p>
+          <p><me>d(2)=100,\quad d(2.1)=106.2,\quad d(2.01)=100.602,\quad d(2.001)=100.06002.</me></p>
+          <p>
+            Find the average velocity on each of the three intervals that begin at <m>t=2</m>. What speedometer reading at <m>t=2</m> do the three numbers suggest?
           </p>
         </statement>
         <hint>
           <p>
-            Each fraction is still an average, just over a smaller window. Ask what that window is trying to collapse onto.
+            Each average is a change in distance divided by a change in time. For the first interval, divide <m>106.2-100</m> by <m>2.1-2</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Keep every decimal in the subtractions, and divide by <m>0.01</m> and <m>0.001</m> for the next two. A shifted decimal point is the usual slip.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Line up the three averages. One part of the number stays, and the other part shrinks by the same factor each time. Let the shrinking part go to zero.
           </p>
         </hint>
       </exercise>
@@ -263,7 +473,26 @@
 
   <p><me>\text{velocity}\cdot \text{time}</me></p>
 
-  <p>gives distance for a small piece of the trip. Adding those pieces gives total distance.</p>
+  <p>gives the distance for one piece of the trip. Adding the pieces gives the total distance.</p>
+
+  <example xml:id="ex-sec-1-1-heartbeats-in-a-day">
+    <title>How many times does your heart beat in a day?</title>
+    <p>A pulse rate is a speedometer for the heart, and the running count of beats is its odometer. Suppose a heart beats <m>60</m> times per minute during <m>8</m> hours of sleep and <m>80</m> times per minute during the other <m>16</m> hours. Estimate the number of beats in a day.</p>
+
+    <p>The rate is given per minute, so we convert the times: <m>8</m> hours is <m>480</m> minutes, and <m>16</m> hours is <m>960</m> minutes. Then</p>
+
+    <p><me>60\,\frac{\text{beats}}{\text{minute}}\cdot480\text{ minutes}=28{,}800\text{ beats}</me></p>
+
+    <p>and</p>
+
+    <p><me>80\,\frac{\text{beats}}{\text{minute}}\cdot960\text{ minutes}=76{,}800\text{ beats}.</me></p>
+
+    <p>The total is</p>
+
+    <p><me>28{,}800+76{,}800=105{,}600\text{ beats}.</me></p>
+
+    <p>So a heart beats roughly one hundred thousand times a day. To check, divide by the <m>1440</m> minutes in a day: the average rate is <m>105{,}600/1440\approx73.3</m> beats per minute. This lies between <m>60</m> and <m>80</m>, and it is closer to <m>80</m> because the waking part of the day is longer.</p>
+  </example>
 
   <p>This is the second great problem of calculus:</p>
 
@@ -272,14 +501,26 @@
   <p>Geometrically, this will become the problem of finding area under a graph.</p>
 
   <exercise xml:id="checkpoint-1-1-velocity-to-distance">
-        <title>How can a velocity record rebuild distance?</title>
+        <title>Rebuild the odometer from a speed log</title>
         <statement>
           <p>
-            If velocity is not constant, we break a trip into pieces and add products of the form <q>velocity times time.</q> In your own words, why does each such product give a piece of distance, and why does adding the pieces reconstruct the odometer change?
+            A car's odometer reads <m>18{,}246.3</m> miles. The car then travels at <m>45</m> miles per hour for <m>20</m> minutes, waits at a railroad crossing for <m>10</m> minutes, and travels at <m>66</m> miles per hour for <m>30</m> minutes. What does the odometer read at the end? What was the average velocity over the hour?
           </p>
         </statement>
         <hint>
-          <p>When velocity changes little over a short interval, constant velocity gives a useful approximation to that interval's displacement. Adding these approximations estimates the total displacement.</p>
+          <p>
+            Split the hour into three stages and find the distance covered in each. Write every time as a fraction of an hour before you multiply.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The wait adds no distance and still counts as time. Add the distances of all stages to the starting reading.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For the average velocity, divide the total distance by the total time. The stages last for different times, so a plain average of the three speeds answers a different question.
+          </p>
         </hint>
       </exercise>
 
@@ -288,7 +529,7 @@
   <subsection xml:id="subsec-sec-1-1-the-dashboard-speedometer-and-odometer-the-two-questions-together">
     <title>The two questions together</title>
 
-  <p>The two questions are opposite in spirit.</p>
+  <p>The two questions run in opposite directions.</p>
 
   <p><me>\begin{array}{ccl}
 \text{distance} \amp \longrightarrow \amp \text{velocity}\\
@@ -304,21 +545,84 @@ v(t) \amp \longrightarrow \amp d(t)
 
   <p>means: accumulate many small changes.</p>
 
-  <p>The first process will be called <em>differentiation</em>. The second will be called <em>integration</em>. The deepest early theorem in calculus will say that these two processes undo each other.</p>
+  <p>The first process will be called <em>differentiation</em>. The second will be called <em>integration</em>. The Fundamental Theorem of Calculus, the subject of <xref ref="ch09-the-fundamental-theorem-of-calculus"/>, says that these two processes undo each other.</p>
 
   <exercise xml:id="checkpoint-1-1-two-questions-inverse">
-    <title>Why are the two dashboard questions inverses?</title>
-    <statement>
-      <p>For motion along a line, differentiating position gives velocity, and accumulating velocity over an interval gives the change in position. Explain why these operations are related and what additional starting information is needed to recover position.</p>
-    </statement>
-    <hint>
+    <title>One speed log, two odometers</title>
+    <introduction>
       <p>
-        If you accumulate a rate of change, you should recover the original change. If you measure how fast an accumulated quantity is changing, you should recover the original rate.
+        Cars A and B drive side by side at a steady <m>50</m> miles per hour from <m>t=0</m> to <m>t=3</m> hours. At the start, the odometer of car A reads <m>12{,}000</m> miles and the odometer of car B reads <m>40{,}000</m> miles.
       </p>
-    </hint>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Find both odometer readings at <m>t=3</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          The velocity is constant, so the change in each odometer is the velocity multiplied by the elapsed time.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Both cars share one speed log. Add the change to each car's own starting value.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Compare the gap between the two odometers at <m>t=3</m> with the gap at <m>t=0</m>. The two gaps should be equal.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Now work backward: use only the readings of car A at <m>t=0</m> and <m>t=3</m> to recover its velocity. What happens to the starting value <m>12{,}000</m> in this calculation?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Velocity is the change in the reading divided by the change in time. Take both readings of car A from the first part.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Write the final reading as the starting value plus the change. Then subtract the starting value and watch the terms.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Repeat the calculation with the readings of car B. Compare both results with the speed given at the top.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement>
+        <p>
+          A friend sees only the speed log. What can the friend find, and which one extra number per car would give the final odometer reading?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Which of these can be computed from velocity and time alone: the change in the reading, or the final reading?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Cars A and B have the same speed log and different final readings. Where does the difference come from?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Test your extra number: give it to the friend together with the log, and carry out the friend's calculation. It should end at the final reading.
+        </p>
+      </hint>
+    </task>
   </exercise>
 
-  <p>We first compute both quantities for constant velocity.</p>
+  <p>The next section answers both questions completely for the simplest trip of all, one with constant velocity.</p>
   </subsection>
 
 </section>

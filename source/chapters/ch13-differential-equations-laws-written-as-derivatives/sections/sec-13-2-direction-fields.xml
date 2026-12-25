@@ -38,13 +38,13 @@ The collection of these little segments is a picture of the differential equatio
 
   <p>So the solution curve has slope <m>-1</m>.</p>
 
-  <p>Notice that the right side does not depend on <m>t</m>.  Every point along the same
-horizontal line has the same slope.</p>
+  <p>The right side involves <m>y</m> alone, so every point along the same horizontal line has the
+same slope.</p>
 
   <figure xml:id="fig-direction-field-one-minus-y">
     <caption>A direction field draws the slope prescribed by <m>y'=1-y</m> at many points.  Solution curves follow the field.</caption>
     <image width="75%">
-      <description><p>A direction field draws the slope prescribed by <m>y'=1-y</m> at many points.  Solution curves follow the field.</p></description><latex-image>
+      <description><p>A grid of short segments. In each horizontal row all segments are parallel: they rise below <m>y=1</m>, fall above it, and are horizontal at <m>y=1</m>. A solid solution curve rises from <m>(0,0)</m> and a dashed one falls from <m>(0,2)</m>, both approaching the dotted line <m>y=1</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.86\textwidth,
@@ -95,9 +95,9 @@ horizontal line has the same slope.</p>
     </image>
   </figure>
 
-  <p>The little segments are not solution curves.  They are instructions for solution curves.
-A true solution curve must pass through the field by matching the local direction at
-each point.</p>
+  <p>Each little segment is an instruction: a solution curve that passes through this point must
+have this slope here.  A solution curve threads its way through the field, matching the local
+direction at every point it visits.</p>
 
   <note xml:id="note-sec-13-2-direction-fields-41">
     <title>Direction field</title>
@@ -112,25 +112,163 @@ can show whether solutions rise or fall, whether they approach a stable value, a
 different initial conditions change the behavior.</p>
 
   <exercise xml:id="checkpoint-13-2-slope-field-picture">
-        <title>What is a direction field a picture of?</title>
+        <title>A line hiding in a direction field</title>
+        <introduction>
+          <p>
+            Work by hand with the equation <m>y'=t-y</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find the slope of the direction mark at each of the points <m>(t,y)=(0,0)</m>, <m>(0,2)</m>, <m>(1,0)</m>, <m>(2,1)</m>, <m>(2,2)</m>, and <m>(3,1)</m>, and draw the six marks.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The equation hands you the slope: substitute the two coordinates of each point into <m>t-y</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Keep the order, first coordinate minus second. Wherever the second coordinate is the larger one, the mark should fall.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              As a check, the six slopes contain two pairs of equal values.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              On which line are all the marks horizontal? On which line do all the marks have slope <m>1</m>? One of these two lines is itself a solution curve. Which one, and how do you know?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Set <m>t-y</m> equal to each required slope and solve both equations for <m>y</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              A line is a solution curve when its own slope equals the slope of the marks along it. Compare these two numbers for each line.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Confirm your choice by substitution. Its formula should make both sides of <m>y'=t-y</m> equal for every <m>t</m>.
+            </p>
+          </hint>
+        </task>
+      </exercise>
+
+  <exercise xml:id="checkpoint-13-2-match-the-field">
+        <title>Which equation drew this field?</title>
         <statement>
           <p>
-            The equation <m>y'=F(t,y)</m> assigns a slope to each point <m>(t,y)</m>. In your own words, why are the little segments not themselves solution curves, and what instruction do they give to any true solution that passes through a point?
+            In the direction field below, all the marks in one vertical column are parallel. They slope down on the left, lie flat at <m>t=0</m>, and slope up on the right. Which equation has this field?
           </p>
+          <image width="50%">
+            <description><p>A grid of short segments with t horizontal and y vertical. Segments in the same column are parallel: steeply falling at t equals negative 2, gently falling at negative 1, horizontal at 0, gently rising at 1, and steeply rising at 2.</p></description>
+            <latex-image>
+\begin{tikzpicture}[scale=0.95]
+\foreach \t in {-2,-1.5,...,2} {
+  \foreach \y in {-1.5,-1,...,1.5} {
+    \pgfmathsetmacro{\a}{atan(\t)}
+    \draw[thick,NavyBlue] (\t,\y) +(\a:0.17) -- +(\a+180:0.17);
+  }
+}
+\draw[-&gt;,gray] (-2.5,0) -- (2.6,0);
+\draw[-&gt;,gray] (0,-2) -- (0,2.1);
+\node[right] at (2.6,0) {\(t\)};
+\node[above] at (0,2.1) {\(y\)};
+\foreach \t in {-2,-1,1,2} \node[below,font=\small] at (\t,-1.8) {\(\t\)};
+\end{tikzpicture}
+            </latex-image>
+          </image>
         </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>y'=t</m></p></statement>
+            <feedback><p>Yes. The slope depends on <m>t</m> alone, so each column repeats one direction, and the sign of <m>t</m> gives falling marks on the left and rising marks on the right.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>y'=y</m></p></statement>
+            <feedback><p>That field repeats along horizontal rows, because its slope depends on <m>y</m> alone. In the picture the columns repeat.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>y'=-t</m></p></statement>
+            <feedback><p>The columns would be parallel, with rising marks on the left. Test the point <m>(2,0)</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>y'=t+y</m></p></statement>
+            <feedback><p>Moving up a column would then increase the slope. In the picture, marks above one another are parallel.</p></feedback>
+          </choice>
+        </choices>
         <hint>
           <p>
-            Each segment is a local direction, not a whole history. A solution curve must match the prescribed slope at every point it visits.
+            Move straight up one column of the picture. Which variable changes, and what happens to the slope?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Now move from left to right along one row. Record the sign of the slope on the left, at <m>t=0</m>, and on the right.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Test every choice at the points <m>(1,-1)</m>, <m>(1,1)</m>, and <m>(-2,1)</m>. In the picture the first two marks are parallel and the third falls steeply.
           </p>
         </hint>
       </exercise>
+
+  <aside xml:id="aside-13-2-fields-you-can-see">
+    <title>Fields you can see</title>
+    <p>
+      Nature draws direction fields. Grass on a stream bed lies along the current. A weather map covers a region with small arrows for the wind. Iron filings sprinkled on paper line up around a magnet or a wire.
+    </p>
+    <p>
+      One arrow of a weather map becomes one slope mark by division. If the wind at a point blows <m>12</m> km/h toward the east and <m>5</m> km/h toward the north, then a drifting balloon moves <m>5</m> units up the map for every <m>12</m> units to the right:
+    </p>
+    <p><me>\frac{dy}{dx}=\frac{\text{northward speed}}{\text{eastward speed}}=\frac5{12}.</me></p>
+    <p>
+      The slope mark keeps the direction of the wind and drops its speed, here <m>\sqrt{12^2+5^2}=13</m> km/h.
+    </p>
+    <image width="42%">
+      <description><p>Short segments arranged around the origin, each perpendicular to the line from the origin to its midpoint. A circle centered at the origin follows the segments it meets.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=0.9]
+\foreach \x in {-2.5,-2,...,2.5} {
+  \foreach \y in {-2.5,-2,...,2.5} {
+    \pgfmathtruncatemacro{\skip}{(abs(\x)+abs(\y)&lt;0.4) ? 1 : 0}
+    \ifnum\skip=0
+      \pgfmathsetmacro{\a}{atan2(\y,\x)+90}
+      \draw[gray!80,thick] (\x,\y) +(\a:0.17) -- +(\a+180:0.17);
+    \fi
+  }
+}
+\draw[very thick,NavyBlue] (0,0) circle (1.8);
+\fill[BrickRed] (0,0) circle (0.09);
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      Now send a strong electric current through a straight wire that pierces the paper at the origin. The filing at <m>(x,y)</m> turns perpendicular to the line from the wire, which has slope <m>y/x</m>, so its own slope is <m>-x/y</m> (and it stands vertical where <m>y=0</m>). The filings are drawing the field of
+    </p>
+    <p><me>\frac{dy}{dx}=-\frac xy.</me></p>
+    <p>
+      Which curves follow it? Try <m>x^2+y^2=r^2</m>. Implicit differentiation gives <m>2x+2yy'=0</m>, so <m>y'=-x/y</m>. The solution curves are circles around the wire, and the filings make them visible before anyone solves an equation.
+    </p>
+  </aside>
 
   </subsection>
 
   <subsection xml:id="subsec-equilibrium-solutions">
     <title>Equilibrium solutions</title>
 
-  <p>Some solutions do not move at all.</p>
+  <p>Some solutions stay at one height for all time.</p>
 
   <p>For</p>
 
@@ -179,15 +317,26 @@ That is why the direction field in <xref ref="fig-direction-field-one-minus-y"/>
 same across each horizontal row.</p>
 
   <exercise xml:id="checkpoint-13-2-equilibrium-solution">
-        <title>What is an equilibrium solution?</title>
+        <title>Hunting for constant solutions</title>
         <statement>
           <p>
-            For <m>y'=1-y</m>, the constant function <m>y=1</m> is a solution. In your own words, why does a constant solution correspond to a place where the right-hand side is zero, and what extra feature does an autonomous equation <m>y'=f(y)</m> give the picture?
+            Find every constant solution <m>y=c</m> of each equation, or explain why there are none.
           </p>
+          <p><me>\text{(a) } y'=y^2-5y+4\qquad \text{(b) } y'=y^2+1\qquad \text{(c) } y'=t(y-3)\qquad \text{(d) } y'=y-t</me></p>
         </statement>
         <hint>
           <p>
-            If <m>y</m> never changes, then <m>y'=0</m>, so <m>F(t,c)=0</m>. In an autonomous equation, every point at the same height has the same slope.
+            For a constant solution, <m>y=c</m> and <m>y'=0</m>. Put both into each equation.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            One fixed number <m>c</m> has to work for every <m>t</m>. In (c) and (d), compare what two different values of <m>t</m> require.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            When an equation has no constant solution, say which obstacle you met: no real number solves it, or <m>c</m> would have to change with <m>t</m>.
           </p>
         </hint>
       </exercise>
@@ -241,22 +390,9 @@ toward it.</p>
 The three views agree.</p>
 
 
-  <exercise xml:id="checkpoint-13-2-qualitative-behavior">
-        <title>What can you read from a direction field without a formula?</title>
-        <statement>
-          <p>
-            A sign chart or a field can say whether solutions rise, fall, or approach a level. In your own words, what kind of question is that qualitative information answering, and what kind of question does it deliberately not answer?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Long-term trend and shape often come from the sign of <m>y'</m>. Exact values at a specific time usually require a formula or a numerical method.
-          </p>
-        </hint>
-      </exercise>
 
   <example xml:id="ex-sec-13-2-direction-fields-1">
-    <title>logistic behavior without solving</title>
+    <title>Logistic behavior without solving</title>
     <p>Consider</p>
 
   <p><me>y'=y(1-y).</me></p>
@@ -280,7 +416,7 @@ y=1</me></p>
   <p>Now read the sign of <m>y(1-y)</m>.</p>
 
   <table xml:id="tab-sec-13-2-direction-fields-3">
-    <title>logistic behavior without solving</title><tabular halign="left" width="100%">
+    <title>Logistic behavior without solving</title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><alert>region</alert></cell>
         <cell><alert>sign of <m>y(1-y)</m></alert></cell>
@@ -331,7 +467,7 @@ away from <m>0</m>.</p>
   <figure xml:id="fig-ch13-logistic-phase-line">
     <caption>For <m>y'=y(1-y)</m>, the arrows show whether solutions move up or down.</caption>
     <image width="75%">
-      <description><p>For <m>y'=y(1-y)</m>, the arrows show whether solutions move up or down.</p></description><latex-image>
+      <description><p>A vertical <m>y</m>-axis with marks at <m>0</m> and <m>1</m>. Arrows point down below <m>0</m>, up between <m>0</m> and <m>1</m>, and down above <m>1</m>. The mark <m>0</m> is labeled unstable equilibrium, and the mark <m>1</m> is labeled stable equilibrium.</p></description><latex-image>
 \begin{tikzpicture}[xscale=1.2, yscale=1.2, every node/.style={font=\small}]
   \draw[-&gt;, thick] (0,-0.9) -- (0,2.0);
   \node[above] at (0,2.0) {\(y\)};
@@ -362,6 +498,59 @@ away from <m>0</m>.</p>
 autonomous, the sign depends only on <m>y</m>, so one vertical line can summarize the
 rise-and-fall behavior.</p>
     </example>
+
+  <exercise xml:id="checkpoint-13-2-qualitative-behavior">
+        <title>Three starting points, three futures</title>
+        <introduction>
+          <p>
+            Consider <m>y'=(y-1)(3-y)</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find the equilibria. Then decide, using signs alone, whether the solution rises or falls and where it is heading when <m>y(0)=0</m>, when <m>y(0)=2</m>, and when <m>y(0)=5</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Equilibria are the constant heights that make the right side zero.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Find the sign of <m>(y-1)(3-y)</m> at each starting height. Along a solution, this sign can change only at an equilibrium height.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Draw the equilibrium lines, place each starting point, and move the way the sign directs. If an equilibrium lies ahead, the solution heads for it. What happens when none lies ahead?
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              For the solution with <m>y(0)=2</m>, which question can the sign information settle: "Is <m>y(10)</m> larger than <m>y(1)</m>?" or "At what time is <m>y=2.9</m>?"
+            </p>
+          </statement>
+          <hint>
+            <p>
+              List what the sign of <m>y'</m> tells you about a solution, and what it leaves unknown.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Try to answer each question from the direction of motion alone, as you found it in the first part.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Sketch two different curves that start at height <m>2</m> and move in this direction. The signs settle a question when every such sketch must give the same answer.
+            </p>
+          </hint>
+        </task>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-reading-long-term-behavior-field">
@@ -396,11 +585,35 @@ near <m>y=1</m> are small.</p>
 \quad\Longrightarrow\quad
 \text{the solution falls toward }1.</me></p>
 
-  <p>These conclusions are qualitative.  They tell the shape and long-term trend, not the
-exact value at a specific time.</p>
+  <p>These conclusions are qualitative: they give the shape and the long-term trend.  An exact
+value at a specific time calls for a formula or a numerical method.</p>
 
   <p>That is often enough for a first understanding of a model.  Before computing, we should
 know what kind of behavior to expect.</p>
+
+  <exercise xml:id="checkpoint-13-2-concavity-from-the-equation">
+        <title>Concavity without a formula</title>
+        <statement>
+          <p>
+            Differentiate both sides of <m>y'=1-y</m> with respect to <m>t</m> and express <m>y''</m> in terms of <m>y</m>. Where are solution curves concave up, and where are they concave down? Compare your answer with the two curves in <xref ref="fig-direction-field-one-minus-y"/>.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Treat <m>y</m> as a function of <m>t</m>. What is the derivative of <m>1-y(t)</m>?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Replace <m>y'</m> by the right side of the original equation, so that <m>y''</m> contains only <m>y</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Solve <m>y''&gt;0</m> and <m>y''&lt;0</m> for <m>y</m>. Then check that the upper and lower curves in <xref ref="fig-direction-field-one-minus-y"/> bend the way your signs predict.
+          </p>
+        </hint>
+      </exercise>
 
   <paragraphs>
     <title>Warning: the physical domain matters</title>
@@ -413,17 +626,19 @@ know what kind of behavior to expect.</p>
 
   <p><me>y&lt;0</me></p>
 
-  <p>does not make physical sense.  The equation still has mathematical behavior there, but
-the model should not be interpreted as a population model for negative <m>y</m>.</p>
+  <p>lies outside the model.  The equation still prescribes slopes there, and those slopes say
+nothing about a population.</p>
 
-  <p>A differential equation is not the world.  It is a model of selected features of the world.</p>
+  <p>A differential equation models selected features of the world, and the physical domain is part
+of the model.</p>
   </paragraphs>
 
   <paragraphs>
-    <title>Warning: a direction field is not a uniqueness proof</title>
+    <title>Warning: a picture leaves uniqueness open</title>
 
-  <p>A direction field can suggest that one solution curve passes through each point.  For
-many equations in this chapter, that is true.  But it is not automatic.</p>
+  <p>A direction field can suggest that one solution curve passes through each point.  For nearly
+every equation in this chapter, that is true.  It depends on a property of <m>F(t,y)</m> that the
+picture hides.</p>
 
   <p>Consider</p>
 
@@ -464,9 +679,10 @@ piecewise function solves the same initial value problem.</p>
 
   <warning xml:id="warn-sec-13-2-direction-fields-43">
     <title>What the warning teaches</title>
-      <p>A direction field is a powerful picture, but it is still a picture.  Clean uniqueness
-requires hypotheses on the function <m>F(t,y)</m>.  In this chapter, our examples will be
-well behaved, but we should remember that the warning exists.</p>
+      <p>A direction field shows slopes.  Uniqueness requires a hypothesis on the function
+<m>F(t,y)</m>: roughly, <m>F</m> must change at a bounded rate as <m>y</m> changes.  The function
+<m>\sqrt{|y|}</m> breaks this condition at <m>y=0</m>, where its graph turns vertical.  A precise
+statement appears in <xref ref="sec-additional-local-existence-uniqueness"/>.</p>
   </warning>
 
   <p>The direction field gives the geometry of a differential equation.  The next question is
@@ -477,17 +693,56 @@ one small step at a time and build an approximate solution curve?</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-13-2-picture-is-not-a-proof">
-        <title>Why is a direction field not a uniqueness proof?</title>
-        <statement>
+        <title>A solution that waits</title>
+        <introduction>
           <p>
-            A field may look as if one curve passes through each point, yet <m>y'=\sqrt{|y|}</m> with <m>y(0)=0</m> has more than one solution. In your own words, what does the picture fail to guarantee, and why does the physical domain of a model matter even when the mathematics continues?
+            For a waiting time <m>c\ge0</m>, let <m>y(t)=0</m> when <m>t\le c</m> and <m>y(t)=\frac14(t-c)^2</m> when <m>t\ge c</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Clean uniqueness needs hypotheses on <m>F(t,y)</m>. A model of population, for example, should not be interpreted for negative values even if the equation still has behavior there.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Check that this function satisfies <m>y'=\sqrt{|y|}</m> for <m>t&lt;c</m>, for <m>t&gt;c</m>, and at <m>t=c</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Treat the three cases separately. For <m>t&lt;c</m> the function is constant, so both sides are quick to compute.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For <m>t&gt;c</m>, differentiate the formula and take the square root of the same formula. The sign of <m>t-c</m> settles the absolute value.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              At <m>t=c</m>, compute the derivative from the left and from the right. The two must agree with each other and with <m>\sqrt{|y(c)|}</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              All of these functions satisfy <m>y(0)=0</m>. Compute <m>y(2)</m> for <m>c=0</m>, <m>c=1</m>, and <m>c=2</m>. What does the initial value problem say about <m>y(2)</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              For each <m>c</m>, decide whether <m>t=2</m> falls in the waiting part or in the moving part of the formula.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Substitute <m>t=2</m> into the matching piece. A longer wait should give a smaller height.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Every waiting time gives a function that satisfies the same initial value problem. Compare your three values with what a single solution would give.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>

@@ -16,7 +16,7 @@ Riemann sums, numerical integration, and approximation.</p>
     <title>Pointwise continuity versus uniform continuity</title>
 
   <p>A function <m>f</m> is continuous at <m>c</m> if, for every <m>\varepsilon&gt;0</m>, there is a
-<m>\delta&gt;0</m> such that</p>
+<m>\delta&gt;0</m> such that, for every <m>x</m> in the domain of <m>f</m>,</p>
 
   <p><me>|x-c|&lt;\delta
 \quad\Longrightarrow\quad
@@ -35,12 +35,11 @@ Riemann sums, numerical integration, and approximation.</p>
         <p><me>|f(x)-f(y)|&lt;\varepsilon.</me></p>
   </note>
 
-  <p>The order of the quantifiers is the whole point.</p>
+  <p>The two definitions differ in the order of the choices.</p>
 
-  <p>For ordinary continuity, the point is chosen first, and <m>\delta</m> may depend on that
-point.</p>
+  <p>For ordinary continuity, the point and <m>\varepsilon</m> are chosen first, and <m>\delta</m> may depend on both.</p>
 
-  <p>For uniform continuity, <m>\varepsilon</m> is chosen first, and then one <m>\delta</m> must work
+  <p>For uniform continuity, <m>\varepsilon</m> alone is chosen first, and then one <m>\delta</m> must work
 for every pair of points in the set.</p>
 
   <table xml:id="tab-sec-d-5-uniform-continuity-on-closed-intervals-1">
@@ -58,8 +57,8 @@ for every pair of points in the set.</p>
         <cell><p>global control on the set</p></cell>
       </row>
       <row>
-        <cell><p>local control of function values at a point</p></cell>
-        <cell><p>needed for reliable interval-wide error control</p></cell>
+        <cell><p>controls the error near one point</p></cell>
+        <cell><p>controls the error across a whole interval</p></cell>
       </row>
     </tabular>
   </table>
@@ -104,9 +103,11 @@ for every pair of points in the set.</p>
 
   <p>Thus <m>x^2</m> is uniformly continuous on <m>[0,10]</m>.</p>
 
-  <p>The bounded interval mattered.  It gave the uniform estimate</p>
+  <p>The bounded interval supplied the uniform estimate</p>
 
   <p><me>|x+y|\le20.</me></p>
+
+  <p>On all of <m>\mathbb R</m> the factor <m>|x+y|</m> has no bound, and this argument is no longer available.</p>
   </subsection>
 
   <subsection xml:id="appsubsec-not-uniform-continuity-examples">
@@ -120,9 +121,9 @@ for every pair of points in the set.</p>
 
   <p><me>(0,1).</me></p>
 
-  <p>But it is not uniformly continuous there.</p>
+  <p>It is not uniformly continuous there.</p>
 
-  <p>To see the problem, for <m>n\ge2</m>, compare the two nearby numbers</p>
+  <p>For <m>n\ge2</m>, compare the two nearby numbers</p>
 
   <p><me>x_n=\frac1n
 \qquad\text{and}\qquad
@@ -138,7 +139,7 @@ y_n=\frac1{n+1}.</me></p>
 
   <p>This tends to <m>0</m>.</p>
 
-  <p>But the function values differ by</p>
+  <p>The function values differ by</p>
 
   <p><me>\left|f(x_n)-f(y_n)\right|
 =
@@ -148,7 +149,7 @@ y_n=\frac1{n+1}.</me></p>
 
   <p>So the inputs can be made arbitrarily close while the outputs stay <m>1</m> unit apart.</p>
 
-  <p>Therefore no single <m>\delta</m> can guarantee output error less than, say,</p>
+  <p>Therefore no single <m>\delta</m> can guarantee an output error less than, say,</p>
 
   <p><me>\varepsilon=\frac12.</me></p>
 
@@ -156,13 +157,12 @@ y_n=\frac1{n+1}.</me></p>
 \frac1x\text{ is continuous on }(0,1)\text{ but not uniformly continuous there.}
 </me></p>
 
-  <p>The issue is the missing endpoint <m>0</m>.  Near <m>0</m>, the graph becomes steeper and
-steeper.</p>
+  <p>The cause is the missing endpoint <m>0</m>.  Near <m>0</m> the values of <m>1/x</m> grow without bound, and a climb of <m>1</m> unit takes a shorter and shorter step in <m>x</m>.</p>
 
   <figure xml:id="fig-one-over-x-not-uniform">
     <caption>The function <m>1/x</m> is continuous on <m>(0,1)</m>, but no single input tolerance works everywhere.</caption>
     <image width="75%">
-      <description><p>The function <m>1/x</m> is continuous on <m>(0,1)</m>, but no single input tolerance works everywhere.</p></description><latex-image>
+      <description><p>The graph of <m>1/x</m> for <m>x</m> between <m>0.1</m> and <m>1</m>. It falls from height <m>10</m> at <m>x=0.1</m>, steeply at first and then more and more gently, to height <m>1</m> at <m>x=1</m>. A label near the left end says steeper near <m>0</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.72\textwidth,
@@ -189,7 +189,7 @@ steeper.</p>
   <subsection xml:id="appsubsec-uniform-continuity-theorem">
     <title>The theorem on closed intervals</title>
 
-  <p>Closed bounded intervals prevent the kind of escape seen in <m>1/x</m> on <m>(0,1)</m>.</p>
+  <p>On a closed bounded interval, the kind of escape seen in <m>1/x</m> on <m>(0,1)</m> is impossible.</p>
 
   <theorem xml:id="thm-sec-d-5-uniform-continuity-on-closed-intervals-36">
     <title>Uniform Continuity Theorem</title>
@@ -201,12 +201,53 @@ on <m>[a,b]</m>.</p>
 
   <p>This theorem says that point-by-point continuity becomes interval-wide control when
 the domain is closed and bounded.</p>
+
+  <exercise xml:id="checkpoint-d-5-shrinking-tolerance">
+    <title>How the tolerance shrinks near <m>0</m></title>
+    <introduction><p>Let <m>f(x)=\frac1x</m> on the closed interval <m>[a,1]</m>, where <m>0&lt;a&lt;1</m>.</p></introduction>
+    <task>
+      <statement><p>Show that <m>|f(x)-f(y)|\le\frac{|x-y|}{a^2}</m> for all <m>x,y\in[a,1]</m>. Which <m>\delta</m>, written with <m>a</m> and <m>\varepsilon</m>, works on the whole interval?</p></statement>
+      <hint>
+        <p>
+          Combine <m>\frac1x-\frac1y</m> into one fraction, and take absolute values.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          The denominator is now the product <m>xy</m>. How small can it be when <m>x\ge a</m> and <m>y\ge a</m>?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Require the bound <m>\frac{|x-y|}{a^2}</m> to be less than <m>\varepsilon</m>, and solve for <m>|x-y|</m>. The result must be free of <m>x</m> and <m>y</m>.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement><p>Take <m>\varepsilon=0.1</m>. Compute this <m>\delta</m> for <m>a=0.1</m> and for <m>a=0.01</m>. The function <m>\frac1x</m> is uniformly continuous on every <m>[a,1]</m> and not on <m>(0,1)</m>. How do both facts fit together?</p></statement>
+      <hint>
+        <p>
+          Put both values of <m>a</m> into your <m>\delta</m> from the first part. By what factor does <m>\delta</m> change when <m>a</m> becomes ten times smaller?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          What happens to this <m>\delta</m> as <m>a\to0</m>? Look for one positive number that lies below all of these values.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Compare what is fixed first. Each <m>[a,1]</m> fixes its own <m>a</m>. On <m>(0,1)</m>, look again at the pairs of points in this section whose values differ by <m>1</m>.
+        </p>
+      </hint>
+    </task>
+  </exercise>
   </subsection>
 
   <subsection xml:id="appsubsec-finite-covering-lemma">
     <title>Finite covering lemma</title>
 
-  <p>The proof uses one compactness fact about closed intervals.</p>
+  <p>The proof uses one fact about closed bounded intervals, known as compactness.</p>
 
   <note xml:id="note-sec-d-5-uniform-continuity-on-closed-intervals-37">
     <title>Finite covering lemma for closed intervals</title>
@@ -216,22 +257,20 @@ of open intervals.  Then finitely many of those open intervals already cover all
   </note>
 
   <paragraphs>
-    <title>Proof idea</title>
+    <title>Proof</title>
 
-  <p>If no finite subcollection covered <m>[a,b]</m>, bisect <m>[a,b]</m>.  At least one half would
-also fail to be covered by finitely many intervals.  Choose such a half and repeat.</p>
+  <p>Suppose that no finite subcollection covers <m>[a,b]</m>.  Bisect <m>[a,b]</m>.  If each half had a finite subcover, the two subcovers together would be a finite subcover of <m>[a,b]</m>.  So at least one half has no finite subcover.  Choose such a half and repeat.</p>
 
-  <p>This creates nested closed intervals whose lengths shrink to <m>0</m>.  They trap a point
+  <p>This creates nested closed intervals whose lengths shrink to <m>0</m>.  By the Nested Interval Principle, they trap a point
 <m>c\in[a,b]</m>.</p>
 
-  <p>But <m>c</m> lies in one of the open intervals from the original cover.  Since that interval is
-open, it contains a small neighborhood around <m>c</m>.  Eventually the nested interval is
-so short that it lies entirely inside that one open interval.  Then that nested interval is
+  <p>The point <m>c</m> lies in one of the open intervals from the original cover.  Since that interval is
+open, it contains <m>(c-r,c+r)</m> for some <m>r&gt;0</m>.  Every nested interval contains <m>c</m>, so a nested interval shorter than <m>r</m> lies entirely inside that one open interval.  Then this nested interval is
 covered by a single member of the cover, contradicting how it was chosen.</p>
 
   <p>So a finite subcover must exist.</p>
 
-  <p>This is another place where the completeness of the real line is doing hidden work.</p>
+  <p>Completeness enters here through the Nested Interval Principle, which supplies the point <m>c</m>.</p>
   </paragraphs>
   </subsection>
 
@@ -244,7 +283,7 @@ covered by a single member of the cover, contradicting how it was chosen.</p>
 
   <p><me>\varepsilon&gt;0.</me></p>
 
-  <p>For each point <m>c\in[a,b]</m>, continuity at <m>c</m> gives a number <m>\rho_c&gt;0</m> such that</p>
+  <p>For each point <m>c\in[a,b]</m>, continuity at <m>c</m> gives a number <m>\rho_c&gt;0</m> such that, for <m>x\in[a,b]</m>,</p>
 
   <p><me>|x-c|&lt;\rho_c
 \quad\Longrightarrow\quad
@@ -254,7 +293,7 @@ covered by a single member of the cover, contradicting how it was chosen.</p>
 
   <p><me>U_c=\left(c-\frac{\rho_c}{2},c+\frac{\rho_c}{2}\right).</me></p>
 
-  <p>As <m>c</m> runs through <m>[a,b]</m>, these intervals cover <m>[a,b]</m>.</p>
+  <p>As <m>c</m> runs through <m>[a,b]</m>, these intervals cover <m>[a,b]</m>, because each <m>U_c</m> contains its own center <m>c</m>.</p>
 
   <p>By the finite covering lemma, finitely many of them cover the whole interval:</p>
 
@@ -265,7 +304,7 @@ covered by a single member of the cover, contradicting how it was chosen.</p>
   <p><me>\delta=\frac12\min\{\rho_{c_1},\rho_{c_2},\ldots,\rho_{c_N}\}.</me></p>
 
   <p>This <m>\delta</m> is positive because it is half the minimum of finitely many positive
-numbers.</p>
+numbers.  Finiteness is essential at this step: an infinite list of positive numbers, such as <m>1,\frac12,\frac13,\ldots</m>, can have infimum <m>0</m>.</p>
 
   <p>Suppose <m>x,y\in[a,b]</m> and</p>
 
@@ -314,8 +353,29 @@ Say</p>
 
   <note xml:id="note-sec-d-5-uniform-continuity-on-closed-intervals-38">
     <title>Why this matters</title>
-      <p>Uniform continuity gives one interval-width bound that controls the oscillation throughout a closed interval. This is used to prove convergence of Riemann sums.</p>
+      <p>Uniform continuity gives one interval-width bound that controls the oscillation throughout a closed interval. This is used in <xref ref="sec-8-7-existence-of-integrals"/> to prove that every continuous function on <m>[a,b]</m> is integrable.</p>
   </note>
+
+  <exercise xml:id="checkpoint-d-5-steep-is-allowed">
+    <title>Does a steep graph rule out uniform continuity?</title>
+    <statement correct="no"><p>True or false: if <m>f</m> is continuous on <m>(0,1)</m> and its slope grows without bound as <m>x\to0^+</m>, then <m>f</m> is not uniformly continuous on <m>(0,1)</m>.</p></statement>
+    <feedback><p>Test <m>f(x)=\sqrt x</m>. Its slope <m>\frac1{2\sqrt x}</m> grows without bound near <m>0</m>. Now ask how far apart <m>\sqrt x</m> and <m>\sqrt y</m> can be when <m>|x-y|</m> is small.</p></feedback>
+    <hint>
+      <p>
+        Uniform continuity limits the change in the values of <m>f</m> over short steps. Decide whether a steep slope must produce a large change in the values.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Compare two functions on <m>(0,1)</m> whose graphs become steeper without bound near <m>0</m>: <m>\frac1x</m> and <m>\sqrt x</m>. Look at how their values behave there.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        For <m>\sqrt x</m> and <m>0&lt;y\le x</m>, expand <m>\left(\sqrt x-\sqrt y\right)^2</m> and use <m>y\le\sqrt{xy}</m>. What does the result say about one <m>\delta</m> for all pairs of points?
+      </p>
+    </hint>
+  </exercise>
   </subsection>
 
 </section>

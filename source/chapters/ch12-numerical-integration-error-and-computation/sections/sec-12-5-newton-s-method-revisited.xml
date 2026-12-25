@@ -1,10 +1,10 @@
 <section xml:id="sec-12-5-newton-s-method-revisited">
   <title>Newton’s method revisited</title>
 
-  <introduction><p>Newton's iteration for a root of <m>f</m> is</p><p><me>x_{n+1}=x_n-\frac{f(x_n)}{f\prime(x_n)},</me></p><p>when the denominator is nonzero. This section examines convergence near a root, error and residual estimates, multiple roots, and stopping rules. It also shows how a poor starting value or a small derivative can cause failure.</p></introduction><subsection xml:id="subsec-newton-stopping-criteria">
+  <introduction><p>Newton's iteration for a root of <m>f</m> is</p><p><me>x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)},</me></p><p>when the denominator is nonzero. This section examines convergence near a root, error and residual estimates, multiple roots, and stopping rules. It also shows how a poor starting value or a small derivative can cause failure.</p></introduction><subsection xml:id="subsec-newton-stopping-criteria">
     <title>Stopping criteria</title>
 
-  <p>A computer almost never lands on the exact root.  It produces a sequence</p>
+  <p>Newton’s method produces a sequence of approximations to a root,</p>
 
   <p><me>x_0,\ x_1,\ x_2,\ \ldots</me></p>
 
@@ -24,10 +24,10 @@
 
   <p>This tells us how much the iterates are still moving.</p>
 
-  <p>Both are useful.  Neither is perfect by itself.</p>
+  <p>Each number misses failures that the other detects, so we use the two together.</p>
 
   <example xml:id="ex-sec-12-5-newton-s-method-revisited-1">
-    <title>square root of <m>2</m></title>
+    <title>Residuals and steps on the way to <m>\sqrt2</m></title>
     <p>To compute <m>\sqrt2</m>, solve</p>
 
   <p><me>f(x)=x^2-2=0.</me></p>
@@ -47,7 +47,7 @@ x_n-\frac{x_n^2-2}{2x_n}
   <p>The iterates are:</p>
 
   <table xml:id="tab-sec-12-5-newton-s-method-revisited-2">
-    <title>square root of  2</title><tabular halign="left" width="100%">
+    <title>Newton iterates for <m>\sqrt2</m> from <m>x_0=1.5</m></title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><m>n</m></cell>
         <cell><m>x_n</m></cell>
@@ -58,7 +58,7 @@ x_n-\frac{x_n^2-2}{2x_n}
         <cell><m>0</m></cell>
         <cell><m>1.500000000</m></cell>
         <cell><m>2.500000\cdot10^{-1}</m></cell>
-        <cell>--</cell>
+        <cell>none</cell>
       </row>
       <row bottom="minor">
         <cell><m>1</m></cell>
@@ -99,7 +99,7 @@ x_n-\frac{x_n^2-2}{2x_n}
         <p><me>|f(x_n)|&lt;\varepsilon_{\text{res}}</me></p>
       <p>and</p>
         <p><me>|x_n-x_{n-1}|&lt;\varepsilon_{\text{step}}.</me></p>
-      <p>Also choose a maximum number of iterations, so the method cannot run forever.</p>
+      <p>Also choose a maximum number of iterations, so that the computation always ends.</p>
   </note>
 
   <p>A typical algorithm therefore asks for three pieces of numerical judgment:</p>
@@ -108,15 +108,13 @@ x_n-\frac{x_n^2-2}{2x_n}
 \text{step tolerance},\qquad
 \text{maximum number of iterations}.</me></p>
 
-  <p>The maximum iteration count is not mathematical decoration.  It protects us from
-cycles, divergence, and programming mistakes.</p>
+  <p>The maximum iteration count protects against cycles, divergence, and programming mistakes.</p>
     <paragraphs>
     <title>Why residual alone can mislead</title>
 
-  <p>A small residual does not always mean a small error in <m>x</m>.  The reason is slope.</p>
+  <p>A small residual can occur together with a large error in <m>x</m>.  The reason is slope.</p>
 
-  <p>If the graph is very flat near the axis, then the function value can be small even when
-the input is not very close to the root.</p>
+  <p>If the graph is flat near the axis, then the function value stays small even far from the root.</p>
 
   <p>For example, consider</p>
 
@@ -130,40 +128,78 @@ the input is not very close to the root.</p>
 
   <p><me>f(0)=-10^{-2}.</me></p>
 
-  <p>If a careless stopping rule accepts every residual less than <m>0.02</m>, then <m>x=0</m> would
-be accepted even though it is one million units away from the root.</p>
+  <p>A stopping rule that accepts every residual less than <m>0.02</m> would accept <m>x=0</m>, one million
+units away from the root.</p>
 
   <p>The residual must be interpreted together with the scale of the function and the slope
 near the root.</p>
 
   <p><me>
-\text{Small \(f(x_n)\) is strongest evidence when \(f'\) is not small near the root.}
+\text{A small \(f(x_n)\) is strong evidence when \(|f'|\) stays well above zero near the root.}
 </me></p>
   </paragraphs>
 
   <paragraphs>
     <title>Why step size alone can mislead</title>
 
-  <p>A small step size can also be misleading.  An iteration may stop moving because of
-roundoff error, because the derivative is badly scaled, or because the method is trapped
-near a point that is not a root.</p>
+  <p>A small step can also mislead.  An iteration may stop moving because of
+roundoff error, or because the graph is so steep that each Newton step is short while the function value is still large.</p>
 
-  <p>So a step-size test should usually be paired with a residual test.  We want the iterates to
+  <p>So a step-size test should be paired with a residual test.  We want the iterates to
 stop moving <em>and</em> the function value to be close to zero.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-12-5-stopping-criteria">
-        <title>Why is neither residual nor step size enough by itself?</title>
-        <statement>
+        <title>Two iterations, two misleading numbers</title>
+        <introduction>
           <p>
-            A Newton iteration can monitor <m>|f(x_n)|</m> and <m>|x_n-x_{n-1}|</m>. In your own words, why can a small residual occur far from a root, and why can a small step occur even when the current point is not a trustworthy root?
+            A program stops when the residual is below <m>10^{-6}</m> and the size of the next Newton step is below <m>10^{-4}</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            A flat graph can have a small function value far from the axis. An iteration can also stall because of roundoff or poorly scaled arithmetic without reaching a root. Pair the two tests.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              For <m>f(x)=(x-1)^{10}</m> the current point is <m>x_n=1.1</m>. Compute the residual, the next Newton step, and the true error. Which test passes, and does the program stop?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The residual is <m>|f(x_n)|</m>, the Newton step is <m>-\frac{f(x_n)}{f'(x_n)}</m>, and the true error is the distance to the root.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Simplify <m>\frac{f(x)}{f'(x)}</m> before substituting. Most of the factors cancel.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compare the residual with <m>10^{-6}</m> and the size of the step with <m>10^{-4}</m>. The program stops only when both tests pass.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              In another problem, <m>f(x_n)=5</m> and <m>f'(x_n)=2\times10^6</m>. Compute the next Newton step. Which test passes now?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The Newton step needs only the two given numbers. Divide, and attach the sign.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write the step in scientific notation and compare its size with <m>10^{-4}</m>. Then compare the residual with <m>10^{-6}</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Set your result beside the first part. What does each test catch that the other one misses?
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -175,9 +211,7 @@ stop moving <em>and</em> the function value to be close to zero.</p>
 
   <p><me>|x_n-r|</me></p>
 
-  <p>is usually not easy to compute, because the root <m>r</m> is the thing we are trying to find.</p>
-
-  <p>Still, we can sometimes bound the error.</p>
+  <p>involves the unknown root <m>r</m>.  A lower bound on the slope turns the residual into a bound on this error.</p>
 
   <p>Suppose <m>r</m> is a root, so</p>
 
@@ -204,23 +238,8 @@ stop moving <em>and</em> the function value to be close to zero.</p>
   <p>This is an <em>a posteriori</em> error estimate: it uses information from the approximation
 we have already computed.</p>
 
-
-  <exercise xml:id="checkpoint-12-5-residual-error-bound">
-        <title>How can a residual bound the unknown error <m>|x_n-r|</m>?</title>
-        <statement>
-          <p>
-            The root <m>r</m> is what we are trying to find, so the true error is not directly available. In your own words, why does a lower bound on <m>|f'|</m> near the root convert a small residual into a bound on <m>|x_n-r|</m>?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            The Mean Value Theorem says <m>|f(x_n)|=|f'(c)|\,|x_n-r|</m>. If the slope cannot be too small, a small function value forces a small input error.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-12-5-newton-s-method-revisited-4">
-    <title>residual gives an error bound</title>
+    <title>Certifying the digits of <m>\sqrt2</m></title>
     <p>Suppose we use Newton’s method on</p>
 
   <p><me>f(x)=x^2-2</me></p>
@@ -249,15 +268,59 @@ we have already computed.</p>
 =
 2.26\cdot10^{-12}.</me></p>
 
-  <p>So the approximation is guaranteed to be within about</p>
+  <p>So the approximation is guaranteed to be within</p>
 
   <p><me>2.26\cdot10^{-12}</me></p>
 
   <p>of the true root.</p>
 
-  <p>This bound is not the same thing as the actual error.  It is a guarantee based on a lower
-bound for the derivative.</p>
+  <p>The guarantee comes from the lower bound for the derivative.  The actual error is about <m>1.59\cdot10^{-12}</m>, which
+respects the bound.</p>
     </example>
+
+  <example xml:id="ex-12-5-floating-ball">
+    <title>How deep does a wooden ball float?</title>
+    <p>A wooden ball of radius <m>10</m> cm has density <m>0.6</m> times that of water.  It sinks until the submerged part, filled with water, would weigh as much as the whole ball.  Measure lengths in units of <m>10</m> cm, so the radius is <m>1</m>, and let <m>h</m> be the depth of the lowest point.</p>
+    <p>At height <m>y</m> above that point the cross-section has area <m>\pi\left(1-(1-y)^2\right)=\pi(2y-y^2)</m>.  The submerged volume is</p>
+    <p><me>\int_0^h\pi(2y-y^2)\,dy=\pi\left(h^2-\frac{h^3}{3}\right).</me></p>
+    <p>Set this equal to <m>0.6</m> of the volume <m>\frac43\pi</m> and simplify:</p>
+    <p><me>f(h)=3h^2-h^3-2.4=0.</me></p>
+    <p>Since <m>f(1)=-0.4</m> and <m>f(1.2)=0.192</m>, there is a root <m>r</m> in <m>[1,1.2]</m>.  The derivative <m>f'(h)=3h(2-h)</m> decreases on this interval, so <m>f'(h)\ge f'(1.2)=2.88</m>.  Every approximation in the interval therefore satisfies</p>
+    <p><me>|h_n-r|\le\frac{|f(h_n)|}{2.88}.</me></p>
+    <p>Newton’s method from <m>h_0=1</m> gives the following values, with the error bounds rounded up:</p>
+    <p><me>\begin{array}{c|c|c|c}
+n \amp h_n \amp |f(h_n)| \amp \text{error bound}\\
+\hline
+0 \amp 1.000000 \amp 4.0\cdot10^{-1} \amp 1.4\cdot10^{-1}\\
+1 \amp 1.133333 \amp 2.4\cdot10^{-3} \amp 8.3\cdot10^{-4}\\
+2 \amp 1.134138 \amp 2.6\cdot10^{-7} \amp 9.1\cdot10^{-8}
+\end{array}</me></p>
+    <p>After one step the depth is known within <m>0.0083</m> cm, which is finer than a ruler can measure.  The ball floats with its lowest point about <m>11.34</m> cm below the surface.  That is slightly more than one radius, as it should be for a ball with slightly more than half the density of water.</p>
+  </example>
+
+  <exercise xml:id="checkpoint-12-5-residual-error-bound">
+        <title>Turn a residual into a guarantee</title>
+        <statement>
+          <p>
+            The equation <m>f(x)=x^3+x-1=0</m> has one root <m>r</m>, and it lies in <m>[0.6,0.7]</m>. A student proposes <m>x=0.68</m>. Compute <m>f(0.68)</m>, find a lower bound for <m>f'</m> on <m>[0.6,0.7]</m>, and use the two numbers to bound <m>|0.68-r|</m>.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            The Mean Value Theorem links the residual and the error: <m>|f(x)-f(r)|=|f'(c)|\,|x-r|</m>, with <m>f(r)=0</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            <m>f'(x)=3x^2+1</m> increases on the interval, so its smallest value is at the left end. Divide <m>|f(0.68)|</m> by this value.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Round your bound up to keep the guarantee. As a check, <m>f</m> should have opposite signs at <m>0.68</m> and at one of the two points that lie at that distance from it.
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-newton-step-error-estimate">
@@ -279,9 +342,9 @@ bound for the derivative.</p>
 
   <p>This is why the step size is useful as a stopping test.  If the next tangent correction is
 tiny, then the current approximation is probably close to a root, provided the residual is
-also tiny and the derivative is not causing trouble.</p>
+also tiny and the derivative stays away from zero.</p>
 
-  <p>But there is something even better near a simple root.</p>
+  <p>Near a simple root we can say much more.</p>
 
   <p>Earlier, the quadratic remainder argument using Rolle’s Theorem gave the Newton error relation</p>
 
@@ -303,11 +366,54 @@ current error is about <m>10^{-6}</m>, the next error may be about <m>10^{-12}</
   <p>That is why Newton’s method can suddenly gain many digits.</p>
 
   <note xml:id="note-sec-12-5-newton-s-method-revisited-71">
-    <title>Practical lesson</title>
+    <title>Doubling digits as a sign of health</title>
       <p>When Newton’s method is converging well to a simple root, the number of correct
-digits often roughly doubles from one step to the next.</p>
-      <p>When it is not converging well, no stopping rule should pretend that it is.</p>
+digits roughly doubles from one step to the next.</p>
+      <p>When the errors shrink more slowly than this, look for a multiple root, a poor starting point, or a
+mistake in the derivative.</p>
   </note>
+
+  <exercise xml:id="checkpoint-12-5-digits-double">
+        <title>How many more steps?</title>
+        <statement>
+          <p>
+            Newton's method is converging to a simple root, with <m>|x_{n+1}-r|\approx|x_n-r|^2</m>. The current error is about <m>10^{-3}</m>. How many more steps bring the error below <m>10^{-10}</m>?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice>
+            <statement><p>One</p></statement>
+            <feedback><p>One step gives about <m>(10^{-3})^2=10^{-6}</m>. Square once more.</p></feedback>
+          </choice>
+          <choice correct="yes">
+            <statement><p>Two</p></statement>
+            <feedback><p>Yes. The errors run <m>10^{-3},\ 10^{-6},\ 10^{-12}</m>, so the exponent doubles at each step.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>Three</p></statement>
+            <feedback><p>This counts three new digits per step: <m>10^{-6},\ 10^{-9},\ 10^{-12}</m>. Squaring doubles the exponent, so the second step goes from <m>10^{-6}</m> to <m>10^{-12}</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>Seven</p></statement>
+            <feedback><p>Seven steps would be right for a method that gains one decimal digit per step. Quadratic convergence gains many digits at once.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Each step replaces the error by about its square. What does squaring do to the exponent of a power of ten?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            List the errors one after another, starting with <m>10^{-3}</m>, until one falls below <m>10^{-10}</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Count the squarings in your list. The starting error is there before any step is taken.
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-newton-multiple-roots-revisited">
@@ -324,22 +430,11 @@ f'(r)\neq0.</me></p>
 
   <p><me>f'(r)=0,</me></p>
 
-  <p>then the graph meets the axis with zero slope; it may touch the axis or cross it flatly.  Newton’s method may still converge, but
-the convergence often becomes much slower.</p>
-
-
-  <exercise xml:id="checkpoint-12-5-simple-versus-multiple">
-        <title>Why does a multiple root slow Newton’s method?</title>
-        <statement>
-          <p>
-            Near a simple root, Newton’s method often doubles the number of correct digits. Near a double root, the error may merely be cut in half each step. In your own words, what geometric difference between a simple crossing and a flat touch explains the change?
-          </p>
-        </statement>
-        <hint><p>Quadratic convergence near a simple root uses a nonzero derivative there. At a root of finite multiplicity <m>m&gt;1</m>, ordinary Newton iteration usually has only linear convergence, with leading error factor <m>(m-1)/m</m>. Such a root can touch or cross the axis.</p></hint>
-      </exercise>
+  <p>then the graph meets the axis with zero slope; it may touch the axis or cross it flatly.  Newton’s method may still converge, and
+the convergence is usually much slower.</p>
 
   <example xml:id="ex-sec-12-5-newton-s-method-revisited-5">
-    <title>a double root</title>
+    <title>At a double root the error is only halved</title>
     <p>Let</p>
 
   <p><me>f(x)=(x-1)^2.</me></p>
@@ -377,7 +472,7 @@ x_{n+1}=\frac{x_n+1}{2}.
   <p>Starting from <m>x_0=2</m>, the iterates are:</p>
 
   <table xml:id="tab-sec-12-5-newton-s-method-revisited-3">
-    <title>a double root</title><tabular halign="left" width="100%">
+    <title>Newton iterates for <m>(x-1)^2=0</m> from <m>x_0=2</m></title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><m>n</m></cell>
         <cell><m>x_n</m></cell>
@@ -411,13 +506,13 @@ x_{n+1}=\frac{x_n+1}{2}.
     </tabular>
   </table>
 
-  <p>The error is cut in half each time.  That is convergence, but it is not quadratic
-convergence.  It is only linear convergence.</p>
+  <p>The error is cut in half each time.  This is <em>linear convergence</em>: every step multiplies the
+error by about the same factor.  With the factor <m>\frac12</m>, ten steps gain only about three decimal digits.</p>
 
   <figure xml:id="fig-newton-double-root">
     <caption>At a double root, the graph is tangent to the <m>x</m>-axis.  Newton’s method still moves toward the root, but much more slowly.</caption>
     <image width="75%">
-      <description><p>At a double root, the graph is tangent to the <m>x</m>-axis.  Newton’s method still moves toward the root, but much more slowly.</p></description><latex-image>
+      <description><p>The parabola <m>y=(x-1)^2</m> touches the <m>x</m>-axis at <m>x=1</m>. The tangent line at the point above <m>x_0=2</m> meets the axis at <m>1.5</m>, and the tangent line at the point above <m>x_1=1.5</m> meets it at <m>1.25</m>. Each crossing lies halfway between the previous point and the root.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.76\textwidth,
@@ -440,7 +535,7 @@ convergence.  It is only linear convergence.</p>
 \addplot[only marks, mark=*] coordinates {(2,1) (1.5,0.25) (1,0)};
 \addplot[only marks, mark=o, thick] coordinates {(1.5,0) (1.25,0)};
 \node[anchor=west] at (axis cs:2,1) {\(x_0=2\)};
-\node[anchor=west,fill=white,inner sep=1pt] at (axis cs:1.5,0.25) {\(x_1=1.5\)};
+\node[anchor=south east] at (axis cs:1.5,0.27) {\(x_1=1.5\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -480,12 +575,36 @@ multiplicity, the slower the basic Newton iteration becomes.</p>
 
   </example>
   <warning xml:id="warn-sec-12-5-newton-s-method-revisited-72">
-    <title>Multiple-root warning</title>
+    <title>Linear convergence points to a multiple root</title>
       <p>If Newton’s method converges only linearly, one possible reason is that the root is
 multiple.</p>
       <p>Repeatedly small residuals with slow-moving iterates may indicate a flat crossing or
 a flat touch near the axis.</p>
   </warning>
+
+  <exercise xml:id="checkpoint-12-5-simple-versus-multiple">
+        <title>Read the multiplicity from the errors</title>
+        <statement>
+          <p>
+            Successive Newton errors <m>|x_n-r|</m> are <m>0.3000,\ 0.2000,\ 0.1333,\ 0.0889</m>. By what factor does each step multiply the error? Use the factor <m>1-\frac1m</m> to find the multiplicity <m>m</m>. At this rate, how many more steps reduce the error by a factor of <m>1000</m>?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Divide each error by the one before it. Are the ratios nearly equal?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Write the common ratio as a simple fraction, set it equal to <m>1-\frac1m</m>, and solve for a whole number <m>m</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For the last question, solve <m>q^k=\frac1{1000}</m> with logarithms, where <m>q</m> is the factor. Round to a whole number of steps, and test <m>q^k</m> there and one step earlier.
+          </p>
+        </hint>
+      </exercise>
 
   <p>If the multiplicity <m>m</m> is known, a modified Newton step can help:</p>
 
@@ -500,8 +619,32 @@ x_{n+1}=x_n-m\frac{f(x_n)}{f'(x_n)}.
   <p>this modified method reaches the root in one step.  For more general functions with a
 root of multiplicity <m>m</m>, it can restore much faster convergence near the root.</p>
 
-  <p>But the multiplicity is not always known.  That is why observing the behavior of the
-iteration matters.</p>
+  <p>The multiplicity is often unknown at the start.  The observed error factor reveals it, which is one
+more reason to record the iterates.</p>
+
+  <exercise xml:id="checkpoint-12-5-modified-step">
+        <title>One ordinary step and one modified step</title>
+        <statement>
+          <p>
+            The function <m>f(x)=(x-1)^2(x+2)</m> has a double root at <m>x=1</m>. From <m>x_0=1.5</m>, take one ordinary Newton step and one modified step with <m>m=2</m>. Compare the distances to the root.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            By the product rule, <m>f'(x)=3(x-1)(x+1)</m>. Evaluate <m>f</m> and <m>f'</m> at the starting point.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Compute the quotient <m>\frac{f(1.5)}{f'(1.5)}</m> once. The ordinary step subtracts it once, and the modified step subtracts <m>m</m> times it.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Near a root of multiplicity <m>m</m>, an ordinary step multiplies the distance by about <m>1-\frac1m</m>. Check your ordinary step against this factor with <m>m=2</m>.
+          </p>
+        </hint>
+      </exercise>
     </subsection>
 
   <subsection xml:id="subsec-first-glimpse-chaotic-iteration">
@@ -515,33 +658,73 @@ iteration matters.</p>
 
   <p><me>N(x)=x-\frac{f(x)}{f'(x)}.</me></p>
 
-  <p>So Newton’s method is not only a root-finding formula.  It is also a dynamical system:
+  <p>So Newton’s method is a root-finding formula and also a <em>dynamical system</em>:
 a rule that sends each point to a next point.</p>
 
   <p>Under the local convergence hypotheses, a simple root attracts Newton iterates started sufficiently close to it.</p>
 
   <p>Far from a root, the dynamics can be complicated.</p>
 
-
   <exercise xml:id="checkpoint-12-5-iteration-can-misbehave">
-        <title>What can Newton’s method do far from a good root?</title>
-        <statement>
-          <p>Newton's method can converge rapidly near a simple root yet fail from another starting value. Describe possible failures and explain which quantities should be monitored during iteration.</p>
-        </statement>
-        <hint>
+        <title>Two starting points for <m>\arctan x=0</m></title>
+        <introduction>
           <p>
-            The method can jump to another root, cycle, divide by zero, or behave unpredictably. Record residual and step size, and restart or switch methods if the residual does not drop.
+            The only root of <m>f(x)=\arctan x</m> is <m>0</m>, and it is simple. Newton's formula becomes <m>x_{n+1}=x_n-(1+x_n^2)\arctan x_n</m>.
           </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Compute <m>x_1</m> and <m>x_2</m> from <m>x_0=1</m>, and again from <m>x_0=2</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Set the calculator to radians. For the first start, <m>\arctan1=\frac\pi4</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Carry the unrounded <m>x_1</m> into the formula for <m>x_2</m>. The arctangent of a negative number is negative.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check the signs. Each step here jumps across the root, so the iterates in both runs alternate in sign.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Which quantity, monitored after each step, shows that the second run should be stopped? What would you do next?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Look for quantities that the program can compute without knowing the root. The section names two of them.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compute the residuals <m>|\arctan x_n|</m> for the second run, starting with <m>x_0=2</m>. Do they shrink?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For the next move, compare the two starting points in the first part. Which root-finding method keeps the root trapped in an interval?
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   <example xml:id="ex-sec-12-5-newton-s-method-revisited-6">
-    <title>asking for a real root that does not exist</title>
+    <title>Asking <m>x^2+1</m> for a real root</title>
     <p>Let</p>
 
   <p><me>f(x)=x^2+1.</me></p>
 
-  <p>This function has no real root.  Still, Newton’s formula produces an iteration.</p>
+  <p>This function has no real root.  Newton’s formula still produces an iteration.</p>
 
   <p>Since</p>
 
@@ -596,17 +779,18 @@ x_{n+1}
   <figure xml:id="fig-newton-map-x2-plus-1">
     <caption>The Newton map <m>N(x)=(x-1/x)/2</m> for <m>f(x)=x^2+1</m> has a vertical asymptote at zero. The input <m>1</m> maps to zero, where the next step is undefined. The nearby input <m>1.01</m> maps to about <m>0.0099505</m>, whose next image is about <m>-50.2438</m>, far below the displayed window.</caption>
     <image width="75%">
-      <description><p>The Newton map <m>N(x)=(x-1/x)/2</m> for <m>f(x)=x^2+1</m> has a vertical asymptote at zero. The input <m>1</m> maps to zero, where the next step is undefined. The nearby input <m>1.01</m> maps to about <m>0.0099505</m>, whose next image is about <m>-50.2438</m>, far below the displayed window.</p></description><latex-image>
+      <description><p>Two separate curves on the two sides of a dashed vertical line at zero, each rising from left to right. The right-hand curve comes up from far below, crosses the horizontal axis at the marked point <m>(1,0)</m>, and keeps rising. An arrow just right of zero points down out of the window, toward the value <m>-50.2438</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[width=0.82\textwidth,height=0.56\textwidth,
  xmin=-3,xmax=3,ymin=-4,ymax=4,axis lines=middle,
- xlabel={\(x\)},ylabel={\(N(x)\)},xtick={-2,-1,0,1,2},ytick={-4,-2,2,4},
+ xlabel={\(x\)},ylabel={\(N(x)\)},xtick={-2,-1,0,1,2},ytick={-4,-2,2,4},yticklabels={\(-4\),\(-2\),,},
  grid=both,grid style={line width=.1pt,draw=gray!25}]
 \addplot[very thick,domain=-3:-0.08,samples=200] {(x-1/x)/2};
 \addplot[very thick,domain=0.08:3,samples=200] {(x-1/x)/2};
 \draw[dashed,gray] (axis cs:0,-4)--(axis cs:0,4);
 \addplot[only marks,mark=*] coordinates {(1,0)};
-\node[anchor=west] at (axis cs:1,0) {\(N(1)=0\)};
+\node[anchor=west] at (axis cs:0,2) {\(2\)};
+\node[anchor=north west] at (axis cs:1.05,-0.75) {\(N(1)=0\)};
 \node[anchor=west] at (axis cs:1.3,2.8) {\(N(x)=\frac12(x-1/x)\)};
 \draw[-&gt;,thick] (axis cs:0.0099505,-2.5)--(axis cs:0.0099505,-3.9);
 \node[anchor=west,align=left] at (axis cs:0.25,-2.5) {\(N(0.0099505)\approx-50.2438\)\\below the window};
@@ -616,17 +800,33 @@ x_{n+1}
     </image>
   </figure>
 
-  <p>This example is not here because we need to solve <m>x^2+1=0</m> over the real numbers.
-We already know there is no real solution.</p>
-
-  <p>This example shows that a simple iteration rule can produce complicated behavior.</p>
+  <p>These iterates can never settle down.  They cannot converge to <m>0</m>, because an iterate close to <m>0</m> is followed by one of huge size.  A limit <m>L\ne0</m> would satisfy <m>L=\frac12\left(L-\frac1L\right)</m>, which
+says <m>L^2=-1</m>.  A simple iteration rule can produce complicated behavior.</p>
 
   </example>
+
+  <aside xml:id="aside-12-5-doubling-angles">
+    <title>Why the search for a missing root looks random</title>
+    <p>
+      For <m>f(x)=x^2+1</m>, Newton's rule is <m>N(x)=\frac12\left(x-\frac1x\right)</m>. Write the input as <m>x=\cot\theta</m>, with <m>0\lt\theta\lt\pi</m>:
+    </p>
+    <p><me>N(\cot\theta)=\frac12\left(\frac{\cos\theta}{\sin\theta}-\frac{\sin\theta}{\cos\theta}\right)=\frac{\cos^2\theta-\sin^2\theta}{2\sin\theta\cos\theta}=\cot2\theta.</me></p>
+    <p>
+      Each Newton step doubles an angle. The start <m>x_0=1</m> is <m>\theta=\frac\pi4</m>. Doubling gives <m>\frac\pi2</m>, where the cotangent is <m>0</m>, and then <m>\pi</m>, where it is undefined. The start <m>x_0=\frac1{\sqrt3}</m> is <m>\theta=\frac\pi3</m>, and its iterates alternate forever between <m>\frac1{\sqrt3}</m> and <m>-\frac1{\sqrt3}</m>.
+    </p>
+    <p>
+      Now write <m>\theta/\pi</m> as a binary fraction. Doubling moves every digit one place to the left, and a whole number in front can be dropped, because the cotangent has period <m>\pi</m>. The cotangent is positive when <m>\theta/\pi</m> is below <m>\frac12</m> and negative when it is above. So the sign of each iterate reveals one binary digit: plus for <m>0</m>, minus for <m>1</m>.
+    </p>
+    <p>
+      For <m>x_0=1.01</m>, the number is <m>\theta/\pi\approx0.24842=0.0011111110\ldots</m> in base <m>2</m>. The iterates are <m>1.01,\ 0.00995,\ -50.2,\ -25.1,\ -12.5,\ldots</m>, with signs <m>+,+,-,-,-</m>. A typical starting value has patternless binary digits, so its signs look like coin flips. What does the start with <m>\theta=\frac\pi5</m> do?
+    </p>
+  </aside>
+
   <warning xml:id="warn-sec-12-5-newton-s-method-revisited-73">
-    <title>Computational warning</title>
+    <title>Monitor every iterate</title>
       <p>Newton’s method can be extremely fast near a good root.  Far from a good root, it can
 move to a different root, enter a cycle, become undefined, or behave unpredictably.</p>
-      <p>Always monitor the iterates.</p>
+      <p>Record the iterates and their residuals at every step.</p>
   </warning>
 
   <p>Practical use of Newton's method requires checks on convergence, residuals, and the computed iterates.</p>
@@ -635,7 +835,7 @@ move to a different root, enter a cycle, become undefined, or behave unpredictab
   <subsection xml:id="subsec-safe-newton-workflow">
     <title>A safe Newton workflow</title>
 
-  <p>When using Newton’s method as a numerical algorithm, follow a disciplined workflow.</p>
+  <p>When using Newton’s method as a numerical algorithm, follow these steps.</p>
 
     <p><ol>
       <li>
@@ -661,12 +861,12 @@ restart with a better initial guess or use a safer method such as bisection.</p>
       </li>
     </ol></p>
 
-  <p>Newton’s method is a perfect example of this chapter’s theme.  Calculus gives the idea:
-follow the tangent line.  Computation adds the discipline: check whether the idea is
+  <p>Newton’s method illustrates the theme of this chapter.  Calculus gives the idea:
+follow the tangent line.  Computation adds the discipline: check at every step whether the idea is
 working.</p>
 
-  <p>The same discipline belongs to numerical integration.  We have formulas, but formulas
-become understanding only when we test them.</p>
+  <p>The next section applies the same discipline to numerical integration, by testing the rules on
+integrals whose values are known.</p>
   </subsection>
 
 

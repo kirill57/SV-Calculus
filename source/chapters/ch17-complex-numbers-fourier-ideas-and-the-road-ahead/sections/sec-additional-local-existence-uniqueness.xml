@@ -1,31 +1,186 @@
 <section xml:id="sec-additional-local-existence-uniqueness">
   <title>Additional topics: local existence and uniqueness</title>
-  <introduction><p><xref ref="ch13-differential-equations-laws-written-as-derivatives"/> used initial conditions to select solutions, but this selection requires hypotheses on the slope law. We can now give a precise theorem and prove it using completeness, uniform convergence, and the contraction theorem. This optional section can be read independently of the complex-number and Fourier material in this chapter.</p></introduction>
+  <introduction><p><xref ref="ch13-differential-equations-laws-written-as-derivatives"/> used an initial condition to pick one solution out of many. When is there a solution through a given point, and when is it the only one? The answer depends on the slope law. This optional section states a precise theorem and proves it with completeness, uniform convergence, and the contraction theorem. It can be read independently of the complex-number and Fourier material in this chapter.</p></introduction>
   <subsection xml:id="subsec-lipschitz-ode"><title>A Lipschitz condition in the dependent variable</title>
     <p>Consider <m>y'=F(t,y)</m>, <m>y(t_0)=y_0</m>. Fix positive <m>a,b</m> and the rectangle</p><p><me>R=\{(t,y):|t-t_0|\le a,\ |y-y_0|\le b\}.</me></p><p>The law is <em>Lipschitz in <m>y</m> on <m>R</m></em> if one constant <m>L\ge0</m> satisfies</p><p><me>|F(t,u)-F(t,v)|\le L|u-v|</me></p><p>whenever <m>(t,u),(t,v)\in R</m>. The same <m>L</m> must work for every time in the rectangle. A bound <m>|\partial F/\partial y|\le L</m> suffices: this derivative means differentiating with respect to <m>y</m> while holding <m>t</m> fixed, and the one-variable Mean Value Theorem applies. Lipschitz continuity does not require that derivative to exist; <m>F(t,y)=|y|</m> is Lipschitz with <m>L=1</m>.</p>
     <theorem xml:id="thm-local-picard-lindelof"><title>A local existence and uniqueness theorem</title><statement><p>Suppose <m>F</m> is continuous on <m>R</m>, satisfies the Lipschitz condition above, and <m>|F(t,y)|\le M</m> on <m>R</m>. Choose <m>h&gt;0</m> so that</p><p><me>h\le a,\qquad hM\le b,\qquad hL&lt;1.</me></p><p>Then there is a continuously differentiable solution on <m>I=[t_0-h,t_0+h]</m> with <m>y(t_0)=y_0</m> and <m>|y(t)-y_0|\le b</m>. It is unique among solutions on <m>I</m> whose graphs stay in <m>R</m>. In particular, the initial value problem has a unique local solution near <m>t_0</m>.</p></statement></theorem>
-    <p>The stated bounds <m>M</m> and <m>L</m> determine a positive interval length. There is always a positive admissible <m>h</m>; for example, <m>h=\min\{a,b/(M+1),1/(2(L+1))\}</m> works, including when <m>M=0</m> or <m>L=0</m>. The theorem provides a guaranteed local interval, which need not be the largest possible interval.</p>
+    <p>The stated bounds <m>M</m> and <m>L</m> determine a positive interval length. There is always a positive admissible <m>h</m>; for example, <m>h=\min\{a,b/(M+1),1/(2(L+1))\}</m> works, including when <m>M=0</m> or <m>L=0</m>. The theorem guarantees a solution on this interval, and the solution may continue well beyond it.</p>
+
+    <p>Each condition on <m>h</m> has a job. The first keeps <m>t</m> inside the rectangle. The second keeps the graph inside: with slope at most <m>M</m> in size, a solution moves up or down by at most <m>hM\le b</m>. The third makes the successive approximations below converge.</p>
   </subsection>
   <subsection xml:id="subsec-picard-proof"><title>Proof by successive approximations</title>
-    <p>Integrating the differential equation gives the equivalent integral equation</p><p><me>y(t)=y_0+\int_{t_0}^t F(s,y(s))\,ds.</me></p><p>Let <m>D</m> consist of continuous functions <m>u:I\to\mathbb R</m> satisfying <m>|u(t)-y_0|\le b</m>. Measure distance by the <em>uniform distance</em></p><p><me>d(u,v)=\max_{t\in I}|u(t)-v(t)|.</me></p><p>This is a metric, and <m>D</m> is complete. Indeed, a Cauchy sequence in this metric is Cauchy at each point, hence has a pointwise real limit by <xref ref="thm-cauchy-sequences"/>. Taking the limit in the uniform Cauchy bound shows uniform convergence to that function. The uniform-limit theorem preserves continuity, and taking pointwise limits preserves <m>|u(t)-y_0|\le b</m>. Thus the limit belongs to <m>D</m>.</p>
-    <p>Define the Picard map</p><p><me>(Tu)(t)=y_0+\int_{t_0}^t F(s,u(s))\,ds.</me></p><p>Continuity of <m>F</m> and <m>u</m> makes <m>Tu</m> continuous, and</p><p><me>|(Tu)(t)-y_0|\le M|t-t_0|\le Mh\le b.</me></p><p>So <m>T</m> maps <m>D</m> into itself. Moreover,</p><p><me>|(Tu)(t)-(Tv)(t)|\le L|t-t_0|\,d(u,v)\le Lh\,d(u,v).</me></p><p>The contraction constant is <m>q=Lh&lt;1</m>. By <xref ref="thm-contraction-iteration"/>, <m>T</m> has a unique fixed point <m>y</m> in <m>D</m>. The Fundamental Theorem of Calculus shows that this fixed point is continuously differentiable and solves the differential equation. Conversely, every solution with graph in <m>R</m> satisfies the integral equation, so uniqueness of the fixed point proves the stated uniqueness. Any other local solution is close to <m>y_0</m> by continuity and hence stays in <m>R</m> on a sufficiently small interval; the same contraction argument on that interval shows that the two local solutions agree there.</p>
+    <p>Integrating the differential equation gives the equivalent integral equation</p><p><me>y(t)=y_0+\int_{t_0}^t F(s,y(s))\,ds.</me></p><p>Let <m>D</m> consist of continuous functions <m>u:I\to\mathbb R</m> satisfying <m>|u(t)-y_0|\le b</m>. Measure distance by the <em>uniform distance</em></p><p><me>d(u,v)=\max_{t\in I}|u(t)-v(t)|.</me></p><p>This is a metric, and <m>D</m> is complete. To see completeness, take a Cauchy sequence in this metric. It is Cauchy at each point, hence has a pointwise real limit by <xref ref="thm-cauchy-sequences"/>. Taking the limit in the uniform Cauchy bound shows uniform convergence to that function. The uniform-limit theorem preserves continuity, and taking pointwise limits preserves <m>|u(t)-y_0|\le b</m>. Thus the limit belongs to <m>D</m>.</p>
+    <p>Define the Picard map</p><p><me>(Tu)(t)=y_0+\int_{t_0}^t F(s,u(s))\,ds.</me></p><p>Continuity of <m>F</m> and <m>u</m> makes <m>Tu</m> continuous, and</p><p><me>|(Tu)(t)-y_0|\le M|t-t_0|\le Mh\le b.</me></p><p>So <m>T</m> maps <m>D</m> into itself. For <m>u,v\in D</m>, the Lipschitz condition gives <m>|F(s,u(s))-F(s,v(s))|\le L|u(s)-v(s)|\le L\,d(u,v)</m> for every <m>s\in I</m>. Integrating from <m>t_0</m> to <m>t</m>,</p><p><me>|(Tu)(t)-(Tv)(t)|\le L|t-t_0|\,d(u,v)\le Lh\,d(u,v).</me></p><p>The contraction constant is <m>q=Lh&lt;1</m>. By <xref ref="thm-contraction-iteration"/>, <m>T</m> has a unique fixed point <m>y</m> in <m>D</m>. The Fundamental Theorem of Calculus shows that this fixed point is continuously differentiable and solves the differential equation. Conversely, every solution with graph in <m>R</m> satisfies the integral equation, so uniqueness of the fixed point proves the stated uniqueness. Any other local solution is close to <m>y_0</m> by continuity and hence stays in <m>R</m> on a sufficiently small interval; the same contraction argument on that interval shows that the two local solutions agree there.</p>
     <p>Starting with <m>u_0(t)=y_0</m>, successive approximations <m>u_{n+1}=Tu_n</m> converge uniformly, with the explicit bound</p><p><me>d(u_n,y)\le\frac{q^n}{1-q}\,Mh\qquad(n\ge1).</me></p>
-    <example xml:id="ex-picard-exponential"><title>Picard iterates for exponential growth</title><p>For <m>y'=y</m>, <m>y(0)=1</m>, take <m>a=1</m>, <m>b=1</m>, <m>M=2</m>, <m>L=1</m>, and <m>h=1/2</m>. The iterates are <m>u_0=1</m>, <m>u_1=1+t</m>, <m>u_2=1+t+t^2/2</m>, and in general <m>u_n=\sum_{k=0}^n t^k/k!</m>. Their uniform limit is <m>e^t</m>. Picard iteration integrates an entire previous function; Euler and Runge–Kutta methods instead advance numerical values along a grid.</p></example>
+    <example xml:id="ex-picard-exponential"><title>Picard iterates for exponential growth</title><p>For <m>y'=y</m>, <m>y(0)=1</m>, take <m>a=1</m>, <m>b=1</m>, <m>M=2</m>, <m>L=1</m>, and <m>h=1/2</m>. The iterates are <m>u_0=1</m>, <m>u_1=1+t</m>, <m>u_2=1+t+t^2/2</m>, and in general <m>u_n=\sum_{k=0}^n t^k/k!</m>. Their uniform limit is <m>e^t</m>. Picard iteration integrates an entire previous function; Euler and Runge-Kutta methods instead advance numerical values along a grid.</p></example>
+
+    <exercise xml:id="checkpoint-17-additional-picard-by-hand"><title>Three Picard iterates</title>
+      <introduction><p>Consider <m>y'=2ty</m> with <m>y(0)=1</m>.</p></introduction>
+      <task><statement><p>Start with <m>u_0(t)=1</m> and compute <m>u_1</m>, <m>u_2</m>, and <m>u_3</m>. Which function do they approach?</p></statement>
+          <hint>
+            <p>
+              Apply the Picard map <m>u_{n+1}(t)=1+\int_0^t2s\,u_n(s)\,ds</m> three times, starting from the constant function <m>1</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Each iterate should keep all the terms of the one before it and gain one new term.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compare the coefficients with those in the series for <m>e^x</m>, and find what stands in the place of <m>x</m>. Test your function in <m>y'=2ty</m>, <m>y(0)=1</m>.
+            </p>
+          </hint>
+</task>
+      <task><statement><p>Return to <m>y'=y</m>, <m>y(0)=1</m> from the example, with <m>M=2</m>, <m>L=1</m>, <m>h=\frac12</m>. For which <m>n</m> does the error bound guarantee that <m>u_n</m> is within <m>0.001</m> of the solution on <m>\left[-\frac12,\frac12\right]</m>?</p></statement>
+          <hint>
+            <p>
+              The section gives the bound <m>\frac{q^n}{1-q}\,Mh</m> with <m>q=Lh</m>. Compute <m>q</m> and <m>Mh</m> first.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write the bound as a single power of <m>2</m>, and require it to be at most <m>0.001</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Find the first power of <m>2</m> that exceeds <m>1000</m>. Check that your <m>n</m> satisfies the requirement and that the whole number before it violates the requirement.
+            </p>
+          </hint>
+</task>
+    </exercise>
   </subsection>
-  <subsection xml:id="subsec-ode-counterexamples"><title>What the hypotheses do and do not guarantee</title>
-    <example xml:id="ex-ode-nonunique-waiting"><title>Continuity alone does not guarantee uniqueness</title><p>The law <m>F(t,y)=2\sqrt{|y|}</m> is continuous but not Lipschitz near <m>y=0</m>, since <m>|F(t,u)-F(t,0)|/|u|=2/\sqrt u</m> for <m>u&gt;0</m>. For the initial data <m>y(0)=0</m>, the zero solution and every function</p><p><me>y_c(t)=\begin{cases}0,\amp t\le c,\\(t-c)^2,\amp t&gt;c,\end{cases}\qquad c\ge0,</me></p><p>solve the equation. At <m>t=c</m>, both one-sided derivatives are zero, so these are actual differentiable solutions. The solution may wait and then depart. Initial data alone do not force uniqueness.</p></example>
+  <subsection xml:id="subsec-ode-counterexamples"><title>What each hypothesis contributes</title>
+    <example xml:id="ex-ode-nonunique-waiting"><title>Continuity alone does not guarantee uniqueness</title><p>The law <m>F(t,y)=2\sqrt{|y|}</m> is continuous but not Lipschitz near <m>y=0</m>, since <m>|F(t,u)-F(t,0)|/|u|=2/\sqrt u</m> for <m>u&gt;0</m>. For the initial data <m>y(0)=0</m>, the zero solution and every function</p><p><me>y_c(t)=\begin{cases}0,\amp t\le c,\\(t-c)^2,\amp t&gt;c,\end{cases}\qquad c\ge0,</me></p><p>solve the equation. At <m>t=c</m>, both one-sided derivatives are zero, so each <m>y_c</m> is differentiable there and satisfies the equation. The solution may wait for any length of time and then depart, so the initial value alone does not determine it.</p></example>
     <figure xml:id="fig-ode-nonunique-waiting"><caption>Three solutions of <m>y'=2\sqrt{|y|}</m> pass through <m>(0,0)</m>: immediate departure, departure after time one, and the zero solution.</caption><image width="70%"><description><p>On the interval from minus one to two, a parabola beginning at time zero, a parabola beginning at time one, and the zero solution all coincide initially on the horizontal axis.</p></description><latex-image>
 \begin{tikzpicture}
-\begin{axis}[width=0.72\textwidth,height=0.43\textwidth,xmin=-1,xmax=2.1,ymin=-0.2,ymax=4.4,axis lines=middle,xlabel={$t$},ylabel={$y$},xtick={-1,0,1,2},ytick={0,1,2,3,4},legend style={draw=none,at={(0.03,0.97)},anchor=north west}]
+\begin{axis}[width=0.72\textwidth,height=0.43\textwidth,xmin=-1,xmax=2.1,ymin=-0.2,ymax=4.4,axis lines=middle,xlabel={$t$},ylabel={$y$},xtick={-1,0,1,2},ytick={0,1,2,3,4},legend style={draw=none,at={(1.02,0.97)},anchor=north west}]
 \addplot[thick,domain=-1:2,samples=120]{max(x,0)^2};\addlegendentry{$c=0$}
 \addplot[thick,dashed,domain=-1:2,samples=120]{max(x-1,0)^2};\addlegendentry{$c=1$}
 \addplot[dotted,very thick,domain=-1:2]{0};\addlegendentry{$y=0$}
 \end{axis}
 \end{tikzpicture}
     </latex-image></image></figure>
+    <aside xml:id="aside-17-additional-self-starting-ball"><title>A ball that starts by itself</title>
+      <p>A small ball rests on the top of a smooth, frictionless dome. Newton’s law allows it to stay there forever. For one special dome, Newton’s law also allows it to stay for an hour and then roll off, with no push at all.</p>
+      <image width="48%"><description><p>A dome with a ball at rest on its top. The surface falls away on both sides, and an arrow along the right side marks the distance r from the top.</p></description><latex-image>
+\begin{tikzpicture}[scale=1.0,every node/.style={font=\small}]
+\fill[gray!15] plot[domain=-2.2:2.2,samples=80,variable=\x] ({\x},{-0.55*abs(\x)^1.5}) -- (2.2,-2.1) -- (-2.2,-2.1) -- cycle;
+\draw[thick] plot[domain=-2.2:2.2,samples=80,variable=\x] ({\x},{-0.55*abs(\x)^1.5});
+\fill[NavyBlue!70] (0,0.17) circle (0.17);
+\draw[-&gt;,thick,BrickRed] plot[domain=0.25:1.5,samples=40,variable=\x] ({\x+0.1},{-0.55*abs(\x)^1.5+0.16});
+\node[anchor=south west,BrickRed] at (1.0,-0.35) {\(r\)};
+\end{tikzpicture}
+      </latex-image></image>
+      <p>Let <m>r</m> be the distance from the top, measured along the surface. The philosopher of science John Norton described in 2003 a dome whose height falls like <m>r^{3/2}</m>. In suitable units the component of gravity along the surface is then <m>\sqrt r</m>, and the ball obeys</p>
+      <p><me>r''=\sqrt r,\qquad r(0)=0,\qquad r'(0)=0.</me></p>
+      <p>One solution is <m>r(t)=0</m>. Try also <m>r(t)=\frac{t^4}{144}</m>:</p>
+      <p><me>r''=\frac{12t^2}{144}=\frac{t^2}{12},\qquad \sqrt r=\frac{t^2}{12}.</me></p>
+      <p>Both satisfy the equation and the initial conditions. So does a ball that waits until any time <m>T</m> and then follows <m>\frac{(t-T)^4}{144}</m>. Its position, velocity, and acceleration are all zero at the moment it starts.</p>
+      <p>The uniqueness theorem has a version for second-order equations. It needs the same Lipschitz condition, and <m>\sqrt r</m> violates it at <m>r=0</m>. On a rounded dome, with force proportional to <m>r</m> near the top, the condition holds, and a ball at rest on the top stays there. Is the special dome a flaw in Newton’s laws, or a shape that no real surface can have? Philosophers of physics still argue about it.</p>
+    </aside>
     <example xml:id="ex-ode-no-existence-discontinuous"><title>Without continuity, existence can fail</title><p>Define <m>F(y)=1</m> if <m>y=0</m> and <m>F(y)=0</m> otherwise. There is no differentiable solution of <m>y'=F(y)</m> with <m>y(0)=0</m> on a neighborhood of zero. A solution would have <m>y'(0)=1</m>, hence <m>y(t)&gt;0</m> for all sufficiently small positive <m>t</m>. There its derivative would be zero, forcing it to be constant by the Mean Value Theorem. Continuity at zero would make that constant zero, a contradiction.</p></example>
-    <p>Lipschitz continuity is sufficient for uniqueness, but not necessary. For <m>y'=-\sqrt[3]{y}</m>, <m>y(0)=0</m>, the law is not Lipschitz at zero, yet the zero solution is the only forward solution. Along any differentiable solution, <m>(y^2)'=-2|y|^{4/3}\le0</m>. Starting from <m>y^2=0</m>, nonnegativity forces <m>y=0</m> for future times. This statement concerns forward uniqueness; backward departure is possible.</p>
+    <p>Lipschitz continuity is sufficient for uniqueness, and uniqueness can also hold without it. For <m>y'=-\sqrt[3]{y}</m>, <m>y(0)=0</m>, the law is not Lipschitz at zero, yet the zero solution is the only forward solution. Along any differentiable solution, <m>(y^2)'=-2|y|^{4/3}\le0</m>. Starting from <m>y^2=0</m>, nonnegativity forces <m>y=0</m> for future times. This statement concerns forward uniqueness; backward departure is possible.</p>
     <warning xml:id="warn-ode-local-not-global"><title>Local does not mean global</title><p>The smooth law <m>y'=y^2</m>, <m>y(0)=1</m>, has the unique solution <m>y=1/(1-t)</m> near zero, but the solution becomes unbounded at time one. Local existence and uniqueness do not imply that a solution continues for all time.</p></warning>
-    <exercise xml:id="exr-local-ode"><title>Find a guaranteed interval</title><statement><p>Apply the theorem to <m>y'=t+y^2</m>, <m>y(0)=1</m>, on <m>|t|\le1</m>, <m>|y-1|\le1</m>. Find valid <m>M,L,h</m>. Then verify the waiting solutions in the nonuniqueness example at the joining point.</p></statement><hint><p>Here <m>0\le y\le2</m>, so <m>M=5</m> and <m>L=4</m> work. Choose <m>h=1/5</m>: <m>hM=1</m> and <m>hL=4/5&lt;1</m>. At the joining point, <m>y_c'=0=2\sqrt{|y_c|}</m>.</p></hint></exercise>
+    <exercise xml:id="exr-local-ode"><title>Find a guaranteed interval</title>
+      <task><statement><p>Apply the theorem to <m>y'=t+y^2</m>, <m>y(0)=1</m>, on <m>|t|\le1</m>, <m>|y-1|\le1</m>. Find valid <m>M,L,h</m>.</p></statement>
+          <hint>
+            <p>
+              Write down the ranges of <m>t</m> and of <m>y</m> on the rectangle. The interval for <m>y</m> is centered at <m>1</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For <m>M</m>, bound <m>|t|+y^2</m> with the largest values of <m>|t|</m> and <m>y</m>. For <m>L</m>, factor <m>u^2-v^2</m> or bound <m>\partial F/\partial y=2y</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Choose <m>h</m> so that <m>h\le a</m>, <m>hM\le b</m>, and <m>hL&lt;1</m> all hold, with <m>a</m> and <m>b</m> read from the rectangle. Test your <m>h</m> in each condition. Every smaller positive <m>h</m> is valid too.
+            </p>
+          </hint>
+</task>
+      <task><statement><p>Verify the waiting solutions <m>y_c</m> of the nonuniqueness example at the joining point <m>t=c</m>.</p></statement>
+          <hint>
+            <p>
+              Write the difference quotient <m>\frac{y_c(t)-y_c(c)}{t-c}</m>, and take its limit from the left and from the right.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The constant branch applies on the left, and the branch <m>(t-c)^2</m> applies on the right. The derivative at <m>c</m> exists when the two limits agree.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compute <m>y_c(c)</m>, put it into the right side <m>2\sqrt{|y|}</m> of the equation, and compare with your derivative.
+            </p>
+          </hint>
+</task>
+    </exercise>
+
+    <exercise xml:id="checkpoint-17-additional-which-is-lipschitz"><title>Which law fails the condition?</title><statement><p>Exactly one of these slope laws fails to be Lipschitz in <m>y</m> on the square <m>|t|\le1</m>, <m>|y|\le1</m>. Which one?</p></statement>
+      <choices randomize="yes">
+        <choice correct="yes"><statement><p><m>F(t,y)=y^{2/3}</m></p></statement><feedback><p>Yes. For <m>u>0</m>, <m>\frac{|u^{2/3}-0|}{u}=u^{-1/3}</m>, which exceeds every constant as <m>u\to0^+</m>. The problem <m>y'=y^{2/3}</m>, <m>y(0)=0</m>, has the solutions <m>0</m> and <m>\frac{t^3}{27}</m>.</p></feedback></choice>
+        <choice><statement><p><m>F(t,y)=t+y^2</m></p></statement><feedback><p>Here <m>|u^2-v^2|=|u+v|\,|u-v|\le2|u-v|</m> on the square, so <m>L=2</m> works.</p></feedback></choice>
+        <choice><statement><p><m>F(t,y)=|y|</m></p></statement><feedback><p>The graph has a corner, and still <m>\bigl||u|-|v|\bigr|\le|u-v|</m>, so <m>L=1</m> works.</p></feedback></choice>
+        <choice><statement><p><m>F(t,y)=\sqrt{|t|}\,\sin y</m></p></statement><feedback><p>The steep square root is in <m>t</m>, and the condition concerns <m>y</m>. On the square <m>|\partial F/\partial y|=\sqrt{|t|}\,|\cos y|\le1</m>.</p></feedback></choice>
+      </choices>
+      <hint>
+        <p>
+          The condition concerns <m>y</m> with <m>t</m> held fixed. One constant <m>L</m> must satisfy <m>|F(t,u)-F(t,v)|\le L|u-v|</m> on the whole square.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Where the derivative in <m>y</m> exists, look for its largest size on the square. Where it is missing, return to the definition.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Put <m>v=0</m> and compute <m>\frac{|F(t,u)-F(t,0)|}{|u|}</m> for <m>u=0.1</m>, <m>0.001</m>, and smaller values. Does the ratio stay below a fixed number?
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise xml:id="checkpoint-17-additional-restart"><title>Guaranteed in small steps</title>
+      <introduction><p>The law <m>y'=y^2</m> with <m>y(0)=1</m> has the solution <m>y=\frac{1}{1-t}</m>, which exists until <m>t=1</m>. How much of this does the theorem see?</p></introduction>
+      <task><statement><p>On the rectangle <m>|t|\le1</m>, <m>|y-1|\le b</m>, find the smallest valid <m>M</m>, and show that the condition <m>hM\le b</m> never allows more than <m>h=\frac14</m>, whatever <m>b</m> is.</p></statement>
+          <hint>
+            <p>
+              On the rectangle, <m>y</m> runs from <m>1-b</m> to <m>1+b</m>. Find the largest value of <m>y^2</m> there.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The condition <m>hM\le b</m> bounds <m>h</m> by a function of <m>b</m>. Maximize that function for <m>b&gt;0</m>, either with a derivative or by expanding <m>(1-b)^2\ge0</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Test your bound on <m>h</m> at <m>b=\frac12</m> and <m>b=3</m>. Both values should stay below <m>\frac14</m>. Then find the <m>b</m> that gives equality.
+            </p>
+          </hint>
+</task>
+      <task><statement><p>Suppose the solution has been followed to a time <m>t_0&lt;1</m>, where <m>y_0=\frac{1}{1-t_0}</m>. The same estimate with <m>b=y_0</m> allows every step shorter than <m>\frac{1}{4y_0}</m>. What fraction of the remaining time <m>1-t_0</m> is that? Do repeated restarts ever reach <m>t=1</m>?</p></statement>
+          <hint>
+            <p>
+              Use <m>y_0=\frac{1}{1-t_0}</m> to write the longest allowed step in terms of <m>t_0</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Divide this step by <m>1-t_0</m>. The fraction is the same at every restart, so the remaining time after many steps is bounded below by a product of equal factors.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Can such a product reach zero after finitely many factors? What is its limit if the steps are taken almost as long as allowed?
+            </p>
+          </hint>
+</task>
+    </exercise>
   </subsection>
 </section>

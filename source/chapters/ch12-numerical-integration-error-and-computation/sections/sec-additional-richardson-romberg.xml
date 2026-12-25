@@ -4,8 +4,94 @@
   <subsection xml:id="subsec-richardson-extrapolation"><title>Cancel a leading error term</title>
     <p>Suppose an approximation to <m>I</m> has the expansion</p><p><me>A(h)=I+ch^p+O(h^{p+r}),\qquad p,r&gt;0,</me></p><p>where the same coefficient <m>c</m> applies at <m>h</m> and <m>h/2</m>. Here <m>O(h^s)</m> means an absolute value bounded by a fixed constant times <m>h^s</m> for all sufficiently small positive <m>h</m>. Then <m>A(h/2)=I+c h^p/2^p+O(h^{p+r})</m>. Multiplying the finer value by <m>2^p</m> and subtracting cancels the leading error:</p><p><me>Q(h)=\frac{2^pA(h/2)-A(h)}{2^p-1}=I+O(h^{p+r}).</me></p><p>This is <em>Richardson extrapolation</em>. In the same regime,</p><p><me>I-A(h/2)\approx\frac{A(h/2)-A(h)}{2^p-1}.</me></p><p>The difference gives an error <em>estimate</em> only while the assumed expansion describes the actual calculation. Cancellation, insufficient smoothness, or rounding can invalidate this interpretation.</p>
     <example xml:id="ex-richardson-centered-difference"><title>Improve a numerical derivative</title><p>Assume <m>f</m> has five continuous derivatives near <m>x</m>, with <m>|f^{(5)}|\le K</m> there. Repeated integration of the derivative, as in <xref ref="subsec-truncation-error" text="title"/>, gives the finite identity
-<md><mrow>f(x+s)\amp=f(x)+f\prime(x)s+\frac{f^{(2)}(x)}2s^2</mrow><mrow>\amp\quad+\frac{f^{(3)}(x)}6s^3+\frac{f^{(4)}(x)}{24}s^4+R_5(s),</mrow></md>
-with <m>|R_5(s)|\le K|s|^5/120</m>. Subtract the identities for <m>s=h</m> and <m>s=-h</m>, then divide by <m>2h</m>. The even powers cancel, giving</p><p><me>D(h)=\frac{f(x+h)-f(x-h)}{2h}=f'(x)+\frac{f^{(3)}(x)}6h^2+O(h^4).</me></p><p>Thus <m>(4D(h/2)-D(h))/3</m> approximates <m>f'(x)</m> with error <m>O(h^4)</m>. This does not remove the division by a small number: at very small <m>h</m>, subtracting nearly equal function values can make rounding dominate.</p></example>
+<md><mrow>f(x+s)\amp=f(x)+f'(x)s+\frac{f^{(2)}(x)}2s^2</mrow><mrow>\amp\quad+\frac{f^{(3)}(x)}6s^3+\frac{f^{(4)}(x)}{24}s^4+R_5(s),</mrow></md>
+with <m>|R_5(s)|\le K|s|^5/120</m>. Subtract the identities for <m>s=h</m> and <m>s=-h</m>, then divide by <m>2h</m>. The even powers cancel, giving</p><p><me>D(h)=\frac{f(x+h)-f(x-h)}{2h}=f'(x)+\frac{f^{(3)}(x)}6h^2+O(h^4).</me></p><p>Thus <m>(4D(h/2)-D(h))/3</m> approximates <m>f'(x)</m> with error <m>O(h^4)</m>. The division by a small number remains, so rounding still dominates once <m>h</m> is small enough.</p></example>
+    <exercise xml:id="checkpoint-richardson-slope-of-exponential">
+      <title>Three more digits from two rough values</title>
+      <statement>
+        <p>
+          For <m>f(x)=e^x</m> at <m>x=0</m>, the centered differences are <m>D(0.2)\approx1.0066800</m> and <m>D(0.1)\approx1.0016675</m>. The exact derivative is <m>1</m>. Combine the two values by Richardson extrapolation. How does the new error compare with the error of <m>D(0.1)</m>?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          The leading error of a centered difference is proportional to <m>h^2</m>. By what number does halving <m>h</m> divide it?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          With <m>p=2</m>, the combination that cancels the leading error is <m>\frac{4D(0.1)-D(0.2)}3</m>.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Keep seven decimal places. Measure both errors as distances from <m>1</m>, and divide the larger by the smaller.
+        </p>
+      </hint>
+    </exercise>
+    <exercise xml:id="checkpoint-richardson-error-from-two-values">
+      <title>Estimate an error without knowing the integral</title>
+      <statement>
+        <p>
+          For <m>\int_0^1e^{-x^2}\,dx</m>, the trapezoidal rule gives <m>T_4\approx0.742984</m> and <m>T_8\approx0.745866</m>. Its leading error is proportional to <m>h^2</m>. Which number estimates the error of <m>T_8</m>?
+        </p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement><p>About <m>0.00288</m></p></statement>
+          <feedback><p>This is the full difference <m>T_8-T_4</m>. Halving <m>h</m> removes three quarters of the error, so the remaining quarter is one third of the difference.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>About <m>0.00096</m></p></statement>
+          <feedback><p>Yes. With <m>p=2</m> the estimate is <m>\frac{T_8-T_4}{3}\approx0.00096</m>. The integral is about <m>0.746824</m>, so the actual error is <m>0.000958</m>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>About <m>0.00072</m></p></statement>
+          <feedback><p>This divides the difference by <m>2^p=4</m>. The formula divides by <m>2^p-1=3</m>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>About <m>0.00019</m></p></statement>
+          <feedback><p>Division by <m>15</m> belongs to a method with <m>p=4</m>, such as Simpson's Rule. The trapezoidal rule has <m>p=2</m>.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <p>
+          The difference <m>T_8-T_4</m> compares two approximations. The remaining error of <m>T_8</m> is a fixed fraction of it.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Use <m>I-A(h/2)\approx\frac{A(h/2)-A(h)}{2^p-1}</m>. What is <m>p</m> for the trapezoidal rule?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Add your estimate to <m>T_8</m>, and compare the sum with the accurate value of this integral from earlier in the chapter.
+        </p>
+      </hint>
+    </exercise>
+    <aside xml:id="aside-richardson-archimedes">
+      <title>Archimedes with an afterthought</title>
+      <p>
+        Archimedes approximated <m>\pi</m> with regular polygons, doubling the number of sides from <m>6</m> to <m>96</m>. In a circle of diameter <m>1</m>, whose circumference is <m>\pi</m>, the inscribed polygon with <m>n</m> sides has perimeter
+      </p>
+      <p><me>p_n=n\sin\frac\pi n\approx\pi-\frac{\pi^3}{6n^2}.</me></p>
+      <p>
+        This uses <m>\sin s\approx s-\frac{s^3}6</m>, the identity in <xref ref="ex-richardson-centered-difference"/> for <m>f=\sin</m> at <m>x=0</m>. The leading error is proportional to <m>\frac1{n^2}</m>, so doubling <m>n</m> divides it by <m>4</m>, and Richardson's combination applies. The hexagon and the polygon with <m>12</m> sides give
+      </p>
+      <p><me>p_6=3,\quad p_{12}\approx3.105829,\qquad\frac{4p_{12}-p_6}{3}\approx3.14110.</me></p>
+      <p>
+        Neither polygon shows the digits <m>3.14</m>. Together they give <m>3.141</m>. At the end of the doubling the gain is larger still:
+      </p>
+      <p><me>p_{48}\approx3.1393502,\quad p_{96}\approx3.1410320,\qquad\frac{4p_{96}-p_{48}}{3}\approx3.1415925.</me></p>
+      <p>
+        One line of arithmetic reduces the error from <m>0.00056</m> to <m>0.00000012</m>, without another polygon. Christiaan Huygens published this idea in 1654, with a geometric proof. In his form, one adds to the last perimeter one third of the last gain:
+      </p>
+      <p><me>p_{2n}+\frac{p_{2n}-p_n}{3}=\frac{4p_{2n}-p_n}{3}.</me></p>
+      <p>
+        The next subsection repeats the trick. After reading it, use <m>p_{24}\approx3.1326286</m> to build a triangular table from <m>p_6,p_{12},p_{24}</m>. Its last entry is about <m>3.141592</m>.
+      </p>
+    </aside>
   </subsection>
   <subsection xml:id="subsec-romberg-integration"><title>Repeated extrapolation of trapezoidal rules</title>
     <p>For a sufficiently smooth function on <m>[a,b]</m>, the composite trapezoidal rule has an expansion in even powers of its uniform mesh width:</p><p><me>T(h)=I+c_2h^2+c_4h^4+\cdots+c_{2m}h^{2m}+O(h^{2m+2}).</me></p><p>One sufficient condition for this expansion through the displayed order is that <m>f</m> have <m>2m+2</m> continuous derivatives on the interval. It follows by expanding each panel integral through repeated integration of derivatives, as in <xref ref="subsec-truncation-error" text="title"/>, and combining the endpoint contributions. The first coefficient is <m>c_2=(f'(b)-f'(a))/12</m>; symmetry removes the odd powers. This expansion is stronger information than the trapezoidal error bound alone.</p>
@@ -14,13 +100,29 @@ with <m>|R_5(s)|\le K|s|^5/120</m>. Subtract the identities for <m>s=h</m> and <
     <example xml:id="ex-romberg-quartic"><title>An exactly checkable table</title><p>For <m>f(x)=x^4</m> on <m>[0,1]</m>, <m>I=1/5</m> and direct finite summation gives <m>T(h)=1/5+h^2/3-h^4/30</m>.</p>
       <table xml:id="tab-romberg-quartic"><title>Romberg integration of <m>x^4</m></title><tabular width="100%" halign="left"><col width="10%"/><col width="30%"/><col width="30%"/><col width="30%"/>
         <row header="yes"><cell><p><m>k</m></p></cell><cell><p><m>R_{k,0}</m></p></cell><cell><p><m>R_{k,1}</m></p></cell><cell><p><m>R_{k,2}</m></p></cell></row>
-        <row><cell><p>0</p></cell><cell><p>0.5000000000</p></cell><cell><p>—</p></cell><cell><p>—</p></cell></row>
-        <row><cell><p>1</p></cell><cell><p>0.2812500000</p></cell><cell><p>0.2083333333</p></cell><cell><p>—</p></cell></row>
+        <row><cell><p>0</p></cell><cell><p>0.5000000000</p></cell><cell/><cell/></row>
+        <row><cell><p>1</p></cell><cell><p>0.2812500000</p></cell><cell><p>0.2083333333</p></cell><cell/></row>
         <row><cell><p>2</p></cell><cell><p>0.2207031250</p></cell><cell><p>0.2005208333</p></cell><cell><p>0.2000000000</p></cell></row>
       </tabular></table><p>The second extrapolation cancels the <m>h^4</m> term, leaving the exact integral in exact arithmetic.</p>
     </example>
-    <paragraphs><title>A practical stopping policy</title><p>Choose a tolerance <m>\tau=\tau_{\rm abs}+\tau_{\rm rel}|R_{k,k}|</m> with <m>\tau_{\rm abs}&gt;0</m>, <m>\tau_{\rm rel}\ge0</m>. One policy requires at least three refinements and two consecutive diagonal changes below the current tolerance. Also impose a maximum refinement level and function-evaluation budget, reject nonfinite values, and stop with a failure report if the mesh cannot be represented or the changes cease decreasing while the tolerance is unmet. Report the latest diagonal change as an estimate, not a certified bound. A known derivative bound or other rigorous remainder estimate is needed for a certified stopping decision.</p></paragraphs>
-    <warning xml:id="warn-romberg-smoothness"><title>The expansion has hypotheses</title><p>For <m>f(x)=\sqrt{x}</m> on <m>[0,1]</m>, derivatives blow up at zero and the usual even-power expansion is unavailable. Applying the Romberg recurrence is still possible, but the advertised orders no longer follow. Increasing the table depth cannot repair an unjustified error model.</p></warning>
-    <exercise xml:id="exr-romberg"><title>Derive and test an extrapolation</title><statement><p>If <m>A(h)=I+ch^3+O(h^4)</m>, find the Richardson combination. Build the first three Romberg rows for <m>\int_0^1x^2\,dx</m>. Which column first gives the exact result, and why?</p></statement><hint><p>Use <m>(8A(h/2)-A(h))/7</m>. For the quadratic, <m>T(h)=1/3+h^2/6</m>, so the first extrapolated column is exact.</p></hint></exercise>
+    <paragraphs><title>A practical stopping policy</title><p>Choose a tolerance <m>\tau=\tau_{\rm abs}+\tau_{\rm rel}|R_{k,k}|</m> with <m>\tau_{\rm abs}&gt;0</m>, <m>\tau_{\rm rel}\ge0</m>. One policy requires at least three refinements and two consecutive diagonal changes below the current tolerance. Also impose a maximum refinement level and function-evaluation budget, reject nonfinite values, and stop with a failure report if the mesh cannot be represented or the changes cease decreasing while the tolerance is unmet. Report the latest diagonal change as an estimate. A certified stopping decision needs a known derivative bound or another rigorous remainder estimate.</p></paragraphs>
+    <warning xml:id="warn-romberg-smoothness"><title>The expansion has hypotheses</title><p>For <m>f(x)=\sqrt{x}</m> on <m>[0,1]</m>, derivatives blow up at zero and the usual even-power expansion is unavailable. The Romberg recurrence still produces a table, and the orders stated above no longer follow. A deeper table rests on the same unjustified error model.</p></warning>
+    <exercise xml:id="exr-romberg"><title>Derive and test an extrapolation</title><statement><p>If <m>A(h)=I+ch^3+O(h^4)</m>, find the Richardson combination. Build the first three Romberg rows for <m>\int_0^1x^2\,dx</m>. Which column first gives the exact result, and why?</p></statement>
+          <hint>
+            <p>
+              For the combination, match the exponent of the leading error with the general formula. By what number does halving <m>h</m> divide <m>ch^3</m>?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For the rows, compute <m>T(1)</m>, <m>T(1/2)</m>, and <m>T(1/4)</m>. Each new entry combines the entry to its left with the one above that.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check that <m>T(h)=1/3+h^2/6</m> agrees with your trapezoidal values. How many error terms does it have, and what does the first extrapolation cancel?
+            </p>
+          </hint>
+</exercise>
   </subsection>
 </section>

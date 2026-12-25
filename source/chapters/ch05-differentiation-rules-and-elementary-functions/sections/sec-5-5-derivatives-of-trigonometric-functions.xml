@@ -1,23 +1,23 @@
 <section xml:id="sec-5-5-derivatives-of-trigonometric-functions">
   <title>Derivatives of trigonometric functions</title>
 
-  <introduction><p>Sine and cosine describe periodic behavior such as rotation and oscillation. Their derivatives are <m>(\sin x)\prime=\cos x</m> and <m>(\cos x)\prime=-\sin x</m> when angles are measured in radians. We will derive these formulas from limits and use them to differentiate the remaining trigonometric functions.</p></introduction><subsection xml:id="subsec-radians-sin-h-over-h">
+  <introduction><p>Sine and cosine describe periodic behavior such as rotation and oscillation. Their derivatives are <m>(\sin x)'=\cos x</m> and <m>(\cos x)'=-\sin x</m> when angles are measured in radians. We will derive these formulas from limits and use them to differentiate the remaining trigonometric functions.</p></introduction><subsection xml:id="subsec-radians-sin-h-over-h">
     <title>Radians and the limit <m>\sin h/h\to1</m></title>
 
-  <p>Before differentiating sine, we need to be careful about angle measure.</p>
+  <p>The derivative of sine depends on how angles are measured, so we begin with the unit.</p>
 
   <p>On the unit circle, an angle of <m>h</m> radians cuts off an arc of length <m>h</m>.  That is why radians are the natural angle unit for calculus.  A small angle <m>h</m> is also a small distance traveled along the circle.</p>
 
-  <p>Degrees do not have this property.  A degree is a human subdivision of a full turn.  A radian is built from length.</p>
+  <p>A degree is <m>1/360</m> of a full turn, and an angle of <m>h</m> degrees cuts off an arc of length <m>\pi h/180</m>.  A radian is built from length, so angle and arc agree with no conversion factor.</p>
 
   <figure xml:id="fig-sin-h-over-h-geometry">
     <caption>For <m>0&lt;h&lt;\pi/2</m>, the small triangle lies inside the sector, which lies inside the larger triangle.</caption>
     <image width="75%">
-      <description><p>For <m>0&lt;h&lt;\pi/2</m>, the small triangle lies inside the sector, which lies inside the larger triangle.</p></description><latex-image>
+      <description><p>A unit circle with center O and the point A at (1, 0). A ray at angle h meets the circle at P, with coordinates cosine h and sine h, and meets the vertical line through A at T, with coordinates 1 and tangent h. The chord from A to P closes the small triangle OAP, the arc closes the shaded sector, and the segment from A to T closes the large triangle OAT.</p></description><latex-image>
 \begin{tikzpicture}[scale=3.0, every node/.style={font=\small}]
   % axes
   \draw[-&gt;] (-0.1,0) -- (1.35,0) node[right] {\(x\)};
-  \draw[-&gt;] (0,-0.08) -- (0,0.9) node[above] {\(y\)};
+  \draw[-&gt;] (0,-0.08) -- (0,1.12) node[above] {\(y\)};
 
   % unit circle arc
   \draw[thick] (0,0) circle (1);
@@ -38,8 +38,8 @@
 
   % points
   \fill (O) circle (0.7pt) node[below left] {\(O\)};
-  \fill (A) circle (0.7pt) node[below] {\(A=(1,0)\)};
-  \fill (P) circle (0.7pt) node[left] {\(P=(\cos h,\sin h)\)};
+  \fill (A) circle (0.7pt) node[below right] {\(A=(1,0)\)};
+  \fill (P) circle (0.7pt) node[left, font=\footnotesize] {\(P=(\cos h,\sin h)\)};
   \fill (T) circle (0.7pt) node[right] {\(T=(1,\tan h)\)};
 
   % angle label
@@ -98,17 +98,17 @@
 
   <p><me>\frac{\sin(-h)}{-h}=\frac{\sin h}{h}.</me></p>
 
-  <p>Thus the left-hand limit is the same as the right-hand limit.  Therefore</p>
+  <p>Thus the left-hand limit equals the right-hand limit.  Therefore</p>
 
   <p><me>
 \lim_{h\to0}\frac{\sin h}{h}=1.
 </me></p>
 
-  <p>This limit is the small-angle fact behind the derivative of sine.  For very small <m>h</m>, measured in radians,</p>
+  <p>This limit is the small-angle fact behind the derivative of sine.  For small <m>h</m>, measured in radians,</p>
 
   <p><me>\sin h\approx h.</me></p>
 
-  <p>On the unit circle, the vertical rise and the arc length are almost the same when the angle is tiny.</p>
+  <p>On the unit circle, the vertical rise and the arc length are almost the same when the angle is tiny.  For <m>h=0.1</m>, for example, <m>\sin h\approx0.09983</m>.</p>
 
   <p>We will also need one companion limit:</p>
 
@@ -141,18 +141,73 @@
 </me></p>
 
   <exercise xml:id="checkpoint-5-5-why-radians">
-        <title>Why must the small-angle limit use radians?</title>
-        <statement>
+        <title>The same limit on a calculator set to degrees</title>
+        <introduction>
           <p>
-            On the unit circle, an angle of <m>h</m> radians cuts off an arc of length <m>h</m>, and the squeeze argument gives <m>\dfrac{\sin h}{h}\to 1</m>. In your own words, why are radians the natural unit for this limit, and why is <m>\sin h\approx h</m> a statement about tiny rise versus tiny arc length?
+            In radian mode a calculator gives <m>\sin(0.1)\approx0.0998334</m>. In degree mode it gives <m>\sin(0.1^\circ)\approx0.00174533</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            A radian is built from length. A degree is a human subdivision of a full turn and does not make small angle equal small arc.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Divide each value by <m>0.1</m>. Which quotient is close to <m>1</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Dividing by <m>0.1</m> moves the decimal point one place.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Each quotient has the form <m>\dfrac{\sin h}{h}</m>. Measure how far each one is from <m>1</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Identify the quotient that degree mode gives, and explain it by finding the length of the arc that an angle of <m>0.1^\circ</m> cuts off on the unit circle.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              A full turn is <m>360^\circ</m> and has arc length <m>2\pi</m>. What arc length belongs to one degree?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Scale that length to <m>0.1^\circ</m> and compare it with the given value of <m>\sin(0.1^\circ)</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write the number as a fraction that contains <m>\pi</m>, and check its decimal value against the quotient from the first part.
+            </p>
+          </hint>
+        </task>
       </exercise>
+
+  <aside xml:id="aside-5-5-how-wide-is-the-moon">
+    <title>Measure the Moon with a small angle</title>
+    <p>
+      Seen from Earth, the full Moon covers an angle of about <m>0.518^\circ</m>. That is smaller than most people guess: a pea held at arm's length hides it. How wide is the Moon itself?
+    </p>
+    <p>
+      Convert the angle to radians:
+    </p>
+    <p><me>0.518\cdot\frac{\pi}{180}\approx0.00904.</me></p>
+    <p>
+      For an angle this small, the straight width of the Moon and the arc through it of a circle centered at your eye are almost the same length, just as <m>\sin h</m> and <m>h</m> are almost the same number. An arc of angle <m>h</m> on a circle of radius <m>r</m> has length <m>rh</m>. The Moon's average distance is <m>384{,}400</m> kilometers, so its width is about
+    </p>
+    <p><me>384{,}400\cdot0.00904\approx3475\text{ kilometers},</me></p>
+    <p>
+      a little more than one quarter of the diameter of the Earth. Precise measurements also give <m>3475</m> kilometers.
+    </p>
+    <p>
+      The small-angle approximation turns angles into distances with a single multiplication, and astronomers use it for sunspots, for the rings of Saturn, and for whole galaxies. Try it backward. The Sun is about <m>150</m> million kilometers away and about <m>1.39</m> million kilometers wide. What angle does it cover? Compare your answer with the Moon. The two angles are almost equal, so when the Moon is a little nearer than average it can cover the whole Sun, and a total solar eclipse is possible.
+    </p>
+  </aside>
 
   </subsection>
 
@@ -199,7 +254,7 @@
 \frac{d}{dx}\sin x=\cos x.
 </me></p>
 
-  <p>This formula has a simple geometric meaning.  At <m>x=0</m>, the sine curve is rising with slope <m>1</m>, and</p>
+  <p>The formula fits the graph.  At <m>x=0</m>, the sine curve is rising with slope <m>1</m>, and</p>
 
   <p><me>\cos0=1.</me></p>
 
@@ -214,7 +269,7 @@
   <figure xml:id="fig-sine-derivative-cosine">
     <caption>The derivative of the sine curve is the cosine curve.</caption>
     <image width="75%">
-      <description><p>The derivative of the sine curve is the cosine curve.</p></description><latex-image>
+      <description><p>The sine curve, solid, and the cosine curve, dashed, from negative two pi to two pi. Where the sine curve has a peak or a valley the cosine curve crosses zero, and where the sine curve climbs most steeply through zero the cosine curve reaches its maximum 1.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -243,21 +298,60 @@
 
 
   <exercise xml:id="checkpoint-5-5-sine-derivative-is-cosine">
-        <title>Why is the derivative of sine equal to cosine?</title>
-        <statement>
+        <title>Slopes along one arch of sine</title>
+        <introduction>
           <p>
-            After the addition formula splits the difference quotient, the two companion limits produce <m>(\sin x)'=\cos x</m>. In your own words, why does that formula match the sine graph at <m>0</m>, at <m>\pi/2</m>, and at <m>\pi</m>?
+            Use <m>(\sin x)'=\cos x</m>, and picture each answer on the graph of <m>y=\sin x</m> for <m>0\le x\le2\pi</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Compare the slope of the sine curve at those three inputs with the corresponding cosine values. Rising, level, and falling should appear in order.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find the slope of the sine curve at <m>x=\tfrac{\pi}{3}</m>, <m>x=\tfrac{2\pi}{3}</m>, and <m>x=\tfrac{3\pi}{2}</m>. Say whether the curve is rising, falling, or level at each point.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The slope of the sine curve at an input is the cosine of the same input.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Place each angle on the unit circle. Its cosine is the horizontal coordinate, so watch the sign in each quadrant.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Mark the three points on the graph of sine. The sign of each slope should match the direction of the curve there.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              At which other point of <m>[0,2\pi]</m> does the curve have the same slope as at <m>x=\tfrac{\pi}{3}</m>? What is the greatest slope the sine curve ever has?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              You need another input with the same cosine as <m>\tfrac{\pi}{3}</m>. Use the symmetry of the cosine graph about <m>x=\pi</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Every slope of the sine curve is a value of cosine. Which value of cosine is the largest?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Mark your second point on the sine curve. The curve should climb there as steeply as at <m>x=\tfrac{\pi}{3}</m>.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   <example xml:id="ex-sec-5-5-derivatives-of-trigonometric-functions-1">
-    <title>Example</title>
+    <title>A power times sine</title>
     <p>Differentiate</p>
 
   <p><me>y=x^2\sin x.</me></p>
@@ -278,7 +372,7 @@
     </example>
 
   <example xml:id="ex-sec-5-5-derivatives-of-trigonometric-functions-2">
-    <title>Example</title>
+    <title>The sine of a quadratic</title>
     <p>Differentiate</p>
 
   <p><me>y=\sin(3x^2).</me></p>
@@ -296,6 +390,8 @@
   <p><me>
 \frac{d}{dx}\sin(3x^2)=6x\cos(3x^2).
 </me></p>
+
+  <p>The inside <m>3x^2</m> stays inside the cosine, and the factor <m>6x</m> grows with <m>x</m>.  The graph of <m>\sin(3x^2)</m> oscillates between <m>-1</m> and <m>1</m> faster and faster, and its slopes grow accordingly.</p>
     </example>
   </subsection>
 
@@ -318,7 +414,7 @@
 =
 \cos\left(\frac{\pi}{2}+x\right)\cdot1.</me></p>
 
-  <p>But</p>
+  <p>By the addition formula,</p>
 
   <p><me>\cos\left(\frac{\pi}{2}+x\right)=-\sin x.</me></p>
 
@@ -328,29 +424,39 @@
 \frac{d}{dx}\cos x=-\sin x.
 </me></p>
 
-  <p>The minus sign matters.  At <m>x=0</m>, cosine has a high point, so the slope is <m>0</m>.  At small positive <m>x</m>, cosine is decreasing, so the slope is negative.  The formula</p>
+  <p>The minus sign can be read from the graph.  At <m>x=0</m>, cosine has a high point, so the slope is <m>0</m>.  At small positive <m>x</m>, cosine is decreasing, so the slope is negative.  The formula</p>
 
   <p><me>(\cos x)'=-\sin x</me></p>
 
-  <p>records exactly that.</p>
+  <p>records both facts.</p>
 
 
   <exercise xml:id="checkpoint-5-5-cosine-minus-sign">
-        <title>Why does the derivative of cosine carry a minus sign?</title>
+        <title>Let two values decide the sign</title>
         <statement>
           <p>
-            Cosine is a shifted sine, and the chain rule then produces <m>(\cos x)'=-\sin x</m>. In your own words, why is the minus sign required by the graph at the right of <m>x=0</m>, rather than an extra decoration?
+            A student remembers the derivative of cosine as <m>\sin x</m>. Given <m>\cos0=1</m> and <m>\cos0.2\approx0.98007</m>, compute the average rate of change of cosine from <m>0</m> to <m>0.2</m>. Compare it with <m>\sin x</m> and with <m>-\sin x</m> at the midpoint <m>x=0.1</m>, where <m>\sin0.1\approx0.09983</m>. Which formula fits?
           </p>
         </statement>
         <hint>
           <p>
-            At <m>x=0</m>, cosine has a high point. Immediately afterward the graph is decreasing, so the slope must be negative.
+            The average rate of change is the change in cosine divided by the change in <m>x</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Subtract in the order later value minus earlier value, so that the sign of the change is kept.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Compare your number with the two candidates at <m>x=0.1</m>. Then look at the graph: from its value at <m>x=0</m>, which way can cosine go?
           </p>
         </hint>
       </exercise>
 
   <example xml:id="ex-sec-5-5-derivatives-of-trigonometric-functions-3">
-    <title>Example</title>
+    <title>A cosine with a linear input</title>
     <p>Differentiate</p>
 
   <p><me>y=\cos(5x-1).</me></p>
@@ -378,8 +484,76 @@ y'=-5\sin(5x-1).
 </me></p>
     </example>
 
+  <example xml:id="ex-5-5-falling-tide">
+    <title>How fast does the tide fall?</title>
+    <p>In a harbor the water depth <m>t</m> hours after high tide is modeled by</p>
+
+  <p><me>D(t)=3+2\cos\left(\frac{\pi t}{6}\right)\text{ meters},</me></p>
+
+  <p>so the depth falls from <m>5</m> meters at <m>t=0</m> to <m>1</m> meter at <m>t=6</m>.  How fast is the water falling one hour after high tide, and when is it falling fastest?</p>
+
+  <p>The inside function <m>\pi t/6</m> has derivative <m>\pi/6</m>.  By the chain rule,</p>
+
+  <p><me>D'(t)=-2\sin\left(\frac{\pi t}{6}\right)\cdot\frac{\pi}{6}
+=-\frac{\pi}{3}\sin\left(\frac{\pi t}{6}\right).</me></p>
+
+  <p>At <m>t=1</m>,</p>
+
+  <p><me>D'(1)=-\frac\pi3\sin\frac\pi6=-\frac\pi6\approx-0.52\text{ meter per hour}.</me></p>
+
+  <p>The sine reaches its largest value <m>1</m> when <m>\pi t/6=\pi/2</m>, that is, at <m>t=3</m>, halfway between high and low tide.  There</p>
+
+  <p><me>D'(3)=-\frac\pi3\approx-1.05\text{ meters per hour}.</me></p>
+
+  <p>Sailors carry an old rule of thumb for this.  Of the total fall, one twelfth happens in the first hour, two twelfths in the second, three twelfths in the third and again in the fourth, then two twelfths and one twelfth.  The model agrees well in the middle: the fall in the third hour is <m>D(2)-D(3)=4-3=1</m> meter, exactly three twelfths of the <m>4</m> meter range.  In the first hour the model gives <m>2(1-\cos\tfrac\pi6)\approx0.27</m> meter, a little less than the <m>0.33</m> meter of the rule.</p>
+    </example>
+
+  <aside xml:id="aside-5-5-sine-from-the-center-of-a-circle">
+    <title>The derivative of sine, seen from the center of a circle</title>
+    <p>
+      Let a point walk counterclockwise around the unit circle so that after <m>t</m> seconds it has covered an arc of length <m>t</m>. Its speed is <m>1</m>, and its position is <m>(\cos t,\sin t)</m>. Which way is it moving, and how fast in each direction?
+    </p>
+    <image width="50%">
+      <description><p>A unit circle with an arrow from the center to the point with coordinates cosine t and sine t. A second arrow of length 1 starts at that point, is tangent to the circle, and points along the counterclockwise motion with components negative sine t and cosine t. Two congruent right triangles are shaded, one under each arrow; the second is the first turned by a right angle.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=2.7, every node/.style={font=\small}]
+\def\t{35}
+\draw[-&gt;, gray] (-1.15,0) -- (1.45,0) node[right, black] {\(x\)};
+\draw[-&gt;, gray] (0,-0.2) -- (0,1.6) node[above, black] {\(y\)};
+\draw[thick] ({cos(-8)},{sin(-8)}) arc[start angle=-8, end angle=188, radius=1];
+\coordinate (O) at (0,0);
+\coordinate (P) at ({cos(\t)},{sin(\t)});
+\coordinate (V) at ({cos(\t)-sin(\t)},{sin(\t)+cos(\t)});
+\fill[NavyBlue!15] (O) -- ({cos(\t)},0) -- (P) -- cycle;
+\fill[BrickRed!15] (P) -- ({cos(\t)},{sin(\t)+cos(\t)}) -- (V) -- cycle;
+\draw[NavyBlue, dashed] ({cos(\t)},0) -- (P);
+\draw[BrickRed, dashed] (P) -- ({cos(\t)},{sin(\t)+cos(\t)}) -- (V);
+\draw[very thick, NavyBlue, -&gt;] (O) -- (P);
+\draw[very thick, BrickRed, -&gt;] (P) -- (V);
+\draw (0.22,0) arc[start angle=0, end angle=\t, radius=0.22];
+\node at (0.31,0.09) {\(t\)};
+\node[below] at (0.42,0) {\(\cos t\)};
+\node[left, inner sep=2pt] at ({cos(\t)},0.21) {\(\sin t\)};
+\node[right] at ({cos(\t)},{sin(\t)+0.45}) {\(\cos t\)};
+\node[above] at ({cos(\t)-0.5*sin(\t)},{sin(\t)+cos(\t)}) {\(\sin t\)};
+\fill (P) circle (0.6pt);
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      The velocity is tangent to the circle, so it is perpendicular to the position arrow, and it has length <m>1</m> because the speed is <m>1</m>. It is the position arrow turned by a right angle. The two shaded triangles are congruent: the horizontal side <m>\cos t</m> of the first becomes the vertical side of the second, and the vertical side <m>\sin t</m> becomes a horizontal side pointing left. So the velocity is <m>(-\sin t,\cos t)</m>.
+    </p>
+    <p>
+      The two components of velocity are the derivatives of the two components of position. Both formulas appear at once:
+    </p>
+    <p><me>(\cos t)'=-\sin t,\qquad(\sin t)'=\cos t.</me></p>
+    <p>
+      Differentiate again and the arrow turns by another right angle, to <m>(-\cos t,-\sin t)</m>. The acceleration points from the walker straight back to the center. After four turns the arrow is where it started, so the fourth derivative of <m>\sin t</m> is <m>\sin t</m>.
+    </p>
+  </aside>
+
   <example xml:id="ex-sec-5-5-derivatives-of-trigonometric-functions-4">
-    <title>Example</title>
+    <title>One derivative in two forms</title>
     <p>Differentiate</p>
 
   <p><me>f(t)=\sin t\cos t.</me></p>
@@ -404,7 +578,7 @@ y'=-5\sin(5x-1).
 f'(t)=\cos(2t).
 </me></p>
 
-  <p>This is a useful reminder: different-looking derivative answers can be the same after a trigonometric identity.</p>
+  <p>Two answers that look different can be equal by a trigonometric identity.  A quick numerical test helps: at <m>t=0</m> both forms give <m>1</m>, and at <m>t=\pi/4</m> both give <m>0</m>.</p>
     </example>
   </subsection>
 
@@ -520,10 +694,10 @@ f'(t)=\cos(2t).
 
   <p><me>\cos x,\qquad \csc x,\qquad \cot x.</me></p>
 
-  <p>That is a useful memory aid, but the formulas should also make sense from the graphs.</p>
+  <p>For <m>0&lt;x&lt;\pi/2</m> the graphs agree: sine, tangent, and secant rise there, while cosine, cosecant, and cotangent fall.</p>
 
   <example xml:id="ex-sec-5-5-derivatives-of-trigonometric-functions-5">
-    <title>Example</title>
+    <title>A quotient that collapses</title>
     <p>Differentiate</p>
 
   <p><me>y=\frac{\cos x}{1+\sin x}.</me></p>
@@ -562,7 +736,7 @@ f'(t)=\cos(2t).
 -\frac1{1+\sin x}.
 </me></p>
 
-  <p>This derivative exists wherever the original function exists, so we exclude points where</p>
+  <p>This derivative exists wherever the original function exists, which excludes the points where</p>
 
   <p><me>1+\sin x=0.</me></p>
 
@@ -575,6 +749,54 @@ f'(t)=\cos(2t).
   <p><me>x=\frac{3\pi}{2}+2\pi k,
 \qquad k\in\mathbb Z.</me></p>
     </example>
+
+  <exercise xml:id="checkpoint-5-5-tangent-of-46-degrees">
+        <title>The tangent of <m>46^\circ</m> by hand</title>
+        <statement>
+          <p>
+            Find the tangent line to <m>y=\tan x</m> at <m>x=\tfrac\pi4</m>. Then use it to estimate <m>\tan46^\circ</m> and compare with the calculator value <m>1.03553</m>.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            A tangent line needs a height and a slope. Both come from standard values at <m>\tfrac\pi4</m>, with slope <m>\sec^2\tfrac\pi4</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The step from <m>45^\circ</m> to <m>46^\circ</m> is one degree. Convert it to radians before you multiply by the slope.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The graph of tangent bends upward here, so your estimate should fall slightly below the calculator value. An estimate near <m>3</m> means that the step stayed in degrees.
+          </p>
+        </hint>
+      </exercise>
+
+  <exercise xml:id="checkpoint-5-5-same-derivative-different-functions">
+        <title>Two functions with one derivative</title>
+        <statement>
+          <p>
+            Differentiate <m>\tan^2x</m> and <m>\sec^2x</m> with the chain rule, and show that the results are equal. The two functions themselves are different: at <m>x=0</m> their values are <m>0</m> and <m>1</m>. Which identity explains how different functions can have the same derivative?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Read <m>\tan^2x</m> as <m>(\tan x)^2</m>, so the square is the outside function. Treat <m>\sec^2x</m> the same way.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Multiply out each derivative and write the factors of both in the same order.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Which Pythagorean identity links tangent and secant? Use it to find the difference of the two functions, and check that difference at <m>x=0</m>.
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-radians-required">
@@ -586,13 +808,13 @@ f'(t)=\cos(2t).
 \qquad\text{and}\qquad
 \frac{d}{dx}\cos x=-\sin x</me></p>
 
-  <p>are true when <m>x</m> is measured in radians.</p>
+  <p>hold when <m>x</m> is measured in radians.</p>
 
   <p>If <m>x</m> is measured in degrees, then the function</p>
 
   <p><me>S(x)=\sin(x^\circ)</me></p>
 
-  <p>really means</p>
+  <p>is the composition</p>
 
   <p><me>S(x)=\sin\left(\frac{\pi x}{180}\right).</me></p>
 
@@ -610,33 +832,61 @@ f'(t)=\cos(2t).
 \frac{\pi}{180}\cos(x^\circ).
 </me></p>
 
-  <p>The extra factor <m>\pi/180</m> appears because one degree is only <m>\pi/180</m> radians.</p>
+  <p>The extra factor <m>\pi/180</m> appears because one degree is <m>\pi/180</m> of a radian.  Drawn with <m>x</m> in degrees, one wave of sine is <m>360</m> units long and <m>2</m> units high, so its slopes are tiny.</p>
 
 
   <exercise xml:id="checkpoint-5-5-degrees-add-a-factor">
-        <title>Why do the standard trig formulas assume radians?</title>
+        <title>A slope in degrees</title>
         <statement>
           <p>
-            If the input is in degrees, the chain rule inserts an extra factor of <m>\pi/180</m>. In your own words, why is that factor not a later convention, and why do sine and cosine still matter for repeating motion even after the formulas are in place?
+            Let <m>S(x)=\sin(x^\circ)</m>, so that <m>x</m> is a number of degrees. What is <m>S'(60)</m>?
           </p>
         </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>\dfrac{\pi}{360}\approx0.0087</m></p></statement>
+            <feedback><p>Yes: <m>S'(60)=\dfrac{\pi}{180}\cos60^\circ</m>. From <m>60</m> to <m>61</m> degrees the sine rises by about <m>0.009</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\dfrac12</m></p></statement>
+            <feedback><p>This is the slope per radian. One degree is a much smaller step than one radian, so the slope per degree is smaller.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\dfrac{\pi\sqrt3}{360}\approx0.0151</m></p></statement>
+            <feedback><p>The factor <m>\pi/180</m> is right. The other factor is the derivative of sine, which is the cosine of <m>60^\circ</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\dfrac{90}{\pi}\approx28.6</m></p></statement>
+            <feedback><p>This multiplies by <m>180/\pi</m>. The sine never exceeds <m>1</m>, so a climb of <m>28</m> units per degree is impossible.</p></feedback>
+          </choice>
+        </choices>
         <hint>
           <p>
-            One degree is only <m>\pi/180</m> radians. Their derivatives cycle back to sine and cosine, which is why they fit springs and wheels.
+            An angle of <m>x</m> degrees is <m>\dfrac{\pi x}{180}</m> radians. Rewrite <m>S(x)</m> as a sine in radians.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Use the chain rule. The inside function has a constant derivative, and the outside derivative is evaluated at the angle of <m>60</m> degrees.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Test the size with a calculator in degree mode: how much does sine change from <m>60</m> to <m>61</m> degrees?
           </p>
         </hint>
       </exercise>
 
   <warning xml:id="warn-sec-5-5-derivatives-of-trigonometric-functions-98">
-    <title>Warning</title>
-      <p>The standard trigonometric derivative formulas assume radian measure.  Radians are not a convention added later.  They are the unit in which small angle and small arc length agree.</p>
+    <title>Radians throughout</title>
+      <p>The standard trigonometric derivative formulas assume radian measure, the unit in which a small angle and its arc length are the same number.  Set your calculator to radians for calculus.</p>
   </warning>
   </subsection>
 
   <subsection xml:id="subsec-simple-harmonic-motion-preview">
     <title>A preview of simple harmonic motion</title>
 
-  <p>A spring gives a concrete reason why sine and cosine derivatives matter.</p>
+  <p>A mass on a spring shows what the derivatives of sine and cosine can explain.</p>
 
   <p>Suppose a mass hangs from a spring.  Pull it down <m>4</m> centimeters from its resting position and release it.  A simple model for its position is</p>
 
@@ -670,15 +920,11 @@ v(t)=-8\sin(2t).
 
   <p><me>a(t)=-16\cos(2t).</me></p>
 
-  <p>But</p>
+  <p>Since</p>
 
   <p><me>s(t)=4\cos(2t),</me></p>
 
-  <p>so</p>
-
-  <p><me>a(t)=-4s(t).</me></p>
-
-  <p>Therefore</p>
+  <p>the acceleration is a constant multiple of the position:</p>
 
   <p><me>
 a(t)=-4s(t).
@@ -689,7 +935,7 @@ a(t)=-4s(t).
   <figure xml:id="fig-simple-harmonic-motion-preview">
     <caption>For simple harmonic motion, acceleration is proportional to displacement and points in the opposite direction.</caption>
     <image width="75%">
-      <description><p>For simple harmonic motion, acceleration is proportional to displacement and points in the opposite direction.</p></description><latex-image>
+      <description><p>Two waves on the interval from 0 to two pi. The solid curve is the position 4 cosine 2t, and the dashed curve is one fourth of the acceleration, which is negative 4 cosine 2t. The dashed curve is the mirror image of the solid curve in the horizontal axis.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -720,7 +966,60 @@ a(t)=-4s(t).
 
   <p><me>s''(t)=-4s(t).</me></p>
 
-  <p>It says the law of motion in terms of derivatives.  Later we will study such equations directly.  For now, the important point is that sine and cosine are built for repeated motion because their derivatives cycle back to sine and cosine.</p>
+  <p>It states the law of motion in terms of derivatives.  <xref ref="ch13-differential-equations-laws-written-as-derivatives"/> studies such equations directly.  Sine and cosine suit repeated motion because their derivatives cycle back to sine and cosine.</p>
+
+  <exercise xml:id="checkpoint-5-5-tune-the-spring">
+        <title>Tune the spring</title>
+        <introduction>
+          <p>
+            A stiffer spring moves its mass according to <m>s(t)=5\cos(3t)</m>, with <m>s</m> in centimeters and <m>t</m> in seconds.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find <m>s'(t)</m> and <m>s''(t)</m>. What is the greatest speed of the mass, and where is the mass when it reaches that speed?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The inside function <m>3t</m> contributes a factor each time you differentiate.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The speed is <m>|s'(t)|</m>, and a sine is never larger than <m>1</m> in size.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              At a moment of greatest speed the sine is <m>1</m> or <m>-1</m>. What does <m>\sin^2+\cos^2=1</m> say about <m>s(t)</m> at that moment?
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Write <m>s''</m> as a constant multiple of <m>s</m>. Then find a formula for a motion that satisfies <m>s''(t)=-49s(t)</m>, starts at <m>s(0)=2</m>, and starts at rest.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Compare your formula for <m>s''</m> from the first part with <m>s</m>, factor by factor.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              How does the multiplier depend on the number inside the cosine? Choose the inside number that gives <m>-49</m>, and the amplitude that gives <m>s(0)=2</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Differentiate your motion twice and test all three conditions. A motion that starts at rest has zero velocity at <m>t=0</m>.
+            </p>
+          </hint>
+        </task>
+      </exercise>
 
   <p>Trigonometric functions describe quantities that repeat.  Another family describes quantities that grow or decay by multiplying: populations, radioactive substances, and continuously compounded money.  Their derivatives lead to the number <m>e</m>.</p>
   </subsection>

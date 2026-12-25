@@ -44,13 +44,13 @@ accumulation.</p>
 \amp
 \displaystyle \int_a^b |v(t)|\,dt
 \amp
-\text{total motion}\\[2mm]
+\text{total length of the motion}\\[2mm]
 
 \text{average value}
 \amp
 \displaystyle \frac{1}{b-a}\int_a^b f(x)\,dx
 \amp
-\text{constant height with same area}
+\text{constant height, same signed area}
 \end{array}</me></p>
 
   </introduction><subsection xml:id="subsec-skills-set-up-riemann-sums">
@@ -78,7 +78,7 @@ accumulation.</p>
 a+\left(j-\frac12\right)\Delta x.</me></p>
 
   <paragraphs>
-    <title>Worked example</title>
+    <title>Worked example: a limit of right endpoint sums</title>
 
   <p>Write</p>
 
@@ -152,14 +152,15 @@ sum formula.</p>
 \frac{14}{3}.
 </me></p>
 
-  <p>No antiderivative was used.  This came directly from the definition.</p>
+  <p>The value came directly from the definition.  As a check, <m>1\le1+x^2\le5</m> on an interval of
+length <m>2</m>, so the integral must lie between <m>2</m> and <m>10</m>.</p>
   </paragraphs>
 
   <paragraphs>
     <title>Setup practice</title>
 
-  <p>For each integral, write a Riemann sum using the requested sample points.  Do not
-evaluate the limit unless asked.</p>
+  <p>For each integral, write a Riemann sum using the requested sample points.  The setup is the
+whole task, so leave the limit unevaluated.</p>
 
     <p><ol>
       <li>
@@ -222,21 +223,35 @@ t_j=\frac{3j}{n},</me></p>
   <paragraphs>
     <title>Common traps</title>
 
-  <p>A Riemann sum fails for predictable reasons.</p>
+  <p>Most mistakes with Riemann sums are on this short list.</p>
 
   <table><title>Common mistakes with rectangular sums</title><tabular width="100%" halign="left"><col width="48%"/><col width="52%"/><row><cell><p><em>trap</em></p></cell><cell><p><em>fix</em></p></cell></row><row><cell><p>forgetting the factor <m>\Delta x</m></p></cell><cell><p>every rectangle needs width</p></cell></row><row><cell><p>using <m>j</m> instead of <m>x_j^*</m></p></cell><cell><p>the function is evaluated at an <m>x</m>-value</p></cell></row><row><cell><p>using the wrong interval length</p></cell><cell><p><m>\Delta x=(b-a)/n</m></p></cell></row><row><cell><p>mixing left and right endpoints unintentionally</p></cell><cell><p>write <m>x_{j-1},x_j,</m> or <m>x_j^*</m> clearly</p></cell></row><row><cell><p>forgetting units</p></cell><cell><p>height units<m>\cdot</m>width units<m>=</m>accumulated units</p></cell></row></tabular></table>
   </paragraphs>
 
   <exercise xml:id="checkpoint-8-8-integral-as-limit-of-sums">
-        <title>Why is the integral the limiting version of rate-times-width sums?</title>
+        <title>A hard limit with an easy picture</title>
         <statement>
           <p>
-            The chapter began with distance as a sum of velocity times time, then area as a sum of height times width. In your own words, why is <m>\int_a^b f(x)\,dx</m> the same accumulation idea after the rectangles have been made infinitely thin?
+            Evaluate
+          </p>
+          <p><me>\lim_{n\to\infty}\sum_{j=1}^{n}\sqrt{4-\left(\frac{2j}n\right)^2}\cdot\frac2n</me></p>
+          <p>
+            by reading it as a definite integral and then as an area.
           </p>
         </statement>
         <hint>
           <p>
-            A Riemann sum is a finite estimate. The definite integral is the limit of those estimates.
+            Match the sum with the pattern <m>\sum f(x_j)\,\Delta x</m>. Which factor is the width, and which expression is the sample point?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Follow the sample points from <m>j=1</m> to <m>j=n</m> to find the interval. Then square both sides of <m>y=f(x)</m> to recognize the curve.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Sketch the part of the curve that lies over the interval, and use a familiar area formula. The region fits in a square of side <m>2</m>, which bounds your answer.
           </p>
         </hint>
       </exercise>
@@ -268,7 +283,7 @@ P(t)\text{ (kW)} \amp 1.1 \amp 1.3 \amp 2.4 \amp 3.1 \amp 2.7 \amp 2.2 \amp 3.6 
   <figure xml:id="fig-power-data-energy-project">
     <caption>Energy use is accumulated power.  The area under the power graph has units of kilowatt-hours.</caption>
     <image width="75%">
-      <description><p>Energy use is accumulated power.  The area under the power graph has units of kilowatt-hours.</p></description><latex-image>
+      <description><p>Nine hourly power readings from 0 to 8 hours joined by line segments. The power starts near 1 kilowatt, rises to about 3 at hour 3, dips to about 2 at hour 5, peaks at 4 at hour 7, and ends at 2.5.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -328,11 +343,11 @@ P(t)\text{ (kW)} \amp 1.1 \amp 1.3 \amp 2.4 \amp 3.1 \amp 2.7 \amp 2.2 \amp 3.6 
 Explain.</p>
       </li>
       <li>
-        <p>The power rises and falls during the interval.  Why is it not correct to say that
-the left estimate is automatically an underestimate or automatically an overestimate?</p>
+        <p>The power rises and falls during the interval.  Explain why this prevents us from
+classifying the left estimate in advance as an underestimate or an overestimate.</p>
       </li>
       <li>
-        <p>Suppose the utility company charges <m>\$0.18</m> per kilowatt-hour.  Use your
+        <p>Suppose the utility company charges <m>0.18</m> dollars per kilowatt-hour.  Use your
 energy estimate to estimate the cost of this <m>8</m>-hour period.</p>
       </li>
       <li>
@@ -342,23 +357,68 @@ energy estimate to estimate the cost of this <m>8</m>-hour period.</p>
 
   <note xml:id="note-sec-8-8-chapter-review-and-discovery-problems-72">
     <title>What the project tests</title>
-      <p>An integral is not only an area under a drawn curve.  It is accumulated rate.
-Power accumulates into energy, just as velocity accumulates into displacement.</p>
+      <p>An integral is accumulated rate.  Power accumulates into energy, just as velocity
+accumulates into displacement, and the area under a drawn curve is one picture of both.</p>
   </note>
   </paragraphs>
 
   <exercise xml:id="checkpoint-8-8-signed-versus-total">
-        <title>Why must we keep signed accumulation distinct from total accumulation?</title>
-        <statement>
+        <title>The bill for a house with solar panels</title>
+        <introduction>
           <p>
-            Displacement integrates velocity; distance traveled integrates speed. In your own words, why is that distinction the chapter’s main interpretive warning, and what goes wrong if we treat every integral as ordinary geometric area?
+            A house with solar panels buys power from the grid at some hours and sends power back at others. Let <m>P(t)</m> be its grid power in kilowatts, positive when the house buys. Over <m>15</m> hours,
           </p>
-        </statement>
-        <hint>
-          <p>
-            When <m>f\ge0</m>, the integral is ordinary area. When <m>f</m> changes sign, it measures positive accumulation minus negative accumulation.
-          </p>
-        </hint>
+          <p><me>P(t)=
+\begin{cases}
+2, \amp 0\le t&lt;6,\\
+-3, \amp 6\le t&lt;11,\\
+1.5, \amp 11\le t\le15.
+\end{cases}</me></p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find <m>\displaystyle\int_0^{15}P(t)\,dt</m> and <m>\displaystyle\int_0^{15}|P(t)|\,dt</m>, with units, and say what each one measures.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The power is constant on three time intervals, so each integral adds three rectangle areas. Find the three widths in hours.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The first integral keeps the signs of the heights and the second uses their sizes. Kilowatts times hours give the unit.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              State the direction in which energy flows during each rectangle. Then say what the signed sum and the sum of sizes tell the owner.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              The utility charges <m>0.20</m> dollars for each kilowatt-hour bought and pays <m>0.05</m> dollars for each one sent back. Find the bill. A friend computes <m>3(0.20)=0.60</m> dollars from the net energy. What did the net integral lose?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Buying and selling have different prices. Find the energy bought and the energy sent back as two separate amounts.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check the two amounts against the first part: their difference is the first integral and their sum is the second.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Multiply each amount by its own price and subtract. For the last question, ask what price the net integral assigns to a unit bought that cancels a unit sent back.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -456,13 +516,12 @@ Explain.</p>
       </li>
     </ol></p>
 
-  <p>This experiment prepares a later topic: numerical integration.  The integral is exact,
-but in many real problems we can only approximate it.  Then the real question is not
-only</p>
+  <p>This experiment prepares a later topic: numerical integration.  The integral is an exact
+number, and in many real problems we can only approximate it.  Then two questions arise:</p>
 
   <p><me>\text{What estimate did we compute?}</me></p>
 
-  <p>but also</p>
+  <p>and</p>
 
   <p><me>\text{How trustworthy is the estimate?}</me></p>
   </paragraphs>
@@ -479,7 +538,7 @@ only</p>
       <li>
         <p>Why does</p>
           <p><me>\int_a^b f(x)\,dx</me></p>
-        <p>measure signed area rather than ordinary area?</p>
+        <p>measure signed area, and when does signed area agree with ordinary area?</p>
       </li>
       <li>
         <p>What is the difference between</p>
@@ -509,17 +568,98 @@ only</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-8-8-existence-before-value">
-        <title>Why does existence of an integral precede computing its value?</title>
+        <title>What is wrong with this computation?</title>
         <statement>
           <p>
-            Continuous functions, monotone functions, and functions with finitely many jumps are integrable; some bounded functions are not. In your own words, why must we know that the Riemann sums settle before we treat the integral as a number we can split, compare, or interpret?
+            Let <m>D(x)=1</m> for rational <m>x</m> and <m>D(x)=0</m> for irrational <m>x</m>. A student divides <m>[0,1]</m> into <m>n</m> equal parts and uses right endpoints <m>\frac jn</m>, which are rational. Every sum equals <m>\sum_{j=1}^{n}1\cdot\frac1n=1</m>, so the student writes <m>\int_0^1D(x)\,dx=1</m>. Which comment is correct?
           </p>
         </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p>The sums are computed correctly, and the integral still does not exist, because other sample points give different sums on the same partitions.</p></statement>
+            <feedback><p>Yes. Irrational sample points give the sum <m>0</m> on every partition. The right endpoint formula gives the value of an integral that is already known to exist.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The conclusion is correct, because the right endpoint sums have the limit <m>1</m>.</p></statement>
+            <feedback><p>One family of sums has a limit here. The definition asks for one common limit for every choice of sample points.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The sums are wrong: a rational number has no width, so each term should be <m>0</m>.</p></statement>
+            <feedback><p>The width in each term is the width of the subinterval, <m>\frac1n</m>. The sample point supplies only the height.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The integral exists and equals <m>\frac12</m>, the average of the two values.</p></statement>
+            <feedback><p>Sums equal to <m>0</m> and sums equal to <m>1</m> both occur on every partition, so no single number is approached by all of them.</p></feedback>
+          </choice>
+        </choices>
         <hint>
           <p>
-            Properties assume the integral exists. The upper-lower test is what makes that assumption legitimate for the functions we actually use.
+            Reread the definition of the integral. Which choices of sample points must lead to the common limit, and which choices did the student try?
           </p>
         </hint>
+        <hint>
+          <p>
+            Compute the sum again on the same partition with an irrational sample point in every subinterval.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Compare the two families of sums as <m>n</m> grows. Then test each comment twice: once on the arithmetic and once on the conclusion.
+          </p>
+        </hint>
+      </exercise>
+
+  <exercise xml:id="checkpoint-8-8-properties-from-sums">
+        <title>Five answers from two integrals</title>
+        <introduction>
+          <p>
+            A continuous function <m>f</m> is even on <m>[-4,4]</m>, with <m>\displaystyle\int_0^4f(x)\,dx=6</m> and <m>\displaystyle\int_0^1f(x)\,dx=2</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find <m>\displaystyle\int_1^4f(x)\,dx</m>, <m>\displaystyle\int_{-4}^4f(x)\,dx</m>, and <m>\displaystyle\int_{-1}^4f(x)\,dx</m>. Name the property that gives each one.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Draw a number line from <m>-4</m> to <m>4</m>, mark <m>-1</m>, <m>0</m>, and <m>1</m>, and write the known integrals over their pieces.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              An even function has equal integrals over mirror-image intervals. Use this to fill in the left side of the number line.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Build each integral from the pieces it covers. As a check, the integral over <m>[-4,-1]</m> plus your third value should equal your second value.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Find <m>\displaystyle\int_{-4}^4\bigl(2f(x)-x^3+1\bigr)\,dx</m> and the average value of <m>f</m> on <m>[-4,4]</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Use linearity to split the integral into three integrals over <m>[-4,4]</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Test <m>x^3</m> for symmetry, and picture the constant <m>1</m> as a rectangle. The remaining integral uses a value from the first part.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For the average value, divide by the full length of <m>[-4,4]</m>. By symmetry, the average of <m>f</m> on <m>[0,4]</m> should be the same.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -527,8 +667,7 @@ only</p>
   <subsection xml:id="subsec-hook-accumulation-function-slope">
     <title>Hook: an accumulation function has a slope</title>
 
-  <p>The integral adds up a function over an interval.  But what happens if one endpoint
-moves?</p>
+  <p>The integral adds up a function over an interval.  What happens if one endpoint moves?</p>
 
   <p>Let</p>
 
@@ -540,7 +679,7 @@ signed area from <m>0</m> to <m>x</m>.</p>
   <figure xml:id="fig-accumulation-moving-endpoint-hook">
     <caption>When the endpoint moves from <m>x</m> to <m>x+h</m>, the accumulation changes by the area of a thin strip.</caption>
     <image width="75%">
-      <description><p>When the endpoint moves from <m>x</m> to <m>x+h</m>, the accumulation changes by the area of a thin strip.</p></description><latex-image>
+      <description><p>A rising curve <m>y=f(t)</m>. The region under it from 0 to <m>x</m> is shaded lightly and labeled <m>A(x)</m>. A narrow darker strip between <m>x</m> and <m>x+h</m> is labeled new thin strip.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -565,7 +704,7 @@ signed area from <m>0</m> to <m>x</m>.</p>
 \draw[dashed] (axis cs:2.45,0) -- (axis cs:2.45,2.51);
 \node[anchor=west] at (axis cs:0.55,0.55) {\(A(x)=\int_0^x f(t)\,dt\)};
 \node[rotate=90, anchor=center] at (axis cs:2.225,1.25) {new thin strip};
-\node[anchor=west] at (axis cs:2.05,2.8) {\(y=f(t)\)};
+\node[anchor=west] at (axis cs:1.2,2.55) {\(y=f(t)\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -578,8 +717,8 @@ signed area from <m>0</m> to <m>x</m>.</p>
 =
 \int_x^{x+h} f(t)\,dt.</me></p>
 
-  <p>For small <m>h</m>, the graph has little time to change.  The thin strip is approximately a
-rectangle with width <m>h</m> and height <m>f(x)</m>:</p>
+  <p>If <m>f</m> is continuous and <m>h</m> is small, the height changes little across the strip.
+The strip is approximately a rectangle with width <m>h</m> and height <m>f(x)</m>:</p>
 
   <p><me>A(x+h)-A(x)\approx f(x)h.</me></p>
 
@@ -591,25 +730,33 @@ rectangle with width <m>h</m> and height <m>f(x)</m>:</p>
 
   <p><me>A'(x)=f(x).</me></p>
 
-  <p>The Fundamental Theorem will establish this relation between integration and differentiation.</p>
-
   <p>The derivative of accumulated area is the original height.</p>
 
-  <p>The next chapter proves this carefully.  It is the first half of the Fundamental Theorem
-of Calculus, and it completes the loop that began with the dashboard:</p>
+  <p>The next chapter proves this for continuous functions.  It is the first half of the Fundamental
+Theorem of Calculus, and it completes the loop that began with the dashboard:</p>
 
   <p><em>rate accumulates into amount, and accumulated amount differentiates back to rate.</em></p>
 
-  <exercise xml:id="checkpoint-8-8-properties-from-sums">
-        <title>Why do the algebraic properties of the integral come from finite sums?</title>
+  <exercise xml:id="checkpoint-8-8-when-is-accumulation-largest">
+        <title>When does the accumulated amount peak?</title>
         <statement>
           <p>
-            Linearity, splitting over intervals, order, and symmetry all appeared first as habits of addition. In your own words, why should those rules be usable before we know many antiderivatives, and what does that say about where the integral’s arithmetic comes from?
+            Let <m>\displaystyle A(x)=\int_0^x(6-2t)\,dt</m>. For <m>0\le x\le3</m> the region under the graph is a trapezoid. Use its area to find a formula for <m>A(x)</m>, and check that <m>A'(x)=6-2x</m>. The same formula holds for <m>x>3</m>. At which <m>x</m> is <m>A(x)</m> largest, and what happens to the height <m>6-2t</m> there?
           </p>
         </statement>
         <hint>
           <p>
-            The integral was born from sums. Its basic properties are inherited from sums, then preserved by taking limits.
+            Sketch the line <m>6-2t</m> from <m>t=0</m> to <m>t=x</m>. Read off the two parallel sides of the trapezoid and its width.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Multiply the average of the parallel sides by the width, and expand before you differentiate.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The amount <m>A(x)</m> grows while the added height is positive. Find where the height changes sign. At that point the trapezoid becomes a triangle, whose area checks your value.
           </p>
         </hint>
       </exercise>

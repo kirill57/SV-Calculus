@@ -29,13 +29,23 @@
 </me></p>
   </note>
 
-  <p>The definition alone does not assert convergence or equality with the function.  The Taylor series is built from the
-derivatives of <m>f</m> at one point.  It may converge only for some <m>x</m>-values.  Even when
-it converges, it must still be checked that it converges to <m>f(x)</m>.</p>
+  <p>This definition builds a series from the derivatives of <m>f</m> at one point.  Two questions remain
+open.  For which <m>x</m> does the series converge?  Where it converges, is its sum <m>f(x)</m>?  The tests of
+<xref ref="ch15-sequences-and-infinite-series"/> answer the first question.  They leave the second one open, because a Taylor series can converge to a value different from <m>f(x)</m>.  The partial
+sums are the Taylor polynomials, so the remainder decides the second question:</p>
 
   <p><me>
-\text{A Taylor series equals the function only where the remainder tends to \(0\).}
+\text{A Taylor series equals the function exactly where the remainder tends to \(0\).}
 </me></p>
+
+  <p>There is one case in which the equality is already settled.  Suppose <m>f(x)=\sum c_n(x-a)^n</m> for <m>|x-a|&lt;R</m>, with
+<m>R&gt;0</m>.  Differentiate term by term <m>k</m> times and put <m>x=a</m>.  Only the term with <m>n=k</m> survives, so
+<m>f^{(k)}(a)=k!\,c_k</m> and</p>
+
+  <p><me>c_k=\frac{f^{(k)}(a)}{k!}.</me></p>
+
+  <p>A power series that represents <m>f</m> near <m>a</m> is therefore the Taylor series of <m>f</m> at <m>a</m>, and a function
+has at most one power series with a given center.</p>
 
   <p>For the elementary functions in this section, we will prove or recall why the equality
 is valid.</p>
@@ -43,7 +53,7 @@ is valid.</p>
   </introduction><subsection xml:id="subsec-taylor-series-exp">
     <title><m>e^x</m></title>
 
-  <p>The exponential function is the cleanest Taylor series because every derivative is the
+  <p>The exponential function has the simplest Taylor series, because every derivative is the
 same:</p>
 
   <p><me>\frac{d^n}{dx^n}e^x=e^x.</me></p>
@@ -56,7 +66,7 @@ same:</p>
 
   <p><me>f^{(n)}(0)=1</me></p>
 
-  <p>for every <m>n</m>.  The Maclaurin series is therefore</p>
+  <p>for every <m>n</m>.  This gives the coefficients of the Maclaurin series, and we claim that its sum is <m>e^x</m>:</p>
 
   <p><me>
 e^x
@@ -71,7 +81,7 @@ e^x
 e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!}.
 </me></p>
 
-  <p>Now we justify the equality.</p>
+  <p>To justify the equality, we estimate the remainder.</p>
 
   <p>The degree <m>n</m> Maclaurin polynomial is</p>
 
@@ -96,7 +106,8 @@ e^{|x|}\frac{|x|^{n+1}}{(n+1)!}.</me></p>
 
   <p><me>\frac{|x|^{n+1}}{(n+1)!}</me></p>
 
-  <p>tends to <m>0</m>, because factorials eventually grow faster than any fixed power.  Thus</p>
+  <p>tends to <m>0</m> as <m>n\to\infty</m>.  Each step from <m>n</m> to <m>n+1</m> multiplies it by <m>\frac{|x|}{n+2}</m>, which is below
+<m>\frac12</m> once <m>n+2&gt;2|x|</m>.  Factorials outgrow the powers of any fixed number.  Thus</p>
 
   <p><me>R_n(x)\to0</me></p>
 
@@ -110,22 +121,8 @@ e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!},
 </me></p>
 
 
-  <exercise xml:id="checkpoint-16-6-remainder-to-zero">
-        <title>When does a Taylor series equal the function?</title>
-        <statement>
-          <p>
-            If <m>f</m> has derivatives of all orders at <m>a</m>, it has a Taylor series. In your own words, why is writing that series not the same as proving <m>f(x)</m> equals the series, and why is <m>R_n(x)\to 0</m> the missing bridge?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            The series is built from derivative data at one point. The function equals the limit of its Taylor polynomials only where the leftovers vanish.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-16-6-taylor-series-for-elementary-functions-1">
-    <title>estimating <m>e^{0.3}</m></title>
+    <title>Estimating <m>e^{0.3}</m> with a degree <m>4</m> polynomial</title>
     <p>Use terms through <m>x^4</m>:</p>
 
   <p><me>e^{0.3}
@@ -162,6 +159,60 @@ e^{0.3}\approx1.3498375
 
   <p>with error less than <m>0.000041</m>.</p>
     </example>
+
+  <exercise xml:id="checkpoint-16-6-remainder-to-zero">
+    <title>Follow the remainder at <m>x=-2</m></title>
+    <introduction>
+      <p>
+        At <m>x=-2</m> the Lagrange remainder of <m>e^x</m> is <m>R_n(-2)=\dfrac{e^c}{(n+1)!}(-2)^{n+1}</m> with <m>-2&lt;c&lt;0</m>.
+      </p>
+    </introduction>
+    <task>
+      <statement>
+        <p>
+          Bound <m>|R_n(-2)|</m> without <m>c</m>, and find the smallest <m>n</m> for which your bound is below <m>0.001</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          The number <m>c</m> is negative and the exponential is increasing. Which simple number bounds <m>e^c</m> from above?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Absolute values remove the sign of <m>(-2)^{n+1}</m>. Tabulate the resulting bound: each step from <m>n</m> to <m>n+1</m> multiplies it by <m>\frac{2}{n+2}</m>.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Check that your <m>n</m> is the smallest: the bound for <m>n-1</m> must still be above <m>0.001</m>.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement>
+        <p>
+          What happens to the bound as <m>n\to\infty</m>, and which number does <m>\displaystyle\sum_{n=0}^\infty\frac{(-2)^n}{n!}</m> therefore equal?
+        </p>
+      </statement>
+      <hint>
+        <p>
+          How does the bound change from <m>n</m> to <m>n+1</m>? Find the multiplier and its limit.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          The partial sums of the series are the values <m>T_n(-2)</m>. Which function do these polynomials approximate, and at which input?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Check on a calculator by adding the terms through <m>n=9</m>. The total should agree with your number to three decimals.
+        </p>
+      </hint>
+    </task>
+  </exercise>
+
   </subsection>
 
   <subsection xml:id="subsec-taylor-series-sin-cos">
@@ -226,7 +277,7 @@ x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots
 
   <p><me>|R_n(x)|\le \frac{|x|^{n+1}}{(n+1)!}.</me></p>
 
-  <p>For each fixed <m>x</m>, this tends to <m>0</m>.  Therefore the Taylor series for sine and cosine
+  <p>For each fixed <m>x</m>, this tends to <m>0</m>, as we saw for the exponential.  Therefore the Taylor series for sine and cosine
 converge to the functions for every real <m>x</m>.</p>
 
   <p><me>
@@ -244,7 +295,7 @@ converge to the functions for every real <m>x</m>.</p>
   <figure xml:id="fig-sin-taylor-polynomials">
     <caption>Taylor polynomials for <m>\sin x</m> are best near the center <m>0</m>, then improve outward as more terms are added.</caption>
     <image width="75%">
-      <description><p>Taylor polynomials for <m>\sin x</m> are best near the center <m>0</m>, then improve outward as more terms are added.</p></description><latex-image>
+      <description><p>The graph of <m>\sin x</m> from <m>-4</m> to <m>4</m> as a solid curve, with the line <m>y=x</m> dashed, the cubic <m>x-\frac{x^3}{3!}</m> dotted, and the quintic <m>x-\frac{x^3}{3!}+\frac{x^5}{5!}</m> dash-dotted. The line leaves the sine curve soon after the origin, the cubic follows it to about <m>1.5</m> on each side, and the quintic follows it to about <m>2.5</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -258,6 +309,7 @@ converge to the functions for every real <m>x</m>.</p>
     ylabel={\(y\)},
     xtick={-3.1416,0,3.1416},
     xticklabels={\(-\pi\),\(0\),\(\pi\)},
+    xticklabel style={anchor=south west},
     ytick={-1,0,1},
     grid=both,
     grid style={line width=.1pt, draw=gray!25},
@@ -282,21 +334,31 @@ converge to the functions for every real <m>x</m>.</p>
 
 
   <exercise xml:id="checkpoint-16-6-everywhere-versus-limited">
-        <title>Why do some elementary series live on the whole line and others do not?</title>
-        <statement>
-          <p>
-            The series for <m>e^x</m>, <m>\sin x</m>, and <m>\cos x</m> are valid for every real <m>x</m>, while <m>\ln(1+x)</m> and <m>\arctan x</m> are not. In your own words, why is that not a defect of the functions, and what is the series actually reporting?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Factorials in the denominator overpower any fixed power of <m>x</m>. Geometric-type series are limited by a radius coming from a nearby singularity or from the original geometric seed, even if the function itself is defined more widely.
-          </p>
-        </hint>
-      </exercise>
+    <title>Two alternating series at <m>x=10</m></title>
+    <statement>
+      <p>
+        Compare the sine series <m>x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots</m> with <m>1-x^2+x^4-x^6+\cdots</m>, the series for <m>\frac1{1+x^2}</m>. At <m>x=10</m>, find the factor in absolute value from each term to the next in both series. In which series do the terms eventually shrink, and which sine term is the largest?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Divide the size of a term by the size of the term before it. In the sine series the factorials leave two factors in the denominator.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Set <m>x=10</m> in both quotients. Which one changes with <m>n</m>? The terms grow while the quotient is greater than <m>1</m> and shrink while it is less.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        The largest sine term is the last one reached by a quotient greater than <m>1</m>. Check by computing it and its two neighbors on a calculator.
+      </p>
+    </hint>
+  </exercise>
 
   <example xml:id="ex-sec-16-6-taylor-series-for-elementary-functions-2">
-    <title>estimating <m>\sin(0.2)</m></title>
+    <title>Estimating <m>\sin(0.2)</m> with two terms</title>
     <p>Use</p>
 
   <p><me>\sin x\approx x-\frac{x^3}{3!}.</me></p>
@@ -332,12 +394,37 @@ is at most the first omitted term:</p>
 
   <p>with error less than <m>0.000003</m>.</p>
     </example>
+
+  <aside xml:id="aside-16-6-euler-sum-of-squares">
+    <title>Euler’s daring sum</title>
+    <p>
+      What is <m>1+\frac14+\frac19+\frac1{16}+\cdots</m>? In 1734 Leonhard Euler found the answer by handling a power series like a polynomial.
+    </p>
+    <p>
+      A polynomial with constant term <m>1</m> can be rebuilt from its roots. For roots <m>\pm a</m> and <m>\pm b</m>,
+    </p>
+    <p><me>\left(1-\frac{x^2}{a^2}\right)\left(1-\frac{x^2}{b^2}\right)=1-\left(\frac1{a^2}+\frac1{b^2}\right)x^2+\cdots.</me></p>
+    <p>
+      The function <m>\frac{\sin x}x=1-\frac{x^2}{3!}+\frac{x^4}{5!}-\cdots</m> also has constant term <m>1</m>, and its roots are <m>\pm\pi,\pm2\pi,\pm3\pi,\ldots</m>. Euler factored it in the same way:
+    </p>
+    <p><me>\frac{\sin x}x=\left(1-\frac{x^2}{\pi^2}\right)\left(1-\frac{x^2}{4\pi^2}\right)\left(1-\frac{x^2}{9\pi^2}\right)\cdots.</me></p>
+    <p>
+      Now compare the coefficients of <m>x^2</m>:
+    </p>
+    <p><me>\frac16=\frac1{\pi^2}+\frac1{4\pi^2}+\frac1{9\pi^2}+\cdots,\qquad\text{so}\qquad\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6.</me></p>
+    <p>
+      The numbers agree. Ten terms add to <m>1.5498</m>, the integral test puts the tail between <m>\frac1{11}</m> and <m>\frac1{10}</m>, and <m>\frac{\pi^2}6=1.6449\ldots</m> fits.
+    </p>
+    <p>
+      Roots alone leave room for doubt, because <m>e^x\,\frac{\sin x}x</m> has the same roots and the same value at <m>0</m>. The infinite factorization needed its own proof, which came later, and Euler’s product is now a theorem. Put <m>x=\frac\pi2</m> into it. What formula for <m>\pi</m> appears?
+    </p>
+  </aside>
   </subsection>
 
   <subsection xml:id="subsec-taylor-series-ln-one-plus-x">
     <title><m>\ln(1+x)</m></title>
 
-  <p>The logarithm series was already discovered by integrating the geometric series:</p>
+  <p>We found the logarithm series by integrating the geometric series:</p>
 
   <p><me>\frac1{1+x}=1-x+x^2-x^3+\cdots,
 \qquad |x|&lt;1.</me></p>
@@ -348,7 +435,7 @@ is at most the first omitted term:</p>
 =
 x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots.</me></p>
 
-  <p>Now we see why these are the Taylor coefficients.</p>
+  <p>These are also the Taylor coefficients, as the derivatives confirm.</p>
 
   <p>Let</p>
 
@@ -404,7 +491,7 @@ x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots
 
   <p><me>(-1,1].</me></p>
 
-  <p>At <m>x=1</m>, this gives the important identity</p>
+  <p>At <m>x=1</m>, where <xref ref="sec-16-3-representing-functions-by-power-series"/> supplied a remainder estimate, this gives</p>
 
   <p><me>
 \ln2=1-\frac12+\frac13-\frac14+\cdots.
@@ -414,11 +501,10 @@ x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots
 
   <p><me>-1-\frac12-\frac13-\frac14-\cdots,</me></p>
 
-  <p>which diverges.  This matches the function side: <m>\ln(1+x)</m> is not defined at
-<m>x=-1</m>.</p>
+  <p>which diverges.  The function stops there too, since <m>\ln(1+x)</m> is undefined at <m>x=-1</m>.</p>
 
   <example xml:id="ex-sec-16-6-taylor-series-for-elementary-functions-3">
-    <title>estimating <m>\ln(1.2)</m></title>
+    <title>Estimating <m>\ln(1.2)</m> with four terms</title>
     <p>Here</p>
 
   <p><me>1.2=1+0.2,</me></p>
@@ -451,13 +537,61 @@ x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots
 
   <p>with error less than <m>0.000064</m>.</p>
 
-  <p>The logarithm series is most useful when <m>x</m> is close to <m>0</m>.  That means the number
+  <p>The logarithm series is most useful when <m>x</m> is close to <m>0</m>, that is, when the number
 inside the logarithm,</p>
 
   <p><me>1+x,</me></p>
 
   <p>is close to <m>1</m>.</p>
     </example>
+
+  <exercise xml:id="checkpoint-16-6-faster-ln-2">
+    <title>A fast road to <m>\ln2</m></title>
+    <task>
+      <statement>
+        <p>
+          For <m>|x|&lt;1</m>, subtract the series for <m>\ln(1-x)</m> from the series for <m>\ln(1+x)</m> to find a series for <m>\displaystyle\ln\frac{1+x}{1-x}</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Write both series through <m>x^4</m>, one above the other. The series for <m>\ln(1-x)</m> comes from replacing <m>x</m> by <m>-x</m>.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Subtract term by term. Which powers cancel, and what happens to the others?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          The difference of the logarithms is the logarithm of the quotient. Check your series at <m>x=0.1</m> against <m>\ln\frac{1.1}{0.9}\approx0.200671</m>.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement>
+        <p>
+          Choose <m>x</m> so that <m>\frac{1+x}{1-x}=2</m>, and estimate <m>\ln2</m> with three terms. Compare with <m>\ln2=0.693147\ldots</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Clear the denominator in <m>\frac{1+x}{1-x}=2</m> and solve the linear equation. The solution must lie inside <m>(-1,1)</m>.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Insert this <m>x</m> into the first three nonzero terms of your series from the first part, including any factor in front.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          All terms are positive here, so your estimate must fall below <m>\ln2</m>. The fourth term shows about how far below.
+        </p>
+      </hint>
+    </task>
+  </exercise>
   </subsection>
 
   <subsection xml:id="subsec-taylor-series-arctan">
@@ -504,12 +638,12 @@ x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots.</me></p>
 1-\frac13+\frac15-\frac17+\cdots.
 </me></p>
 
-  <p>This identity is beautiful, but slow.  The terms shrink like odd reciprocals.  As we saw
+  <p>This series converges slowly, because its terms shrink only like the reciprocals of the odd numbers.  As we saw
 earlier, using smaller inputs such as <m>1/2</m> and <m>1/3</m> makes the same series much
 faster.</p>
 
   <example xml:id="ex-sec-16-6-taylor-series-for-elementary-functions-4">
-    <title>estimating <m>\arctan(0.1)</m></title>
+    <title>Estimating <m>\arctan(0.1)</m> with two terms</title>
     <p>Use</p>
 
   <p><me>\arctan x\approx x-\frac{x^3}{3}.</me></p>
@@ -554,8 +688,8 @@ faster.</p>
 
   <p><me>(1+x)^3=1+3x+3x^2+x^3.</me></p>
 
-  <p>But calculus allows the exponent to be any real number <m>p</m>, not only a nonnegative
-integer.  The price is that the polynomial usually becomes an infinite series.</p>
+  <p>Calculus allows the exponent to be any real number <m>p</m>.  In exchange, the polynomial usually
+becomes an infinite series.</p>
 
   <p>First define the generalized binomial coefficients:</p>
 
@@ -623,7 +757,7 @@ binomial theorem.</p>
 =
 \binom{p}{n}.</me></p>
 
-  <p>That gives the formal Taylor series.</p>
+  <p>This gives the Taylor series.  Its convergence to <m>(1+x)^p</m> needs a separate argument.</p>
   </paragraphs>
 
   <paragraphs>
@@ -633,10 +767,15 @@ binomial theorem.</p>
 
   <p><me>B_p(x)=\sum_{n=0}^{\infty}\binom{p}{n}x^n.</me></p>
 
-  <p>The Ratio Test gives radius of convergence <m>1</m>, unless the series terminates.  Inside
+  <p>Successive coefficients satisfy <m>\binom p{n+1}=\frac{p-n}{n+1}\binom pn</m>, and <m>\left|\frac{p-n}{n+1}\right|\to1</m>, so
+the Ratio Test gives radius of convergence <m>1</m>, unless the series terminates.  Inside
 <m>|x|&lt;1</m>, power series can be differentiated term by term.</p>
 
-  <p>Differentiate <m>B_p</m> and multiply by <m>1+x</m>.  A coefficient check gives</p>
+  <p>Differentiate <m>B_p</m> and multiply by <m>1+x</m>.  The coefficient of <m>x^n</m> in <m>(1+x)B_p'(x)</m> is</p>
+
+  <p><me>(n+1)\binom p{n+1}+n\binom pn=(p-n)\binom pn+n\binom pn=p\binom pn.</me></p>
+
+  <p>Therefore</p>
 
   <p><me>(1+x)B_p'(x)=pB_p(x).</me></p>
 
@@ -660,9 +799,9 @@ binomial theorem.</p>
 
   <p><me>H(x)=\frac{B_p(x)}{(1+x)^p}.</me></p>
 
-  <p>On <m>-1&lt;x&lt;1</m>,</p>
+  <p>On <m>-1&lt;x&lt;1</m>, the quotient rule and the equation for <m>B_p</m> give</p>
 
-  <p><me>H'(x)=0.</me></p>
+  <p><me>H'(x)=\frac{(1+x)B_p'(x)-pB_p(x)}{(1+x)^{p+1}}=0.</me></p>
 
   <p>So <m>H</m> is constant.  Since</p>
 
@@ -680,7 +819,7 @@ binomial theorem.</p>
   </paragraphs>
 
   <example xml:id="ex-sec-16-6-taylor-series-for-elementary-functions-7">
-    <title>the square-root series</title>
+    <title>The square-root series</title>
     <p>Take</p>
 
   <p><me>p=\frac12.</me></p>
@@ -706,7 +845,7 @@ binomial theorem.</p>
     </example>
 
   <example xml:id="ex-sec-16-6-taylor-series-for-elementary-functions-8">
-    <title>estimating <m>\sqrt{1.1}</m></title>
+    <title>Estimating <m>\sqrt{1.1}</m> to six decimal places</title>
     <p>Here</p>
 
   <p><me>1.1=1+0.1.</me></p>
@@ -725,7 +864,8 @@ binomial theorem.</p>
 =
 1.04880859375.</me></p>
 
-  <p>The next term has size</p>
+  <p>From the term <m>\frac x2</m> on, the signs alternate and each term is less than one tenth of the one before it, so the
+alternating estimate applies.  The next term has size</p>
 
   <p><me>\frac{7}{256}(0.1)^5&lt;0.0000003.</me></p>
 
@@ -764,14 +904,52 @@ binomial theorem.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-16-6-binomial-as-taylor">
-        <title>Why is the binomial series a Taylor series?</title>
-        <statement>
-          <p>
-            The binomial series for <m>(1+x)^p</m> comes from matching derivatives at <m>0</m>, and it recovers the geometric series when <m>p=-1</m>. In your own words, why does that make the geometric series part of the Taylor library rather than a rival construction, and why must the domain of the representation be checked, including endpoints and the case where the series terminates?
-          </p>
-        </statement>
-        <hint><p>The coefficients come from the derivatives of <m>(1+x)^p</m> at zero. For a nonnegative integer <m>p</m>, the series terminates and is a polynomial valid everywhere. Otherwise the power series has radius one, and its endpoints require separate checks.</p></hint>
-      </exercise>
+    <title>The cube root of <m>9</m></title>
+    <statement>
+      <p>
+        Find the first three terms of the binomial series for <m>(1+x)^{1/3}</m>. A direct use at <m>x=8</m> gives no estimate of <m>\sqrt[3]9</m>. Explain why, rewrite <m>\sqrt[3]9</m> as <m>2(1+x)^{1/3}</m> with a small <m>x</m>, and estimate it.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Compute the coefficients <m>\binom{1/3}1</m> and <m>\binom{1/3}2</m> from the definition. The numerator of the second one is <m>\frac13\left(\frac13-1\right)</m>.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Compare the input <m>x=8</m> with the interval on which the series is valid. For the rewriting, factor the perfect cube <m>8</m> out of <m>9</m>.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Multiply by <m>2</m> at the end. Check the estimate by cubing it: the result should be within <m>0.01</m> of <m>9</m>.
+      </p>
+    </hint>
+  </exercise>
+
+  <aside xml:id="aside-16-6-kinetic-energy">
+    <title>Kinetic energy hiding inside <m>E=mc^2</m></title>
+    <p>
+      In Einstein’s theory of relativity, a body of mass <m>m</m> moving at speed <m>v</m> has energy
+    </p>
+    <p><me>E=\frac{mc^2}{\sqrt{1-v^2/c^2}},</me></p>
+    <p>
+      where <m>c</m> is the speed of light. At rest this is the famous <m>mc^2</m>. Where is the <m>\frac12mv^2</m> of ordinary mechanics?
+    </p>
+    <p>
+      Use the binomial series with <m>p=-\frac12</m>, which begins <m>(1+x)^{-1/2}=1-\frac x2+\frac{3x^2}8-\cdots</m>, and put <m>x=-\frac{v^2}{c^2}</m>:
+    </p>
+    <p><me>E=mc^2+\frac12mv^2+\frac38\,\frac{mv^4}{c^2}+\cdots.</me></p>
+    <p>
+      The second term is Newton’s kinetic energy, and the speed of light has dropped out of it. The third term is the first correction. Divided by the second, it is <m>\frac34\frac{v^2}{c^2}</m>.
+    </p>
+    <p>
+      For the International Space Station, <m>v\approx7.7</m> km/s and <m>c\approx300{,}000</m> km/s, so the correction is about <m>5</m> parts in ten billion. For an electron at one tenth of the speed of light it is <m>0.75</m> percent. At <m>v=0.9c</m>, Newton’s term gives <m>0.405\,mc^2</m>, and the true kinetic energy <m>E-mc^2</m> is <m>1.29\,mc^2</m>.
+    </p>
+    <p>
+      The binomial series converges when <m>|x|&lt;1</m>. Here this condition reads <m>v&lt;c</m>: the interval of convergence ends at the speed of light.
+    </p>
+  </aside>
 
   </subsection>
 
@@ -830,33 +1008,84 @@ terminates.</p>
 
   <note xml:id="note-sec-16-6-taylor-series-for-elementary-functions-116">
     <title>How to use the table</title>
-      <p>A Taylor series is not only a memorized formula.  Each formula has three parts:</p>
+      <p>Each Taylor formula has three parts:</p>
         <p><me>\text{function}
 \qquad
 \text{series}
 \qquad
 \text{interval where it is valid}.</me></p>
-      <p>Leaving out the interval is leaving out part of the mathematics.</p>
+      <p>The interval is part of the statement.</p>
   </note>
+
+  <exercise xml:id="checkpoint-16-6-sixth-derivative">
+    <title>A sixth derivative without differentiating</title>
+    <statement>
+      <p>
+        Let <m>f(x)=\sin(x^2)</m>. Write the first two nonzero terms of its Maclaurin series, and use a coefficient to find <m>f^{(6)}(0)</m>. What is <m>f^{(4)}(0)</m>?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Substitute <m>x^2</m> into the sine series. Which powers of <m>x</m> appear?
+      </p>
+    </hint>
+    <hint>
+      <p>
+        The coefficient of <m>x^k</m> in a Maclaurin series is <m>\frac{f^{(k)}(0)}{k!}</m>. Solve this relation for the derivative you need.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        For the fourth derivative, find the coefficient that belongs to <m>x^4</m>. Check the method on <m>f''(0)</m>, which you can also compute by differentiating twice.
+      </p>
+    </hint>
+  </exercise>
 
   <p>We now have a library of infinite polynomial representations.  The next section turns
 that library into a tool for computation: estimating function values, evaluating limits,
-approximating integrals, and even solving differential equations by matching
-coefficients.</p>
+approximating integrals, and solving differential equations by matching coefficients.</p>
 
   <exercise xml:id="checkpoint-16-6-three-parts-of-a-formula">
-        <title>Why does a Taylor formula have three parts?</title>
-        <statement>
-          <p>
-            Each common series in the table is a function, a series, and an interval where the identity is valid. In your own words, why is leaving out the interval leaving out part of the mathematics?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            An equality of functions is a statement about a domain. Outside that domain the series may diverge, or it may converge to something else.
-          </p>
-        </hint>
-      </exercise>
+    <title>Which use of the table is valid?</title>
+    <statement>
+      <p>
+        Each line below puts a number into a series from the table. Which one is a true statement?
+      </p>
+    </statement>
+    <choices randomize="yes">
+      <choice correct="yes">
+        <statement><p><m>\ln2=1-\frac12+\frac13-\frac14+\cdots</m>, from <m>\ln(1+x)</m> at <m>x=1</m></p></statement>
+        <feedback><p>Yes. The interval for <m>\ln(1+x)</m> is <m>(-1,1]</m>, which includes <m>x=1</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>\ln3=2-\frac{2^2}2+\frac{2^3}3-\frac{2^4}4+\cdots</m>, from <m>\ln(1+x)</m> at <m>x=2</m></p></statement>
+        <feedback><p>The function has a value at <m>x=2</m>, which lies outside <m>(-1,1]</m>. The terms <m>\frac{2^n}n</m> grow, so the series diverges.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>\frac12=1-1+1-1+\cdots</m>, from <m>\frac1{1-x}</m> at <m>x=-1</m></p></statement>
+        <feedback><p>The interval is <m>(-1,1)</m>, without endpoints. The partial sums alternate between <m>1</m> and <m>0</m>.</p></feedback>
+      </choice>
+      <choice>
+        <statement><p><m>\arctan2=2-\frac{2^3}3+\frac{2^5}5-\cdots</m>, from <m>\arctan x</m> at <m>x=2</m></p></statement>
+        <feedback><p>The inverse tangent is defined for every real <m>x</m>, and its series is valid only on <m>[-1,1]</m>. At <m>x=2</m> the terms grow.</p></feedback>
+      </choice>
+    </choices>
+    <hint>
+      <p>
+        Read the column <q>where valid</q> before the column with the series. Each choice names a function and an input.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        An endpoint belongs to the interval only when the table includes it. Check the inequality signs for each function.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Confirm your choice with the terms: in a true statement the terms on the right must tend to zero. Test this for all four lines.
+      </p>
+    </hint>
+  </exercise>
 
   </subsection>
 

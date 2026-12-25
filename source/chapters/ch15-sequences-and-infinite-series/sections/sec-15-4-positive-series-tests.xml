@@ -56,12 +56,13 @@ decreasing curve.</p>
 
   <p><me>\int_1^{\infty}\frac1x\,dx</me></p>
 
-  <p>diverges.  The harmonic series also diverges.  This agreement is not an accident.</p>
+  <p>diverges.  The harmonic series also diverges.  The figure shows how the two are linked:
+the rectangles, whose areas are the terms of the series, cover the region under the curve.</p>
 
   <figure xml:id="fig-integral-test-rectangles">
     <caption>For a positive decreasing function, rectangle sums and improper integrals control each other.</caption>
     <image width="75%">
-      <description><p>For a positive decreasing function, rectangle sums and improper integrals control each other.</p></description><latex-image>
+      <description><p>The decreasing curve y equals 1 over x from x equal to 1 to 6. Five rectangles of width 1 stand on the intervals from 1 to 6 with heights 1, one half, one third, one fourth, and one fifth. Each rectangle touches the curve at its upper left corner and covers the region under the curve on its interval.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -91,7 +92,7 @@ decreasing curve.</p>
     </image>
   </figure>
 
-  <p>The geometric comparison is simple.  Suppose <m>f</m> is positive and decreasing.  On the
+  <p>Suppose <m>f</m> is positive and decreasing.  On the
 interval <m>[k,k+1]</m>, we have</p>
 
   <p><me>f(k+1)\le f(x)\le f(k).</me></p>
@@ -122,11 +123,12 @@ interval <m>[k,k+1]</m>, we have</p>
 
   <p><me>S_n=f(1)+f(2)+\cdots+f(n).</me></p>
 
-  <p>Since <m>f</m> is decreasing,</p>
+  <p>Add the inequalities <m>\int_k^{k+1}f(x)\,dx\le f(k)</m> for <m>k=1,\ldots,n</m>:</p>
 
   <p><me>\int_1^{n+1} f(x)\,dx\le S_n.</me></p>
 
-  <p>Also,</p>
+  <p>Next add the inequalities <m>f(k+1)\le\int_k^{k+1}f(x)\,dx</m> for <m>k=1,\ldots,n-1</m>.
+They bound every term except the first, so</p>
 
   <p><me>S_n\le f(1)+\int_1^n f(x)\,dx.</me></p>
 
@@ -144,7 +146,7 @@ interval <m>[k,k+1]</m>, we have</p>
   </paragraphs>
 
   <example xml:id="ex-sec-15-4-positive-series-tests-2">
-    <title>a convergent positive series</title>
+    <title>The series <m>\sum\frac1{k^2}</m> converges</title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac1{k^2}</me></p>
@@ -180,12 +182,13 @@ integral is</p>
 \sum_{k=1}^{\infty}\frac1{k^2} \text{ converges.}
 </me></p>
 
-  <p>The integral test tells convergence.  It does not say that the sum equals <m>1</m>.  In fact,
-the sum is larger than <m>1</m>, because the first term alone is <m>1</m>.</p>
+  <p>The integral test decides convergence.  The value of the integral, <m>1</m>, differs from
+the sum of the series, which is larger than <m>1</m>, because the first term alone is
+<m>1</m>.  The proof of the test gives the bounds <m>1\le\sum\frac1{k^2}\le1+1=2</m>.</p>
     </example>
 
   <example xml:id="ex-sec-15-4-positive-series-tests-3">
-    <title>the harmonic series again</title>
+    <title>The harmonic series, measured by area</title>
     <p>Use the integral test on</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac1k.</me></p>
@@ -216,8 +219,7 @@ connected to the infinite area under <m>1/x</m>.</p>
   <paragraphs>
     <title>Why the hypotheses matter</title>
 
-  <p>The integral test is not a rule for every function.  It requires <m>f</m> to be continuous,
-positive, and decreasing.</p>
+  <p>The integral test requires <m>f</m> to be continuous, positive, and decreasing.</p>
 
   <p>The positivity matters because the proof uses increasing partial sums and area
 comparison.  If signs change, cancellation can change the behavior.</p>
@@ -225,21 +227,85 @@ comparison.  If signs change, cancellation can change the behavior.</p>
   <p>The decreasing condition matters because the rectangles must consistently sit above or
 below the curve.  If the function jumps up and down, the rectangle comparison can fail.</p>
 
-  <p><em>Do not use the integral test until positivity and decreasing behavior have been checked.</em></p>
+  <p><em>Check positivity and decreasing behavior before comparing the sum with the integral.</em>
+It is enough that they hold from some integer <m>N</m> on.  Then the test compares
+<m>\sum_{k=N}^\infty f(k)</m> with <m>\int_N^\infty f(x)\,dx</m>, and the finitely many earlier terms
+have no effect on convergence.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-15-4-integral-test-idea">
-        <title>Why can an improper integral decide a positive series?</title>
-        <statement>
+        <title>The integral test on <m>\sum ke^{-k^2}</m></title>
+        <introduction>
           <p>
-            The Integral Test compares rectangle sums with the area under a positive decreasing curve. In your own words, why do the series and the improper integral stand or fall together, and why must positivity and decreasing behavior be checked first?
+            Let <m>f(x)=xe^{-x^2}</m>, so that <m>f(k)=ke^{-k^2}</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            If the area is infinite, the rectangles sitting above the curve are infinite too. If the area is finite, the increasing partial sums are bounded above. Without a consistent above-or-below comparison, the picture fails.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Check that <m>f</m> is positive and decreasing on <m>[1,\infty)</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              For the sign of <m>f</m>, look at each factor on <m>[1,\infty)</m>. For the decrease, compute <m>f'(x)</m> with the product rule and the chain rule.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Factor <m>e^{-x^2}</m> out of the derivative. The sign now depends on a quadratic factor alone.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Find where that quadratic is zero and confirm that the point lies to the left of <m>1</m>. As a check, compare <m>f(1)</m> with <m>f(2)</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Evaluate <m>\displaystyle\int_1^\infty xe^{-x^2}\,dx</m>. Does the series <m>\displaystyle\sum_{k=1}^\infty ke^{-k^2}</m> converge?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Substitute <m>u=x^2</m>. The factor <m>x\,dx</m> becomes a constant times <m>du</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Integrate from <m>1</m> to <m>b</m> and let <m>b\to\infty</m>. Which of the two exponentials survives?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Differentiate your antiderivative as a check. Then ask what the integral test concludes from the outcome of the integral.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              A classmate concludes that the sum of the series is about <m>0.184</m>. Use the first term to show that this is wrong, and give an interval that contains the sum.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Every term of the series is positive. Compare the first term <m>f(1)</m> alone with <m>0.184</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The proof of the test traps the sum between the integral and the integral plus the first term. Which lower bound is better here, the integral or the first term?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Round the lower end down and the upper end up. Check that the sum of the first two terms lies inside your interval.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -247,8 +313,8 @@ below the curve.  If the function jumps up and down, the rectangle comparison ca
   <subsection xml:id="subsec-integral-test-remainder-estimates">
     <title>Remainder estimates from the integral test</title>
 
-  <p>The integral test can do more than decide convergence.  For a convergent positive
-series, it can estimate the error after stopping at a finite partial sum.</p>
+  <p>The integral test also measures error.  For a convergent positive
+series, it can estimate how much is missing after stopping at a finite partial sum.</p>
 
   <p>Suppose</p>
 
@@ -270,7 +336,8 @@ series, it can estimate the error after stopping at a finite partial sum.</p>
 
   <p><me>R_n=S-S_n=\sum_{k=n+1}^{\infty}a_k.</me></p>
 
-  <p>The same rectangle picture gives</p>
+  <p>Add the inequalities <m>f(k+1)\le\int_k^{k+1}f(x)\,dx\le f(k)</m> as before, now over the
+tail only.  The result is</p>
 
   <p><me>
 \int_{n+1}^{\infty}f(x)\,dx
@@ -290,11 +357,11 @@ S
 S_n+\int_n^{\infty}f(x)\,dx.
 </me></p>
 
-  <p>This is the kind of estimate calculus values: not only an approximation, but a bound on
-how far the approximation can be from the truth.</p>
+  <p>An estimate of this kind is useful because it states how far the approximation can be from
+the truth.</p>
 
   <example xml:id="ex-sec-15-4-positive-series-tests-5">
-    <title>estimating <m>\sum 1/k^2</m></title>
+    <title>Trapping <m>\sum\frac1{k^2}</m> with ten terms</title>
     <p>Let</p>
 
   <p><me>S=\sum_{k=1}^{\infty}\frac1{k^2}.</me></p>
@@ -335,7 +402,9 @@ R_{10}
 1.64067&lt;S&lt;1.64977.
 </me></p>
 
-  <p>The first ten terms give limited decimal accuracy, but the remainder estimate specifies an interval containing the true sum.</p>
+  <p>The interval has length about <m>0.009</m>, so its midpoint, <m>1.6452</m>, is within
+<m>0.005</m> of the true sum.  The partial sum <m>S_{10}\approx1.5498</m> alone is off by about
+<m>0.1</m>: the tail estimate recovers most of what the first ten terms miss.</p>
     </example>
 
   <paragraphs>
@@ -361,23 +430,108 @@ R_{10}
 
   <p>Taking <m>1001</m> terms is enough.</p>
 
-  <p>This is not the most efficient way to approximate the sum, but it is reliable.  Later,
-series with faster convergence will give much better approximations with far fewer terms.</p>
+  <p>Using both bounds saves most of this work.  The interval
+<m>S_n+\frac1{n+1}\le S\le S_n+\frac1n</m> has length <m>\frac1{n(n+1)}</m>, so its midpoint is within
+<m>\frac1{2n(n+1)}</m> of <m>S</m>.  For <m>n=22</m> this is <m>\frac1{1012}&lt;0.001</m>.  Twenty-two
+terms and a correction do the work of a thousand and one terms.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-15-4-integral-remainder">
-        <title>Why can the integral test estimate the leftover tail?</title>
+        <title>Five terms of <m>\sum\frac1{k^3}</m></title>
         <statement>
           <p>
-            For a convergent positive series, the Integral Test also bounds the remainder after a partial sum. In your own words, why is the leftover infinite tail comparable to leftover area, and why does that give a stopping rule rather than just a yes-or-no verdict?
+            The first five terms of <m>S=\displaystyle\sum_{k=1}^\infty\frac1{k^3}</m> add up to <m>S_5\approx1.185662</m>. Use the integral bounds on the remainder to find an interval that contains <m>S</m>. How long is it, and what is the largest possible error of its midpoint?
           </p>
         </statement>
         <hint>
           <p>
-            After <m>n</m> terms, the remaining rectangles still sit near the remaining curve. Controlling leftover area controls leftover sum.
+            The remainder <m>S-S_5</m> lies between two integrals of <m>x^{-3}</m> to infinity. One starts at <m>x=6</m> and the other at <m>x=5</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Evaluate <m>\int_n^\infty x^{-3}\,dx</m> for a general <m>n</m>, then substitute. Add <m>S_5</m> to both bounds to trap <m>S</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The midpoint misses <m>S</m> by at most half of the length. Check: the length equals <m>\int_5^6x^{-3}\,dx</m>, so it is less than <m>\frac1{5^3}</m>.
           </p>
         </hint>
       </exercise>
+
+  <aside xml:id="aside-15-4-two-random-numbers">
+    <title>Two random numbers and <m>\pi</m></title>
+    <p>
+      The ten-term example above places the sum of <m>\frac1{k^2}</m> between <m>1.64067</m> and <m>1.64977</m>. A famous number lies in that interval. In 1734 Leonhard Euler found the exact value of a sum that had resisted mathematicians for more than eighty years:
+    </p>
+    <p><me>\sum_{k=1}^\infty\frac1{k^2}=\frac{\pi^2}6=1.644934\ldots.</me></p>
+    <p>
+      The same sum answers a question about whole numbers. Pick two at random. What is the chance <m>P</m> that they share no factor larger than <m>1</m>?
+    </p>
+    <p>
+      Sort all pairs by their greatest common divisor <m>d</m>. One number in every <m>d</m> is a multiple of <m>d</m>, so both numbers are multiples of <m>d</m> with chance <m>\frac1{d^2}</m>. For <m>d</m> to be the greatest common divisor, the two quotients must also share no factor, which has chance <m>P</m> again. So the greatest common divisor equals <m>d</m> with chance <m>\frac P{d^2}</m>. Every pair has exactly one greatest common divisor, so these chances add up to <m>1</m>:
+    </p>
+    <p><me>P\left(1+\frac1{2^2}+\frac1{3^2}+\frac1{4^2}+\cdots\right)=1,\qquad P=\frac6{\pi^2}\approx0.608.</me></p>
+    <p>
+      (The argument becomes precise when the numbers are drawn from <m>1</m> to <m>N</m> and <m>N\to\infty</m>.) Among the <m>100</m> pairs with both numbers from <m>1</m> to <m>10</m>, exactly <m>63</m> have no common factor. Collect many pairs of house numbers, count the pairs that share no factor, and you have a rough experiment that measures <m>\pi</m>.
+    </p>
+  </aside>
+
+  <aside xml:id="aside-15-4-euler-constant">
+    <title>A constant hiding between a sum and an integral</title>
+    <p>
+      The harmonic sum <m>H_n=1+\frac12+\cdots+\frac1n</m> and the integral <m>\int_1^{n+1}\frac{dx}x=\ln(n+1)</m> both grow without bound. What happens to the gap between them?
+    </p>
+    <image width="75%">
+      <description><p>The curve y equals 1 over x under a staircase of five rectangles of heights 1, one half, one third, one fourth, and one fifth on the intervals from 1 to 6. The five slivers between the staircase and the curve are shaded blue. Copies of the slivers, moved left into the unit square between 0 and 1, stack without overlapping.</p></description>
+      <latex-image>
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\textwidth,
+    height=0.50\textwidth,
+    xmin=0, xmax=6.4,
+    ymin=0, ymax=1.15,
+    axis lines=left,
+    xlabel={\(x\)},
+    ylabel={\(y\)},
+    xtick={0,1,2,3,4,5,6},
+    ytick={0,0.5,1},
+]
+\draw[fill=gray!12, draw=gray!60] (axis cs:1,0) rectangle (axis cs:2,1);
+\draw[fill=gray!12, draw=gray!60] (axis cs:2,0) rectangle (axis cs:3,0.5);
+\draw[fill=gray!12, draw=gray!60] (axis cs:3,0) rectangle (axis cs:4,0.3333);
+\draw[fill=gray!12, draw=gray!60] (axis cs:4,0) rectangle (axis cs:5,0.25);
+\draw[fill=gray!12, draw=gray!60] (axis cs:5,0) rectangle (axis cs:6,0.2);
+\addplot[draw=NavyBlue, fill=NavyBlue!40, domain=1:2, samples=30] {1/x} -- (axis cs:2,1) -- (axis cs:1,1) -- cycle;
+\addplot[draw=NavyBlue, fill=NavyBlue!40, domain=2:3, samples=30] {1/x} -- (axis cs:3,0.5) -- (axis cs:2,0.5) -- cycle;
+\addplot[draw=NavyBlue, fill=NavyBlue!40, domain=3:4, samples=30] {1/x} -- (axis cs:4,0.3333) -- (axis cs:3,0.3333) -- cycle;
+\addplot[draw=NavyBlue, fill=NavyBlue!40, domain=4:5, samples=30] {1/x} -- (axis cs:5,0.25) -- (axis cs:4,0.25) -- cycle;
+\addplot[draw=NavyBlue, fill=NavyBlue!40, domain=5:6, samples=30] {1/x} -- (axis cs:6,0.2) -- (axis cs:5,0.2) -- cycle;
+\addplot[draw=NavyBlue, fill=NavyBlue!40, domain=0:1, samples=30] {1/(x+1)} -- (axis cs:1,1) -- (axis cs:0,1) -- cycle;
+\addplot[draw=NavyBlue, fill=NavyBlue!40, domain=0:1, samples=30] {1/(x+2)} -- (axis cs:1,0.5) -- (axis cs:0,0.5) -- cycle;
+\addplot[draw=NavyBlue, fill=NavyBlue!40, domain=0:1, samples=30] {1/(x+3)} -- (axis cs:1,0.3333) -- (axis cs:0,0.3333) -- cycle;
+\addplot[draw=NavyBlue, fill=NavyBlue!40, domain=0:1, samples=30] {1/(x+4)} -- (axis cs:1,0.25) -- (axis cs:0,0.25) -- cycle;
+\addplot[draw=NavyBlue, fill=NavyBlue!40, domain=0:1, samples=30] {1/(x+5)} -- (axis cs:1,0.2) -- (axis cs:0,0.2) -- cycle;
+\addplot[very thick, domain=1:6.2, samples=120] {1/x};
+\node[anchor=west] at (axis cs:4.3,0.42) {\(y=1/x\)};
+\draw[-&gt;, thick, BrickRed] (axis cs:2.45,0.72) -- (axis cs:1.05,0.72);
+\node[anchor=west, BrickRed] at (axis cs:2.5,0.72) {slide every sliver left};
+\end{axis}
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      The gap is the total area of the slivers between the staircase and the curve. Slide them all to the left, into the unit square. Sliver number <m>k</m> lies between the heights <m>\frac1{k+1}</m> and <m>\frac1k</m>, so the slivers never overlap, and their total area is less than <m>1</m>. The gap increases with <m>n</m> and has a ceiling, so it converges to a number called <m>\gamma</m> (gamma), Euler's constant:
+    </p>
+    <p><me>\gamma=\lim_{n\to\infty}\left(H_n-\ln(n+1)\right)=0.5772\ldots.</me></p>
+    <p>
+      The curve <m>y=\frac1x</m> bends upward and stays below its chords, so each sliver fills more than half of its box. The boxes fill the square exactly, and therefore <m>\frac12&lt;\gamma&lt;1</m>.
+    </p>
+    <p>
+      The limit turns an enormous sum into one line of arithmetic: the first million terms of the harmonic series add up to about <m>\ln(10^6)+0.5772\approx14.3927</m>. Billions of digits of <m>\gamma</m> have been computed, and still nobody knows whether <m>\gamma</m> is a rational number.
+    </p>
+  </aside>
 
   </subsection>
 
@@ -424,21 +578,31 @@ eventually controlled by the partial sums of <m>b_k</m>, plus a finite starting 
 
 
   <exercise xml:id="checkpoint-15-4-positive-principle">
-        <title>Why do nonnegative terms leave only two possibilities?</title>
+        <title>A ceiling for the partial sums</title>
         <statement>
           <p>
-            For a series with <m>a_k\ge 0</m>, the partial sums are increasing. In your own words, why does that force the series either to converge or to diverge to infinity, and why is there no room for oscillation?
+            Let <m>S_n=\displaystyle\sum_{k=1}^n\frac1{2^k+k}</m>. Show that <m>S_n&lt;1</m> for every <m>n</m>. Why does this prove that the series converges? Would the same bound prove convergence if some of the terms were negative?
           </p>
         </statement>
         <hint>
           <p>
-            An increasing sequence either is trapped by a ceiling or keeps rising. Cancellation is what would have allowed bouncing, and there is none.
+            Compare each term with <m>\frac1{2^k}</m>. Which of the two denominators is larger?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Add the comparison terms from <m>k=1</m> to <m>k=n</m>. How far below <m>1</m> does this finite geometric sum stay?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Positive terms move <m>S_n</m> in one direction only. Which theorem uses this together with a ceiling? For the last question, follow the totals of a series whose terms repeat <m>-1,\ 1</m>.
           </p>
         </hint>
       </exercise>
 
   <example xml:id="ex-sec-15-4-positive-series-tests-8">
-    <title>comparison with <m>1/k^2</m></title>
+    <title>A larger denominator than <m>k^2</m></title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac1{k^2+5}</me></p>
@@ -465,7 +629,7 @@ eventually controlled by the partial sums of <m>b_k</m>, plus a finite starting 
     </example>
 
   <example xml:id="ex-sec-15-4-positive-series-tests-9">
-    <title>comparison with the harmonic series</title>
+    <title>Larger, term by term, than the harmonic series</title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac1{\sqrt{k}}</me></p>
@@ -496,7 +660,7 @@ eventually controlled by the partial sums of <m>b_k</m>, plus a finite starting 
     </example>
 
   <example xml:id="ex-sec-15-4-positive-series-tests-10">
-    <title>bounding a messy numerator</title>
+    <title>A numerator that wobbles between <m>2</m> and <m>4</m></title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac{3+\sin k}{k^2}</me></p>
@@ -533,8 +697,8 @@ convergent positive series.</p>
   <subsection xml:id="subsec-limit-comparison-test">
     <title>Limit comparison</title>
 
-  <p>Direct comparison requires an inequality.  Sometimes the right comparison is visible,
-but the inequality is awkward.</p>
+  <p>Direct comparison requires an inequality.  Sometimes the right comparison series is
+visible while the inequality is awkward to prove.</p>
 
   <p>For large <m>k</m>, the expression</p>
 
@@ -586,7 +750,7 @@ to have the same convergence behavior.</p>
   </paragraphs>
 
   <example xml:id="ex-sec-15-4-positive-series-tests-12">
-    <title>behaves like <m>1/k</m></title>
+    <title>A quotient that behaves like <m>\frac3k</m></title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac{3k+1}{k^2+5k}</me></p>
@@ -631,7 +795,7 @@ to have the same convergence behavior.</p>
     </example>
 
   <example xml:id="ex-sec-15-4-positive-series-tests-13">
-    <title>behaves like <m>1/k^2</m></title>
+    <title>A quotient that behaves like <m>\frac5{k^2}</m></title>
     <p>Determine whether</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac{5k^2+1}{k^4+k}</me></p>
@@ -690,14 +854,69 @@ to have the same convergence behavior.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-15-4-comparison-habit">
-        <title>Why is comparison the central habit for positive series?</title>
+        <title>Which argument about <m>\sum\frac1{k+5}</m> is valid?</title>
         <statement>
           <p>
-            Direct comparison uses an inequality. Limit comparison uses a finite positive ratio of leading behaviors. In your own words, why can a known convergent series pull a smaller positive series along with it, and why do two series that look alike for large <m>k</m> share the same fate?
+            Four students study <m>\displaystyle\sum_{k=1}^\infty\frac1{k+5}</m>. Who gives a valid argument?
           </p>
         </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p>The ratio of <m>\frac1{k+5}</m> to <m>\frac1k</m> tends to <m>1</m>, and <m>\sum\frac1k</m> diverges, so the series diverges.</p></statement>
+            <feedback><p>Yes. This is limit comparison: the terms are positive, and the limit of the ratio is positive and finite.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\frac1{k+5}&lt;\frac1k</m>, and <m>\sum\frac1k</m> diverges, so the series diverges.</p></statement>
+            <feedback><p>The conclusion is true and the reason fails. The same words would prove that <m>\sum\frac1{k^2}</m> diverges. Being smaller than a divergent series settles nothing.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\frac1{k+5}&lt;\frac1k</m>, so the terms are smaller than those of a known series, and the series converges.</p></statement>
+            <feedback><p>To prove convergence, the larger series must converge. The harmonic series diverges.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\frac1{k+5}\to0</m>, so the series converges.</p></statement>
+            <feedback><p>Terms that tend to zero are necessary for convergence. The harmonic series shows that they are not sufficient.</p></feedback>
+          </choice>
+        </choices>
         <hint>
-          <p>For nonnegative terms, convergence is equivalent to bounded partial sums. Comparison establishes boundedness, and a finite positive limit ratio makes the two positive tails comparable in both directions.</p>
+          <p>
+            Direct comparison proves something in two situations only. For each inequality, ask whether the larger series converges or the smaller series diverges.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Test each form of argument on <m>\sum\frac1{k^2}</m> and on <m>\sum\frac1k</m>, where you know the outcome. A valid argument leads to a true verdict every time.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Find the true behavior by writing out the first terms of <m>\sum\frac1{k+5}</m>. Which known series is it, with a few terms missing?
+          </p>
+        </hint>
+      </exercise>
+
+  <exercise xml:id="checkpoint-15-4-leading-powers">
+        <title>Read the leading powers</title>
+        <statement>
+          <p>
+            Find the comparison series <m>\sum\frac1{k^p}</m> for each series, compute the limit of the ratio, and decide whether the series converges. You may use the <m>p</m>-series rule from the next subsection: <m>\sum\frac1{k^p}</m> converges exactly when <m>p&gt;1</m>.
+          </p>
+          <p><me>\text{(a)}\ \sum_{k=1}^\infty\frac{\sqrt k}{k^2+3}\qquad\qquad\text{(b)}\ \sum_{k=1}^\infty\frac{2k+1}{\sqrt{k^4+1}}</me></p>
+        </statement>
+        <hint>
+          <p>
+            For large <m>k</m>, keep the largest power in each numerator and denominator. Under a root, take the root of that power.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Reduce each quotient to a constant times a single power of <m>k</m>, and read off <m>p</m>. The constant returns as the limit of the ratio.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Compute each ratio limit by dividing the numerator and the denominator by the same power of <m>k</m>. Check it with <m>k=1000</m>. It must be finite and positive before you copy a verdict.
+          </p>
         </hint>
       </exercise>
 
@@ -733,13 +952,13 @@ to have the same convergence behavior.</p>
   </note>
 
   <paragraphs>
-    <title>Proof for <m>p&gt;0</m></title>
+    <title>Proof</title>
 
-  <p>Use</p>
+  <p>Suppose first that <m>p&gt;0</m>.  Use</p>
 
   <p><me>f(x)=\frac1{x^p}.</me></p>
 
-  <p>This function is continuous, positive, and decreasing on <m>[1,\infty)</m> when <m>p&gt;0</m>.</p>
+  <p>This function is continuous, positive, and decreasing on <m>[1,\infty)</m>.</p>
 
   <p>For <m>p\neq1</m>,</p>
 
@@ -780,23 +999,8 @@ to have the same convergence behavior.</p>
   <p>do not approach zero.  The series diverges by the term test.</p>
   </paragraphs>
 
-
-  <exercise xml:id="checkpoint-15-4-p-series-boundary">
-        <title>Why is <m>p=1</m> the boundary for <m>p</m>-series?</title>
-        <statement>
-          <p>
-            The series <m>\sum 1/k^p</m> converges when <m>p&gt;1</m> and diverges when <m>p\le 1</m>. In your own words, why is the harmonic series the dividing line, and why can a series with <m>p</m> just above <m>1</m> converge very slowly while one just below <m>1</m> diverges very slowly?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            The Integral Test reduces the question to the area under <m>1/x^p</m>. That area is finite precisely when the exponent is large enough to beat the harmonic case.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-15-4-positive-series-tests-16">
-    <title>Examples</title>
+    <title>Four exponents, four verdicts</title>
     <p>The series</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac1{k^{3/2}}</me></p>
@@ -819,17 +1023,92 @@ to have the same convergence behavior.</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac1{k^{1.01}}</me></p>
 
-  <p>converges, but very slowly.  The exponent is greater than <m>1</m>, but only barely.</p>
+  <p>converges very slowly, since the exponent exceeds <m>1</m> by only <m>0.01</m>.</p>
 
   <p>The series</p>
 
   <p><me>\sum_{k=1}^{\infty}\frac1{k^{0.99}}</me></p>
 
-  <p>diverges, but very slowly.  The exponent is less than <m>1</m>, but only barely.</p>
+  <p>diverges very slowly, since the exponent falls short of <m>1</m> by only <m>0.01</m>.</p>
 
-  <p>The line <m>p=1</m> is the boundary.</p>
+  <p>The value <m>p=1</m> is the boundary, and it belongs to the divergent side.</p>
 
   </example>
+
+  <exercise xml:id="checkpoint-15-4-p-series-boundary">
+        <title>Patience near the boundary</title>
+        <introduction>
+          <p>
+            After <m>10000</m> terms, the partial sums of <m>\sum\frac1{k^{1.01}}</m> and <m>\sum\frac1{k^{0.99}}</m> are about <m>9.38</m> and <m>10.22</m>. The integral test tells what lies ahead.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Evaluate <m>\displaystyle\int_1^\infty\frac{dx}{x^{1.01}}</m>, and use it to trap the sum of <m>\displaystyle\sum_{k=1}^\infty\frac1{k^{1.01}}</m> between two integers.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Write the integrand as <m>x^{-1.01}</m> and apply the power rule. The antiderivative has a small negative exponent.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Evaluate the antiderivative at both ends. What does it tend to at infinity, and what is its value at <m>x=1</m>?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The sum lies between the integral and the integral plus the first term. Check that both of your integers exceed the total after <m>10000</m> terms.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              How many terms make the remainder bound <m>\displaystyle\int_n^\infty\frac{dx}{x^{1.01}}=100\,n^{-0.01}</m> equal to <m>1</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Set the bound equal to <m>1</m> and isolate the power of <m>n</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              An exponent of <m>0.01</m> is a hundredth root. Which power undoes it?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check by substitution: <m>100\,n^{-0.01}</m> must give <m>1</m>. Then count the digits of your <m>n</m> and ask whether a computer could add that many terms.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              For the exponent <m>0.99</m>, show that the partial sums satisfy <m>S_n\ge100\left((n+1)^{0.01}-1\right)</m>. What does this prove?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The terms are values of <m>f(x)=x^{-0.99}</m>, which is positive and decreasing. Draw rectangles of height <m>f(k)</m> over the intervals <m>[k,k+1]</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The rectangles cover the region under the curve from <m>1</m> to <m>n+1</m>. Compute that area with the power rule.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check the inequality at <m>n=10000</m> against the total <m>10.22</m>. Then let <m>n\to\infty</m>: what does a small positive exponent do to a growing base?
+            </p>
+          </hint>
+        </task>
+      </exercise>
   <note xml:id="note-sec-15-4-positive-series-tests-127">
     <title>What to remember</title>
       <p>For positive series, comparison is the central habit.</p>
@@ -844,11 +1123,12 @@ to have the same convergence behavior.</p>
 sticks.</p>
   </note>
 
-  <p>Positive series are now under partial control.  But many important series alternate signs:</p>
+  <p>These tests handle a large supply of positive series.  Many important series alternate
+signs:</p>
 
   <p><me>1-\frac12+\frac13-\frac14+\frac15-\cdots.</me></p>
 
-  <p>The positive series diverges. The next section shows how alternating signs change its convergence behavior.</p>
+  <p>With all signs positive, this is the divergent harmonic series. The next section shows how alternating signs change its behavior.</p>
     </subsection>
 
 

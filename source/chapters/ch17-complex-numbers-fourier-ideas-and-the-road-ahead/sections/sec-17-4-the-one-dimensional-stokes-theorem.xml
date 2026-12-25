@@ -1,19 +1,18 @@
 <section xml:id="sec-17-4-the-one-dimensional-stokes-theorem">
   <title>The one-dimensional Stokes theorem</title>
 
-  <introduction><p>The Fundamental Theorem writes an integral of a derivative as a signed endpoint sum:</p><p><me>\int_a^b F\prime(x)\,dx=F(b)-F(a).</me></p><p>This is the one-dimensional case of a boundary identity. We will define the oriented boundary of an interval and use differential notation to express the identity.</p></introduction><subsection xml:id="subsec-boundary-of-interval">
+  <introduction><p>The Fundamental Theorem writes an integral of a derivative as a signed endpoint sum:</p><p><me>\int_a^b F'(x)\,dx=F(b)-F(a).</me></p><p>This is the one-dimensional case of a boundary identity. The oriented intervals and differentials of <xref ref="sec-9-5-differential-notation-and-oriented-length"/> let us state it in a form that survives the step to curves, surfaces, and solids.</p></introduction><subsection xml:id="subsec-boundary-of-interval">
     <title>Boundary of an interval</title>
 
-  <p>An interval is not just a set of points.  When we write</p>
+  <p>An interval in an integral has a direction.  When we write</p>
 
   <p><me>\int_a^b f(x)\,dx,</me></p>
 
-  <p>we are traveling from <m>a</m> to <m>b</m>.  The direction matters.  Reversing the direction
-changes the sign:</p>
+  <p>we travel from <m>a</m> to <m>b</m>.  Reversing the direction changes the sign:</p>
 
   <p><me>\int_b^a f(x)\,dx=-\int_a^b f(x)\,dx.</me></p>
 
-  <p>So the oriented interval from <m>a</m> to <m>b</m> has an oriented boundary.</p>
+  <p>So the oriented interval from <m>a</m> to <m>b</m> has an oriented boundary:</p>
 
   <p><me>
 \partial[a,b]=\{b\}-\{a\}.
@@ -28,7 +27,7 @@ changes the sign:</p>
   <figure xml:id="fig-oriented-interval-boundary">
     <caption>The boundary of an oriented interval is its ending point minus its starting point.</caption>
     <image width="75%">
-      <description><p>The boundary of an oriented interval is its ending point minus its starting point.</p></description><latex-image>
+      <description><p>A number line with an arrow running from a to b. The point a carries a minus sign and the point b carries a plus sign. Below is the formula boundary of [a,b] equals {b} minus {a}.</p></description><latex-image>
 \begin{tikzpicture}[scale=1.1, every node/.style={font=\small}]
   \draw[-&gt;, thick] (-0.4,0) -- (6.4,0);
   \draw[very thick, -&gt;] (1,0) -- (5,0);
@@ -49,7 +48,7 @@ changes the sign:</p>
     </image>
   </figure>
 
-  <p>This sign convention is not decoration.  It is what makes intervals add correctly.</p>
+  <p>This sign convention makes intervals add correctly.</p>
 
   <p>Suppose</p>
 
@@ -82,7 +81,7 @@ changes the sign:</p>
   <figure xml:id="fig-boundary-cancellation">
     <caption>Splitting an interval creates an artificial boundary at <m>c</m>, but the two signs at <m>c</m> cancel.</caption>
     <image width="75%">
-      <description><p>Splitting an interval creates an artificial boundary at <m>c</m>, but the two signs at <m>c</m> cancel.</p></description><latex-image>
+      <description><p>Two arrows laid end to end on a number line, the first from a to c and the second from c to b. The point a has a minus sign, the point b has a plus sign, and the shared point c has both a plus and a minus.</p></description><latex-image>
 \begin{tikzpicture}[scale=1.05, every node/.style={font=\small}]
   \draw[-&gt;, thick] (-0.4,0) -- (7.0,0);
 
@@ -125,18 +124,32 @@ F(b)-F(a).</me></p>
 
   <p>All the interior values cancel.  The boundary values survive.</p>
 
-  <p>The Fundamental Theorem is the limiting version of this telescoping idea.</p>
+  <p>The Fundamental Theorem is the limiting version of this telescoping idea.  The mean value theorem makes the link.  If <m>F</m> is differentiable on <m>[a,b]</m>, then inside each short interval there is a point <m>c_j</m> with</p>
+
+  <p><me>F(x_j)-F(x_{j-1})=F'(c_j)(x_j-x_{j-1}).</me></p>
+
+  <p>The telescoping sum is therefore a Riemann sum for <m>F'</m>, and its value is <m>F(b)-F(a)</m> for every partition.  When <m>F'</m> is continuous, these Riemann sums converge to <m>\int_a^bF'(x)\,dx</m> as the intervals shrink.  A quantity that equals <m>F(b)-F(a)</m> at every stage has that limit.</p>
 
   <exercise xml:id="checkpoint-17-4-signed-boundary">
-        <title>Why is the boundary of an interval two signed endpoints?</title>
+        <title>There and part of the way back</title>
         <statement>
           <p>
-            The oriented interval from <m>a</m> to <m>b</m> has boundary <m>\{b\}-\{a\}</m>. In your own words, why does direction matter, and why do those opposite signs make split intervals add correctly?
+            A walker on the number line goes from <m>2</m> to <m>5</m>, from <m>5</m> to <m>9</m>, and then back from <m>9</m> to <m>4</m>. Add the three signed boundaries <m>\partial[2,5]+\partial[5,9]+\partial[9,4]</m> and simplify. Then check your answer with <m>F(x)=x^2</m>: compute the change in <m>F</m> along each leg and the total change.
           </p>
         </statement>
         <hint>
           <p>
-            Traveling from <m>a</m> to <m>b</m> arrives at <m>b</m> and leaves <m>a</m>. If you split at an interior point, the extra interior endpoint is counted plus and then minus, so it cancels.
+            Write each boundary as the ending point minus the starting point. This rule also covers the leg that runs to the left.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Add the three expressions and collect the terms for each point. A point that appears with both signs cancels.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For the check, compute <m>F(\text{end})-F(\text{start})</m> on each leg. The total should equal <m>F</m> evaluated on your simplified boundary, signs included.
           </p>
         </hint>
       </exercise>
@@ -144,7 +157,7 @@ F(b)-F(a).</me></p>
   </subsection>
 
   <subsection xml:id="subsec-ftc-endpoint-formula">
-    <title><m>\int_a^b F'(x)\,dx=F(b)-F(a)</m></title>
+    <title>The endpoint formula <m>\int_a^b F'(x)\,dx=F(b)-F(a)</m></title>
 
   <p>Let <m>F</m> be differentiable on <m>[a,b]</m>, with <m>F'</m> continuous.  Then the Fundamental
 Theorem gives</p>
@@ -167,16 +180,16 @@ Theorem gives</p>
 \int_{\partial[a,b]} F.
 </me></p>
 
-  <p>The notation on the right is only a compact way to say</p>
+  <p>The notation on the right means the signed sum of values of <m>F</m> at the two boundary points:</p>
 
   <p><me>\int_{\partial[a,b]} F
 =
 F(b)-F(a).</me></p>
 
-  <p>It is not a new kind of ordinary integral yet.  It is boundary bookkeeping.</p>
+  <p>For a boundary made of points, integration is addition: each point contributes the value of <m>F</m> there with its sign.</p>
 
   <example xml:id="ex-sec-17-4-the-one-dimensional-stokes-theorem-1">
-    <title>Example</title>
+    <title>The integral of <m>3x^2</m> from two boundary values</title>
     <p>Let</p>
 
   <p><me>F(x)=x^3.</me></p>
@@ -200,7 +213,7 @@ values of <m>F</m>.</p>
     </example>
 
   <example xml:id="ex-sec-17-4-the-one-dimensional-stokes-theorem-2">
-    <title>reversing the orientation</title>
+    <title>Reversing the orientation</title>
     <p>Again let</p>
 
   <p><me>F(x)=x^3.</me></p>
@@ -219,11 +232,11 @@ F(1)-F(3)
 
   <p><me>\partial[3,1]=\{1\}-\{3\}.</me></p>
 
-  <p>So the sign changes exactly as it should.</p>
+  <p>The boundary changed sign, and so did the integral.</p>
     </example>
 
   <paragraphs>
-    <title>Warning: jumps are not ordinary derivatives</title>
+    <title>A jump is invisible to the derivative</title>
 
   <p>The theorem requires <m>F</m> to be differentiable on the interval.  If <m>F</m> jumps, the
 ordinary derivative does not capture the jump.</p>
@@ -240,32 +253,93 @@ ordinary derivative does not capture the jump.</p>
 
   <p><me>H(1)-H(-1)=1-0=1.</me></p>
 
-  <p>But <m>H</m> is not differentiable at <m>0</m>.  Away from <m>0</m>, it is constant, so its derivative
-is <m>0</m> where the derivative exists.</p>
+  <p>The function <m>H</m> is not differentiable at <m>0</m>.  Away from <m>0</m> it is constant, so its derivative
+is <m>0</m> wherever the derivative exists.</p>
 
-  <p>If we tried to integrate the ordinary derivative away from the jump, we would get</p>
+  <p>Integrating these derivative values over <m>[-1,1]</m> gives</p>
 
   <p><me>0,</me></p>
 
-  <p>not <m>1</m>.</p>
+  <p>while the endpoint change is <m>1</m>.</p>
 
-  <p>The missing change is concentrated at the jump.  Ordinary single-variable calculus does
-not represent that jump as an ordinary derivative.  This is why the differentiability
-hypothesis matters.</p>
+  <p>The missing change is concentrated at the jump, where <m>H</m> has no derivative.  The proof above shows which step fails: on the short interval that contains <m>0</m>, the mean value theorem does not apply to <m>H</m>.</p>
 
-  <p><m>\int_a^b F\prime=F(b)-F(a)</m> requires the theorem's differentiability and integrability conditions. A jump in <m>F</m> is not included in an ordinary derivative integral.</p>
+  <p>When a function has jumps, split the interval at them.  The total change is the integral of the derivative over the pieces plus the sum of the jumps.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-17-4-ftc-as-boundary">
-        <title>Why is the Fundamental Theorem a boundary theorem?</title>
+        <title>An endpoint difference with the wrong sign</title>
+        <introduction>
+          <p>
+            Let <m>G(x)=\arctan\frac1x</m> for <m>x\ne0</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Show that <m>G'(x)=-\dfrac{1}{1+x^2}</m> for <m>x\ne0</m>. Compute <m>G(1)-G(-1)</m> and <m>\displaystyle\int_{-1}^{1}-\frac{1}{1+x^2}\,dx</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Apply the chain rule to <m>\arctan u</m> with <m>u=\frac1x</m>. Clear the fraction inside the fraction by multiplying numerator and denominator by <m>x^2</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The values <m>G(1)</m> and <m>G(-1)</m> are arctangents of familiar numbers, and the arctangent is an odd function.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For the integral, take <m>-\arctan x</m> as an antiderivative on the whole interval. The integrand has one sign, so check the sign of your result against it.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              The two numbers differ by <m>\pi</m>. Find this <m>\pi</m> on the graph of <m>G</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Look at the one point of <m>[-1,1]</m> where <m>G</m> is undefined.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compute the limits of <m>G</m> at that point from the left and from the right. First decide what <m>\frac1x</m> does on each side.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Walk along the graph from <m>-1</m> to <m>1</m>. Add the change recorded by the derivative to the change at the break, and compare with <m>G(1)-G(-1)</m>.
+            </p>
+          </hint>
+        </task>
+      </exercise>
+
+  <exercise xml:id="checkpoint-17-4-exact-riemann-sum">
+        <title>A Riemann sum with no error</title>
         <statement>
           <p>
-            The identity <m>\int_a^b F'(x)\,dx=F(b)-F(a)</m> says that what accumulates inside is measured by the signed boundary. In your own words, why is that a geometric reading rather than only an antiderivative rule, and why do hidden jumps refuse to be ordinary derivatives?
+            Partition <m>[1,7]</m> by the points <m>1,2,4,7</m>. Compute the midpoint sum for <m>\int_1^7 2x\,dx</m> on this uneven partition and compare it with the integral. Then show algebraically why the midpoint sum for <m>2x</m> is exact on every partition.
           </p>
         </statement>
         <hint>
           <p>
-            The interior contributions telescope, leaving only the ending value minus the starting value. A jump is not produced by a continuous derivative, so the theorem’s hypotheses are part of the geometry.
+            Each term is the value of <m>2x</m> at the midpoint of a subinterval, times the length of that subinterval. The three lengths differ.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Evaluate the integral with the antiderivative <m>x^2</m>. The midpoint sum should give the same number.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            On a general subinterval from <m>p</m> to <m>q</m>, multiply <m>2\cdot\frac{p+q}{2}</m> by <m>q-p</m> and expand. Then add over all subintervals and watch the endpoints.
           </p>
         </hint>
       </exercise>
@@ -274,8 +348,6 @@ hypothesis matters.</p>
 
   <subsection xml:id="subsec-ftc-as-boundary-theorem">
     <title>The FTC as a boundary theorem</title>
-
-  <p>The differential notation makes the boundary pattern clearer.</p>
 
   <p>For a differentiable function <m>F</m>, define</p>
 
@@ -316,15 +388,15 @@ small change in <m>F</m> predicted by the derivative:</p>
     </statement>
   </theorem>
 
-  <p>The theorem has the same structure as the finite telescoping sum:</p>
+  <p>The theorem is the Fundamental Theorem in new notation, and it has the same structure as the finite telescoping sum:</p>
 
   <p><me>\sum_{j=1}^{n}\bigl(F(x_j)-F(x_{j-1})\bigr)=F(b)-F(a).</me></p>
 
-  <p>The integral version replaces finite changes by infinitely many small changes:</p>
+  <p>In the integral, the finite change <m>F(x_j)-F(x_{j-1})</m> is replaced by the differential</p>
 
   <p><me>dF=F'(x)\,dx.</me></p>
 
-  <p>Then the interior cancellations become continuous.  Only the boundary remains.</p>
+  <p>The interior values cancel at every stage of the limit, and the boundary values remain.</p>
 
   <paragraphs>
     <title>Exact integrands</title>
@@ -339,25 +411,11 @@ small change in <m>F</m> predicted by the derivative:</p>
 
   <p><me>\int_a^b dF=F(b)-F(a).</me></p>
 
-  <p>This is exactly what an antiderivative does.  Finding an antiderivative is finding a
-function <m>F</m> whose differential is the integrand.</p>
+  <p>To find an antiderivative is to find a function <m>F</m> whose differential is the integrand.</p>
   </paragraphs>
 
-
-  <exercise xml:id="checkpoint-17-4-exact-means-boundary">
-        <title>What does it mean for an integrand to be exact?</title>
-        <statement>
-          <p>An exact differential has the form <m>dF=F\prime(x)\,dx</m>. Explain why its integral reduces to a signed endpoint difference and how finding an antiderivative identifies such a differential.</p>
-        </statement>
-        <hint>
-          <p>
-            If every small piece is a change in <m>F</m>, adding the pieces is telescoping. Only the two ends survive, which is exactly what an antiderivative computes.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-17-4-the-one-dimensional-stokes-theorem-5">
-    <title>Example</title>
+    <title>Two exact integrands</title>
     <p>The integrand</p>
 
   <p><me>2x\,dx</me></p>
@@ -387,9 +445,10 @@ b^2-a^2.</me></p>
   <p><me>\int_a^b \cos x\,dx
 =
 \sin b-\sin a.</me></p>
+    </example>
 
-  <p>In one-variable calculus, every continuous integrand <m>f(x)\,dx</m> has an antiderivative
-locally, because we can define an accumulation function</p>
+  <p>In one-variable calculus, every continuous integrand <m>f(x)\,dx</m> on an interval is exact,
+because we can define an accumulation function</p>
 
   <p><me>A(x)=\int_a^x f(t)\,dt.</me></p>
 
@@ -397,9 +456,31 @@ locally, because we can define an accumulation function</p>
 
   <p><me>dA=f(x)\,dx.</me></p>
 
-  <p>In higher dimensions, this becomes a real question: not every integrand is exact.  That
-is one reason the boundary viewpoint becomes powerful.</p>
-    </example>
+  <p>In the plane, exactness becomes a real question.  The next subsection has an integrand that is exact and one that is not.</p>
+
+  <exercise xml:id="checkpoint-17-4-exact-means-boundary">
+        <title>Exact with a formula, exact without one</title>
+        <statement>
+          <p>
+            Write <m>xe^{x^2}\,dx</m> as <m>dF</m> and evaluate <m>\displaystyle\int_0^1xe^{x^2}\,dx</m>. The integrand <m>e^{x^2}\,dx</m> has no antiderivative that can be written with the elementary functions of this book. Is it exact? Name a function <m>F</m>, or explain why there is none.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Differentiate <m>e^{x^2}</m> and compare the result with the first integrand. A constant factor repairs the difference.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            An integrand <m>f(x)\,dx</m> is exact when some function has derivative <m>f</m>. Does this definition ask for a formula? Reread both parts of the Fundamental Theorem with <m>f(x)=e^{x^2}</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            As a check on the integral, <m>1\le e^{x^2}\le e</m> on <m>[0,1]</m>, so its value lies between <m>\int_0^1x\,dx</m> and <m>e\int_0^1x\,dx</m>.
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-preview-line-integrals-differential-forms">
@@ -409,8 +490,7 @@ is one reason the boundary viewpoint becomes powerful.</p>
 
   <p><me>f(x)\,dx</me></p>
 
-  <p>has been with us since the first integrals.  It means more than “a function times a
-symbol.”  It is an object designed to be accumulated along an oriented interval.</p>
+  <p>has been with us since the first integrals.  Read it as one object, made to be accumulated along an oriented interval.</p>
 
   <p>The <m>dx</m> carries direction.  When the direction reverses, <m>dx</m> reverses:</p>
 
@@ -430,11 +510,9 @@ symbol.”  It is an object designed to be accumulated along an oriented interva
 =
 f(g(u))g'(u)\,du.</me></p>
 
-  <p>This is not symbol pushing.  It is changing the measuring stick.</p>
+  <p>The factor <m>g'(u)</m> converts a step in <m>u</m> into the matching step in <m>x</m>.</p>
 
-  <p>The same habit prepares line integrals.</p>
-
-  <p>In one variable, a path along the line can be written as</p>
+  <p>Line integrals use the same conversion.  In one variable, a path along the line can be written as</p>
 
   <p><me>x=x(t),
 \qquad \alpha\le t\le \beta.</me></p>
@@ -447,7 +525,7 @@ f(g(u))g'(u)\,du.</me></p>
 
   <p><me>\int_{\alpha}^{\beta} f(x(t))x'(t)\,dt.</me></p>
 
-  <p>This is just substitution written as integration along a path.</p>
+  <p>This is substitution, written as integration along a path.  The path may turn around on the way: steps to the left contribute with the opposite sign.</p>
 
   <p>In the plane, a curve has two changing coordinates:</p>
 
@@ -470,10 +548,20 @@ dy=y'(t)\,dt.</me></p>
   <p><me>\int_{\alpha}^{\beta}
 \Bigl(P(x(t),y(t))x'(t)+Q(x(t),y(t))y'(t)\Bigr)\,dt.</me></p>
 
-  <p>This is the next-course analogue of substitution.</p>
+  <p>Every line integral is computed this way, as an ordinary integral in <m>t</m>.</p>
+
+  <example xml:id="ex-17-4-two-roads">
+    <title>Two roads from <m>(0,0)</m> to <m>(1,1)</m></title>
+    <p>Travel first along the line <m>x=t</m>, <m>y=t</m>, and then along the parabola <m>x=t</m>, <m>y=t^2</m>, with <m>0\le t\le1</m> in both cases. Accumulate two integrands along each road.</p>
+    <p>For <m>y\,dx</m>, the line gives <m>\int_0^1t\,dt=\frac12</m> and the parabola gives <m>\int_0^1t^2\,dt=\frac13</m>. The result depends on the road.</p>
+    <p>For <m>y\,dx+x\,dy</m>, the line has <m>dx=dt</m> and <m>dy=dt</m>, and the parabola has <m>dx=dt</m> and <m>dy=2t\,dt</m>:</p>
+    <p><me>\int_0^1(t+t)\,dt=1,\qquad \int_0^1\bigl(t^2+t\cdot2t\bigr)\,dt=\int_0^13t^2\,dt=1.</me></p>
+    <p>The agreement has a reason. By the product rule, <m>y\,dx+x\,dy=d(xy)</m>, so along any road the integral is the change in <m>xy</m>, which is <m>1\cdot1-0\cdot0=1</m>.</p>
+    <p>No function <m>\Phi(x,y)</m> satisfies <m>d\Phi=y\,dx</m>. If one did, both roads would give <m>\Phi(1,1)-\Phi(0,0)</m>, and the first computation shows two different values.</p>
+  </example>
 
   <note xml:id="note-sec-17-4-the-one-dimensional-stokes-theorem-66">
-    <title>Preview</title>
+    <title>Differential forms and potential functions</title>
       <p>A one-dimensional integrand <m>f(x)\,dx</m> is the simplest example of a differential
 form.</p>
       <p>A plane integrand</p>
@@ -486,34 +574,127 @@ form.</p>
   </note>
 
   <p>That last formula is the same boundary theorem again.  The interval has become a
-curve.  The endpoints are still the boundary.</p>
+curve, and its boundary is still two signed endpoints.</p>
 
-  <p>Stokes’ theorem in higher dimensions says the same kind of thing in larger geometry:</p>
+  <p>In higher dimensions, a surface is bounded by curves and a solid is bounded by surfaces.  Stokes’ theorem says the same thing about each of them:</p>
 
   <p><em>integral of a derivative over a region = integral of the original object over the boundary.</em></p>
 
-  <p>Single-variable calculus has carried this pattern all along:</p>
+  <p>Our version is the case in which the region is an interval:</p>
 
   <p><me>
 \int_{[a,b]} dF=\int_{\partial[a,b]} F.
 </me></p>
 
-  <p>The next bridge uses the same boundary idea for conservation.  If a quantity inside an
-interval changes, then something must be created inside or must cross the boundary.</p>
+  <p>The next section uses the same boundary idea for conservation.  If a quantity inside an
+interval changes, then something must be created or destroyed inside, or must cross the boundary.</p>
 
   <exercise xml:id="checkpoint-17-4-dx-carries-direction">
-        <title>Why does <m>dx</m> carry direction?</title>
+        <title>A path that turns around</title>
         <statement>
           <p>
-            Reversing limits changes the sign of an integral, and substitution replaces <m>dx</m> by <m>g'(u)\,du</m>. In your own words, why is <m>f(x)\,dx</m> already the simplest differential form, and how does that habit prepare line integrals in the plane?
+            A bead moves along the <m>x</m>-axis with <m>x(t)=4t-t^2</m> for <m>0\le t\le3</m>. Set up <m>\int2x\,dx</m> along this path as an integral in <m>t</m> and evaluate it. Then find the distance the bead travels. Which of the two answers is decided by the starting and ending points alone?
           </p>
         </statement>
         <hint>
           <p>
-            The symbol <m>dx</m> is an oriented measuring stick, not mere decoration. Along a plane curve the same idea produces <m>P\,dx+Q\,dy</m>, with each coordinate contributing its own directed step.
+            Replace <m>x</m> by <m>4t-t^2</m> and <m>dx</m> by <m>x'(t)\,dt</m>. The limits of integration become times.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For the distance, find the moment when <m>x'(t)=0</m>. Compute the positions at the start, at the turn, and at the end, and add the lengths of the two legs.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Imagine a second bead that travels straight from the same start to the same end. Which of the two numbers changes for it?
           </p>
         </hint>
       </exercise>
+
+  <exercise xml:id="checkpoint-17-4-which-is-exact">
+        <title>Which integrand forgets the road?</title>
+        <statement>
+          <p>
+            For one of these integrands, the line integral between two points of the plane is the same along every smooth curve joining them. Which one?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>2xy\,dx+x^2\,dy</m></p></statement>
+            <feedback><p>Yes. The product rule gives <m>d(x^2y)=2xy\,dx+x^2\,dy</m>, so the integral is the change in <m>x^2y</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>y\,dx-x\,dy</m></p></statement>
+            <feedback><p>From <m>(0,0)</m> to <m>(1,1)</m> the line <m>y=x</m> gives <m>0</m> and the parabola <m>y=x^2</m> gives <m>-\frac13</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>x\,dy</m></p></statement>
+            <feedback><p>From <m>(0,0)</m> to <m>(1,1)</m> the line gives <m>\frac12</m> and the parabola gives <m>\int_0^1t\cdot2t\,dt=\frac23</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>y^2\,dx+x^2\,dy</m></p></statement>
+            <feedback><p>From <m>(0,0)</m> to <m>(1,1)</m> the line gives <m>\frac23</m> and the parabola gives <m>\frac15+\frac12=\frac7{10}</m>.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Look for a function <m>\Phi(x,y)</m> whose differential is the integrand, as in <m>d(xy)=y\,dx+x\,dy</m>. Products of powers of <m>x</m> and <m>y</m> are good candidates.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Test an integrand on two roads from <m>(0,0)</m> to <m>(1,1)</m>: the line <m>x=t</m>, <m>y=t</m> and the parabola <m>x=t</m>, <m>y=t^2</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Different values on two roads reject an integrand. Equal values on two roads are only evidence, and a potential function <m>\Phi</m> completes the argument.
+          </p>
+        </hint>
+      </exercise>
+
+  <aside xml:id="aside-17-4-walking-around-a-field">
+    <title>Measuring a field by walking around it</title>
+    <p>
+      In 1854 Jakob Amsler invented a hinged metal arm that measures area. Trace the outline of a region on a map with its pointer, and a small wheel on the arm rolls and slides. Its net rotation tells the area inside, although the pointer visited only the boundary.
+    </p>
+    <image width="50%">
+      <description><p>A four-sided field with corners (0,0), (6,0), (7,4), and (2,5). Arrows run counterclockwise along its edges. The triangle formed by the origin and the edge from (6,0) to (7,4) is shaded.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=0.72,every node/.style={font=\small}]
+\fill[NavyBlue!15] (0,0) -- (6,0) -- (7,4) -- cycle;
+\draw[gray,dashed] (0,0) -- (7,4);
+\draw[very thick,NavyBlue,-&gt;] (0,0) -- (3.2,0);
+\draw[very thick,NavyBlue] (3,0) -- (6,0);
+\draw[very thick,NavyBlue,-&gt;] (6,0) -- (6.55,2.2);
+\draw[very thick,NavyBlue] (6.5,2) -- (7,4);
+\draw[very thick,NavyBlue,-&gt;] (7,4) -- (4.3,4.54);
+\draw[very thick,NavyBlue] (4.5,4.5) -- (2,5);
+\draw[very thick,NavyBlue,-&gt;] (2,5) -- (0.92,2.3);
+\draw[very thick,NavyBlue] (1,2.5) -- (0,0);
+\foreach \x/\y in {0/0,6/0,7/4,2/5} \fill (\x,\y) circle (2.6pt);
+\node[below left] at (0,0) {\((0,0)\)};
+\node[below right] at (6,0) {\((6,0)\)};
+\node[right] at (7,4) {\((7,4)\)};
+\node[above left] at (2,5) {\((2,5)\)};
+\node at (4.9,1.35) {area \(12\)};
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      A line integral does the same. Walk counterclockwise around a region and accumulate <m>\frac12(x\,dy-y\,dx)</m>. For a circle of radius <m>r</m>, with <m>x=r\cos t</m> and <m>y=r\sin t</m>,
+    </p>
+    <p><me>\frac12\int_0^{2\pi}\bigl(r^2\cos^2t+r^2\sin^2t\bigr)\,dt=\pi r^2.</me></p>
+    <p>
+      Along a straight edge from <m>(x_1,y_1)</m> to <m>(x_2,y_2)</m> the integral works out to <m>\frac12(x_1y_2-x_2y_1)</m>, the signed area of the triangle formed by the edge and the origin. For a field with corners <m>(0,0)</m>, <m>(6,0)</m>, <m>(7,4)</m>, <m>(2,5)</m>, the four edges give
+    </p>
+    <p><me>\frac12\bigl(0+(6\cdot4-7\cdot0)+(7\cdot5-2\cdot4)+0\bigr)=\frac12(24+27)=25.5.</me></p>
+    <p>
+      Surveyors compute land area from corner coordinates in this way. The general statement, which turns an integral around a closed curve into an integral over the region inside, is Green’s theorem, one of the first results of vector calculus.
+    </p>
+  </aside>
 
   </subsection>
 

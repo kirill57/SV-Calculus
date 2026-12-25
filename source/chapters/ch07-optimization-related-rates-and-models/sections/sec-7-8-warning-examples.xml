@@ -1,7 +1,7 @@
 <section xml:id="sec-7-8-warning-examples">
   <title>Warning examples</title>
 
-  <introduction><p>Derivative calculations must respect the model's domain and constraints. A critical point may be infeasible or only a local optimum, and Newton's method may fail to converge. These examples show how to check those possibilities.</p></introduction><subsection xml:id="subsec-critical-point-outside-domain">
+  <introduction><p>Derivative calculations must respect the model's domain and constraints. A critical point may lie outside the allowed values or give a local optimum only, and Newton's method may reach a different root or never settle down. These examples show how to check for each possibility.</p></introduction><subsection xml:id="subsec-critical-point-outside-domain">
     <title>A critical point outside the physical domain</title>
 
   <p>Suppose a profit model is</p>
@@ -25,7 +25,7 @@
   <p>If all production levels were allowed, the maximum would occur at <m>q=40</m>, because
 <m>P</m> is a downward-opening parabola.</p>
 
-  <p>But suppose a contract requires the company to produce between <m>50</m> and <m>100</m>
+  <p>Now suppose a contract requires the company to produce between <m>50</m> and <m>100</m>
 units:</p>
 
   <p><me>50\le q\le 100.</me></p>
@@ -43,9 +43,9 @@ occurs at the left endpoint:</p>
   <p><me>q=50.</me></p>
 
   <figure xml:id="fig-critical-point-outside-domain">
-    <caption>The critical point <m>q=40</m> maximizes the formula on a larger domain, but it is not an allowed production level.</caption>
+    <caption>The critical point <m>q=40</m> maximizes the formula on a larger domain.  On the allowed interval the maximum is at the endpoint <m>q=50</m>.</caption>
     <image width="75%">
-      <description><p>The critical point <m>q=40</m> maximizes the formula on a larger domain, but it is not an allowed production level.</p></description><latex-image>
+      <description><p>A downward-opening parabola of profit against <m>q</m>, with its highest point at <m>q=40</m>. The allowed interval from 50 to 100 is shaded. Inside it the curve falls steadily from its highest allowed point at <m>q=50</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -65,8 +65,8 @@ occurs at the left endpoint:</p>
 \addplot[only marks, mark=*] coordinates {(40,400) (50,300)};
 \draw[dashed] (axis cs:40,-3500) -- (axis cs:40,400);
 \draw[dashed] (axis cs:50,-3500) -- (axis cs:50,300);
-\node[anchor=south] at (axis cs:40,400) {unallowed critical point};
-\node[anchor=west] at (axis cs:50,300) {allowed maximum};
+\node[anchor=south east] at (axis cs:46,400) {outside the domain};
+\node[anchor=south west] at (axis cs:50,300) {allowed maximum};
 \node[anchor=south] at (axis cs:75,-3200) {allowed domain};
 \end{axis}
 \end{tikzpicture}
@@ -75,34 +75,41 @@ occurs at the left endpoint:</p>
   </figure>
 
   <note xml:id="note-sec-7-8-warning-examples-44">
-    <title>Moral</title>
-      <p>A critical point outside the physical domain is not a possible answer.  The domain is
-part of the model.</p>
+    <title>The domain comes first</title>
+      <p>A candidate must lie in the physical domain.  A critical point outside the domain is discarded before the comparison begins.</p>
   </note>
 
   <exercise xml:id="checkpoint-7-8-critical-point-outside-domain">
-        <title>Why can a critical point outside the physical domain be irrelevant?</title>
-        <statement>
-          <p>
-            A derivative can locate the vertex of a profit parabola even when a contract forbids that production level. In your own words, why is that not a failure of calculus, and why must the allowed interval be part of the question before a critical number is trusted?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            A calculus method is only as good as the question it is applied to. The derivative answers the model we wrote, including a domain we may have forgotten.
-          </p>
-        </hint>
-      </exercise>
+    <title>One profit formula, three contracts</title>
+    <statement>
+      <p>
+        The profit model is still <m>P(q)=-q^2+80q-1200</m>. Find the best production level and the profit for each allowed interval: <m>0\le q\le30</m>, <m>30\le q\le70</m>, and <m>50\le q\le100</m>. In which cases does the derivative equal <m>0</m> at the best level?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Find the critical number of <m>P</m> once. Then decide for each interval whether it lies to the left, inside, or to the right.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Where the critical number is missing, use the sign of <m>P'</m> to see whether profit rises or falls across the interval.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Compute <m>P</m> at both endpoints of every interval and compare with your choice. The graph of <m>P</m> is a parabola, so levels equally far from its axis give equal profit.
+      </p>
+    </hint>
+  </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-local-max-not-absolute">
-    <title>A local maximum that is not the absolute maximum</title>
+    <title>A local maximum below the absolute maximum</title>
 
-  <p>A local maximum is a high point nearby.  An absolute maximum is a high point
-everywhere in the domain.</p>
-
-  <p>Those are different ideas.</p>
+  <p>A local maximum is the highest point in its own neighborhood.  An absolute maximum is the highest point
+in the whole domain.  One graph can have the two at different places.</p>
 
   <p>Consider</p>
 
@@ -142,16 +149,16 @@ minimum.</p>
 
   <p><me>f(-1)=2.</me></p>
 
-  <p>But the absolute maximum value is</p>
+  <p>The absolute maximum value is</p>
 
   <p><me>f(3)=18.</me></p>
 
-  <p>So the local maximum is not the absolute maximum.</p>
+  <p>The local maximum loses to the endpoint.</p>
 
   <figure xml:id="fig-local-max-not-absolute">
     <caption>A local high point can lose to an endpoint or to another part of the graph.</caption>
     <image width="75%">
-      <description><p>A local high point can lose to an endpoint or to another part of the graph.</p></description><latex-image>
+      <description><p>The graph of <m>y=x^3-3x</m> from <m>x=-2</m> to <m>x=3</m>. It has a local maximum of height 2 at <m>x=-1</m> and a local minimum of height <m>-2</m> at <m>x=1</m>, and then it climbs to height 18 at the right endpoint.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -178,24 +185,34 @@ minimum.</p>
   </figure>
 
   <note xml:id="note-sec-7-8-warning-examples-45">
-    <title>Moral</title>
-      <p>A local maximum is not automatically an absolute maximum.  For absolute extrema on
-a closed interval, check all candidates: interior critical points and endpoints.</p>
+    <title>Compare every candidate</title>
+      <p>For absolute extrema on
+a closed interval, compare all candidates: interior critical points and endpoints.  A local maximum is the absolute maximum only if its value is the largest of these.</p>
   </note>
 
   <exercise xml:id="checkpoint-7-8-local-not-absolute">
-        <title>Why can a local maximum fail to be the absolute maximum?</title>
-        <statement>
-          <p>
-            A nearby peak can lose to an endpoint or to a better peak farther away. In your own words, why does finding <m>f'(x)=0</m> not finish an applied optimization problem, and what extra comparisons turn a local candidate into a global decision?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Check endpoints, check the physical domain, and ask whether the result is local or absolute. A first-derivative test is a neighborhood test.
-          </p>
-        </hint>
-      </exercise>
+    <title>How far can the interval stretch?</title>
+    <statement>
+      <p>
+        Keep <m>f(x)=x^3-3x</m>, and let the interval be <m>[-2,b]</m> with <m>b>1</m>. For small <m>b</m> the local maximum <m>f(-1)=2</m> is also the absolute maximum. What is the largest <m>b</m> for which this remains true?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Find where <m>f</m> increases and where it decreases. To the right of <m>x=1</m>, which value can compete with <m>f(-1)</m>?
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Set the endpoint value equal to the height of the local maximum. You already know one solution, <m>x=-1</m>, so a factor <m>x+1</m> comes out.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Compute <m>f</m> slightly to the left and slightly to the right of your <m>b</m>, and compare both values with <m>2</m>.
+      </p>
+    </hint>
+  </exercise>
 
   </subsection>
 
@@ -247,12 +264,12 @@ from the root we had in mind.</p>
 
   <p><me>-2.</me></p>
 
-  <p>That is a root of the equation, but not the root we intended to find.</p>
+  <p>This is a genuine root of the equation, four units away from the root we intended to find.</p>
 
   <figure xml:id="fig-newton-wrong-root">
-    <caption>The tangent line at <m>x_0=1</m> crosses the axis at the root <m>-2</m>, not at the intended root <m>2</m>.</caption>
+    <caption>The tangent line at <m>x_0=1</m> crosses the axis at the root <m>-2</m>, far from the intended root <m>2</m>.</caption>
     <image width="75%">
-      <description><p>The tangent line at <m>x_0=1</m> crosses the axis at the root <m>-2</m>, not at the intended root <m>2</m>.</p></description><latex-image>
+      <description><p>The cubic <m>y=x^3-4x</m> with its three roots <m>-2</m>, 0, and 2 marked. At <m>x_0=1</m> the curve is falling, and the dashed tangent line there runs up and to the left, meeting the axis at the root <m>-2</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.82\textwidth,
@@ -263,7 +280,9 @@ from the root we had in mind.</p>
     xlabel={\(x\)},
     ylabel={\(y\)},
     xtick={-2,0,1,2},
+    xticklabels={,\(0\),\(1\),},
     ytick={-4,-2,0,2,4},
+    yticklabels={\(-4\),,\(0\),\(2\),\(4\)},
     grid=both,
     grid style={line width=.1pt, draw=gray!25},
 ]
@@ -271,8 +290,9 @@ from the root we had in mind.</p>
 \addplot[very thick, dashed, domain=-2.45:1.4, samples=2] {-x-2};
 \addplot[only marks, mark=*] coordinates {(1,-3) (-2,0) (0,0) (2,0)};
 \node[anchor=north east] at (axis cs:1,-3) {\(x_0=1\)};
-\node[anchor=south east] at (axis cs:-2,0) {\(x_1=-2\)};
-\node[anchor=south,fill=white,inner sep=1pt] at (axis cs:-0.8,-1.2) {tangent line};
+\node[anchor=south west] at (axis cs:-1.86,0) {\(x_1=-2\)};
+\node[anchor=north west] at (axis cs:2,0) {\(2\)};
+\node[anchor=north] at (axis cs:-1.2,-1.6) {tangent line};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -280,8 +300,8 @@ from the root we had in mind.</p>
   </figure>
 
   <note xml:id="note-sec-7-8-warning-examples-46">
-    <title>Moral</title>
-      <p>Newton’s method is local.  A starting point that seems reasonable may still lead to a
+    <title>Check which root you found</title>
+      <p>Newton’s method is local.  A starting point that seems reasonable may lead to a
 different root.</p>
   </note>
 
@@ -299,26 +319,35 @@ f(3)&gt;0.</me></p>
   <p>Then we can monitor whether Newton’s iterates remain near the intended interval.</p>
 
   <exercise xml:id="checkpoint-7-8-newton-can-fail">
-        <title>Why can Newton’s method find the wrong root, or fail to converge?</title>
-        <statement>
-          <p>
-            A tangent from a bad starting guess can leap to a different root, cycle, or hit a horizontal tangent. In your own words, why is fast local behavior compatible with global unreliability, and what should we check before trusting the iterates?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Newton’s method needs a good starting point and a nonzero derivative. Ask whether the iterates stabilize and whether <m>f(x_n)</m> is actually small.
-          </p>
-        </hint>
-      </exercise>
+    <title>Two starts, two destinations</title>
+    <statement>
+      <p>
+        For <m>f(x)=x^3-4x</m>, take one Newton step from <m>x_0=1.1</m> and one from <m>x_0=1.5</m>. Before computing, use the sign of <m>f'(x_0)</m> to predict the direction of each step. Which start should you trust to reach the root <m>2</m>?
+      </p>
+    </statement>
+    <hint>
+      <p>
+        The Newton step is <m>-\dfrac{f(x_0)}{f'(x_0)}</m>. Find the signs of <m>f(x_0)</m> and <m>f'(x_0)</m> at both starts, and read off the direction.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Solve <m>f'(x)=0</m> and see on which side of the solution each start lies. A small value of <m>|f'(x_0)|</m> makes a long step.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Compute <m>x_1</m> for each start and measure its distance from <m>2</m>. Take two more steps from each and watch where they head.
+      </p>
+    </hint>
+  </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-newton-no-convergence-warning">
-    <title>Newton’s method may not converge</title>
+    <title>Newton’s method can cycle forever</title>
 
-  <p>Sometimes Newton’s method does not merely find the wrong root.  Sometimes it does
-not settle down at all.</p>
+  <p>From some starting points Newton’s method never settles down.</p>
 
   <p>Consider</p>
 
@@ -364,7 +393,7 @@ not settle down at all.</p>
 
   <p><me>0,\ 1,\ 0,\ 1,\ 0,\ 1,\ldots</me></p>
 
-  <p>It never converges.</p>
+  <p>The sequence never converges.</p>
 
   <p>The function does have a real root.  For example,</p>
 
@@ -374,15 +403,36 @@ not settle down at all.</p>
 
   <p><me>f(-1)=-1+2+2=3.</me></p>
 
-  <p>By the Intermediate Value Theorem, a root lies between <m>-2</m> and <m>-1</m>.  Newton’s
-method did not fail because no root exists.  It failed because the starting point made
-the tangent process cycle.</p>
+  <p>By the Intermediate Value Theorem, a root lies between <m>-2</m> and <m>-1</m>.  The cause of the failure is the starting point: the tangent lines at <m>0</m> and at <m>1</m> lead back to each other.</p>
 
   <note xml:id="note-sec-7-8-warning-examples-47">
-    <title>Moral</title>
-      <p>Newton’s method needs a good starting point and a nonzero derivative.  It is fast when
-it behaves well, but it is not guaranteed to behave well from every starting point.</p>
+    <title>Check that the iterates settle</title>
+      <p>Newton’s method needs a good starting point and a nonzero derivative.  It is fast near a simple root.  From other starting points it may wander or cycle.</p>
   </note>
+
+  <exercise xml:id="checkpoint-7-8-nudge-the-start">
+    <title>Does a small nudge break the cycle?</title>
+    <statement>
+      <p>
+        For <m>f(x)=x^3-2x+2</m>, start Newton’s method at <m>x_0=0.1</m> and compute <m>x_1</m> and <m>x_2</m>. Is the method escaping from the cycle <m>0,1,0,1,\ldots</m> or being drawn into it? Then start at <m>x_0=-2</m> and compute <m>x_1</m>.
+      </p>
+    </statement>
+    <hint>
+      <p>
+        Write Newton’s formula with <m>f'(x)=3x^2-2</m>. Combining it over one denominator makes the arithmetic shorter.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        The cycle returns to <m>0</m> after two steps. Compare the distance of <m>x_2</m> from <m>0</m> with the distance of <m>x_0</m> from <m>0</m>.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        For the start at <m>-2</m>, compute <m>f(-2)</m> and <m>f(-1)</m> to locate a root. Does <m>x_1</m> move toward it?
+      </p>
+    </hint>
+  </exercise>
   </subsection>
 
   <subsection xml:id="subsec-common-lesson-warning-examples">
@@ -405,18 +455,34 @@ it behaves well, but it is not guaranteed to behave well from every starting poi
 \end{array}</me></p>
 
   <exercise xml:id="checkpoint-7-8-method-as-good-as-question">
-        <title>Why is a calculus method only as good as the question it is applied to?</title>
-        <statement>
-          <p>
-            The warning examples of this section have one common lesson. In your own words, why do domain, endpoints, local-versus-absolute, units, and starting guesses all belong inside the mathematics rather than after it?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            A derivative answers the question asked by the model. If the model has the wrong domain or the wrong interpretation, the derivative may still compute something, just not the thing we needed.
-          </p>
-        </hint>
-      </exercise>
+    <title>Four answers to send back</title>
+    <statement>
+      <p>
+        Each claim below contains a mistake that one of the five questions above would catch. Name the question, and give the right conclusion if you can.
+      </p>
+      <p><ol>
+        <li><p>A box is folded from a <m>12</m>-inch square sheet, with <m>V(x)=x(12-2x)^2</m>. <q>Since <m>V'(6)=0</m>, cut squares of side <m>6</m>.</q></p></li>
+        <li><p>Profit is <m>P(q)=-q^2+80q-1200</m>, and the contract requires <m>50\le q\le100</m>. <q>Since <m>P'(40)=0</m>, make <m>40</m> units.</q></p></li>
+        <li><p>A ladder slides down a wall, and <m>y</m> is the height of its top. <q>The top moves at <m>\frac{dy}{dt}=+1.5</m> feet per second.</q></p></li>
+        <li><p>Newton’s method for <m>x^3-2x+2=0</m> gives <m>0,1,0,1,\ldots</m> <q>The root is the average, <m>0.5</m>.</q></p></li>
+      </ol></p>
+    </statement>
+    <hint>
+      <p>
+        Put each claim beside the five questions and ask them in order. The four claims lead to four different questions.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        Test the claims with numbers. Compute <m>V(6)</m>, evaluate the cubic at <m>0.5</m>, compare <m>40</m> with the contract, and picture the direction in which the top moves.
+      </p>
+    </hint>
+    <hint>
+      <p>
+        For the repairs, return to the box example and to the profit example with this contract. For the last claim, look for two whole numbers between which the cubic changes sign.
+      </p>
+    </hint>
+  </exercise>
 
   </subsection>
 

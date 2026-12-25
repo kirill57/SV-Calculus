@@ -1,7 +1,7 @@
 <section xml:id="sec-17-6-least-action-and-the-shape-of-a-path">
   <title>Least action and the shape of a path</title>
 
-  <introduction><p>Some optimization problems vary an entire path rather than a single number. A path determines an integral, called a functional, and small changes in the path change that integral. We will use differentiation and integration by parts to find a condition for a stationary value. Stationary does not necessarily mean minimal.</p></introduction><subsection xml:id="subsec-optimization-numbers-to-functions">
+  <introduction><p>Which wire brings a sliding bead down in the least time? The unknown in this problem is an entire path. A path determines an integral, called a functional, and small changes in the path change that integral. Differentiation and integration by parts give a condition for a stationary value. As in ordinary optimization, a further argument decides whether a stationary path is a minimum.</p></introduction><subsection xml:id="subsec-optimization-numbers-to-functions">
     <title>From optimization of numbers to optimization of functions</title>
 
   <p>A usual optimization problem starts with a function such as</p>
@@ -20,7 +20,7 @@ P'(x)=0,</me></p>
 
   <p>then checking the result.</p>
 
-  <p>A path problem is different.  The input is a function.</p>
+  <p>In a path problem the input is a function.</p>
 
   <p>For example, a curve from <m>(a,A)</m> to <m>(b,B)</m> might be written as</p>
 
@@ -40,8 +40,7 @@ y(b)=B.</me></p>
 =
 \int_a^b \sqrt{1+\bigl(y'(x)\bigr)^2}\,dx.</me></p>
 
-  <p>The square brackets remind us that <m>\mathcal{L}</m> eats a whole function <m>y</m>, not just
-one number.  Such an object is called a <em>functional</em>.</p>
+  <p>The square brackets signal that the input of <m>\mathcal{L}</m> is a whole function <m>y</m>, while the output is one number.  Such an object is called a <em>functional</em>.</p>
 
   <note xml:id="note-sec-17-6-least-action-and-the-shape-of-a-path-70">
     <title>Functional</title>
@@ -66,8 +65,7 @@ nearby path</p>
 
   <p><me>y_\varepsilon(x)=y(x)+\varepsilon\eta(x).</me></p>
 
-  <p>If <m>y</m> is the best path, then changing <m>\varepsilon</m> away from <m>0</m> should not improve
-the value, at least to first order.  So we expect</p>
+  <p>For a fixed <m>\eta</m>, the value <m>\mathcal{L}[y+\varepsilon\eta]</m> is an ordinary function of the single number <m>\varepsilon</m>.  If <m>y</m> is the shortest path, this function has a minimum at <m>\varepsilon=0</m>, so its derivative there is zero whenever it exists:</p>
 
   <p><me>\left.\frac{d}{d\varepsilon}\mathcal{L}[y+\varepsilon\eta]\right|_{\varepsilon=0}=0</me></p>
 
@@ -76,7 +74,7 @@ the value, at least to first order.  So we expect</p>
   <figure xml:id="fig-path-variation">
     <caption>To optimize a path, we compare it with nearby paths that keep the endpoints fixed.</caption>
     <image width="75%">
-      <description><p>To optimize a path, we compare it with nearby paths that keep the endpoints fixed.</p></description><latex-image>
+      <description><p>A solid curve y(x) sags between two fixed points above a and b. A dashed curve, y(x) plus epsilon times eta(x), joins the same two points and lies slightly above the solid one in between.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.80\textwidth,
@@ -95,8 +93,9 @@ the value, at least to first order.  So we expect</p>
 \addplot[very thick, domain=0:4, samples=200] {0.12*(x-2)^2+0.25};
 \addplot[thick, dashed, domain=0:4, samples=200] {0.12*(x-2)^2+0.25+0.22*sin(45*x)};
 \addplot[only marks, mark=*] coordinates {(0,0.73) (4,0.73)};
-\node[anchor=south] at (axis cs:2.0,0.28) {\(y(x)\)};
-\node[anchor=south] at (axis cs:2.55,0.95) {\(y(x)+\varepsilon\eta(x)\)};
+\node[anchor=north east] at (axis cs:0,0) {\(a\)};
+\node[anchor=north] at (axis cs:2.0,0.23) {\(y(x)\)};
+\node[anchor=south] at (axis cs:2.0,0.5) {\(y(x)+\varepsilon\eta(x)\)};
 \node[anchor=north east] at (axis cs:0,0.73) {fixed};
 \node[anchor=north west] at (axis cs:4,0.73) {fixed};
 \end{axis}
@@ -115,17 +114,56 @@ the value, at least to first order.  So we expect</p>
 object is the whole path <m>y</m>.</p>
 
   <exercise xml:id="checkpoint-17-6-functional-eats-a-function">
-        <title>Why is optimizing a path different from optimizing a number?</title>
-        <statement>
+        <title>Feed three functions to a functional</title>
+        <introduction>
           <p>
-            Ordinary optimization chooses a number that makes a function extreme. A path problem chooses a whole function. In your own words, why is arc length a functional rather than an ordinary function, and why does testing a path require wiggling it?
+            Define <m>\mathcal{J}[y]=\displaystyle\int_0^1\bigl(y'(x)\bigr)^2\,dx</m>. All competitors satisfy <m>y(0)=0</m> and <m>y(1)=1</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            The input is now a curve, and the output is one number such as length or time. A nearby competitor is the original path plus a small wiggle that keeps the endpoints fixed.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Compute <m>\mathcal{J}[x]</m>, <m>\mathcal{J}[x^2]</m>, and <m>\mathcal{J}[x^3]</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The input of <m>\mathcal{J}</m> is a whole function. For each input, differentiate, square the derivative, and integrate from <m>0</m> to <m>1</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Square the whole derivative, its coefficient included, before you integrate.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              As a check, the three values should increase with the exponent.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              For <m>p>\frac12</m>, find <m>\mathcal{J}[x^p]</m> as a function of <m>p</m> and minimize it. Does this prove that the straight line <m>y=x</m> is the best of all competitors?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Differentiate <m>x^p</m>, square the result, and integrate it as a power of <m>x</m>. The condition <m>p&gt;\frac12</m> makes the integral converge.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Your function of <m>p</m> should reproduce the three values from the first part at <m>p=1,2,3</m>. Then find its critical point for <m>p&gt;\frac12</m> with the quotient rule, and check the sign of the derivative on both sides.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For the last question, list which competitors your calculation has tested. Compare this list with everything that the conditions <m>y(0)=0</m> and <m>y(1)=1</m> allow.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -133,16 +171,14 @@ object is the whole path <m>y</m>.</p>
   <subsection xml:id="subsec-brachistochrone-story">
     <title>The brachistochrone problem</title>
 
-  <p>One of the most famous path problems asks for the fastest slide.</p>
+  <p>A famous path problem asks for the fastest slide.</p>
 
   <p>Place a bead at a point <m>A</m>.  Let it slide without friction under gravity to a lower
 point <m>B</m>.  We may choose the shape of the wire connecting <m>A</m> to <m>B</m>.</p>
 
   <p>Which wire gives the shortest travel time?</p>
 
-  <p>The shortest path is a straight line.  But the fastest path is not a straight line.  A path
-that drops steeply at first lets the bead gain speed quickly, and that speed can help
-later.</p>
+  <p>The shortest path is a straight line, and there are faster ones.  A path that drops steeply at first lets the bead gain speed early, and the bead keeps that speed for the rest of the trip.</p>
 
   <p>This is the <em>brachistochrone problem</em>.  The word comes from Greek roots meaning
 “shortest time.”</p>
@@ -179,13 +215,13 @@ T[y]
 \frac{\sqrt{1+(y')^2}}{\sqrt{2gy}}\,dx.
 </me></p>
 
+  <p>The integrand is unbounded at the start, where <m>y=0</m> and the bead is at rest.  For the curves below the improper integral converges, so the travel time is finite.</p>
+
   <p>The problem is to find the function <m>y(x)</m> that makes this integral as small as possible,
 with fixed endpoints.</p>
 
-  <p>That is not an ordinary optimization problem.  The input is the whole curve.</p>
-
-  <p>The answer is beautiful: the fastest curve is an arc of a <em>cycloid</em>, the curve traced
-by a point on the rim of a rolling circle.</p>
+  <p>The fastest curve is an arc of a <em>cycloid</em>, the curve traced
+by a point on the rim of a rolling circle (<xref ref="sec-14-3-length-and-area-for-parametric-curves"/>).</p>
 
   <p>One convenient cycloid parametrization is</p>
 
@@ -196,9 +232,9 @@ y=r(1-\cos\theta),</me></p>
   <p>where <m>y</m> is measured downward.</p>
 
   <figure xml:id="fig-brachistochrone-cycloid">
-    <caption>The brachistochrone is not the shortest path.  It is the path of shortest time.</caption>
+    <caption>The cycloid is longer than the straight line, and the bead reaches <m>B</m> sooner along it.</caption>
     <image width="75%">
-      <description><p>The brachistochrone is not the shortest path.  It is the path of shortest time.</p></description><latex-image>
+      <description><p>Two paths from A at the origin down to B at the point (pi, 2), with y measured downward. The dashed path is a straight line. The solid path, a cycloid, leaves A vertically, stays below the line, and arrives at B horizontally.</p></description><latex-image>
 \begin{tikzpicture}[scale=1.15, every node/.style={font=\small}]
   \def\PI{3.14159}
 
@@ -220,8 +256,8 @@ y=r(1-\cos\theta),</me></p>
   \node[above left] at (0,0) {\(A\)};
   \node[right] at (\PI,-2) {\(B\)};
 
-  \node[above right] at (1.45,-0.93) {cycloid};
-  \node[below right] at (1.4,-1.2) {straight line};
+  \node[anchor=north east] at (1.35,-1.55) {cycloid};
+  \node[anchor=south west] at (1.6,-1.02) {straight line};
 
   % direction arrow on cycloid
   \draw[-&gt;, thick] (0.72,-1.13) -- (0.95,-1.30);
@@ -275,7 +311,15 @@ T_{\text{cycloid}}=\frac{\pi}{\sqrt g}.
 
   <p><me>y=\frac{2}{\pi}x.</me></p>
 
-  <p>Its travel time works out to</p>
+  <p>With <m>m=\frac2\pi</m>, its travel time is</p>
+
+  <p><me>
+T_{\text{line}}
+=\int_0^\pi\frac{\sqrt{1+m^2}}{\sqrt{2gmx}}\,dx
+=\frac{\sqrt{1+m^2}}{\sqrt{2gm}}\cdot2\sqrt\pi.
+</me></p>
+
+  <p>Substituting <m>2gm=\frac{4g}{\pi}</m> gives</p>
 
   <p><me>
 T_{\text{line}}
@@ -291,42 +335,66 @@ T_{\text{line}}
 
   <p><me>T_{\text{line}}&gt;T_{\text{cycloid}}.</me></p>
 
-  <p>The straight line is shorter, but slower.</p>
+  <p>If the coordinates are measured in meters and <m>g=9.8</m> meters per second squared, the line takes <m>1.19</m> seconds and the cycloid <m>1.00</m> second.  The line has length <m>\sqrt{\pi^2+4}\approx3.72</m> meters, and the cycloid has length <m>\int_0^\pi2\sin\frac\theta2\,d\theta=4</m> meters.  The longer path wins.</p>
 
   <note xml:id="note-sec-17-6-least-action-and-the-shape-of-a-path-71">
-    <title>Lesson of the brachistochrone</title>
+    <title>Shortest and fastest</title>
       <p>The best path depends on what is being optimized.</p>
       <p>Shortest distance and shortest time are different questions.</p>
   </note>
 
-  <p>The full proof that the cycloid is the fastest curve belongs to the calculus of variations.
-But the setup already shows the new kind of calculus: an integral depends on a path, and
-we seek the path that makes the integral extreme.</p>
+  <p>We have compared two curves.  The proof that the cycloid beats every other curve belongs to the calculus of variations.</p>
 
   <exercise xml:id="checkpoint-17-6-shortest-versus-fastest">
-        <title>Why is the fastest path not the shortest path?</title>
+        <title>Straight down, then straight across</title>
         <statement>
           <p>
-            The brachistochrone is a cycloid, not a straight line. In your own words, why can dropping steeply at first produce a shorter travel time even though the path is longer, and what does that say about the quantity being optimized?
+            Consider an extreme path from <m>(0,0)</m> to <m>(\pi,2)</m>, with <m>y</m> measured downward: the bead falls straight down a distance <m>2</m>, turns a small smooth corner without losing speed, and glides horizontally a distance <m>\pi</m>. Find its travel time in terms of <m>g</m>, neglecting the time spent in the corner. Rank this path, the straight line, and the cycloid by length and by time.
           </p>
         </statement>
         <hint>
           <p>
-            Time is distance over speed, and speed is gained by falling. A path that gathers speed early can win on time while losing on length. The best path depends on what the integral is measuring.
+            Split the trip into a fall and a glide, and find the time of each. In free fall from rest, the distance after time <m>t</m> is <m>\frac12gt^2</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The speed after the drop is <m>\sqrt{2gy}</m> with <m>y=2</m>. The bead keeps this speed over the horizontal distance <m>\pi</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Write every time as a number divided by <m>\sqrt g</m>. The section gives the times and lengths of the line and the cycloid, so make two separate lists and sort each one.
           </p>
         </hint>
       </exercise>
+
+  <aside xml:id="aside-17-6-lion-by-its-claw">
+    <title>The lion by its claw</title>
+    <p>
+      In June 1696 Johann Bernoulli challenged the mathematicians of Europe to find the curve of fastest descent. The problem reached Isaac Newton in London in January 1697, at the end of a working day at the Mint. According to his niece’s husband, John Conduitt, Newton had the answer by four in the morning. It was published without his name. Bernoulli is said to have recognized the author at once, “as the lion by its claw.”
+    </p>
+    <p>
+      Bernoulli’s own solution treats the bead as a ray of light. Light crossing from one layer of glass into another bends so that <m>\frac{\sin\varphi}{v}</m> stays the same, where <m>v</m> is the speed of light in the layer and <m>\varphi</m> is the angle between the ray and the vertical. This is Snell’s law, and it makes the travel time least. Imagine a stack of very thin layers in which light moves with the speed of the bead, <m>v=\sqrt{2gy}</m>. For a path with slope <m>y'</m>, the angle satisfies <m>\sin\varphi=\frac{1}{\sqrt{1+(y')^2}}</m>, so
+    </p>
+    <p><me>\frac{\sin\varphi}{v}=\text{constant}
+\qquad\text{means}\qquad
+y\bigl(1+(y')^2\bigr)=\text{constant}.</me></p>
+    <p>
+      Test the cycloid. Its slope is <m>y'=\frac{dy/d\theta}{dx/d\theta}=\frac{\sin\theta}{1-\cos\theta}</m>, and
+    </p>
+    <p><me>1+(y')^2=\frac{(1-\cos\theta)^2+\sin^2\theta}{(1-\cos\theta)^2}=\frac{2}{1-\cos\theta}.</me></p>
+    <p>
+      Multiply by <m>y=r(1-\cos\theta)</m>. The product is <m>2r</m> at every point of the curve.
+    </p>
+  </aside>
 
   </subsection>
 
   <subsection xml:id="subsec-gentle-first-variation-calculation">
     <title>A gentle first variation calculation</title>
 
-  <p>The brachistochrone is famous but technically demanding.  The easiest variational
-problem is the shortest path between two points.</p>
-
-  <p>We know the answer geometrically: the shortest path is a straight line.  Let us see how
-calculus finds that answer.</p>
+  <p>The method is easiest to follow on the shortest path between two points.  Geometry tells us the answer, a straight line, and we can watch calculus find it.</p>
 
   <p>Assume <m>a&lt;b</m> and let <m>y(x)</m> be a twice continuously differentiable path from <m>(a,A)</m> to <m>(b,B)</m>. Its length is</p>
 
@@ -352,8 +420,7 @@ calculus finds that answer.</p>
 \sqrt{1+\bigl(y'(x)+\varepsilon\eta'(x)\bigr)^2}
 \,dx.</me></p>
 
-  <p>If <m>y</m> is a shortest path, then <m>\varepsilon=0</m> should be a minimum of
-<m>\mathcal{L}(\varepsilon)</m>.  Therefore</p>
+  <p>If <m>y</m> is a shortest path, then <m>\mathcal{L}(\varepsilon)</m> has a minimum at <m>\varepsilon=0</m>.  Therefore</p>
 
   <p><me>\mathcal{L}'(0)=0.</me></p>
 
@@ -435,7 +502,7 @@ dv=\eta'\,dx.</me></p>
 
   <p><me>\frac{y'}{\sqrt{1+(y')^2}}</me></p>
 
-  <p>is constant.  This forces <m>y'</m> itself to be constant.  Therefore</p>
+  <p>is constant.  The function <m>s\mapsto\dfrac{s}{\sqrt{1+s^2}}</m> has the positive derivative <m>(1+s^2)^{-3/2}</m>, so it takes each value only once.  Hence <m>y'</m> itself is constant:</p>
 
   <p><me>y'=m</me></p>
 
@@ -445,38 +512,85 @@ dv=\eta'\,dx.</me></p>
 y=mx+c.
 </me></p>
 
-  <p>The shortest path is a straight line.</p>
+  <p>If a shortest path exists among these functions, it is the straight line.</p>
+
+  <p>A tangent line shows that the straight line is shorter than every competitor.  The graph of <m>f(s)=\sqrt{1+s^2}</m> is concave up, so it lies above its tangent line at <m>s=m</m>:</p>
+
+  <p><me>\sqrt{1+s^2}\ge\sqrt{1+m^2}+\frac{m}{\sqrt{1+m^2}}(s-m).</me></p>
+
+  <p>Let <m>m=\frac{B-A}{b-a}</m> be the slope of the line, put <m>s=y'(x)</m> for any competing path, and integrate from <m>a</m> to <m>b</m>.  Since <m>\int_a^b\bigl(y'(x)-m\bigr)\,dx=(B-A)-m(b-a)=0</m>, the last term contributes nothing, and</p>
+
+  <p><me>\mathcal{L}[y]\ge(b-a)\sqrt{1+m^2},</me></p>
+
+  <p>which is the length of the line.  Equality requires <m>y'(x)=m</m> for every <m>x</m>, because the graph of <m>f</m> touches its tangent line only at <m>s=m</m>.</p>
 
   <note xml:id="note-sec-17-6-least-action-and-the-shape-of-a-path-72">
     <title>What the calculation did</title>
-      <p>We did not vary a number.  We varied a whole path:</p>
+      <p>We varied a whole path:</p>
         <p><me>y\quad\longrightarrow\quad y+\varepsilon\eta.</me></p>
       <p>Then we required the first-order change to vanish for every endpoint-fixed wiggle
 <m>\eta</m>.</p>
   </note>
 
-  <p>The boundary condition on <m>\eta</m> matters.  If the endpoints were not fixed, the
-boundary term from integration by parts would not disappear.  Once again, boundary
-terms carry real information.</p>
+  <p>The boundary condition on <m>\eta</m> removed the boundary term from the integration by parts.  If the right end were free to slide up and down the line <m>x=b</m>, that term would remain and would give one more condition, <m>y'(b)=0</m>: the shortest path from a point to a vertical line meets the line at a right angle.</p>
 
   <exercise xml:id="checkpoint-17-6-first-variation">
-        <title>Why is a first variation the analogue of a derivative being zero?</title>
-        <statement>
+        <title>Two wiggles around a straight path</title>
+        <introduction>
           <p>
-            If a path is shortest, every allowed wiggle should give a critical value at wiggle size zero. In your own words, why does <m>\mathcal{L}'(0)=0</m> for every endpoint-fixing wiggle play the role of <m>f'(c)=0</m>, and why do the boundary terms from integration by parts disappear?
+            Let <m>\mathcal{J}[y]=\displaystyle\int_0^1(y')^2\,dx</m> with <m>y(0)=0</m> and <m>y(1)=1</m>, and test the path <m>y=x</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            The unknown is the whole path, so the test must work against every small deformation. Fixed endpoints force the wiggle to vanish at the ends, which kills the boundary term and leaves an interior condition on the path.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Compute <m>\mathcal{J}[x+\varepsilon\eta]</m> for the wiggle <m>\eta(x)=x(1-x)</m>. What is the coefficient of <m>\varepsilon</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Write the varied path, differentiate it in <m>x</m> while <m>\varepsilon</m> stays constant, and square the slope.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Expand the square and group the terms by powers of <m>\varepsilon</m>. Integrate each group from <m>0</m> to <m>1</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The graph of <m>1-2x</m> is symmetric about the point <m>\left(\frac12,0\right)</m>, which settles one of the integrals. At <m>\varepsilon=0</m> your result should equal <m>\mathcal{J}[x]</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Repeat with <m>\eta(x)=x</m>. What is the coefficient of <m>\varepsilon</m> now? Does it show that <m>y=x</m> is not a minimizer?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The varied path <m>x+\varepsilon x</m> is a straight line. Find its slope and the value of the functional.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Where does the varied path start, and where does it end? Compare with the two conditions that every competitor satisfies.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Reread the integration by parts in this section. Which property of <m>\eta</m> removes the boundary term, and does <m>\eta(x)=x</m> have it?
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-why-variation-beyond-single-variable">
-    <title>Why this is beyond ordinary single-variable calculus</title>
+    <title>The Euler-Lagrange equation and least action</title>
 
   <p>A functional often has the form</p>
 
@@ -484,10 +598,16 @@ terms carry real information.</p>
 =
 \int_a^b L(x,y,y')\,dx.</me></p>
 
-  <p>Here <m>\partial L/\partial y</m> means differentiate with respect to the second argument while holding the other arguments fixed; <m>\partial L/\partial y\prime</m> means differentiate with respect to the third argument, the slope. Assume <m>L</m> is twice continuously differentiable on the relevant domain. The function <m>L</m> is called a <em>Lagrangian</em>.  It tells how the path and its slope
+  <p>Here <m>\partial L/\partial y</m> means differentiate with respect to the second argument while holding the other arguments fixed; <m>\partial L/\partial y'</m> means differentiate with respect to the third argument, the slope. Assume <m>L</m> is twice continuously differentiable on the relevant domain. The function <m>L</m> is called a <em>Lagrangian</em>.  It tells how the path and its slope
 contribute to the accumulated quantity.</p>
 
-  <p>The first variation calculation leads to the Euler–Lagrange equation:</p>
+  <p>Repeat the calculation above for a general <m>L</m> and a twice continuously differentiable path <m>y</m>.  Replace <m>y</m> by <m>y+\varepsilon\eta</m> and differentiate with respect to <m>\varepsilon</m> at <m>\varepsilon=0</m>.  Both the second and the third arguments of <m>L</m> change, so the first variation is</p>
+
+  <p><me>\int_a^b\left(\frac{\partial L}{\partial y}\,\eta+\frac{\partial L}{\partial y'}\,\eta'\right)dx
+=
+\int_a^b\left(\frac{\partial L}{\partial y}-\frac{d}{dx}\left(\frac{\partial L}{\partial y'}\right)\right)\eta\,dx,</me></p>
+
+  <p>after integrating the second term by parts with <m>\eta(a)=\eta(b)=0</m>.  The coefficient of <m>\eta</m> is continuous, so the argument used for the shortest path applies: the integral vanishes for every allowed <m>\eta</m> only if this coefficient is zero.  This is the Euler-Lagrange equation:</p>
 
   <p><me>
 \frac{\partial L}{\partial y}
@@ -499,12 +619,12 @@ contribute to the accumulated quantity.</p>
 =0.
 </me></p>
 
-  <p>This formula belongs to the calculus of variations.  It is a cousin of the ordinary
+  <p>This formula is the starting point of the calculus of variations.  It plays the role of the ordinary
 condition</p>
 
-  <p><me>f'(c)=0,</me></p>
+  <p><me>f'(c)=0</me></p>
 
-  <p>but it applies when the unknown is a function.</p>
+  <p>when the unknown is a function.</p>
 
   <p>For the shortest path problem,</p>
 
@@ -514,7 +634,7 @@ condition</p>
 
   <p><me>\frac{\partial L}{\partial y}=0.</me></p>
 
-  <p>The Euler–Lagrange equation becomes</p>
+  <p>The Euler-Lagrange equation becomes</p>
 
   <p><me>\frac{d}{dx}
 \left(
@@ -523,6 +643,83 @@ condition</p>
 =0,</me></p>
 
   <p>the equation we found by hand.</p>
+
+  <exercise xml:id="checkpoint-17-6-euler-lagrange-choice">
+        <title>From a Lagrangian to an equation</title>
+        <statement>
+          <p>
+            Let <m>L(x,y,y')=(y')^2-y^2</m>. Which differential equation is its Euler-Lagrange equation?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>y''+y=0</m></p></statement>
+            <feedback><p>Yes. Here <m>\partial L/\partial y=-2y</m> and <m>\partial L/\partial y'=2y'</m>, so <m>-2y-2y''=0</m>. This is the spring equation with <m>\omega=1</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>y''-y=0</m></p></statement>
+            <feedback><p>This belongs to <m>(y')^2+y^2</m>. Check the sign of <m>\partial L/\partial y</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>y'+y=0</m></p></statement>
+            <feedback><p>The term <m>\partial L/\partial y'=2y'</m> still has to be differentiated with respect to <m>x</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>y''=0</m></p></statement>
+            <feedback><p>This is the equation when <m>L</m> depends on the slope alone. The term <m>-y^2</m> contributes <m>\partial L/\partial y=-2y</m>.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Treat <m>y</m> and <m>y'</m> as separate variables. Find <m>\partial L/\partial y</m> with <m>y'</m> held fixed, and <m>\partial L/\partial y'</m> with <m>y</m> held fixed.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Put both into <m>\frac{\partial L}{\partial y}-\frac{d}{dx}\left(\frac{\partial L}{\partial y'}\right)=0</m>. The derivative <m>\frac{d}{dx}</m> acts on <m>y'(x)</m> as a function of <m>x</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Two minus signs appear, one from <m>L</m> and one from the equation. Keep both, and divide by the common factor at the end.
+          </p>
+        </hint>
+      </exercise>
+
+  <aside xml:id="aside-17-6-soap-films">
+    <title>What soap films know</title>
+    <p>
+      Dip two equal wire rings in soapy water and pull them apart, keeping them parallel. A film stretches between them and narrows at the waist. Surface tension pulls the film toward the smallest area it can reach. What curve is its profile?
+    </p>
+    <image width="58%">
+      <description><p>A soap film between two vertical rings of equal radius, seen from the side. The upper and lower profiles curve toward the horizontal axis and are closest to it halfway between the rings.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=1.25,every node/.style={font=\small}]
+\fill[NavyBlue!12] plot[domain=-1.1:1.1,samples=60,variable=\x] ({\x},{1.24*cosh(\x/1.24)}) -- plot[domain=1.1:-1.1,samples=60,variable=\x] ({\x},{-1.24*cosh(\x/1.24)}) -- cycle;
+\draw[gray,-&gt;] (-2.1,0) -- (2.3,0) node[right,black] {\(x\)};
+\draw[thick,NavyBlue] plot[domain=-1.1:1.1,samples=60,variable=\x] ({\x},{1.24*cosh(\x/1.24)});
+\draw[thick,NavyBlue] plot[domain=-1.1:1.1,samples=60,variable=\x] ({\x},{-1.24*cosh(\x/1.24)});
+\draw[very thick] (-1.1,0) ellipse (0.24 and 1.761);
+\draw[very thick] (1.1,0) ellipse (0.24 and 1.761);
+\draw[&lt;-&gt;] (1.65,0) -- node[right] {\(R\)} (1.65,1.761);
+\draw[&lt;-&gt;] (-1.1,-2.0) -- node[below] {distance \(2h\)} (1.1,-2.0);
+\draw[&lt;-&gt;] (0,0) -- node[right] {\(c\)} (0,1.24);
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      Rotating the graph of <m>y(x)</m> about the <m>x</m>-axis gives a surface of area <m>2\pi\int y\sqrt{1+(y')^2}\,dx</m>, so the Lagrangian is <m>L=y\sqrt{1+(y')^2}</m>. Try the curve of a hanging chain, <m>y=c\cosh\frac xc</m>. Its slope is <m>\sinh\frac xc</m>, and <m>\sqrt{1+(y')^2}=\cosh\frac xc</m>. Then
+    </p>
+    <p><me>\frac{\partial L}{\partial y}=\cosh\frac xc,
+\qquad
+\frac{\partial L}{\partial y'}=\frac{y\,y'}{\sqrt{1+(y')^2}}=c\sinh\frac xc,</me></p>
+    <p>
+      and the derivative of the second is the first. The Euler-Lagrange equation holds. Leonhard Euler found this surface in 1744. It is called the catenoid.
+    </p>
+    <p>
+      For rings of radius <m>R</m> a distance <m>2h</m> apart, the curve must satisfy <m>R=c\cosh\frac hc</m>. With <m>u=\frac hc</m> this says <m>\frac Rh=\frac{\cosh u}{u}</m>. The smallest value of <m>\frac{\cosh u}{u}</m> for <m>u>0</m> is about <m>1.509</m>. If the rings are farther apart than <m>2h=\frac{2R}{1.509}\approx1.33R</m>, no such curve fits. Pull the rings past that distance and the film snaps into two flat disks, one on each ring.
+    </p>
+  </aside>
 
   <paragraphs>
     <title>Least action</title>
@@ -549,8 +746,8 @@ condition</p>
 dt.
 </me></p>
 
-  <p>The principle of least action says, historically, that the physical path makes this
-quantity “least.”  The more accurate statement is that the physical path makes the
+  <p>The principle of least action takes its name from an early claim that the physical path makes this
+quantity “least.”  The accurate statement is that the physical path makes the
 first variation of the action equal to zero.  It makes the action <em>stationary</em>.</p>
 
   <p>Let</p>
@@ -587,7 +784,7 @@ dt.</me></p>
 \int_{t_0}^{t_1}
 \bigl(mx''+V'(x)\bigr)\eta\,dt.</me></p>
 
-  <p>For this to be zero for every allowed wiggle <m>\eta</m>, we need</p>
+  <p>When <m>x''</m> and <m>V'</m> are continuous, this is zero for every allowed wiggle <m>\eta</m> only if</p>
 
   <p><me>mx''+V'(x)=0.</me></p>
 
@@ -601,31 +798,33 @@ mx''=-V'(x).
 
   <p><me>F(x)=-V'(x).</me></p>
 
-  <p>A law of motion has emerged from a stationary-action principle.</p>
+  <p>The law of motion follows from a single statement about the whole path.</p>
 
   <note xml:id="note-sec-17-6-least-action-and-the-shape-of-a-path-73">
     <title>Stationary does not always mean minimum</title>
-      <p>The historical phrase is “least action,” but the safest calculus statement is</p>
+      <p>The historical phrase is “least action.”  The statement that holds for every physical path is</p>
         <p><me>\text{the first variation is zero.}</me></p>
       <p>This is like ordinary calculus: <m>f'(c)=0</m> may indicate a minimum, a maximum, or
 neither.  More work is needed to decide which.</p>
   </note>
 
-  <p>This is why the subject goes beyond the ordinary single-variable course.  We need to
-make sense of spaces of functions, allowed variations, endpoint conditions, existence of
-minimizers, and the difference between minimum and stationary.</p>
+  <example xml:id="ex-17-6-spring-action">
+    <title>A resting spring whose action is not the least</title>
+    <p>Take a spring with <m>m=k=1</m>, so that <m>V(x)=\frac12x^2</m>, and consider motions on <m>0\le t\le T</m> that start and end at <m>x=0</m>. The resting motion <m>x(t)=0</m> satisfies <m>x''=-x</m>, and its action is <m>0</m>.</p>
+    <p>Compare it with the wiggle <m>x(t)=\varepsilon\sin\frac{\pi t}{T}</m>. The average of <m>\sin^2</m> and of <m>\cos^2</m> over <m>[0,T]</m> is <m>\frac12</m>, so</p>
+    <p><me>\mathcal{S}=\int_0^T\left(\frac12(x')^2-\frac12x^2\right)dt=\frac{T\varepsilon^2}{4}\left(\frac{\pi^2}{T^2}-1\right).</me></p>
+    <p>There is no term with the first power of <m>\varepsilon</m>, as expected for a stationary path. The sign of the <m>\varepsilon^2</m> term depends on <m>T</m>. For <m>T=1</m> it is about <m>2.22\varepsilon^2</m>, and the wiggle has larger action than rest. For <m>T=4</m> it is about <m>-0.38\varepsilon^2</m>, and the wiggle has smaller action. Rest is a true motion of the spring in both cases, and over the longer time its action is not the least.</p>
+    <p>The change happens at <m>T=\pi</m>, half the period of the spring.</p>
+  </example>
 
-  <p>But the seed is already here:</p>
+  <p>A course in the calculus of variations takes up the questions left open here: which functions are allowed to compete, whether a best path exists, and how to tell a minimum from other stationary paths.  Its first step is the one you have now taken twice:</p>
 
   <p><em>differentiate an accumulated quantity, watch the boundary terms, and set the first variation to zero.</em></p>
 
-  <p>That sentence connects much of the road ahead.  In multivariable calculus, the
+  <p>Boundary terms also lead into multivariable calculus.  There the
 boundary of an interval becomes the boundary of a region.  Flux through endpoints
 becomes flux through curves and surfaces.  The Fundamental Theorem becomes
-Green’s theorem, the Divergence Theorem, and Stokes’ theorem.</p>
-
-  <p>The book began with distance and velocity.  It ends by pointing to the same pattern in
-larger geometry:</p>
+Green’s theorem, the Divergence Theorem, and Stokes’ theorem.  Each of them says:</p>
 
   <p><me>
 \text{change inside is measured by derivatives and boundaries.}
@@ -633,15 +832,60 @@ larger geometry:</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-17-6-least-action">
-        <title>Why does least action live beyond single-variable calculus?</title>
-        <statement>
-          <p>The Euler–Lagrange equation is a stationarity condition for a functional whose input is a path. Explain how integrating kinetic minus potential energy defines the action and why this optimization differs from varying a single real number.</p>
-        </statement>
-        <hint>
+        <title>How high should the ball go?</title>
+        <introduction>
           <p>
-            You are no longer choosing one number; you are choosing a motion <m>x(t)</m>. Stationary action is the condition that this motion not change the integral to first order under wiggles, which recovers the laws of mechanics as a variational statement.
+            A ball of mass <m>1</m> kg is thrown straight up and caught at the same height after <m>2</m> seconds. Take <m>g=10</m> meters per second squared, so <m>V(x)=10x</m>. Consider the possible motions
           </p>
-        </hint>
+          <p><me>x_\alpha(t)=\alpha(10t-5t^2),\qquad 0\le t\le2,</me></p>
+          <p>
+            one for each number <m>\alpha</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Compute the action <m>S(\alpha)</m> of <m>x_\alpha</m> and find the value of <m>\alpha</m> that makes it stationary.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The action is the integral of kinetic energy minus potential energy, <m>\int_0^2\left(\frac12(x')^2-10x\right)dt</m>, because the mass is <m>1</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Take <m>\alpha</m> out of each integral as a constant. The kinetic part carries <m>\alpha^2</m> and the potential part carries <m>\alpha</m>. The substitution <m>s=1-t</m> shortens the kinetic integral.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Your <m>S(\alpha)</m> is a quadratic function of <m>\alpha</m>. Differentiate it and find where the derivative is zero. At <m>\alpha=0</m> it should give the action of a ball that stays at height <m>0</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Which of the motions <m>x_\alpha</m> obeys Newton’s law <m>x''=-10</m>? How high does the ball rise? Compare the action of this motion with the action of leaving the ball at rest, <m>\alpha=0</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Differentiate <m>x_\alpha</m> twice in <m>t</m>, and set the result equal to <m>-10</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compare this <m>\alpha</m> with your value from the first part. For the height, find where the velocity is zero. Symmetry puts this moment halfway through the flight.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Put both values of <m>\alpha</m> into your <m>S(\alpha)</m>. The sign of the <m>\alpha^2</m> term tells whether the stationary value is the smallest or the largest in the family.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>

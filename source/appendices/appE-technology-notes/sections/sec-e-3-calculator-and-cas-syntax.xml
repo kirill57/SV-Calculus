@@ -56,11 +56,11 @@
     </tabular>
   </table>
 
-  <p>Always check the syntax of the tool you are using.  In Python, for example,</p>
+  <p>The short Python names need an import such as <c>from math import sqrt, sin, exp, log, pi</c>.  The long names need <c>import math</c>.</p>
 
-  <p><me>x^2</me></p>
+  <p>The name of the logarithm deserves a check.  In Python, <c>math.log(x)</c> is the natural logarithm, and <c>math.log10(x)</c> has base <m>10</m>.  On most calculators the LN key is the natural logarithm and the LOG key has base <m>10</m>.</p>
 
-  <p>is not exponentiation in ordinary numerical code.  Exponentiation is</p>
+  <p>In Python, the symbol <c>^</c> is a different operation on the binary digits of whole numbers.  For example, <c>3^2</c> returns <m>1</m>, and <c>3.0^2</c> stops with an error.  Exponentiation is</p>
 
   <p><me>\texttt{x**2}.</me></p>
   </subsection>
@@ -90,7 +90,7 @@
 
   <p><me>\sin(2x)</me></p>
 
-  <p>should be typed with the multiplication and parentheses:</p>
+  <p>needs a multiplication sign and parentheses:</p>
 
   <p><me>\texttt{sin(2*x)}.</me></p>
 
@@ -124,13 +124,13 @@
     </tabular>
   </table>
 
-  <p>The last line is especially important:</p>
+  <p>In the last row the two inputs look alike and give different functions:</p>
 
   <p><me>e^{-x^2}
 \neq
 (e^{-x})^2.</me></p>
 
-  <p>Indeed,</p>
+  <p>The right side is</p>
 
   <p><me>(e^{-x})^2=e^{-2x}.</me></p>
   </subsection>
@@ -144,9 +144,7 @@
 
   <p><me>\frac{d}{dx}\sin x=\cos x</me></p>
 
-  <p>is true when <m>x</m> is measured in radians.  If a calculator is in degree mode, numerical
-experiments with derivatives of trigonometric functions will not match the calculus
-formulas.</p>
+  <p>is true when <m>x</m> is measured in radians.  If a calculator is in degree mode, a difference quotient of the sine approaches <m>\frac{\pi}{180}\cos x</m> instead, about <m>0.01745\cos x</m>.</p>
 
   <p>For example, in radians,</p>
 
@@ -156,8 +154,8 @@ formulas.</p>
 
   <p><me>\sin(30)=\frac12.</me></p>
 
-  <p>Both statements can be true in their own systems.  The problem happens when the mode
-and the input do not match.</p>
+  <p>Each statement is true in its own mode.  Errors appear when the mode
+and the input disagree: in radian mode, <m>\sin(30)\approx-0.988</m>.</p>
 
   <note xml:id="note-sec-e-3-calculator-and-cas-syntax-31">
     <title>Trig mode habit</title>
@@ -165,6 +163,65 @@ and the input do not match.</p>
 or polar graphs, check that the angle mode matches the problem.</p>
       <p>In this book, use radians unless degrees are explicitly stated.</p>
   </note>
+
+  <exercise xml:id="checkpoint-e-3-three-typed-lines">
+    <title>Three typed lines, three surprises</title>
+    <introduction><p>Each line below runs in Python without an error message and prints a number that the writer did not want. Assume that <c>import math</c> has been executed. In each case, say what Python computed, and write a correct line.</p></introduction>
+    <task>
+      <statement><p>To evaluate <m>\frac1{2x}</m> at <m>x=4</m>, the writer sets <c>x = 4</c> and types <c>1/2*x</c>. Python prints <c>2.0</c>.</p></statement>
+      <hint>
+        <p>
+          Division and multiplication have equal rank, and Python works from left to right. Which operation does it carry out first?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Decide what belongs below the fraction bar, and use parentheses to keep it together.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Work out <m>\frac1{2x}</m> at <m>x=4</m> by hand, and compare it with the number that your new line prints.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement><p>To evaluate the sine of <m>30</m> degrees, the writer types <c>math.sin(30)</c>. Python prints a number close to <m>-0.988</m>.</p></statement>
+      <hint>
+        <p>
+          Which unit of angle does <c>math.sin</c> expect?
+        </p>
+      </hint>
+      <hint>
+        <p>
+          A full turn is <m>360</m> degrees or <m>2\pi</m> radians. Write the conversion inside the parentheses, with <c>math.pi</c> for <m>\pi</m>.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          You know the sine of <m>30</m> degrees from a special triangle. The printed value should match it up to a tiny roundoff.
+        </p>
+      </hint>
+    </task>
+    <task>
+      <statement><p>To evaluate <m>3^2</m>, the writer types <c>3^2</c>. Python prints <c>1</c>.</p></statement>
+      <hint>
+        <p>
+          Look up the symbol for powers in the Python column of the first table of this section.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          The section says that <c>^</c> works on the binary digits of whole numbers. Write <m>3</m> and <m>2</m> in base two, one above the other, and compare them digit by digit.
+        </p>
+      </hint>
+      <hint>
+        <p>
+          Explain the printed <c>1</c> from this comparison. Then test your corrected line on a second power that you know, such as <m>5^2</m>.
+        </p>
+      </hint>
+    </task>
+  </exercise>
   </subsection>
 
   <subsection xml:id="appsubsec-exact-approximate-cas">
@@ -214,11 +271,11 @@ measurement, numerical comparison, and plotting.</p>
   <subsection xml:id="appsubsec-cas-interpretation">
     <title>CAS answers need interpretation</title>
 
-  <p>A CAS can differentiate, integrate, solve, and simplify.  But its output may depend on
+  <p>A CAS can differentiate, integrate, solve, and simplify.  Its output may depend on
 assumptions about domains, constants, branches, and parameters.</p>
 
   <example xml:id="ex-sec-e-3-calculator-and-cas-syntax-1">
-    <title>logarithms and absolute values</title>
+    <title>A logarithm without its absolute value</title>
     <p>By hand,</p>
 
   <p><me>\int \frac1x\,dx=\ln|x|+C.</me></p>
@@ -231,11 +288,11 @@ assumptions about domains, constants, branches, and parameters.</p>
 
   <p><me>x&gt;0.</me></p>
 
-  <p>The missing absolute value is not a small detail.  It changes the real-domain statement.</p>
+  <p>The absolute value matters for negative inputs.  For <m>x&lt;0</m> the antiderivative is <m>\ln(-x)+C</m>, while <m>\log(x)</m> has no real value there.  Add the constant <m>C</m> as well, since most systems leave it out.</p>
     </example>
 
   <example xml:id="ex-sec-e-3-calculator-and-cas-syntax-2">
-    <title>inverse trigonometric forms</title>
+    <title>An arctangent written with complex logarithms</title>
     <p>The integral</p>
 
   <p><me>\int \frac1{1+x^2}\,dx</me></p>
@@ -244,13 +301,12 @@ assumptions about domains, constants, branches, and parameters.</p>
 
   <p><me>\arctan x+C.</me></p>
 
-  <p>An equivalent form involving complex logarithms may appear in some systems.  That is
-not wrong, but it may not be the most useful form in a single-variable real calculus
-course.</p>
+  <p>An equivalent form involving complex logarithms may appear in some systems.  That form is
+correct, and <m>\arctan x</m> is the more useful one for calculus with real numbers.</p>
     </example>
 
   <example xml:id="ex-sec-e-3-calculator-and-cas-syntax-3">
-    <title>solving equations</title>
+    <title>One solution or all solutions of <m>\sin x=0</m></title>
     <p>A command that solves</p>
 
   <p><me>\sin x=0</me></p>

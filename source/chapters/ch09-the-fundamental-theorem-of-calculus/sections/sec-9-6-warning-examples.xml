@@ -1,18 +1,16 @@
 <section xml:id="sec-9-6-warning-examples">
   <title>Warning examples</title>
 
-  <introduction><p>These examples examine four common errors: applying the Fundamental Theorem across a discontinuity, retaining old endpoints after substitution, treating an integral as a product, and confusing a signed integral with ordinary area.</p></introduction><subsection xml:id="subsec-warning-discontinuity-accumulation">
+  <introduction><p>This section examines four common errors: applying the Fundamental Theorem across a discontinuity, retaining old endpoints after substitution, treating an integral as a product, and confusing a signed integral with ordinary area.</p></introduction><subsection xml:id="subsec-warning-discontinuity-accumulation">
     <title>A discontinuity and the derivative of an accumulation function</title>
 
-  <p>Part I of the Fundamental Theorem said:</p>
+  <p>Part I of the Fundamental Theorem says that, when <m>f</m> is continuous at <m>x</m>,</p>
 
   <p><me>A(x)=\int_a^x f(t)\,dt
 \quad\Longrightarrow\quad
-A'(x)=f(x),</me></p>
+A'(x)=f(x).</me></p>
 
-  <p>provided <m>f</m> is continuous.</p>
-
-  <p>Continuity matters.</p>
+  <p>At a discontinuity two things can go wrong: <m>A'(x)</m> can be undefined, or it can exist and differ from <m>f(x)</m>.</p>
 
   <paragraphs>
     <title>A jump can create a corner</title>
@@ -62,7 +60,7 @@ slope is <m>1</m>.  Therefore</p>
     <caption>A jump discontinuity in <m>f</m> can produce a corner in the accumulation function <m>A</m>.</caption>
             <sidebyside widths="48% 48%" valign="bottom">
     <image xml:id="fig-warning-jump-accumulation-panel-1">
-      <description><p>Panel 1 of 2. A jump discontinuity in <m>f</m> can produce a corner in the accumulation function <m>A</m>.</p></description><latex-image>
+      <description><p>Panel 1 of 2. The graph of <m>f</m> is horizontal at height 0 for <m>t&lt;0</m>, with an open circle at the origin, and horizontal at height 1 for <m>t\ge0</m>, with a filled dot at (0,1).</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
@@ -87,13 +85,13 @@ slope is <m>1</m>.  Therefore</p>
       </latex-image>
     </image>
     <image xml:id="fig-warning-jump-accumulation-panel-2">
-      <description><p>Panel 2 of 2. A jump discontinuity in <m>f</m> can produce a corner in the accumulation function <m>A</m>.</p></description><latex-image>
+      <description><p>Panel 2 of 2. The graph of <m>A</m> runs along the horizontal axis for <m>x\le0</m> and then rises along the line <m>A(x)=x</m> for <m>x&gt;0</m>, with a corner at the origin.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=\textwidth,
     height=0.70\textwidth,
     xmin=-2, xmax=2,
-    ymin=-0.25, ymax=2.1,
+    ymin=-0.25, ymax=2.35,
     axis lines=middle,
     xlabel={\(x\)},
     ylabel={\(A(x)\)},
@@ -106,7 +104,7 @@ slope is <m>1</m>.  Therefore</p>
 \addplot[very thick, domain=-2:0, samples=2] {0};
 \addplot[very thick, domain=0:2, samples=2] {x};
 \addplot[only marks, mark=*] coordinates {(0,0)};
-\node[anchor=west] at (axis cs:0.0,1.35) {\(A(x)=x\)};
+\node[anchor=center] at (axis cs:0.65,1.35) {\(A(x)=x\)};
 \node[anchor=east] at (axis cs:-0.1,0.25) {\(A(x)=0\)};
 \end{axis}
 \end{tikzpicture}
@@ -125,9 +123,7 @@ slope is <m>1</m>.  Therefore</p>
   <paragraphs>
     <title>A one-point discontinuity can make <m>A'(c)\neq f(c)</m></title>
 
-  <p>There is an even sharper warning.</p>
-
-  <p>Define</p>
+  <p>A single misplaced value produces the second kind of failure.  Define</p>
 
   <p><me>f(t)=
 \begin{cases}
@@ -149,7 +145,7 @@ slope is <m>1</m>.  Therefore</p>
 
   <p>for every <m>x</m>, including <m>x=0</m>.</p>
 
-  <p>But</p>
+  <p>The integrand, however, has the value</p>
 
   <p><me>f(0)=1.</me></p>
 
@@ -157,11 +153,10 @@ slope is <m>1</m>.  Therefore</p>
 
   <p><me>A'(0)=0\neq1=f(0).</me></p>
 
-  <p>The accumulation function is differentiable at <m>0</m>, but its derivative is not equal to
-the value of <m>f</m> at the discontinuity.</p>
+  <p>The accumulation function is differentiable at <m>0</m>, and its derivative there differs from the value of <m>f</m>.  The derivative reports the nearby heights, and the integral never registered the value at the single point.</p>
 
   <note xml:id="note-sec-9-6-warning-examples-67">
-    <title>Moral</title>
+    <title>Continuity at the point</title>
       <p>The formula</p>
         <p><me>\frac{d}{dx}\int_a^x f(t)\,dt=f(x)</me></p>
       <p>is guaranteed at points where <m>f</m> is continuous.  At a discontinuity, the conclusion
@@ -170,26 +165,86 @@ can fail in more than one way.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-9-6-jump-corner">
-        <title>Why can a jump in <m>f</m> create a corner in <m>A</m>?</title>
-        <statement>
+        <title>Three functions, three outcomes at zero</title>
+        <introduction>
           <p>
-            Part I is often written as if differentiating an accumulation always returns the integrand. In your own words, why does a discontinuity in <m>f</m> threaten that conclusion, and what should you check before claiming <m>A'(x)=f(x)</m>?
+            For each function let <m>A(x)=\int_0^xf(t)\,dt</m>. Decide whether <m>A'(0)</m> exists, and whether it equals <m>f(0)</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            The thin-strip argument needs one nearby height. A jump leaves two nearby heights, so the accumulation function may fail to be differentiable there.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              <m>f(t)=|t|</m>
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Part I asks for one property of <m>f</m> at <m>0</m>. Which property is it, and does a corner spoil it?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compare <m>f(0)</m> with the limits of <m>f</m> from the left and from the right.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Confirm directly: find <m>A(h)</m> as the signed area of a triangle, and let <m>h\to0</m> in <m>\dfrac{A(h)}{h}</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              <m>f(t)=-1</m> for <m>t&lt;0</m> and <m>f(t)=1</m> for <m>t\ge0</m>
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Is <m>f</m> continuous at <m>0</m>? If the hypothesis of Part I fails, you must examine <m>A</m> itself.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Find a formula for <m>A(x)</m> on each side of <m>0</m>. For <m>x&lt;0</m> the accumulation runs from right to left.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Sketch the two pieces of <m>A</m>, and compare <m>\dfrac{A(h)}{h}</m> for small positive and small negative <m>h</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              <m>f(t)=\cos t</m> for <m>t\neq0</m> and <m>f(0)=7</m>
+            </p>
+          </statement>
+          <hint>
+            <p>
+              How much does the value of <m>f</m> at a single point contribute to an integral?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Replace <m>f(t)</m> by <m>\cos t</m> inside the integral and find <m>A(x)</m> explicitly.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Answer the two questions separately: does <m>A'(0)</m> exist, and does it equal the value <m>f(0)</m> given in the question?
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-warning-new-limits-substitution">
-    <title>Forgetting the new limits in substitution</title>
+    <title>New variable, new limits</title>
 
-  <p>A definite integral has endpoints.  When we change variables, the endpoints must
-change too.</p>
+  <p>The endpoints of a definite integral are values of the variable of integration.  When the variable changes, the endpoints change with it.</p>
 
   <paragraphs>
     <title>The mistake</title>
@@ -216,7 +271,7 @@ change too.</p>
 =
 \int_1^2 \cos u\,du.</me></p>
 
-  <p>This keeps the old limits <m>1</m> and <m>2</m>.  But those were <m>x</m>-values, not <m>u</m>-values.</p>
+  <p>This keeps the old limits <m>1</m> and <m>2</m>, which are <m>x</m>-values, in an integral whose variable is <m>u</m>.</p>
   </paragraphs>
 
   <paragraphs>
@@ -254,18 +309,18 @@ change too.</p>
 =
 \sin u\Big|_1^4
 =
-\sin4-\sin1.</me></p>
+\sin4-\sin1
+\approx-1.60.</me></p>
 
-  <p>The wrong limits would give</p>
+  <p>The old limits would give</p>
 
-  <p><me>\sin2-\sin1,</me></p>
+  <p><me>\sin2-\sin1\approx0.07,</me></p>
 
-  <p>which is not the same.</p>
+  <p>with the wrong size and even the wrong sign.</p>
 
   <note xml:id="note-sec-9-6-warning-examples-68">
-    <title>Moral</title>
-      <p>In a definite integral, every variable has its own limits.  If <m>u=g(x)</m>, convert the
-old <m>x</m>-limits into new <m>u</m>-limits.</p>
+    <title>Each variable has its own limits</title>
+      <p>If <m>u=g(x)</m>, the <m>x</m>-limits <m>a</m> and <m>b</m> become the <m>u</m>-limits <m>g(a)</m> and <m>g(b)</m>.</p>
   </note>
   </paragraphs>
 
@@ -310,23 +365,72 @@ e^u\Big|_0^1
 =
 e-1.</me></p>
 
-  <p>The negative sign and the reversed limits are two ways of recording the same
-orientation change.  They must be handled together, not ignored.</p>
+  <p>The negative sign and the reversed limits record the same change of orientation.  Carry both through the calculation: together they give a positive answer for a positive integrand.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-9-6-new-limits">
-        <title>Why must substitution change the limits?</title>
+        <title>Choose the correct rewrite</title>
         <statement>
           <p>
-            Keeping the old <m>x</m>-limits after rewriting the integrand in a new variable is a common error. In your own words, why are the limits part of the substitution rather than decoration, and what goes wrong if they stay attached to the old variable?
+            Let <m>u=1+x^3</m>. Which expression equals <m>\displaystyle\int_0^1x^2(1+x^3)^3\,dx</m>?
           </p>
         </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>\displaystyle\frac13\int_1^2u^3\,du</m></p></statement>
+            <feedback><p>Yes. <m>x^2\,dx=\frac13\,du</m>, and <m>x=0,1</m> correspond to <m>u=1,2</m>. The value is <m>\frac13\cdot\frac{16-1}{4}=\frac54</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\displaystyle\frac13\int_0^1u^3\,du</m></p></statement>
+            <feedback><p>These limits are still <m>x</m>-values. Substitute <m>x=0</m> and <m>x=1</m> into <m>u=1+x^3</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\displaystyle\int_1^2u^3\,du</m></p></statement>
+            <feedback><p>The limits are right. The factor <m>x^2\,dx</m> is one third of <m>du=3x^2\,dx</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\displaystyle3\int_1^2u^3\,du</m></p></statement>
+            <feedback><p>From <m>du=3x^2\,dx</m> we get <m>x^2\,dx=\frac13\,du</m>, so the constant divides.</p></feedback>
+          </choice>
+        </choices>
         <hint>
           <p>
-            The definite integral accumulates from a starting value of the current variable to an ending value of that same variable. After <m>x=g(u)</m>, those values are <m>u</m>-values.
+            Convert three things: the integrand, the step <m>x^2\,dx</m>, and the two limits.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Differentiate <m>u=1+x^3</m> to find <m>du</m>, and solve for <m>x^2\,dx</m>. Then compute <m>u</m> at each original limit.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Evaluate your choice. Then find an antiderivative of the original integrand in terms of <m>x</m>, use the original limits, and compare the two numbers.
           </p>
         </hint>
       </exercise>
+
+  <aside xml:id="aside-9-6-own-negative">
+    <title>A positive integral that equals its own negative</title>
+    <p>
+      Let <m>I=\displaystyle\int_{-1}^1\frac{dx}{1+x^2}</m> and substitute <m>x=\dfrac1u</m>, so <m>dx=-\dfrac{du}{u^2}</m>. The limits convert easily: <m>x=-1</m> gives <m>u=-1</m>, and <m>x=1</m> gives <m>u=1</m>. Then
+    </p>
+    <p><me>I=\int_{-1}^{1}\frac{1}{1+\frac1{u^2}}\left(-\frac1{u^2}\right)du
+=-\int_{-1}^{1}\frac{du}{u^2+1}=-I.</me></p>
+    <p>
+      A number that equals its own negative is <m>0</m>. Yet the integrand is at least <m>\frac12</m> on <m>[-1,1]</m>, so <m>I\ge1</m>. Every line of algebra is correct. Where is the error?
+    </p>
+    <p>
+      Follow <m>x=1/u</m> as <m>u</m> travels from <m>-1</m> to <m>1</m>. At <m>u=-0.1</m> we have <m>x=-10</m>, and at <m>u=-0.01</m> we have <m>x=-100</m>. The point runs off to the left, away from the interval. When <m>u</m> passes <m>0</m>, the point reappears far to the right, at <m>x=100</m>, then <m>10</m>, and finally <m>1</m>. It never enters <m>(-1,1)</m>, the interval we wanted to sweep.
+    </p>
+    <p>
+      The substitution rule asks for a function <m>g</m> with a continuous derivative on the whole interval between the new limits. Here <m>g(u)=1/u</m> is undefined at <m>u=0</m>. Part II gives the true value:
+    </p>
+    <p><me>I=\arctan1-\arctan(-1)=\frac\pi2\approx1.571.</me></p>
+    <p>
+      Away from <m>0</m> the substitution is sound. Use it to show that <m>\displaystyle\int_1^2\frac{dx}{1+x^2}=\int_{1/2}^1\frac{dx}{1+x^2}</m>.
+    </p>
+  </aside>
 
   </subsection>
 
@@ -337,26 +441,20 @@ orientation change.  They must be handled together, not ignored.</p>
 
   <p><me>\int f(x)\,dx</me></p>
 
-  <p>is meaningful, but it is not ordinary multiplication.</p>
-
-  <p>The symbol <m>\int</m> is not a number.  The symbol <m>dx</m> is not a factor that can be
-moved around freely.  Together they describe an operation: find a family of
-antiderivatives.</p>
+  <p>is written like a product, and it names an operation.  The symbols <m>\int</m> and <m>dx</m> act together as an instruction: find the family of antiderivatives of <m>f</m>.</p>
 
   <paragraphs>
     <title>Only constants can be pulled out</title>
 
-  <p>It is true that</p>
+  <p>When <m>c</m> is a nonzero constant,</p>
 
-  <p><me>\int c f(x)\,dx=c\int f(x)\,dx</me></p>
+  <p><me>\int c f(x)\,dx=c\int f(x)\,dx.</me></p>
 
-  <p>when <m>c</m> is a constant.</p>
+  <p>The same step with a variable factor,</p>
 
-  <p>But it is not true that</p>
+  <p><me>\int x f(x)\,dx=x\int f(x)\,dx,</me></p>
 
-  <p><me>\int x f(x)\,dx=x\int f(x)\,dx</me></p>
-
-  <p>in general.</p>
+  <p>is false in general.</p>
   </paragraphs>
 
   <paragraphs>
@@ -372,8 +470,7 @@ x(x+C)
 =
 x^2+Cx.</me></p>
 
-  <p>This is wrong because <m>x</m> is not a constant.  It changes with the variable of
-integration.</p>
+  <p>The first equality is false, because <m>x</m> is the variable of integration and changes throughout the accumulation.</p>
 
   <p>The correct result is</p>
 
@@ -383,30 +480,29 @@ integration.</p>
 
   <p><me>\frac{d}{dx}\left(\frac{x^2}{2}+C\right)=x.</me></p>
 
-  <p>But</p>
+  <p>The proposed answer fails the same test:</p>
 
   <p><me>\frac{d}{dx}(x^2+Cx)=2x+C,</me></p>
 
-  <p>which is not <m>x</m> unless by accident at special points.</p>
+  <p>which equals <m>x</m> only at the single point <m>x=-C</m>.</p>
 
   <note xml:id="note-sec-9-6-warning-examples-69">
-    <title>Moral</title>
-      <p>An indefinite integral is an instruction to find antiderivatives.  It is linear with
-respect to constants and sums, but it is not ordinary multiplication.</p>
+    <title>What linearity covers</title>
+      <p>An indefinite integral is an instruction to find antiderivatives.  It respects constant multiples and sums.  Products need methods of their own.</p>
   </note>
   </paragraphs>
 
   <paragraphs>
     <title>Another common false pattern</title>
 
-  <p>It is also not true that</p>
+  <p>The equation</p>
 
   <p><me>\int f(x)g(x)\,dx
 =
 \left(\int f(x)\,dx\right)
-\left(\int g(x)\,dx\right).</me></p>
+\left(\int g(x)\,dx\right)</me></p>
 
-  <p>For example, take</p>
+  <p>is also false in general.  For example, take</p>
 
   <p><me>f(x)=g(x)=1.</me></p>
 
@@ -418,30 +514,47 @@ respect to constants and sums, but it is not ordinary multiplication.</p>
 =
 x+C.</me></p>
 
-  <p>But the right side would be</p>
+  <p>The right side would be</p>
 
   <p><me>\left(\int 1\,dx\right)\left(\int 1\,dx\right)
 =
 (x+C_1)(x+C_2),</me></p>
 
-  <p>which is a quadratic expression, not a family of antiderivatives of <m>1</m>.</p>
+  <p>a family of quadratic functions, whose derivatives are nonconstant lines.  The antiderivatives of <m>1</m> are the functions <m>x+C</m>.</p>
 
-  <p>Linearity is safe:</p>
+  <p>Sums do split:</p>
 
   <p><me>\int (f+g)\,dx=\int f\,dx+\int g\,dx.</me></p>
 
-  <p>Products require different methods.  They are not handled by multiplying
-antiderivatives.</p>
+  <p>Products call for other methods.  Substitution handles some of them, and integration by parts, in <xref ref="sec-11-1-integration-by-parts"/>, handles many more.</p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-9-6-not-multiplication">
-        <title>Why is an integral not a kind of multiplication?</title>
+        <title>Let the derivative decide</title>
         <statement>
-          <p>Explain why a variable factor cannot generally be pulled outside an integral and why <m>\int f(x)\,dx</m> is not generally <m>xf(x)</m>. How can differentiation check a proposed antiderivative?</p>
+          <p>
+            Two answers are proposed for <m>\int x\cos x\,dx</m>:
+          </p>
+          <p><me>\frac{x^2}{2}\sin x+C
+\qquad\text{and}\qquad
+x\sin x+\cos x+C.</me></p>
+          <p>
+            Differentiate both. Which one is correct, and which false pattern produced the other?
+          </p>
         </statement>
         <hint>
           <p>
-            Only constants factor out of an integral. Differentiating the proposed antiderivative is the check that restores the integrand.
+            Each derivative needs the product rule. Combine like terms before you compare with <m>x\cos x</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Test both derivatives at one convenient input, such as <m>x=\pi</m>, and compare with the value of <m>x\cos x</m> there.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For the false pattern, write antiderivatives of <m>x</m> and of <m>\cos x</m> separately. Which proposal is built from these two pieces, and how?
           </p>
         </hint>
       </exercise>
@@ -451,8 +564,7 @@ antiderivatives.</p>
   <subsection xml:id="subsec-warning-area-net-signed-area">
     <title>Confusing area with net signed area</title>
 
-  <p>A definite integral measures signed accumulation.  It is not always ordinary
-geometric area.</p>
+  <p>A definite integral measures signed accumulation.  It equals ordinary geometric area when <m>f\ge0</m> and <m>a&lt;b</m>.</p>
 
   <p>Consider</p>
 
@@ -472,7 +584,7 @@ geometric area.</p>
 =
 0.</me></p>
 
-  <p>The answer is <m>0</m>.  But the graph does enclose visible area with the <m>x</m>-axis.</p>
+  <p>The answer is <m>0</m>, although the graph and the <m>x</m>-axis enclose two visible triangles.</p>
 
   <p>The triangle above the axis from <m>0</m> to <m>1</m> has area</p>
 
@@ -487,7 +599,7 @@ geometric area.</p>
   <figure xml:id="fig-signed-area-cancellation-line">
     <caption>The integral of <m>x</m> from <m>-1</m> to <m>1</m> is zero because positive and negative signed areas cancel.</caption>
     <image width="75%">
-      <description><p>The integral of <m>x</m> from <m>-1</m> to <m>1</m> is zero because positive and negative signed areas cancel.</p></description><latex-image>
+      <description><p>The line <m>y=x</m> from <m>-1</m> to <m>1</m>. A shaded triangle below the axis on the left is labeled <m>-\frac12</m>, and a shaded triangle of the same size above the axis on the right is labeled <m>+\frac12</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.70\textwidth,
@@ -506,8 +618,8 @@ geometric area.</p>
 \addplot[domain=-1:0, samples=2, fill=gray!30, draw=none] {x} \closedcycle;
 \addplot[domain=0:1, samples=2, fill=gray!15, draw=none] {x} \closedcycle;
 \addplot[very thick, domain=-1.2:1.2, samples=2] {x};
-\node[anchor=east, fill=gray!30, inner sep=2pt] at (axis cs:-0.2,-0.45) {negative signed area};
-\node[anchor=west, fill=gray!15, inner sep=2pt] at (axis cs:0.12,0.45) {positive signed area};
+\node at (axis cs:-0.75,-0.32) {\(-\frac12\)};
+\node at (axis cs:0.75,0.32) {\(+\frac12\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -542,6 +654,8 @@ geometric area.</p>
 
   <p><me>\int_{-1}^{1}|x|\,dx=1.</me></p>
 
+  <p>In general,</p>
+
   <p><me>
 \text{net signed area}=\int_a^b f(x)\,dx,
 </me></p>
@@ -558,30 +672,69 @@ geometric area.</p>
 
   <p><me>\text{displacement}=\int_a^b v(t)\,dt,</me></p>
 
-  <p>but</p>
+  <p>and</p>
 
   <p><me>\text{total distance traveled}=\int_a^b |v(t)|\,dt.</me></p>
 
   <exercise xml:id="checkpoint-9-6-signed-area">
-        <title>Why is a definite integral not always ordinary area?</title>
-        <statement>
+        <title>Stop where the integral returns to zero</title>
+        <introduction>
           <p>
-            The integral <m>\int_a^b f(x)\,dx</m> can be zero even when the graph encloses a large region. In your own words, why does signed accumulation cancel, and when should you integrate <m>|f|</m> instead?
+            Start at <m>x=0</m> and accumulate <m>f(x)=x^2-3</m> to the right.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Regions below the axis contribute negatively. Ordinary area, like total distance, refuses that cancellation.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find the number <m>b&gt;0</m> for which <m>\displaystyle\int_0^b(x^2-3)\,dx=0</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Evaluate the integral with Part II, keeping the letter <m>b</m> as the upper limit.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Set the result equal to zero and factor out <m>b</m>. The condition <m>b&gt;0</m> decides which solutions to keep.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The integrand starts below the axis, so <m>b</m> must lie beyond the point where the graph crosses it. Does yours?
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              For that <m>b</m>, find the ordinary area between the graph and the <m>x</m>-axis on <m>[0,b]</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Ordinary area counts both regions as positive. Where does the graph cross the axis on <m>[0,b]</m>?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Find the area of the region below the axis by integrating <m>3-x^2</m> up to the crossing. What does a total integral of zero say about the other region?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Integrate <m>x^2-3</m> from the crossing to <m>b</m> as a check on the second region. Then add the two areas.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
 
   <subsection xml:id="subsec-what-warnings-protect-ftc">
-    <title>What these warnings protect</title>
+    <title>What to check for each formula</title>
 
-  <p>The warnings all point to the same lesson.</p>
+  <p>Each formula of the chapter comes with one thing to check before using it.</p>
 
   <p><me>\begin{array}{c|c}
 \textbf{formula} \amp \textbf{what to check}\\
@@ -593,16 +746,12 @@ geometric area.</p>
 \displaystyle \int f(x)\,dx=F(x)+C
 \amp \text{differentiate to check}\\
 \displaystyle \int_a^b f(x)\,dx
-\amp \text{signed accumulation, not always ordinary area}
+\amp \text{signed total; for ordinary area integrate }|f|
 \end{array}</me></p>
 
-  <p>The Fundamental Theorem has connected derivatives and integrals.  Substitution has
-given us the first serious method for computing integrals.  Differential notation has
-shown why orientation and change of variables belong inside the symbols.</p>
+  <p>The Fundamental Theorem connects derivatives and integrals.  Substitution is our first general method for computing integrals.  Differential notation shows why orientation and change of variables belong inside the symbols.</p>
 
-  <p>Now integrals are ready to measure more than area under one graph.  They can measure
-area between curves, volume, mass, work, pressure, and average value.  The same
-accumulation idea will keep reappearing, but the small pieces will change shape.</p>
+  <p>In the next chapter integrals will measure area between curves, volume, mass, work, pressure, and average value.  The accumulation idea stays the same while the small pieces change shape.</p>
   </subsection>
 
 

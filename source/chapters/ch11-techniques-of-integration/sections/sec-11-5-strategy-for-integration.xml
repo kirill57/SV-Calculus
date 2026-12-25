@@ -1,7 +1,7 @@
 <section xml:id="sec-11-5-strategy-for-integration">
   <title>Strategy for integration</title>
 
-  <introduction><p>Before choosing a method, simplify the integrand and look for a derivative factor, a product suitable for integration by parts, a useful identity, or a rational expression suitable for partial fractions. No single technique works for every integral. We will compare these choices on examples.</p></introduction><subsection xml:id="subsec-recognizing-integrand-structure">
+  <introduction><p>Before choosing a method, simplify the integrand and look for a derivative factor, a product suitable for integration by parts, a useful identity, or a rational expression suitable for partial fractions. This section compares these choices on examples, puts them in a practical order, and then looks at integrals for which no elementary formula exists.</p></introduction><subsection xml:id="subsec-recognizing-integrand-structure">
     <title>Recognizing the structure of an integrand</title>
 
   <p>A derivative rule leaves a fingerprint.</p>
@@ -38,14 +38,14 @@ mixed:</p>
 
   <p><me>\frac{P(x)}{Q(x)}.</me></p>
 
-  <p>The first question is therefore not “What formula do I remember?”  It is:</p>
+  <p>The first question to ask is therefore</p>
 
   <p><me>
 \text{What structure do I see?}
 </me></p>
 
   <table xml:id="tab-sec-11-5-strategy-for-integration-1">
-    <title>Recognizing the structure of an integrand</title><tabular halign="left" width="100%">
+    <title>What the integrand looks like, and a first idea</title><tabular halign="left" width="100%">
       <col width="50%"/><col width="50%"/><row bottom="minor">
         <cell><p><alert>What the integrand looks like</alert></p></cell>
         <cell><p><alert>Likely first idea</alert></p></cell>
@@ -82,26 +82,12 @@ A complicated expression that becomes simpler after expansion, factoring, or rat
     </tabular>
   </table>
 
-  <p>This table is a guide, not a law.  Many integrals can be solved in more than one way.
-The best method is usually the one that reveals the structure most clearly.</p>
+  <p>Many integrals can be solved in more than one way.  The best method is usually the one that
+reveals the structure most clearly.</p>
 
-
-  <exercise xml:id="checkpoint-11-5-structure">
-        <title>Why is a technique a response to the shape of the integrand?</title>
-        <statement>
-          <p>
-            A derivative rule leaves a fingerprint: a chain-rule pair, a product that simplifies when differentiated, a Pythagorean square root, a rational function. In your own words, why is the first question <q>what structure do I see?</q> rather than <q>what formula do I remember?</q>?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Each method undoes a specific kind of differentiation. Matching the method to the fingerprint is recognition, not a search through a bag of tricks.
-          </p>
-        </hint>
-      </exercise>
 
   <example xml:id="ex-sec-11-5-strategy-for-integration-1">
-    <title>a chain rule fingerprint</title>
+    <title>A chain rule fingerprint in <m>\frac{2x}{1+x^2}</m></title>
     <p>Find</p>
 
   <p><me>\int \frac{2x}{1+x^2}\,dx.</me></p>
@@ -136,7 +122,7 @@ du=2x\,dx.</me></p>
 \ln(1+x^2)+C.
 </me></p>
 
-  <p>The absolute value is not needed in the final expression because</p>
+  <p>The absolute value can be dropped because</p>
 
   <p><me>1+x^2&gt;0</me></p>
 
@@ -144,39 +130,42 @@ du=2x\,dx.</me></p>
     </example>
 
   <example xml:id="ex-sec-11-5-strategy-for-integration-2">
-    <title>a product rule fingerprint</title>
+    <title>A product rule fingerprint in <m>x\sec^2x</m></title>
     <p>Find</p>
 
-  <p><me>\int x e^x\,dx.</me></p>
+  <p><me>\int x\sec^2x\,dx,\qquad -\frac\pi2&lt;x&lt;\frac\pi2.</me></p>
 
-  <p>There is no inside function whose derivative appears.  But the integrand is a product,
-and the factor <m>x</m> becomes simpler when differentiated.  So use integration by parts:</p>
+  <p>No factor is the derivative of an inside function.  The integrand is a product, the factor
+<m>x</m> becomes simpler when differentiated, and <m>\sec^2x</m> is easy to integrate.  So use integration by
+parts:</p>
 
   <p><me>u=x,
 \qquad
-dv=e^x\,dx.</me></p>
-
-  <p>Then</p>
-
-  <p><me>du=dx,
+dv=\sec^2x\,dx,
 \qquad
-v=e^x.</me></p>
+du=dx,
+\qquad
+v=\tan x.</me></p>
 
   <p>Thus</p>
 
-  <p><me>\int x e^x\,dx
+  <p><me>\int x\sec^2x\,dx
 =
-xe^x-\int e^x\,dx.</me></p>
+x\tan x-\int\tan x\,dx.</me></p>
 
-  <p>Therefore</p>
+  <p>The remaining integral has a chain rule fingerprint.  Write <m>\tan x=\frac{\sin x}{\cos x}</m> and
+substitute <m>w=\cos x</m>, <m>dw=-\sin x\,dx</m>, to get <m>\int\tan x\,dx=-\ln(\cos x)+C</m>, since
+<m>\cos x&gt;0</m> on this interval.  Therefore</p>
 
   <p><me>
-\int x e^x\,dx=xe^x-e^x+C.
+\int x\sec^2x\,dx=x\tan x+\ln(\cos x)+C.
 </me></p>
+
+  <p>Check: the derivative is <m>\tan x+x\sec^2x-\tan x=x\sec^2x</m>.</p>
     </example>
 
   <example xml:id="ex-sec-11-5-strategy-for-integration-3">
-    <title>a rational function fingerprint</title>
+    <title>A rational function with a denominator that factors</title>
     <p>Find</p>
 
   <p><me>\int \frac{x+5}{x^2-x-6}\,dx.</me></p>
@@ -223,15 +212,68 @@ B=-\frac35.</me></p>
 \frac85\ln|x-3|-\frac35\ln|x+2|+C.
 </me></p>
 
-  <p>The structure chose the method.</p>
+  <p>Test the decomposition at <m>x=0</m>: the left side is <m>-\frac56</m>, and the right side is
+<m>-\frac8{15}-\frac3{10}=-\frac56</m>.</p>
     </example>
+
+  <exercise xml:id="checkpoint-11-5-structure">
+        <title>Four numerators over one denominator</title>
+        <introduction>
+          <p>
+            The integrands below differ only in the numerator. Before computing each one, say what the numerator suggests: a known form, a substitution, or a division.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              <m>\displaystyle\int\frac1{1+x^2}\,dx</m> and <m>\displaystyle\int\frac x{1+x^2}\,dx</m>
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Compare each numerator with the derivative of <m>1+x^2</m>. One of them is a multiple of it.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              For that integral, let <m>u</m> be the denominator and adjust the constant factor. For the other, recall which function has <m>\frac1{1+x^2}</m> as its derivative.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Differentiate both answers. As a second check, an odd integrand has even antiderivatives. Test this on the integral with numerator <m>x</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              <m>\displaystyle\int\frac{x^2}{1+x^2}\,dx</m> and <m>\displaystyle\int\frac{x^3}{1+x^2}\,dx</m>
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Compare the degree of each numerator with the degree of the denominator. What does this say about the first step?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write <m>x^2=(1+x^2)-1</m> and <m>x^3=x(1+x^2)-x</m>, and split each fraction. The leftover fractions appeared in the first part.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The integrands <m>\frac1{1+x^2}</m> and <m>\frac{x^2}{1+x^2}</m> add up to <m>1</m>. Check that your antiderivatives of these two add up to <m>x+C</m>.
+            </p>
+          </hint>
+        </task>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-substitution-first-or-parts-first">
     <title>Substitution first or parts first?</title>
 
-  <p>Some integrals look like products but are really substitution problems.  Others look like
-they might have an inside function, but integration by parts is better.</p>
+  <p>Some products are solved by substitution, and others need integration by parts.</p>
 
   <p>A useful test is this:</p>
 
@@ -243,22 +285,8 @@ they might have an inside function, but integration by parts is better.</p>
 into a known form.  So substitution is usually the first thing to test.</p>
 
 
-  <exercise xml:id="checkpoint-11-5-sub-before-parts">
-        <title>Why test substitution before integration by parts?</title>
-        <statement>
-          <p>
-            The product <m>x e^{x^2}</m> looks like a candidate for parts, but substitution removes the whole problem. In your own words, why is substitution usually the first thing to test, and what is the difference between a product that is really a chain rule and a product that really needs parts?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Substitution often turns the integral directly into a known form. Parts always creates a new integral. Check whether the inside function’s derivative is already present.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-11-5-strategy-for-integration-4">
-    <title>a product that is really substitution</title>
+    <title>A product that yields to substitution: <m>xe^{x^2}</m></title>
     <p>Find</p>
 
   <p><me>\int x e^{x^2}\,dx.</me></p>
@@ -297,21 +325,40 @@ du=2x\,dx.</me></p>
 \frac12 e^{x^2}+C.
 </me></p>
 
-  <p>Trying integration by parts would make this worse.  The product is not the main
-structure.  The inside function <m>x^2</m> is.</p>
+  <p>The factor <m>x</m> is there to complete the differential of the inside function <m>x^2</m>.
+Integration by parts with <m>u=x</m> would ask for an antiderivative of <m>e^{x^2}</m>, and that function has no
+elementary one.</p>
     </example>
 
   <example xml:id="ex-sec-11-5-strategy-for-integration-5">
-    <title>a product that really needs parts</title>
+    <title>A product that needs parts: <m>xe^x</m></title>
     <p>Find</p>
 
   <p><me>\int x e^x\,dx.</me></p>
 
-  <p>Here the exponent is just <m>x</m>.  Its derivative is <m>1</m>, not a missing factor that simplifies
-the integral.  Substitution does not help.</p>
+  <p>Here the exponent is <m>x</m> itself, with derivative <m>1</m>, so substituting for the exponent leaves the
+factor <m>x</m> in place.</p>
 
-  <p>But <m>x</m> becomes simpler when differentiated, and <m>e^x</m> is easy to integrate.  So
-integration by parts gives</p>
+  <p>The factor <m>x</m> becomes simpler when differentiated, and <m>e^x</m> is easy to integrate.  So use
+integration by parts:</p>
+
+  <p><me>u=x,
+\qquad
+dv=e^x\,dx.</me></p>
+
+  <p>Then</p>
+
+  <p><me>du=dx,
+\qquad
+v=e^x,</me></p>
+
+  <p>and</p>
+
+  <p><me>\int x e^x\,dx
+=
+xe^x-\int e^x\,dx.</me></p>
+
+  <p>Therefore</p>
 
   <p><me>\int x e^x\,dx=xe^x-e^x+C.</me></p>
 
@@ -321,19 +368,19 @@ integration by parts gives</p>
 \qquad\text{and}\qquad
 \int x e^x\,dx.</me></p>
 
-  <p>But their structures are different.  The first is a chain rule problem.  The second is a
-product rule problem.</p>
+  <p>Their structures are different.  The first integrand comes from the chain rule, and the second
+comes from the product rule.</p>
     </example>
 
   <example xml:id="ex-sec-11-5-strategy-for-integration-6">
-    <title>logarithms often want parts</title>
+    <title>A logarithm as the factor to differentiate</title>
     <p>Find</p>
 
   <p><me>\int x\ln x\,dx,
 \qquad x&gt;0.</me></p>
 
-  <p>There is no helpful substitution.  The factor <m>\ln x</m> becomes simpler when
-differentiated:</p>
+  <p>The derivative of <m>\ln x</m> is <m>\frac1x</m>, which is missing from the integrand, so substitution
+stalls.  The factor <m>\ln x</m> does become simpler when differentiated:</p>
 
   <p><me>\frac{d}{dx}\ln x=\frac1x.</me></p>
 
@@ -382,6 +429,48 @@ differentiation.</p>
       <p>When both seem possible, try substitution first.  If it does not simplify the integral,
 look for parts.</p>
   </note>
+
+  <exercise xml:id="checkpoint-11-5-sub-before-parts">
+        <title>Three substitutions and one integration by parts</title>
+        <statement>
+          <p>
+            Each integrand is a product. For which one does integration by parts give the answer, while no substitution removes the whole problem?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p><m>\int x\cos(3x)\,dx</m></p></statement>
+            <feedback><p>Yes. The inside function <m>3x</m> has a constant derivative, so the factor <m>x</m> stays after any substitution. Parts with <m>u=x</m> removes it.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\int x\cos(x^2)\,dx</m></p></statement>
+            <feedback><p>With <m>w=x^2</m>, the factor <m>x\,dx</m> is <m>\frac12\,dw</m>, and the answer is <m>\frac12\sin(x^2)+C</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\int x^2\cos(x^3)\,dx</m></p></statement>
+            <feedback><p>With <m>w=x^3</m>, the factor <m>x^2\,dx</m> is <m>\frac13\,dw</m>, and the answer is <m>\frac13\sin(x^3)+C</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>\int\frac1x\ln x\,dx</m></p></statement>
+            <feedback><p>With <m>w=\ln x</m>, the factor <m>\frac1x\,dx</m> is <m>dw</m>, and the answer is <m>\frac12(\ln x)^2+C</m>.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            In each product, find the inside function and ask whether a multiple of its derivative is the other factor.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            In <m>\int\frac1x\ln x\,dx</m>, treat <m>\ln x</m> itself as the inside function.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For your choice, write <m>u</m>, <m>dv</m>, <m>du</m>, and <m>v</m>. The new integral should have a single factor, which you can integrate at once.
+          </p>
+        </hint>
+      </exercise>
     </subsection>
 
   <subsection xml:id="subsec-algebraic-simplification-before-integration">
@@ -393,27 +482,13 @@ calculus method, simplify the integrand.</p>
   <p>Algebra can reveal substitution, partial fractions, cancellation, or a known form.</p>
 
 
-  <exercise xml:id="checkpoint-11-5-algebra">
-        <title>Why can algebra be the real technique?</title>
-        <statement>
-          <p>
-            Dividing, canceling, completing the square, or expanding can reveal a simple integrand that was hiding. In your own words, why should you simplify before reaching for a new calculus method, and what does that say about where the difficulty often lives?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Many hard-looking integrals are easy after a rewrite. The calculus step is then a basic formula; the work was algebraic recognition.
-          </p>
-        </hint>
-      </exercise>
-
   <example xml:id="ex-sec-11-5-strategy-for-integration-7">
-    <title>divide before integrating</title>
+    <title>Cancel a factor before integrating</title>
     <p>Find</p>
 
   <p><me>\int \frac{x^2-1}{x-1}\,dx.</me></p>
 
-  <p>The expression looks rational, but the numerator factors:</p>
+  <p>The integrand is a rational function, and its numerator factors:</p>
 
   <p><me>x^2-1=(x-1)(x+1).</me></p>
 
@@ -441,12 +516,12 @@ understood on an interval in the domain, such as <m>(-\infty,1)</m> or <m>(1,\in
     </example>
 
   <example xml:id="ex-sec-11-5-strategy-for-integration-8">
-    <title>shift before expanding</title>
+    <title>Shift the variable under a square root</title>
     <p>Find</p>
 
   <p><me>\int x\sqrt{x+1}\,dx.</me></p>
 
-  <p>This could tempt us toward integration by parts.  But the square root suggests the
+  <p>Integration by parts would work here.  The square root suggests a shorter route, the
 substitution</p>
 
   <p><me>u=x+1.</me></p>
@@ -482,18 +557,18 @@ dx=du.</me></p>
 +C.
 </me></p>
 
-  <p>The substitution did not immediately give a basic antiderivative.  It gave an algebraic
-expression we could simplify.</p>
+  <p>The substitution moved the sum <m>x+1</m> out of the square root, and after that the product could be
+expanded into powers.</p>
     </example>
 
   <example xml:id="ex-sec-11-5-strategy-for-integration-9">
-    <title>rationalizing can reveal a simple form</title>
+    <title>Rationalizing a sum of square roots</title>
     <p>Find</p>
 
   <p><me>\int \frac{dx}{\sqrt{x+1}+\sqrt{x}}.</me></p>
 
-  <p>At first this does not match any standard pattern.  Multiply numerator and denominator
-by the conjugate:</p>
+  <p>Take <m>x&gt;0</m>.  A sum of two square roots in a denominator suggests the conjugate.  Multiply
+numerator and denominator by it:</p>
 
   <p><me>\frac{1}{\sqrt{x+1}+\sqrt{x}}
 \cdot
@@ -538,7 +613,7 @@ by the conjugate:</p>
 +C.
 </me></p>
 
-  <p>The calculus was easy after the algebra.</p>
+  <p>The algebra turned an unfamiliar quotient into two powers.</p>
 
   </example>
   <note xml:id="note-sec-11-5-strategy-for-integration-105">
@@ -548,17 +623,70 @@ by the conjugate:</p>
         <p><me>\text{dividing polynomials, using identities, or rationalizing.}</me></p>
       <p>A hard-looking integral may become a basic one after the right algebraic move.</p>
   </note>
+
+  <exercise xml:id="checkpoint-11-5-algebra">
+        <title>Rewrite first, then integrate in one line</title>
+        <introduction>
+          <p>
+            Each integrand becomes a sum of basic pieces after one algebraic move. Name the move, and integrate.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              <m>\displaystyle\int\frac{x^2+3}{\sqrt x}\,dx</m> for <m>x&gt;0</m>
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The numerator is a sum over a single denominator. What happens if you divide term by term?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write <m>\sqrt x</m> as <m>x^{1/2}</m> and subtract exponents. Then apply the power rule to each term.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Differentiate your answer and evaluate at <m>x=1</m>. The original integrand equals <m>4</m> there.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              <m>\displaystyle\int\frac{dx}{1+\sin x}</m> for <m>-\frac\pi2&lt;x&lt;\frac\pi2</m>
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Multiply the numerator and the denominator by <m>1-\sin x</m>, as you would to rationalize <m>1+\sqrt x</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              An identity turns the new denominator into a single square. Split the fraction into two terms, and write each with secants and tangents.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Both terms are derivatives that you know. Check the derivative of your answer at <m>x=0</m>, where the original integrand equals <m>1</m>.
+            </p>
+          </hint>
+        </task>
+      </exercise>
     </subsection>
 
   <subsection xml:id="subsec-integration-decision-tree">
     <title>A practical decision tree</title>
 
-  <p>No decision tree can replace judgment.  But a rough order helps.</p>
+  <p>When the method is not visible at once, a fixed order of questions gives a place to start.</p>
 
   <figure xml:id="fig-integration-decision-tree">
-    <caption>A practical order of questions.  The arrows are not laws; they are a way to begin thinking.</caption>
+    <caption>A practical order of questions.  The arrows suggest where to begin and what to try next.</caption>
     <image width="75%">
-      <description><p>A practical order of questions.  The arrows are not laws; they are a way to begin thinking.</p></description><latex-image>
+      <description><p>A vertical flowchart of seven boxes joined by downward arrows: look at the integrand; try algebra (factor, cancel, expand, rationalize, complete the square, or divide); try substitution if an inside function appears with its derivative; try integration by parts for a product with a factor that simplifies; use identities or trigonometric substitution for trigonometric powers and square-root patterns; use partial fractions for a rational function; and, if no method works, use numerical methods, series, or a special function.</p></description><latex-image>
 \begin{tikzpicture}[
   node distance=12mm,
   box/.style={draw, rounded corners, align=center, inner sep=6pt, font=\small},
@@ -583,11 +711,10 @@ by the conjugate:</p>
     </image>
   </figure>
 
-  <p>The order matters less than the habit: pause, read the integrand, and identify the
-structure.</p>
+  <p>Whatever order you prefer, begin by reading the integrand and naming its structure.</p>
 
   <example xml:id="ex-sec-11-5-strategy-for-integration-10">
-    <title>a mixed decision</title>
+    <title>Two possible methods for <m>\frac{x^3}{\sqrt{x^2+1}}</m></title>
     <p>Find</p>
 
   <p><me>\int \frac{x^3}{\sqrt{x^2+1}}\,dx.</me></p>
@@ -648,12 +775,37 @@ du=2x\,dx.</me></p>
 +C.
 </me></p>
 
-  <p>A trigonometric substitution would work, but it would be longer.  The simpler inside
-function was already present.</p>
+  <p>The trigonometric substitution <m>x=\tan\theta</m> also works, and it leads to
+<m>\int\tan^3\theta\sec\theta\,d\theta</m> followed by a return to <m>x</m>.  The inside function gave the shorter
+route.</p>
     </example>
 
+  <exercise xml:id="checkpoint-11-5-two-methods">
+        <title>One substitution, then one integration by parts</title>
+        <statement>
+          <p>
+            Evaluate <m>\displaystyle\int_0^1e^{\sqrt x}\,dx</m>.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Which part of the integrand blocks the basic rules? Give it a new name <m>w</m>, and express <m>x</m> through <m>w</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            With <m>w=\sqrt x</m> we have <m>dx=2w\,dw</m>. Change the limits as well. The new integrand is a product that suits integration by parts.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Compare your value with the smallest and the largest values of <m>e^{\sqrt x}</m> on <m>[0,1]</m>. The interval has length <m>1</m>, so the integral lies between them.
+          </p>
+        </hint>
+      </exercise>
+
   <example xml:id="ex-sec-11-5-strategy-for-integration-11">
-    <title>a definite integral can simplify by symmetry</title>
+    <title>An odd integrand on a symmetric interval</title>
     <p>Evaluate</p>
 
   <p><me>\int_{-2}^{2} x e^{-x^2}\,dx.</me></p>
@@ -673,28 +825,75 @@ parts cancel:</p>
 \int_{-2}^{2} x e^{-x^2}\,dx=0.
 </me></p>
 
-  <p>We could also use substitution, but symmetry is faster and more revealing.</p>
+  <p>Substitution gives the same value: the antiderivative <m>-\frac12e^{-x^2}</m> is even, so it takes equal
+values at <m>-2</m> and <m>2</m>.  Symmetry reached the answer without it.</p>
 
   </example>
+
+  <aside xml:id="aside-11-5-always-pi-over-four">
+    <title>The integral that is always <m>\frac\pi4</m></title>
+    <p>
+      Problem A3 of the 1980 Putnam competition asked for
+    </p>
+    <p><me>\int_0^{\pi/2}\frac{dx}{1+(\tan x)^{\sqrt2}}.</me></p>
+    <p>
+      Multiply the numerator and the denominator by <m>(\cos x)^{\sqrt2}</m>, and write <m>n</m> for the exponent <m>\sqrt2</m>. The integral becomes
+    </p>
+    <p><me>I=\int_0^{\pi/2}\frac{\cos^nx}{\cos^nx+\sin^nx}\,dx.</me></p>
+    <p>
+      An antiderivative looks hopeless. Reflect the interval in its midpoint instead: put <m>x=\frac\pi2-t</m>. Sine and cosine trade places, the limits swap, and <m>dx=-dt</m> swaps them back. So
+    </p>
+    <p><me>I=\int_0^{\pi/2}\frac{\sin^nt}{\sin^nt+\cos^nt}\,dt.</me></p>
+    <p>
+      Add the two expressions for <m>I</m>. The two fractions have the same denominator, and their numerators add up to it:
+    </p>
+    <p><me>2I=\int_0^{\pi/2}1\,dx=\frac\pi2,\qquad I=\frac\pi4.</me></p>
+    <p>
+      The exponent never entered the calculation. The answer is <m>\frac\pi4</m> for <m>n=1</m>, for <m>n=\sqrt2</m>, and for <m>n=2026</m>. Any integral over <m>[a,b]</m> can be reflected this way with <m>x=a+b-t</m>. Try it on <m>\int_2^4\dfrac{\sqrt{9-x}}{\sqrt{9-x}+\sqrt{x+3}}\,dx</m>, which equals <m>1</m>.
+    </p>
+  </aside>
   <note xml:id="note-sec-11-5-strategy-for-integration-106">
     <title>For definite integrals, use definite information</title>
       <p>Before finding an antiderivative, check for</p>
         <p><me>\text{symmetry, sign, cancellation, geometry, and bounds.}</me></p>
       <p>A definite integral may have a simple value even when the indefinite integral is hard.</p>
   </note>
+
+  <exercise xml:id="checkpoint-11-5-definite-information">
+        <title>Symmetry and geometry, no antiderivative</title>
+        <statement>
+          <p>
+            Evaluate <m>\displaystyle\int_{-1}^1\left(x^5e^{x^2}+\sqrt{1-x^2}\right)dx</m> without finding an antiderivative of either term.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Split the integral into two. Replace <m>x</m> by <m>-x</m> in the first term, and look for odd or even symmetry.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            For the second term, set <m>y=\sqrt{1-x^2}</m> and square both sides. Which figure does the graph bound together with the <m>x</m>-axis?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Check the size. The region under the second graph fits inside a rectangle of width <m>2</m> and height <m>1</m>.
+          </p>
+        </hint>
+      </exercise>
     </subsection>
 
   <subsection xml:id="subsec-no-elementary-antiderivative">
     <title>When no elementary antiderivative exists</title>
 
-  <p>It is natural to hope that every continuous function has a familiar antiderivative.
-The Fundamental Theorem tells us that every continuous function <m>f</m> has an
+  <p>The Fundamental Theorem tells us that every continuous function <m>f</m> has an
 antiderivative:</p>
 
   <p><me>F(x)=\int_a^x f(t)\,dt.</me></p>
 
-  <p>But it does not say that <m>F</m> can be written using the elementary functions we already
-know.</p>
+  <p>The theorem leaves a second question open: can <m>F</m> be written with the elementary functions we
+already know?</p>
 
   <p>By <em>elementary functions</em>, we mean functions built from polynomials, rational
 functions, powers, exponentials, logarithms, trigonometric functions, inverse
@@ -715,8 +914,8 @@ multiplication, division, and composition.</p>
 
   <p><me>\int \frac{dx}{\ln x}.</me></p>
 
-  <p>This is not a failure of calculus.  It is a sign that the family of elementary functions is
-not closed under antidifferentiation.</p>
+  <p>Differentiating an elementary function always produces another elementary function.
+Antidifferentiating one can lead outside the family.</p>
 
   <paragraphs>
     <title>The Gaussian example</title>
@@ -729,19 +928,19 @@ not closed under antidifferentiation.</p>
 
   <p><me>G(x)=\int_0^x e^{-t^2}\,dt</me></p>
 
-  <p>is a perfectly good function, and the Fundamental Theorem gives</p>
+  <p>is defined for every real <m>x</m>, and the Fundamental Theorem gives</p>
 
   <p><me>G'(x)=e^{-x^2}.</me></p>
 
-  <p>But <m>G(x)</m> cannot be expressed using elementary functions.  So instead of forcing it
-into old language, mathematicians name it.  A scaled version is called the error function:</p>
+  <p>Still, <m>G(x)</m> cannot be expressed using elementary functions.  Mathematicians gave it a name of its
+own.  A scaled version is called the error function:</p>
 
   <p><me>\operatorname{erf}(x)
 =
 \frac{2}{\sqrt{\pi}}\int_0^x e^{-t^2}\,dt.</me></p>
 
-  <p>The name is not a trick.  It is a recognition that this accumulation is important enough
-to become a function in its own right.</p>
+  <p>This accumulation appears so often in probability and statistics that many programming
+languages and spreadsheets include <m>\operatorname{erf}</m> among their standard functions.</p>
   </paragraphs>
 
   <paragraphs>
@@ -755,41 +954,97 @@ to become a function in its own right.</p>
 
   <p><me>\int_0^1 e^{-x^2}\,dx</me></p>
 
-  <p>still has a definite value.  It measures accumulated area.  We can approximate it
-numerically.  Later, we will also approximate it with power series.</p>
+  <p>still has a definite value, because the integrand is continuous on <m>[0,1]</m>.  It measures
+accumulated area.  <xref ref="sec-12-3-simpson-s-rule"/> approximates such integrals numerically, and
+<xref ref="sec-16-7-applications-of-taylor-series"/> approximates them with power series.</p>
 
-  <p>The absence of an elementary antiderivative does not stop the integral from existing.</p>
-
-  <p><em>Exact elementary formulas are useful, but they are not the only way to know an integral.</em></p>
+  <p><em>An exact elementary formula is one way to know an integral.  A number with an error bound is
+another.</em></p>
   </paragraphs>
 
   <exercise xml:id="checkpoint-11-5-no-elementary">
-        <title>Why can an antiderivative exist without being elementary?</title>
-        <statement>
+        <title>Compute with a function that has no formula</title>
+        <introduction>
           <p>
-            Part I guarantees that every continuous function has an antiderivative <m>F(x)=\int_a^x f(t)\,dt</m>. In your own words, why does that not mean <m>F</m> can be written from polynomials, exponentials, logarithms, and trigonometric functions, and why is that not a failure of calculus?
+            Let <m>F(x)=\int_0^xe^{-t^2}\,dt</m>, a function with no elementary formula.
           </p>
-        </statement>
-        <hint>
-          <p>
-            The family of elementary functions is not closed under antidifferentiation. The accumulation function is still a genuine function; it may simply be a new name, such as the error function, or a quantity we approximate.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find <m>F(0)</m>, <m>F'(0)</m>, and the derivative of <m>F(3x)</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              For <m>F(0)</m>, compare the two limits of integration.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The Fundamental Theorem gives <m>F'(x)=e^{-x^2}</m>. The derivative of <m>F(3x)</m> also needs the chain rule.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Replace every <m>x</m> in <m>F'(x)</m> by <m>3x</m>, including the one that is squared. At <m>x=0</m> your formula should give three times your value of <m>F'(0)</m>.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Write <m>\int_1^2e^{-x^2}\,dx</m> exactly in terms of <m>F</m>. Then use the values <m>F(1)\approx0.7468</m> and <m>F(2)\approx0.8821</m> to give a decimal.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Each value of <m>F</m> is an area that starts at <m>0</m>. Sketch the areas for <m>F(1)</m> and <m>F(2)</m> on one graph.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Which part of the larger area lies between <m>1</m> and <m>2</m>? Write it with the two values of <m>F</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check the size. On <m>[1,2]</m> the integrand decreases from <m>e^{-1}</m> to <m>e^{-4}</m>, and the interval has length <m>1</m>. Your decimal must lie between these two numbers.
+            </p>
+          </hint>
+        </task>
       </exercise>
+
+  <aside xml:id="aside-11-5-counting-primes">
+    <title>The integral that counts prime numbers</title>
+    <p>
+      There are <m>78498</m> prime numbers below one million. As a teenager, around 1792, Carl Friedrich Gauss studied tables of primes and noticed that near a large number <m>t</m> about one integer in every <m>\ln t</m> is prime. Accumulating the density <m>\frac1{\ln t}</m> gives an estimate for the number of primes up to <m>x</m>:
+    </p>
+    <p><me>\operatorname{Li}(x)=\int_2^x\frac{dt}{\ln t}.</me></p>
+    <p>
+      For <m>x=10^6</m> the integral is about <m>78627</m>, off by <m>129</m>. This is the integral <m>\int\frac{dx}{\ln x}</m> from the list above, and it has no elementary formula. Integration by parts still shows how it grows. Take <m>u=\frac1{\ln t}</m> and <m>dv=dt</m>, so <m>du=-\frac{dt}{t(\ln t)^2}</m> and <m>v=t</m>:
+    </p>
+    <p><me>\int_2^x\frac{dt}{\ln t}=\frac x{\ln x}-\frac2{\ln2}+\int_2^x\frac{dt}{(\ln t)^2}.</me></p>
+    <p>
+      For <m>x=10^6</m> the first term alone is about <m>72382</m>, already 92 percent of the count. The new integral is smaller than the old one, and another integration by parts extracts <m>\frac x{(\ln x)^2}\approx5239</m> from it.
+    </p>
+    <p>
+      Gauss's guess became the prime number theorem: the ratio of the true count to <m>\operatorname{Li}(x)</m> tends to <m>1</m> as <m>x\to\infty</m>. Jacques Hadamard and Charles Jean de la Vallée Poussin proved it independently in 1896.
+    </p>
+  </aside>
 
   </subsection>
 
   <subsection xml:id="subsec-strategy-summary">
     <title>Strategy summary</title>
 
-  <p>Integration is less mechanical than differentiation.  Differentiation has a direct rule for
-each way of building a function.  Integration asks us to recognize what construction
-might have produced the integrand.</p>
+  <p>Differentiation has a direct rule for each way of building a function.  Integration asks us to
+recognize which construction might have produced the integrand.</p>
 
-  <p>A useful final checklist is:</p>
+  <p>The questions of this section fit in one checklist:</p>
 
   <table xml:id="tab-sec-11-5-strategy-for-integration-2">
-    <title>Strategy summary</title><tabular halign="left" width="100%">
+    <title>A checklist for integration</title><tabular halign="left" width="100%">
       <col width="50%"/><col width="50%"/><row bottom="minor">
         <cell><p><alert>Question</alert></p></cell>
         <cell><p><alert>Possible response</alert></p></cell>
@@ -836,22 +1091,16 @@ Does no elementary method work?</p></cell>
     </tabular>
   </table>
 
-  <p>The best way to learn strategy is to practice with mixed examples.  But the guiding
-principle stays simple:</p>
-
-  <p><me>
-\text{Do not ask first, ``What technique should I use?''}
-</me></p>
-
-  <p>Ask instead:</p>
+  <p>The best way to learn strategy is to practice with mixed examples.  Begin each one with the same
+question:</p>
 
   <p><me>
 \text{What is the integrand trying to tell me?}
 </me></p>
 
   <p>The next section adds a modern tool.  Computer algebra systems and integral tables can
-find many antiderivatives.  But they do not remove the need for thought.  They make
-checking, interpretation, and domain awareness more important.</p>
+find many antiderivatives.  Their answers still need to be checked, interpreted, and matched to a
+domain.</p>
   </subsection>
 
 

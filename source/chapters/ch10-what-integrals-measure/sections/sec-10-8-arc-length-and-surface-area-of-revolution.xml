@@ -41,15 +41,20 @@
 =
 \sqrt{1+\left(\frac{\Delta y_i}{\Delta x_i}\right)^2}\,\Delta x_i.</me></p>
 
-  <p>When the pieces are small,</p>
+  <p>The quotient</p>
 
   <p><me>\frac{\Delta y_i}{\Delta x_i}</me></p>
 
-  <p>is close to a derivative value.  Thus the small length is approximately</p>
+  <p>is a slope.  By the Mean Value Theorem it equals <m>f'(c_i)</m> for some point <m>c_i</m> between <m>x_{i-1}</m> and
+<m>x_i</m>.  So the length of the whole polygonal path is</p>
 
-  <p><me>\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.</me></p>
+  <p><me>\sum_{i=1}^n\sqrt{1+\bigl(f'(c_i)\bigr)^2}\,\Delta x_i,</me></p>
 
-  <p>So</p>
+  <p>which is a Riemann sum.  A typical term is a small length,</p>
+
+  <p><me>\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx,</me></p>
+
+  <p>and we write</p>
 
   <p><me>
 ds=\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
@@ -58,33 +63,31 @@ ds=\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
   <figure xml:id="fig-arc-length-polygonal">
     <caption>A smooth curve is approximated by short straight pieces.  Each small length comes from the Pythagorean theorem.</caption>
     <image width="75%">
-      <description><p>A smooth curve is approximated by short straight pieces.  Each small length comes from the Pythagorean theorem.</p></description><latex-image>
+      <description><p>A blue wave between <m>x=0.4</m> and <m>x=4</m>. Five marked points on it are joined by four red segments, which follow the wave and cut across its bends. The segment from <m>x=1.3</m> to <m>x=2.2</m> is the slanted side <m>\Delta s</m> of a right triangle with horizontal leg <m>\Delta x</m> and vertical leg <m>\Delta y</m>.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.80\textwidth,
     height=0.50\textwidth,
     xmin=0, xmax=4.3,
-    ymin=0, ymax=4.6,
+    ymin=0, ymax=3.6,
     axis lines=left,
     xlabel={\(x\)},
     ylabel={\(y\)},
     xtick={0,1,2,3,4},
-    ytick={0,1,2,3,4},
+    ytick={0,1,2,3},
     grid=both,
     grid style={line width=.1pt, draw=gray!25},
 ]
-\addplot[blue, thick, domain=0.3:4, samples=200] {1+0.25*x+0.35*sin(deg(1.4*x))};
+\addplot[NavyBlue, thick, domain=0.4:4, samples=200] {2+1.2*sin(deg(1.5*x))};
 
-% polygonal approximation (samples=7 automatically computes your 7 spaced coordinates)
-\addplot[red, very thin, mark=none, domain=0.4:4.0, samples=7] {1+0.25*x+0.35*sin(deg(1.4*x))};
+% four chords through five points of the curve
+\addplot[BrickRed, thick, mark=*, mark size=1.6pt, domain=0.4:4.0, samples=5] {2+1.2*sin(deg(1.5*x))};
 
-% evaluated heights at x=2.2 and x=2.8 for cleaner drawing
-\draw[thick] (axis cs:2.2, 1.572) -- (axis cs:2.8, 1.572) -- (axis cs:2.8, 1.453);
-
-% anchored directly to the midpoints of the triangle legs
-\node[anchor=south]      at (axis cs:2.5, 1.572) {\(\Delta x\)};
-\node[anchor=west]       at (axis cs:2.8, 1.57) {\(\Delta y\)};
-\node[anchor=north east] at (axis cs:2.7, 1.513) {\(\Delta s\)};
+% legs of the triangle on the second chord; heights at x=1.3 and x=2.2
+\draw (axis cs:1.3, 3.115) -- (axis cs:1.3, 1.811) -- (axis cs:2.2, 1.811);
+\node[anchor=east]       at (axis cs:1.27, 2.46) {\(\Delta y\)};
+\node[anchor=north]      at (axis cs:1.75, 1.78) {\(\Delta x\)};
+\node[anchor=south west, text=BrickRed] at (axis cs:1.88, 2.42) {\(\Delta s\)};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -92,17 +95,51 @@ ds=\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
   </figure>
 
   <exercise xml:id="checkpoint-10-8-pythagorean-ds">
-        <title>Why is a small piece of length slanted?</title>
-        <statement>
+        <title>Measuring a parabola with a straight ruler</title>
+        <introduction>
           <p>
-            A smooth curve is not a horizontal step <m>dx</m>. The small length is <m>ds=\sqrt{(dx)^2+(dy)^2}</m>. In your own words, why do short straight pieces come from the Pythagorean theorem, and why does that become <m>\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx</m> for a graph?
+            Approximate the length of the curve <m>y=x^2</m> from <m>(0,0)</m> to <m>(1,1)</m> with straight segments.
           </p>
-        </statement>
-        <hint>
-          <p>
-            Each polygonal segment has a horizontal run and a vertical rise. Factoring out <m>\Delta x</m> turns the rise-over-run into a difference quotient, which approaches a derivative.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find the length of the single segment that joins the endpoints. Then use two segments that meet at the point of the curve with <m>x=\frac12</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Use the distance formula for the single segment. For the other estimate, first find the point of the curve with <m>x=\frac12</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Write the run and the rise of each of the two segments. The runs are equal and the rises differ.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compare the two estimates. The path through the extra point must be longer than the direct segment.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              The length of the curve is <m>1.4789</m>, to four decimal places. Why is every polygonal estimate of this length too small?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Compare one segment with the piece of the curve between the same two points. Which path is shorter?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Add this comparison over all the segments. Then ask what happens to the length of the path when another point of the curve is inserted.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -136,7 +173,7 @@ L=\int_a^b \sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
   <p>is the small slanted length along the curve.</p>
 
   <example xml:id="ex-sec-10-8-arc-length-and-surface-area-of-revolution-1">
-    <title>a line segment</title>
+    <title>A line segment, checked with the distance formula</title>
     <p>Find the length of the graph</p>
 
   <p><me>y=mx+c</me></p>
@@ -177,11 +214,11 @@ L=\int_a^b \sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
 =
 \sqrt{1+m^2}(b-a).</me></p>
 
-  <p>The integral formula passes the first test.</p>
+  <p>The two results agree.</p>
     </example>
 
   <example xml:id="ex-sec-10-8-arc-length-and-surface-area-of-revolution-2">
-    <title>a curve chosen to make the length simple</title>
+    <title>A curve whose length has a simple integrand</title>
     <p>Find the length of</p>
 
   <p><me>y=\frac23 x^{3/2}</me></p>
@@ -225,16 +262,91 @@ L=\int_a^b \sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
   <p>we get</p>
 
   <p><me>L=\frac23(8-1)=\frac{14}{3}.</me></p>
+
+  <p>As a check, the curve runs from <m>(0,0)</m> to <m>(3,2\sqrt3)</m>.  The straight distance between these
+points is <m>\sqrt{9+12}=\sqrt{21}\approx4.58</m>, and the length <m>\frac{14}{3}\approx4.67</m> is slightly larger.</p>
     </example>
 
+  <example xml:id="ex-10-8-hanging-cable">
+    <title>The length of a hanging cable</title>
+    <p>A flexible cable hangs between two poles that are <m>40</m> meters apart.  With the origin placed
+<m>20</m> meters below the lowest point of the cable, its shape is</p>
+
+  <p><me>y=20\cosh\left(\frac{x}{20}\right),
+\qquad -20\le x\le20,</me></p>
+
+  <p>with <m>x</m> and <m>y</m> in meters.  How long is the cable?</p>
+
+    <image width="60%">
+      <description><p>A cable hangs between the tops of two vertical poles at <m>x=-20</m> and <m>x=20</m>. Its lowest point lies midway between them. A horizontal arrow marks the distance of 40 meters between the poles, and a vertical arrow marks the sag of about 10.9 meters.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=0.13, every node/.style={font=\small}]
+\draw[gray, thick] (-26,-5) -- (26,-5);
+\draw[line width=2pt, gray!70] (-20,-5) -- (-20,11.3);
+\draw[line width=2pt, gray!70] (20,-5) -- (20,11.3);
+\draw[very thick, NavyBlue, domain=-20:20, samples=80] plot (\x,{20*(cosh(\x/20)-1)});
+\draw[dashed, gray] (-20,10.86) -- (20,10.86);
+\draw[&lt;-&gt;, BrickRed] (0,0) -- (0,10.86);
+\node[right, BrickRed] at (0.2,8.3) {sag \(\approx10.9\) m};
+\draw[&lt;-&gt;] (-20,-2.6) -- (20,-2.6);
+\node[fill=white, inner sep=1.5pt] at (0,-2.6) {\(40\) m};
+\end{tikzpicture}
+      </latex-image>
+    </image>
+
+  <p>The derivative is</p>
+
+  <p><me>y'=20\sinh\left(\frac{x}{20}\right)\cdot\frac1{20}=\sinh\left(\frac{x}{20}\right).</me></p>
+
+  <p>The identity <m>1+\sinh^2u=\cosh^2u</m> turns the integrand into a perfect square, and <m>\cosh</m> is positive:</p>
+
+  <p><me>\sqrt{1+(y')^2}=\sqrt{\cosh^2\left(\frac{x}{20}\right)}=\cosh\left(\frac{x}{20}\right).</me></p>
+
+  <p>Therefore</p>
+
+  <p><me>L=\int_{-20}^{20}\cosh\left(\frac{x}{20}\right)dx
+=20\sinh\left(\frac{x}{20}\right)\Big|_{-20}^{20}
+=40\sinh1\approx47.0</me></p>
+
+  <p>meters.</p>
+
+  <p>To check the size, find the sag: <m>20\cosh1-20\approx10.9</m> meters.  Two straight wires from the lowest
+point to the tops of the poles would have total length <m>2\sqrt{20^2+10.86^2}\approx45.5</m> meters.  The cable
+curves below them, so it should be a little longer, and it is.</p>
+    </example>
+
+  <exercise xml:id="checkpoint-10-8-perfect-square">
+        <title>A square hidden under the root</title>
+        <statement>
+          <p>
+            Find the length of the curve <m>\displaystyle y=\frac{x^2}{4}-\frac{\ln x}{2}</m> from <m>x=1</m> to <m>x=e</m>. Begin by writing <m>1+(y')^2</m> as the square of a sum.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Differentiate and square <m>y'</m>. The middle term of the square is a constant, because the factors <m>x</m> cancel.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Add <m>1</m> and look at the middle term again. Compare the result with the expansion of <m>(a+b)^2</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            After the root is removed, two simple terms remain to integrate. Check that the length is slightly larger than the straight distance between the endpoints.
+          </p>
+        </hint>
+      </exercise>
+
   <paragraphs>
-    <title>Why not just integrate <m>|f'(x)|</m>?</title>
+    <title>Total vertical change and length</title>
 
   <p>The integral</p>
 
   <p><me>\int_a^b |f'(x)|\,dx</me></p>
 
-  <p>measures total vertical change, not length along the curve.</p>
+  <p>measures total vertical change.  Length along the curve is larger.</p>
 
   <p>For the line</p>
 
@@ -248,30 +360,58 @@ L=\int_a^b \sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
 =
 1.</me></p>
 
-  <p>But the actual length of the line segment from <m>(0,0)</m> to <m>(1,1)</m> is</p>
+  <p>The length of the line segment from <m>(0,0)</m> to <m>(1,1)</m> is</p>
 
   <p><me>\sqrt{1^2+1^2}=\sqrt2.</me></p>
 
-  <p>The missing horizontal motion matters.</p>
+  <p>The integral of <m>|f'|</m> leaves out the horizontal motion.</p>
 
   <warning xml:id="warn-sec-10-8-arc-length-and-surface-area-of-revolution-82">
-    <title>Warning</title>
+    <title>Use both legs of the small triangle</title>
       <p>Arc length uses</p>
-        <p><me>ds=\sqrt{(dx)^2+(dy)^2},</me></p>
-      <p>not only <m>dy</m>.  A curve moves horizontally and vertically at the same time.</p>
+        <p><me>ds=\sqrt{(dx)^2+(dy)^2}.</me></p>
+      <p>A curve moves horizontally and vertically at the same time, and both changes enter the length.</p>
   </warning>
   </paragraphs>
 
   <exercise xml:id="checkpoint-10-8-not-abs-derivative">
-        <title>Why is arc length not the integral of <m>|f'(x)|</m>?</title>
+        <title>Which length is possible?</title>
         <statement>
           <p>
-            Integrating <m>|f'(x)|</m> measures total vertical change. In your own words, why does that miss the length of even the line <m>y=x</m> from <m>0</m> to <m>1</m>, and what extra motion does <m>ds</m> remember?
+            The graph of an increasing function with a continuous derivative runs from <m>(0,0)</m> to <m>(3,4)</m>. Which of these numbers can be its length?
           </p>
         </statement>
+        <choices randomize="yes">
+          <choice>
+            <statement><p><m>4</m></p></statement>
+            <feedback><p>This is the total vertical change <m>\int_0^3|f'(x)|\,dx</m>. The curve also moves <m>3</m> units horizontally.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>4.6</m></p></statement>
+            <feedback><p>The straight segment from <m>(0,0)</m> to <m>(3,4)</m> has length <m>5</m>, and no curve between these points is shorter.</p></feedback>
+          </choice>
+          <choice correct="yes">
+            <statement><p><m>5.5</m></p></statement>
+            <feedback><p>Yes. The length must be at least the straight distance <m>5</m> and less than the total <m>3+4=7</m> of the horizontal and vertical motion.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p><m>7.5</m></p></statement>
+            <feedback><p>Each small length satisfies <m>ds\le dx+dy</m> when the graph rises, so the whole length is at most <m>3+4=7</m>.</p></feedback>
+          </choice>
+        </choices>
         <hint>
           <p>
-            A curve moves horizontally and vertically at the same time. Length needs both legs of the little right triangle, not only the vertical one.
+            Find the length of the shortest path from <m>(0,0)</m> to <m>(3,4)</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            An increasing graph moves only to the right and up. Compare each small slanted piece <m>ds</m> with the sum of its legs <m>dx</m> and <m>dy</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Add the legs over the whole graph to get an upper bound. Then test every choice against both bounds.
           </p>
         </hint>
       </exercise>
@@ -339,12 +479,13 @@ S=2\pi\int_a^b f(x)\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
 
   <p><me>\text{circumference}\cdot\text{height}\cdot\text{thickness}.</me></p>
 
-  <p>Here the “height” of the unwrapped band is the small arc length <m>ds</m>.</p>
+  <p>For the surface, the unwrapped band has two dimensions: the circumference and the small arc
+length <m>ds</m>.</p>
 
   <figure xml:id="fig-surface-area-band">
     <caption>A small arc segment rotated around the <m>x</m>-axis sweeps out a thin band.</caption>
     <image width="75%">
-      <description><p>A small arc segment rotated around the <m>x</m>-axis sweeps out a thin band.</p></description><latex-image>
+      <description><p>A curve lies above the <m>x</m>-axis. A short thick piece of it is labeled <m>ds</m>. A narrow ellipse centered on the axis shows the circle that this piece traces, with its radius labeled <m>y</m> and the band area labeled <m>2\pi y\,ds</m>.</p></description><latex-image>
 \begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
   % axis
   \draw[-&gt;, thick] (-0.3,0) -- (6.6,0);
@@ -364,7 +505,7 @@ S=2\pi\int_a^b f(x)\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
   \draw[thick] (3.55,0) ellipse (0.20 and 1.55);
   \draw[dashed] (3.55,0) -- (3.55,1.55);
   \node[right] at (3.65,0.78) {radius \(y\)};
-  \node[right] at (4.1,1.15) {band area \(\approx 2\pi y\,ds\)};
+  \node[right] at (3.75,-0.8) {band area \(\approx 2\pi y\,ds\)};
 \end{tikzpicture}
       </latex-image>
     </image>
@@ -380,17 +521,56 @@ S=2\pi\int_a^b x\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
   <p>More generally, the radius is always the distance to the axis of rotation.</p>
 
   <exercise xml:id="checkpoint-10-8-surface-band">
-        <title>Why is a rotated arc a thin band of area <m>2\pi y\,ds</m>?</title>
-        <statement>
+        <title>The cone that lost its slant</title>
+        <introduction>
           <p>
-            A small arc of length <m>ds</m> at height <m>y</m>, rotated around the <m>x</m>-axis, sweeps out a band. In your own words, why is the band almost a rectangle of width <m>ds</m> and length equal to a circumference, rather than a disk of radius <m>y</m>?
+            The segment <m>y=x</m>, <m>0\le x\le1</m>, is rotated around the <m>x</m>-axis. A student writes the area of the resulting cone surface as <m>\displaystyle\int_0^12\pi x\,dx</m>.
           </p>
-        </statement>
-        <hint>
-          <p>
-            We are measuring the surface, not the solid inside it. Unwrapping the thin band produces circumference times arc length.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Evaluate the student’s integral. Compare it with the area of the circular opening of the cone. Why is the result impossible?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Evaluate the integral. Then find the radius of the circular opening at <m>x=1</m> and its area.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Look into the cone along its axis. How much of the opening does the slanted surface cover?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Compare a slanted sheet with the flat disk that it covers. Which one must have the larger area?
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Find the error in the small piece and correct the integral.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The area of a thin band is its circumference times its width, measured along the surface. Which width did the student use?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Express <m>ds</m> in terms of <m>dx</m> for the line <m>y=x</m>. The factor is a constant.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check the corrected area with the cone formula <m>\pi r\ell</m>, where <m>\ell</m> is the length of the segment. Then compare it again with the area of the opening.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -406,7 +586,7 @@ by rotating the line segment</p>
 
   <p>around the <m>x</m>-axis.</p>
 
-  <p>This produces only the curved side surface, not the circular base.</p>
+  <p>This produces the curved side surface.  The circular base is left out.</p>
 
   <p>Here</p>
 
@@ -467,8 +647,8 @@ S=\pi R\sqrt{h^2+R^2}.
 
   <note xml:id="note-sec-10-8-arc-length-and-surface-area-of-revolution-84">
     <title>What the integral added</title>
-      <p>The formula for a cone’s side area is not a separate fact to memorize.  It comes from
-adding the circumferences of tiny slanted bands.</p>
+      <p>The formula for a cone’s side area comes from adding the areas of thin slanted bands.
+Each band contributes its circumference times its slanted width.</p>
   </note>
   </subsection>
 
@@ -529,7 +709,7 @@ integrand simplifies to the constant <m>2\pi R</m>.  The limiting surface area i
   <figure xml:id="fig-sphere-from-semicircle">
     <caption>Rotating the upper semicircle around the <m>x</m>-axis produces a sphere.</caption>
     <image width="75%">
-      <description><p>Rotating the upper semicircle around the <m>x</m>-axis produces a sphere.</p></description><latex-image>
+      <description><p>A solid semicircle above the <m>x</m>-axis from <m>-R</m> to <m>R</m>, labeled <m>y=\sqrt{R^2-x^2}</m>. A dashed semicircle below the axis completes the outline of the sphere.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.70\textwidth,
@@ -540,7 +720,7 @@ integrand simplifies to the constant <m>2\pi R</m>.  The limiting surface area i
     xlabel={\(x\)},
     ylabel={\(y\)},
     xtick={-3,3},
-    xticklabels={\(-R\),\(R\)},
+    xticklabels={,},
     ytick=\empty,
     grid=both,
     grid style={line width=.1pt, draw=gray!25},
@@ -550,7 +730,9 @@ integrand simplifies to the constant <m>2\pi R</m>.  The limiting surface area i
 \addplot[thick, dashed, domain=180:360, samples=100, variable=\t] ({3*cos(\t)}, {3*sin(\t)});
 
 \node[anchor=west] at (axis cs:1.0,3.2) {\(y=\sqrt{R^2-x^2}\)};
-\node[anchor=south, align=center] at (axis cs:0,0) {rotation around\\the \(x\)-axis};
+\node[anchor=north east] at (axis cs:-3,0) {\(-R\)};
+\node[anchor=north west] at (axis cs:3,0) {\(R\)};
+\node[anchor=south, align=center, font=\footnotesize] at (axis cs:1.4,0.05) {rotation around\\the \(x\)-axis};
 \end{axis}
 \end{tikzpicture}
       </latex-image>
@@ -561,14 +743,59 @@ integrand simplifies to the constant <m>2\pi R</m>.  The limiting surface area i
 
   <p><me>4\pi R^2</me></p>
 
-  <p>looks simple.  The cancellation in the integral explains why it is simple.</p>
+  <p>is simple because of the cancellation.  Near the ends of the sphere the bands have a small radius
+and a large slant.  In the middle they have a large radius and almost no slant.  The product
+<m>y\sqrt{1+(y')^2}</m> is <m>R</m> everywhere.</p>
+
+  <exercise xml:id="checkpoint-10-8-parabolic-band">
+        <title>A band of a parabolic reflector</title>
+        <statement>
+          <p>
+            The arc of <m>y=2\sqrt x</m> with <m>3\le x\le8</m> is rotated around the <m>x</m>-axis, with lengths in centimeters. Find the area of the surface. Then check it against a cylinder of radius <m>2\sqrt3</m> and length <m>5</m>.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            The surface area adds circumference times slanted width, <m>2\pi y\,ds</m>. Find <m>y'</m> and then <m>1+(y')^2</m>.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Multiply <m>y</m> into the square root before you integrate. The two roots combine into the root of a linear expression.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            After the substitution the limits are perfect squares. For the check, find where the curve has height <m>2\sqrt3</m>, and decide from the shape which surface should be larger.
+          </p>
+        </hint>
+      </exercise>
+
+  <aside xml:id="aside-10-8-sphere-and-label">
+    <title>The sphere and its label</title>
+    <p>
+      The integrand for the sphere is the constant <m>2\pi R</m>. So a piece of the sphere between two parallel planes at distance <m>h</m> has area
+    </p>
+    <p><me>S=\int_c^{c+h}2\pi R\,dx=2\pi Rh,</me></p>
+    <p>
+      wherever the planes cut. Slice a spherical orange into slices of equal thickness, and every slice has the same amount of peel.
+    </p>
+    <p>
+      Now wrap a paper label around the sphere to make a cylinder of radius <m>R</m> and height <m>2R</m>. The part of the label between the same two planes also has area <m>2\pi R\cdot h</m>. The sphere and its label agree in every slice, and in total: <m>2\pi R\cdot2R=4\pi R^2</m>. Archimedes knew this equality.
+    </p>
+    <p>
+      Push each point of a globe straight out from the axis onto the label, then unroll the label. The result is a flat map on which equal areas on Earth have equal areas on paper. Johann Heinrich Lambert described this map in 1772. Shapes near the poles are badly stretched, and every area is right.
+    </p>
+    <p>
+      The same formula answers a question about geography. The planes at latitudes <m>30^\circ</m> north and south are <m>2R\sin30^\circ=R</m> apart. The zone between them has area <m>2\pi R^2</m>, which is exactly half of the globe.
+    </p>
+  </aside>
   </subsection>
 
   <subsection xml:id="subsec-natural-lengths-no-elementary-antiderivative">
     <title>Why some natural lengths have no elementary antiderivative</title>
 
-  <p>The arc length formula is powerful, but it often produces integrals that are hard to
-evaluate.</p>
+  <p>The arc length formula often produces integrals that are hard to evaluate.</p>
 
   <p>For example, the length of</p>
 
@@ -578,20 +805,18 @@ evaluate.</p>
 
   <p><me>L=\int_0^\pi \sqrt{1+\cos^2 x}\,dx.</me></p>
 
-  <p>This integral is meaningful.  It is the length of a familiar curve.</p>
-
-  <p>But</p>
+  <p>This integral is the length of a familiar curve.  Its integrand</p>
 
   <p><me>\sqrt{1+\cos^2 x}</me></p>
 
-  <p>has no elementary antiderivative.  So the usual elementary antiderivative rules do not provide an exact endpoint formula for this length.  A numerical method gives</p>
+  <p>has no elementary antiderivative.  So the length exists, and the elementary rules give no endpoint formula for it.  A numerical method gives</p>
 
   <p><me>L\approx 3.8202.</me></p>
 
   <figure xml:id="fig-sine-arc-length">
     <caption>Even a simple curve can lead to a length integral with no elementary antiderivative.</caption>
     <image width="75%">
-      <description><p>Even a simple curve can lead to a length integral with no elementary antiderivative.</p></description><latex-image>
+      <description><p>One arch of <m>y=\sin x</m> from <m>x=0</m> to <m>x=\pi</m>, with maximum height <m>1</m> at <m>x=\frac\pi2</m>. The length integral <m>L=\int_0^\pi\sqrt{1+\cos^2x}\,dx</m> is written under the arch.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -616,7 +841,84 @@ evaluate.</p>
     </image>
   </figure>
 
-  <p>The length calculation uses the speed along the curve.</p>
+  <p>There is a link to the first chapter.  Read <m>x</m> as time.  A point that follows the graph then has
+horizontal velocity <m>1</m> and vertical velocity <m>f'(x)</m>, so its speed is <m>\sqrt{1+\bigl(f'(x)\bigr)^2}</m>.
+The arc length integral adds speed over time, and the result is the distance traveled along the curve.</p>
+
+  <exercise xml:id="checkpoint-10-8-no-elementary">
+        <title>Three estimates for one arch of the sine</title>
+        <introduction>
+          <p>
+            The arch of <m>y=\sin x</m> on <m>[0,\pi]</m> has length <m>\displaystyle L=\int_0^\pi\sqrt{1+\cos^2x}\,dx</m>.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Use the smallest and largest values of the integrand to find two numbers with <m>L</m> between them.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Find the smallest and the largest value of <m>\cos^2x</m> on <m>[0,\pi]</m>. Put each one into the integrand.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Multiply each bound for the integrand by the length of the interval.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check your numbers with the length of the straight segment from <m>(0,0)</m> to <m>(\pi,0)</m>. The arch must be longer.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Improve the lower bound: replace the arch by two straight segments through its top point.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Find the top point of the arch and join it to both ends of the arch. The two segments are mirror images.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Read off the run and the rise of one segment, apply the Pythagorean theorem, and double the result.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The new bound should be larger than your lower bound from the first part and smaller than your upper bound.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Estimate <m>L</m> by a midpoint sum with two subintervals. How far is the result from the value <m>3.8202</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Divide <m>[0,\pi]</m> into two equal parts. Find the width of each part and its midpoint.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Evaluate <m>\cos^2x</m> at both midpoints. By symmetry the two heights agree.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Multiply the sum of the heights by the width. The estimate should fall inside your window from the first part. Subtract the given value to find the error.
+            </p>
+          </hint>
+        </task>
+      </exercise>
 
   <p>Setting up an integral and evaluating an integral are different skills.</p>
 
@@ -628,14 +930,61 @@ evaluate.</p>
 
   <p><me>\text{Can we find an antiderivative, or must we approximate?}</me></p>
 
-  <p>Many applications produce correct, useful integrals that cannot be evaluated by the
-methods we know so far.</p>
+  <p>Many applications produce useful integrals that are beyond the methods we know so far.</p>
 
   <note xml:id="note-sec-10-8-arc-length-and-surface-area-of-revolution-85">
     <title>The lesson of arc length</title>
-      <p>The integral is not merely an antiderivative problem.  It is a way to define and measure
-quantities.  Some of those quantities require new functions or numerical approximation.</p>
+      <p>An integral defines and measures a quantity, whether or not its integrand has an elementary
+antiderivative.  Some of these quantities require new functions or numerical approximation.</p>
   </note>
+
+  <aside xml:id="aside-10-8-coastline">
+    <title>How long is a coastline?</title>
+    <p>
+      For a curve with a continuous derivative, polygonal lengths settle down as the segments shrink. A coastline behaves differently. Step along the coast of Britain with a ruler <m>100</m> km long, and the steps add up to about <m>2800</m> km. With a ruler <m>50</m> km long they add up to about <m>3400</m> km. The shorter ruler follows bays and headlands that the longer one skips. Lewis Fry Richardson collected such measurements, and Benoit Mandelbrot made them famous in a paper of 1967.
+    </p>
+    <p>
+      A model due to Helge von Koch, from 1904, shows how extreme this can be. Start with a segment of length <m>1</m>. Replace its middle third by two sides of an equilateral triangle. Do the same to every segment of the new path, and repeat.
+    </p>
+    <image width="95%">
+      <description><p>Three stages of the Koch curve side by side. The first has four segments with one triangular bump. The second has sixteen segments with smaller bumps on each side. The third has sixty-four segments and looks like a jagged coastline. Their lengths are 4/3, 16/9, and 64/27.</p></description>
+      <latex-image>
+\begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+\begin{scope}
+\draw[thick, NavyBlue] (0.000,0.000) -- (1.200,0.000) -- (1.800,1.039) -- (2.400,0.000) -- (3.600,0.000);
+\node at (1.8,-0.45) {length \(\frac43\)};
+\end{scope}
+\begin{scope}[xshift=4.4cm]
+\draw[thick, NavyBlue] (0.000,0.000) -- (0.400,0.000) -- (0.600,0.346) -- (0.800,0.000) -- (1.200,0.000) -- (1.400,0.346)
+ -- (1.200,0.693) -- (1.600,0.693) -- (1.800,1.039) -- (2.000,0.693) -- (2.400,0.693) -- (2.200,0.346)
+ -- (2.400,0.000) -- (2.800,0.000) -- (3.000,0.346) -- (3.200,0.000) -- (3.600,0.000);
+\node at (1.8,-0.45) {length \(\frac{16}{9}\)};
+\end{scope}
+\begin{scope}[xshift=8.8cm]
+\draw[NavyBlue] (0.000,0.000) -- (0.133,0.000) -- (0.200,0.115) -- (0.267,0.000) -- (0.400,0.000) -- (0.467,0.115)
+ -- (0.400,0.231) -- (0.533,0.231) -- (0.600,0.346) -- (0.667,0.231) -- (0.800,0.231) -- (0.733,0.115)
+ -- (0.800,0.000) -- (0.933,0.000) -- (1.000,0.115) -- (1.067,0.000) -- (1.200,0.000) -- (1.267,0.115)
+ -- (1.200,0.231) -- (1.333,0.231) -- (1.400,0.346) -- (1.333,0.462) -- (1.200,0.462) -- (1.267,0.577)
+ -- (1.200,0.693) -- (1.333,0.693) -- (1.400,0.808) -- (1.467,0.693) -- (1.600,0.693) -- (1.667,0.808)
+ -- (1.600,0.924) -- (1.733,0.924) -- (1.800,1.039) -- (1.867,0.924) -- (2.000,0.924) -- (1.933,0.808)
+ -- (2.000,0.693) -- (2.133,0.693) -- (2.200,0.808) -- (2.267,0.693) -- (2.400,0.693) -- (2.333,0.577)
+ -- (2.400,0.462) -- (2.267,0.462) -- (2.200,0.346) -- (2.267,0.231) -- (2.400,0.231) -- (2.333,0.115)
+ -- (2.400,0.000) -- (2.533,0.000) -- (2.600,0.115) -- (2.667,0.000) -- (2.800,0.000) -- (2.867,0.115)
+ -- (2.800,0.231) -- (2.933,0.231) -- (3.000,0.346) -- (3.067,0.231) -- (3.200,0.231) -- (3.133,0.115)
+ -- (3.200,0.000) -- (3.333,0.000) -- (3.400,0.115) -- (3.467,0.000) -- (3.600,0.000);
+\node at (1.8,-0.45) {length \(\frac{64}{27}\)};
+\end{scope}
+\end{tikzpicture}
+      </latex-image>
+    </image>
+    <p>
+      Each stage turns three thirds into four, so the length after <m>n</m> stages is
+    </p>
+    <p><me>L_n=\left(\frac43\right)^n.</me></p>
+    <p>
+      After <m>10</m> stages the length is about <m>18</m>, and after <m>100</m> stages it exceeds <m>10^{12}</m>. The curve still fits in a small rectangle. In the limit its length is infinite. The formula of this section requires a continuous derivative, and the limiting curve has no tangent line at any point.
+    </p>
+  </aside>
 
   <p>This chapter has asked what integrals measure.  We have measured area, volume, mass,
 center of mass, work, hydrostatic force, average value, probability, length, and surface
@@ -653,20 +1002,6 @@ area.</p>
 
   <p>we need more than the basic antiderivative rules.  The next chapter develops techniques
 for finding antiderivatives when substitution alone is not enough.</p>
-
-  <exercise xml:id="checkpoint-10-8-no-elementary">
-        <title>Why can a natural length have no elementary antiderivative?</title>
-        <statement>
-          <p>
-            The length of <m>y=\sin x</m> from <m>0</m> to <m>\pi</m> is a perfectly meaningful integral whose integrand has no elementary antiderivative. In your own words, why is the integral still a way to define and measure that length?
-          </p>
-        </statement>
-        <hint>
-          <p>
-            Setting up an integral and evaluating it by an antiderivative are different jobs. A quantity can be exactly the value of an integral even when we must approximate that value.
-          </p>
-        </hint>
-      </exercise>
 
   </subsection>
 

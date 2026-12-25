@@ -1,7 +1,7 @@
 <section xml:id="sec-1-6-a-first-map-of-the-book">
   <title>A first map of the book</title>
 
-  <introduction><p>Slope measures a rate of change, and signed area measures an accumulated change. Finite differences and finite sums give discrete versions of these operations. Limits will connect them to derivatives and integrals.</p></introduction><subsection xml:id="subsec-sec-1-6-a-first-map-of-the-book-derivative-from-position-to-velocity">
+  <introduction><p>Slope measures a rate of change, and signed area measures an accumulated change. Finite differences and finite sums are the step-by-step versions of these operations, and limits turn them into derivatives and integrals. This section looks ahead at the main ideas of the book and at how they fit together. Read it for the overall shape. Every formula here returns later with a full explanation.</p></introduction><subsection xml:id="subsec-sec-1-6-a-first-map-of-the-book-derivative-from-position-to-velocity">
     <title>Derivative: from position to velocity</title>
 
   <p>The derivative is the precise version of instantaneous rate of change.</p>
@@ -16,7 +16,7 @@
 
   <p>when that limit exists.</p>
 
-  <p>The derivative is local. It studies what happens near one input <m>a</m>. On a graph, it gives the slope of the tangent line. In motion, it gives velocity. In an applied model, it gives sensitivity: how much the output changes when the input is nudged.</p>
+  <p>The symbol <m>s'(a)</m> is read “<m>s</m> prime of <m>a</m>.” The derivative is local: it studies what happens near one input <m>a</m>. On a graph, it gives the slope of the tangent line. In motion, it gives velocity. In an applied model, it gives sensitivity: how much the output changes when the input is nudged.</p>
 
   <p>For <m>s(t)=t^2</m>, we found</p>
 
@@ -38,11 +38,11 @@
 
   <p><me>\int_a^b v(t)\,dt.</me></p>
 
-  <p>This means the signed accumulation of <m>v(t)</m> from <m>t=a</m> to <m>t=b</m>. If <m>v(t)</m> is above the time axis, it contributes positively. If <m>v(t)</m> is below the time axis, it contributes negatively.</p>
+  <p>This means the signed accumulation of <m>v(t)</m> from <m>t=a</m> to <m>t=b</m>. Where <m>v(t)</m> is above the time axis, it contributes positively. Where <m>v(t)</m> is below the time axis, it contributes negatively. For the constant velocity <m>v(t)=60</m>, for example, <m>\int_0^3 60\,dt=60\cdot3=180</m>, the rectangle from the start of the chapter.</p>
 
-  <p>The integral is global. It uses the whole interval, not just one instant. On a graph, it is signed area. In motion, it is displacement. In applications, it can represent accumulated mass, work, energy, probability, cost, or growth.</p>
+  <p>The integral is global: it uses the whole interval from <m>a</m> to <m>b</m>. On a graph, it is signed area. In motion, it is displacement. In applications, it can represent accumulated mass, work, energy, probability, cost, or growth.</p>
 
-  <p>The central theorem of calculus will say that these two processes undo each other:</p>
+  <p>The Fundamental Theorem of Calculus says that these two processes undo each other:</p>
 
   <p><me>
 \text{differentiate to measure change,}
@@ -52,9 +52,9 @@
   </subsection>
 
   <subsection xml:id="subsec-sec-1-6-a-first-map-of-the-book-approximation-how-to-work-when-exact-formulas-fail">
-    <title>Approximation: how to work when exact formulas fail</title>
+    <title>Approximation: useful answers with a known accuracy</title>
 
-  <p>Calculus gives exact definitions, but it also teaches controlled approximation.</p>
+  <p>Calculus gives exact definitions, and it also teaches controlled approximation.</p>
 
   <p>The derivative begins with approximate slopes:</p>
 
@@ -68,7 +68,7 @@
 
   <p><me>f(a+h)\approx f(a)+f'(a)h.</me></p>
 
-  <p>This simple formula will become one of the most useful ideas in the book. It says that a differentiable function looks almost linear when we zoom in far enough.</p>
+  <p>This short formula is one of the most useful ideas in the book. It says that the graph of a function with a derivative looks almost straight when we zoom in far enough.</p>
 
   <p>Later, the same idea will grow into Taylor polynomials:</p>
 
@@ -76,23 +76,111 @@
 \approx
 \text{polynomial built from derivatives}.</me></p>
 
-  <p>Approximation is not a temporary trick before the exact answer arrives. In science, engineering, economics, and computation, approximation is often the answer we can actually use. The real question is:</p>
+  <p>In science, engineering, economics, and computation, a good approximation is often the answer we use. The question that matters is</p>
 
   <p><me>\text{How close is it?}</me></p>
 
   <p>Calculus gives ways to estimate that error.</p>
+
+  <aside xml:id="aside-1-6-sine-button">
+    <title>What a sine button can do with multiplication and addition</title>
+    <p>
+      A computer chip can add and multiply. How does it produce <m>\sin(0.5)</m>, a number defined by a circle? (The angle <m>0.5</m> is in radians, reviewed in <xref ref="appC-trigonometry-in-radians"/>.) Try this recipe, which uses only multiplication, division, and addition:
+    </p>
+    <p><me>x-\frac{x^3}{6}+\frac{x^5}{120}.</me></p>
+    <p>
+      At <m>x=0.5</m> the three terms are
+    </p>
+    <p><me>0.5,\qquad \frac{0.125}{6}\approx0.020833,\qquad \frac{0.03125}{120}\approx0.000260.</me></p>
+    <p>
+      The result is
+    </p>
+    <p><me>0.5-0.020833+0.000260=0.479427.</me></p>
+    <p>
+      Set a calculator to radians and press the sine button: <m>\sin(0.5)=0.479426</m> to six decimals. Three terms, computable with a pencil, come within two millionths of the true value. One more term, <m>-x^7/5040</m>, brings the error down to about five billionths.
+    </p>
+    <p>
+      The denominators follow a pattern: <m>6=3\cdot2\cdot1</m>, <m>120=5\cdot4\cdot3\cdot2\cdot1</m>, and <m>5040=7\cdot6\cdot5\cdot4\cdot3\cdot2\cdot1</m>. Software libraries compute sines with polynomials of this kind. <xref ref="ch16-power-series-taylor-polynomials-and-taylor-series"/> explains where the recipe comes from: every coefficient is a derivative of the sine function at <m>0</m>, divided by one of those products.
+    </p>
+  </aside>
+
+  <exercise xml:id="checkpoint-1-6-local-prediction">
+        <title>Predict with one slope</title>
+        <statement>
+          <p>
+            For <m>s(t)=t^2</m> we found <m>s(2)=4</m> and <m>s'(2)=4</m>. Use the formula <m>s(2+h)\approx s(2)+s'(2)h</m> to predict <m>s(2.05)</m> and <m>s(3)</m>. Compare each prediction with the exact value. Which prediction is closer, and why?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            The formula starts at <m>t=2</m>. Which step <m>h</m> takes you to <m>2.05</m>, and which takes you to <m>3</m>?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Substitute <m>s(2)=4</m>, <m>s'(2)=4</m>, and your <m>h</m>. Then square the two times to get the exact values.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Subtract each prediction from the exact value, and compare the error with <m>h^2</m>. What does this say about small steps and large steps?
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
   <subsection xml:id="subsec-sec-1-6-a-first-map-of-the-book-differential-equations-when-the-law-gives-the-derivative">
     <title>Differential equations: when the law gives the derivative</title>
 
-  <p>Sometimes a problem does not give the function directly. It gives a law for how the function changes.</p>
+  <p>In many problems the starting point is a law that says how the unknown function changes.</p>
 
   <p>For example, a population <m>P(t)</m> might grow at a rate proportional to its current size:</p>
 
   <p><me>P'(t)=kP(t).</me></p>
 
-  <p>This equation does not tell us <m>P(t)</m> outright. It tells us the derivative of <m>P</m>. To solve the problem, we must find a function whose rate of change behaves in the required way.</p>
+  <p>This equation tells us the derivative of <m>P</m>. To solve the problem, we must find a function whose rate of change behaves in the required way.</p>
+
+  <exercise xml:id="checkpoint-1-6-growth-law">
+        <title>What does the growth law say?</title>
+        <statement>
+          <p>
+            A colony of birds grows according to <m>P'(t)=0.03\,P(t)</m>, with <m>t</m> in years. What does this law say at a moment when the colony has <m>2000</m> birds?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice correct="yes">
+            <statement><p>At that moment the colony is growing at a rate of <m>60</m> birds per year.</p></statement>
+            <feedback><p>Yes. The law gives a rate: <m>P'=0.03\cdot2000=60</m> birds per year. As the colony grows, the rate grows with it.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>At that moment the colony is growing at a rate of <m>0.03</m> birds per year.</p></statement>
+            <feedback><p>The number <m>0.03</m> is the growth rate per bird. The law multiplies it by the present size of the colony.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The colony gains exactly <m>60</m> birds in every year from then on.</p></statement>
+            <feedback><p>The rate is <m>60</m> birds per year at the moment when <m>P=2000</m>. When the colony reaches <m>4000</m> birds, the rate is <m>120</m> birds per year.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The colony will have <m>60</m> birds one year later.</p></statement>
+            <feedback><p>The number <m>60</m> is a rate of change in birds per year. The colony keeps its <m>2000</m> birds and adds to them.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            The left side <m>P'(t)</m> is a rate of change. Which units does it have when <m>P</m> counts birds and <m>t</m> is in years?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Replace <m>P(t)</m> by <m>2000</m> on the right side and compute.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The law speaks about one moment. As the number of birds changes, what happens to the right side? Reread each choice with that question in mind.
+          </p>
+        </hint>
+      </exercise>
 
   <p>A cooling cup of coffee can be modeled by</p>
 
@@ -102,8 +190,35 @@
 
   <p>Equations involving derivatives are called differential equations. They are one of the main reasons calculus became the language of science.</p>
 
+  <example xml:id="ex-sec-1-6-coffee-steps">
+    <title>Cooling coffee, one minute at a time</title>
+    <p>Coffee at <m>90</m> degrees Celsius stands in a room at <m>20</m> degrees, and its temperature follows the law</p>
+
+    <p><me>T'(t)=-0.05\bigl(T(t)-20\bigr),</me></p>
+
+    <p>with <m>t</m> in minutes. Estimate its temperature after <m>2</m> minutes with the tools of this chapter.</p>
+
+    <p>At the start, <m>T=90</m> and the rate is</p>
+
+    <p><me>-0.05(90-20)=-3.5\text{ degrees per minute}.</me></p>
+
+    <p>Treat this rate as constant for one minute. The change is <m>-3.5\cdot1</m>, so the temperature after one minute is about <m>86.5</m> degrees.</p>
+
+    <p>The law now gives a new rate:</p>
+
+    <p><me>-0.05(86.5-20)=-3.325\text{ degrees per minute}.</me></p>
+
+    <p>Holding this rate for the second minute gives</p>
+
+    <p><me>86.5-3.325=83.175,</me></p>
+
+    <p>so after <m>2</m> minutes the coffee is at about <m>83.2</m> degrees.</p>
+
+    <p>The numbers behave as the law predicts. The coffee cools less in the second minute than in the first, because it is closer to room temperature. The method takes the rate from the law, holds it for a short step, and adds the resulting change. It is the finite sum of <xref ref="sec-1-4-calculus-without-limits-finite-differences-and-finite-sums"/> at work, and it returns as Euler's method in <xref ref="sec-13-3-euler-s-method"/>. The exact solution, found in <xref ref="sec-7-5-exponential-growth-and-decay"/>, gives <m>83.3</m> degrees.</p>
+  </example>
+
   <table xml:id="tab-sec-1-6-a-first-map-of-the-book-1">
-    <title>Differential equations: when the law gives the derivative</title><tabular halign="left" width="100%">
+    <title>Four kinds of question and the idea that answers each</title><tabular halign="left" width="100%">
       <col width="33.3%"/><col width="33.3%"/><col width="33.4%"/><row bottom="minor">
         <cell><p><alert>given</alert></p></cell>
         <cell><p><alert>question</alert></p></cell>
@@ -133,13 +248,31 @@
   </table>
 
   <exercise xml:id="checkpoint-1-6-four-roles">
-        <title>Where do derivative, integral, approximation, and differential equations sit on the map?</title>
+        <title>Which tool fits which question?</title>
         <statement>
-          <p>Explain the roles of derivatives, integrals, approximations, and differential equations in describing motion. Give one question answered by each.</p>
+          <p>
+            Match each question with one idea from the table: derivative, integral, approximation, or differential equation. Use each idea once.
+            <ol>
+              <li><p>A gauge records the flow rate of a river, in cubic meters per second, all day long. How much water passed the gauge?</p></li>
+              <li><p>A rumor spreads at a rate proportional to the number of people who have heard it. How many people know it after a week?</p></li>
+              <li><p>The height of a rocket is known as a function of time. How fast is it rising <m>10</m> seconds after launch?</p></li>
+              <li><p>What is <m>\sqrt{50}</m> to two decimals, using pencil and paper?</p></li>
+            </ol>
+          </p>
         </statement>
         <hint>
           <p>
-            Derivative extracts a rate. Integral accumulates a rate. Approximation is what we do when an exact formula is unavailable. A differential equation is a law that hands us the rate directly.
+            For each question, look first at what is given: an amount, a rate, a law for a rate, or a formula that is hard to evaluate.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Then look at what is wanted. Compare each pair, given and wanted, with the rows of the table.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Start with the match you are surest of. Each idea is used once, so your four answers should all be different.
           </p>
         </hint>
       </exercise>
@@ -152,7 +285,7 @@
   <figure xml:id="fig-first-map-of-calculus">
     <caption>The main ideas of the book are connected from the beginning. The derivative measures local change. The integral accumulates change. Approximation makes both useful. Differential equations express laws in the language of change.</caption>
     <image width="75%">
-      <description><p>The main ideas of the book are connected from the beginning. The derivative measures local change. The integral accumulates change. Approximation makes both useful. Differential equations express laws in the language of change.</p></description><latex-image>
+      <description><p>A diagram with four boxes. On the left, position or amount; on the right, rate of change. An arrow labeled differentiate, slope runs from left to right, and an arrow labeled integrate, accumulate runs back. Above, a box for laws of change and differential equations points to rate of change. Below, a box for approximation by tangent lines, sums, and series points to both.</p></description><latex-image>
 \begin{tikzpicture}[every node/.style={font=\small}]
 \node[draw, rounded corners, align=center, minimum width=3.2cm, minimum height=1cm] (pos) at (0,0)
 {position or amount\\ \(s(t)\), \(P(t)\), \(F(x)\)};
@@ -179,21 +312,61 @@
     </image>
   </figure>
 
-  <p>This map is only a beginning. Two phrases still need a careful foundation: <m>h\to0</m>
-and <m>\text{better and better approximations by sums}.</m></p>
+  <p>Two phrases on this map still need a careful foundation: “<m>h\to0</m>” and “better and better approximations by sums.”</p>
 
-  <p>Both processes require a precise meaning of approximation error and nearness. The next chapters define distances, intervals, functions, and limits.</p>
+  <p>Both need a precise meaning for nearness and for the size of an error. The next chapters define distances, intervals, functions, and limits.</p>
 
   <exercise xml:id="checkpoint-1-6-nearness">
-        <title>Why is nearness the hidden idea behind the whole map?</title>
-        <statement>
-          <p>What must be specified to make <m>h\to0</m> and convergence of approximating sums precise? Explain the input or index, the quantity being approximated, and the allowed error.</p>
-        </statement>
-        <hint>
+        <title>Closer and closer to the wrong number</title>
+        <introduction>
           <p>
-            You need a way to say that one number can be forced as close as you like to another by making an input close enough. That is the job of limits, after a language for distance on the line.
+            The sums <m>S_n=\frac12+\frac14+\cdots+\frac1{2^n}</m> equal <m>1-\frac1{2^n}</m>. The first few are <m>0.5</m>, <m>0.75</m>, <m>0.875</m>, <m>0.9375</m>.
           </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              How many terms bring <m>S_n</m> within <m>0.001</m> of <m>1</m>?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Use the formula for <m>S_n</m> to write the distance from <m>S_n</m> to <m>1</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Require this distance to be less than <m>0.001</m>, and turn the requirement into a condition on <m>2^n</m>. Then list powers of <m>2</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Check the neighbor: your <m>n</m> should meet the requirement, and one term fewer should miss it.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              A student observes that the sums also get closer and closer to <m>1.1</m>, and concludes that <m>1.1</m> is a limit too. The observation is true. What is missing from the conclusion?
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Compute the distance from <m>S_n</m> to <m>1.1</m> for the first few sums. Watch how small it becomes as well as whether it shrinks.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Every sum is less than <m>1</m>. What does that say about its distance to <m>1.1</m>?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Ask for an error of at most <m>0.02</m>. Can the sums meet this demand for the target <m>1</m>? For the target <m>1.1</m>? State what a limit must be able to do.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>

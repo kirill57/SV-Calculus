@@ -1,20 +1,20 @@
 <section xml:id="sec-12-1-why-approximate-integrals">
   <title>Why approximate integrals?</title>
 
-  <introduction><p>Numerical integration approximates a definite integral using sampled function values. It is useful when the function is given by data, has no accessible antiderivative, or requires a numerical answer. An approximation should be accompanied by an error bound or a clearly identified error estimate.</p></introduction><subsection xml:id="subsec-data-instead-of-formulas-numerical-integration">
-    <title>Data instead of formulas</title>
+  <introduction><p>Numerical integration approximates a definite integral from sampled function values. It serves when a function is known only through data, when its antiderivative is not elementary, or when the answer must be a number. A useful approximation comes with an error bound or a clearly labeled error estimate.</p></introduction><subsection xml:id="subsec-data-instead-of-formulas-numerical-integration">
+    <title>Integrals from data</title>
 
   <p>The Fundamental Theorem says that if we know an antiderivative <m>F</m> of <m>f</m>, then</p>
 
   <p><me>\int_a^b f(x)\,dx=F(b)-F(a).</me></p>
 
-  <p>But a laboratory instrument may not give us a formula.  It may only give measurements.</p>
+  <p>A laboratory instrument gives measurements, and an integral may have to be found from them alone.</p>
 
   <p>Suppose a small cart is pulled along a track.  A sensor records the force at several
 positions.</p>
 
   <table xml:id="tab-sec-12-1-why-approximate-integrals-1">
-    <title>Data instead of formulas</title><tabular halign="left" width="100%">
+    <title>Force on the cart at five positions</title><tabular halign="left" width="100%">
       <row bottom="minor">
         <cell><m>x\text{ (meters)}</m></cell>
         <cell><m>0</m></cell>
@@ -42,42 +42,110 @@ positions.</p>
 
   <p><me>\text{newtons}\cdot\text{meters}=\text{joules}.</me></p>
 
-  <p>But the table does not give a formula for <m>F(x)</m>.  There is no antiderivative to find.
-Still, the work is a real physical quantity.  The cart moved.  The force did work.</p>
+  <p>The table lists five values of <m>F</m>.  A formula for <m>F(x)</m> is missing, and with it any
+antiderivative.  The work is still a definite physical quantity: the force moved the cart through two meters, so it did some exact amount of work.</p>
 
-  <p>We have to estimate the integral from the data.</p>
+  <p>We estimate the integral from the data.</p>
 
   <p>The simplest idea is familiar from the first chapters on integration: on each short
-interval, pretend the force is nearly constant.  Then</p>
+interval, treat the force as constant.  Then</p>
 
   <p><me>\text{small work}\approx \text{force sample}\cdot \text{small distance}.</me></p>
 
   <p>Adding these small pieces gives an approximate total work.</p>
 
+  <example xml:id="ex-12-1-work-from-force-readings">
+    <title>The work done on the cart, trapped between two sums</title>
+    <p>The positions are <m>0.5</m> m apart.  Using the force at the left end of each piece gives</p>
+    <p><me>L=0.5(4.0+4.8+6.1+7.9)=0.5(22.8)=11.4\text{ J}.</me></p>
+    <p>Using the force at the right end of each piece gives</p>
+    <p><me>R=0.5(4.8+6.1+7.9+10.0)=0.5(28.8)=14.4\text{ J}.</me></p>
+    <p>The readings increase along the track.  Assume that the force also increases between the readings.  Then on each piece the force stays between its two endpoint values, so</p>
+    <p><me>11.4\text{ J}\le W\le 14.4\text{ J}.</me></p>
+    <p>The value halfway between the two sums is <m>12.9</m> J.  It differs from the true work by at most half the gap:</p>
+    <p><me>W=12.9\text{ J}\quad\text{with error at most }1.5\text{ J}.</me></p>
+    <p>As a check on size, an average force near <m>6.5</m> N acting over <m>2</m> m does about <m>13</m> J of work.</p>
+  </example>
+
   <note xml:id="note-sec-12-1-why-approximate-integrals-23">
     <title>Data form of the integral problem</title>
-      <p>A table can give enough information to estimate an integral, even when it does not give
-enough information to find an exact antiderivative.</p>
+      <p>A table of values can be enough to estimate an integral, even when it is too little to determine
+an antiderivative.</p>
   </note>
 
-  <p>This happens constantly: velocity from GPS samples, temperature from a probe, force
-from a sensor, power usage from a meter, rainfall from a weather station, and density
-from measurements along a rod.</p>
+  <p>The same problem arises with velocity from GPS samples, temperature from a probe, power usage
+from a meter, rainfall from a weather station, and density from measurements along a rod.</p>
 
-  <p>The integral still means accumulation.  Only the method of computation changes.</p>
+  <p>In every case the integral means accumulation, and the samples supply the computation.</p>
+
+  <aside xml:id="aside-12-1-weighing-integrals">
+    <title>Chemists who weighed their integrals</title>
+    <p>
+      A gas chromatograph sends a mixed sample through a long column. Each ingredient comes out at its own time, and in older instruments a pen on moving chart paper drew a peak for it. The amount of the ingredient is proportional to the area of its peak. The chemist needed an integral and had only a drawn curve.
+    </p>
+    <p>
+      Before electronic integrators were common, one standard method used scissors. Cut out the peak, weigh the paper, and compare it with a piece of known area. Suppose a rectangle of the chart paper, <m>10</m> cm by <m>5</m> cm, weighs <m>0.400</m> g, and the peak weighs <m>0.0960</m> g. Then
+    </p>
+    <p><me>\text{area of the peak}=50\text{ cm}^2\cdot\frac{0.0960\text{ g}}{0.400\text{ g}}=12.0\text{ cm}^2.</me></p>
+    <p>
+      The balance computes a Riemann sum with every strip at once: a strip of height <m>f(t)</m> and width <m>\Delta t</m> has weight proportional to <m>f(t)\,\Delta t</m>.
+    </p>
+    <p>
+      Errors enter through the scissors and through uneven paper. If the cut strays <m>0.02</m> cm outside the curve along an edge <m>15</m> cm long, the area grows by about <m>0.02\cdot15=0.3\text{ cm}^2</m>, which is <m>2.5</m> percent.
+    </p>
+  </aside>
 
   <exercise xml:id="checkpoint-12-1-data-instead-of-formulas">
-        <title>Why can a table still define an integral problem?</title>
-        <statement>
+        <title>Water through a meter</title>
+        <introduction>
           <p>
-            A force sensor may give only a table of values, not a formula for <m>F(x)</m>. In your own words, why is the work <m>\int_a^b F(x)\,dx</m> still a real quantity, and what information does the table give that an antiderivative formula would have given?
+            A meter reads the flow of water through a pipe every two minutes. At <m>t=0,2,4,6</m> minutes the readings are <m>3.0,\ 3.6,\ 4.4,\ 5.0</m> liters per minute.
           </p>
-        </statement>
-        <hint>
-          <p>
-            The integral still means accumulation. A table supplies samples of the integrand, not an elementary antiderivative.
-          </p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Estimate the volume <m>V=\int_0^6 r(t)\,dt</m> with left endpoint readings, then with right endpoint readings. Include units.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Each chosen reading stands for the flow over one whole time interval. How many intervals do four readings make, and how long is each?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The left sum takes the reading at the start of each interval, and the right sum takes the reading at the end. Each sum leaves out one reading.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The two sums share their middle readings, so they should differ by <m>2(5.0-3.0)</m>. For the units, multiply the unit of flow by the unit of time.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              The operator knows that the flow increased during the whole period. Give one number for <m>V</m> together with a guaranteed maximum error.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              On an increasing graph, does a left endpoint rectangle lie above or below the curve? What about a right endpoint rectangle?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              This traps <m>V</m> between your two sums from the first part. Which number in that interval has the smallest worst-case error?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The guaranteed error is the larger of the two distances from your number to the ends of the interval. Move your number slightly, and see what happens to it.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -100,9 +168,9 @@ elementary functions of this course.</p>
 real number: the area under the curve from <m>0</m> to <m>1</m>.</p>
 
   <figure xml:id="fig-gaussian-integral-piece">
-    <caption>The area <m>\int_0^1 e^{-x^2}\,dx</m> exists, even though the antiderivative is not elementary.</caption>
+    <caption>The integral <m>\int_0^1 e^{-x^2}\,dx</m> is a definite area, although the antiderivative is not elementary.</caption>
     <image width="75%">
-      <description><p>The area <m>\int_0^1 e^{-x^2}\,dx</m> exists, even though the antiderivative is not elementary.</p></description><latex-image>
+      <description><p>The graph of <m>y=e^{-x^2}</m> falls smoothly from height <m>1</m> at <m>x=0</m> to height about <m>0.37</m> at <m>x=1</m>. The region below it over <m>[0,1]</m> is shaded and labeled with the integral.</p></description><latex-image>
 \begin{tikzpicture}
 \begin{axis}[
     width=0.78\textwidth,
@@ -119,7 +187,7 @@ real number: the area under the curve from <m>0</m> to <m>1</m>.</p>
 ]
 \addplot[domain=0:1, samples=150, fill=gray!18, draw=none] {exp(-x^2)} \closedcycle;
 \addplot[very thick, domain=0:1.08, samples=150] {exp(-x^2)};
-\node[anchor=west] at (axis cs:0.44,0.78) {\(y=e^{-x^2}\)};
+\node[anchor=west] at (axis cs:0.62,0.80) {\(y=e^{-x^2}\)};
 \node at (axis cs:0.47,0.28) {\(\displaystyle \int_0^1 e^{-x^2}\,dx\)};
 \end{axis}
 \end{tikzpicture}
@@ -127,39 +195,90 @@ real number: the area under the curve from <m>0</m> to <m>1</m>.</p>
     </image>
   </figure>
 
-  <p>The difficulty is not the integral.  The difficulty is the antiderivative.  There is no
-elementary function <m>F</m> such that</p>
+  <p>The integral is well defined.  The obstacle is the antiderivative: no elementary function
+<m>F</m> satisfies</p>
 
   <p><me>F'(x)=e^{-x^2}.</me></p>
 
-  <p>Proving that fact belongs to a later course.  For us, the practical consequence is enough:
-the Fundamental Theorem cannot turn this integral into a simple endpoint calculation
-using familiar functions.</p>
+  <p>The proof belongs to a later course.  An antiderivative does exist, because the Fundamental Theorem
+says that <m>F(x)=\int_0^x e^{-t^2}\,dt</m> is one.  Its values must themselves be computed, so the theorem
+gives no shortcut through familiar functions.</p>
 
-  <p>But the integral still has a decimal value.  In fact,</p>
+  <p>The integral has a definite decimal value:</p>
 
   <p><me>\int_0^1 e^{-x^2}\,dx\approx 0.746824.</me></p>
 
-  <p>A numerical method should be able to recover this number, and should tell us how much
-confidence to place in the digits.</p>
+  <p>A numerical method should recover this number and tell us how many of its digits to trust.</p>
 
   <note xml:id="note-sec-12-1-why-approximate-integrals-24">
-    <title>Important distinction</title>
-      <p>A function can be easy to evaluate but hard to antidifferentiate.</p>
-      <p>Numerical integration uses values of the function directly.  It does not require an
+    <title>Evaluating and antidifferentiating are different tasks</title>
+      <p>A function can be easy to evaluate and hard to antidifferentiate.</p>
+      <p>Numerical integration uses only values of the function, so it works with or without an
 elementary antiderivative.</p>
   </note>
 
-  <exercise xml:id="checkpoint-12-1-easy-to-evaluate">
-        <title>Why can a function be easy to evaluate but hard to antidifferentiate?</title>
+  <exercise xml:id="checkpoint-12-1-trap-the-area">
+        <title>Trap the area with two rectangles</title>
         <statement>
           <p>
-            The integrand <m>e^{-x^2}</m> is continuous and easy to compute, yet <m>\int_0^1 e^{-x^2}\,dx</m> cannot be finished by the Fundamental Theorem with elementary functions. In your own words, what distinction does that example make, and why does numerical integration still make sense?
+            The function <m>f(x)=e^{-x^2}</m> decreases on <m>[0,1]</m>, with <m>f(0)=1</m>, <m>f(0.5)\approx0.7788</m>, and <m>f(1)\approx0.3679</m>. Use two intervals of width <m>0.5</m> to find a number that is certainly above <m>\int_0^1 e^{-x^2}\,dx</m> and a number that is certainly below it. Then average the two and compare with <m>0.746824</m>.
           </p>
         </statement>
         <hint>
           <p>
-            Existence of a definite integral is about the integrand, not about whether an antiderivative is elementary. Numerical rules use values of <m>f</m> directly.
+            On a decreasing graph the left endpoint has the largest height of each interval, and the right endpoint has the smallest.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Each sum adds two heights and multiplies by the width <m>0.5</m>. The middle height appears in both sums.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Round the upper number up and the lower number down, so that both statements stay certain. The value <m>0.746824</m> must lie between them.
+          </p>
+        </hint>
+      </exercise>
+
+  <exercise xml:id="checkpoint-12-1-easy-to-evaluate">
+        <title>What exactly is missing for <m>e^{-x^2}</m>?</title>
+        <statement>
+          <p>
+            Which statement about <m>\int_0^1 e^{-x^2}\,dx</m> is correct?
+          </p>
+        </statement>
+        <choices randomize="yes">
+          <choice>
+            <statement><p>The integral has no exact value, because <m>e^{-x^2}</m> has no antiderivative.</p></statement>
+            <feedback><p>Every continuous function has an antiderivative, and its definite integral is an exact real number. Look at <m>F(x)=\int_0^x e^{-t^2}\,dt</m>.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>An antiderivative is <m>F(x)=-\dfrac{e^{-x^2}}{2x}</m>, so the Fundamental Theorem gives the value.</p></statement>
+            <feedback><p>Differentiate <m>F</m> with the quotient rule. The factor <m>\frac1x</m> varies, so an extra term <m>\frac{e^{-x^2}}{2x^2}</m> appears. Dividing by the inside derivative works only when that derivative is constant.</p></feedback>
+          </choice>
+          <choice correct="yes">
+            <statement><p>An antiderivative exists, but it cannot be written with elementary functions.</p></statement>
+            <feedback><p>Yes. The function <m>F(x)=\int_0^x e^{-t^2}\,dt</m> satisfies <m>F'(x)=e^{-x^2}</m>. Only an elementary formula for it is missing, and a numerical rule works without one.</p></feedback>
+          </choice>
+          <choice>
+            <statement><p>The Fundamental Theorem of Calculus is false for this integrand.</p></statement>
+            <feedback><p>The theorem applies to every continuous integrand, including this one. It relates the integral to an antiderivative; an elementary formula for that antiderivative is a separate matter.</p></feedback>
+          </choice>
+        </choices>
+        <hint>
+          <p>
+            Separate three questions. Does an antiderivative exist? Does it have a formula in elementary functions? Does the area have a value?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Test the proposed antiderivative by differentiating it with the quotient rule.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Recall what the Fundamental Theorem says about <m>\int_0^x f(t)\,dt</m> for continuous <m>f</m>, and compare each statement with it.
           </p>
         </hint>
       </exercise>
@@ -173,20 +292,19 @@ elementary antiderivative.</p>
 
   <p><me>\sum_{j=1}^n f(x_j^*)\Delta x.</me></p>
 
-  <p>If <m>n</m> is large and the function is well behaved, these sums can approximate the
-integral well.  But a large <m>n</m> means many function evaluations.</p>
+  <p>If <m>n</m> is large and the function is well behaved, these sums approximate the
+integral well.  A large <m>n</m> also means many function evaluations.</p>
 
   <p>There is a practical tradeoff:</p>
 
-  <p><em>more samples <m>\Longrightarrow</m> usually better accuracy, but more computation.</em></p>
+  <p><em>more samples <m>\Longrightarrow</m> usually better accuracy, and always more computation.</em></p>
 
-  <p>The word “usually” matters.  More samples help when they are used intelligently and
-when the function is well behaved on the interval.  They do not automatically fix every
-problem.</p>
+  <p>The word “usually” matters.  More samples help when the rule suits the function and the
+function is well behaved on the interval.</p>
 
-  <p>For example, if the integrand has a sharp spike, a coarse grid may miss it.  If the
-integral is improper, applying a rule directly at an infinite endpoint or a vertical
-asymptote may make no sense.  If a computer subtracts nearly equal numbers many
+  <p>Three situations need separate attention.  If the integrand has a sharp spike, a coarse grid
+may miss it.  If the integral is improper, the rule has no function value to use at an infinite endpoint or
+a vertical asymptote.  If a computer subtracts nearly equal numbers many
 times, roundoff error may accumulate.</p>
 
   <p>So numerical integration has two parts:</p>
@@ -197,18 +315,59 @@ times, roundoff error may accumulate.</p>
 
   <p><me>\text{estimate or control the error}.</me></p>
 
-  <p>A fast approximation without an error estimate is only a guess with arithmetic attached.</p>
+  <p>Without an error estimate, a fast approximation is a guess.</p>
 
   <exercise xml:id="checkpoint-12-1-speed-versus-accuracy">
-        <title>Why is more sampling not automatically better?</title>
-        <statement>
+        <title>Twice the samples, nine times the error</title>
+        <introduction>
           <p>
-            Riemann sums suggest that a larger <m>n</m> should improve an approximation. In your own words, why is that only usually true, and what can go wrong even if you take many samples?
+            Let <m>f(x)=1</m> on <m>[0,1]</m>, except on <m>[0.545,0.555]</m>, where the graph rises in a straight line to the height <m>101</m> at <m>x=0.55</m> and comes straight back down to <m>1</m>.
           </p>
-        </statement>
-        <hint>
-          <p>A missed narrow peak, an improper endpoint, or subtractive rounding can invalidate an approximation. The algorithm must supply an applicable error bound or an explicitly qualified estimate.</p>
-        </hint>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Find the exact value of <m>\int_0^1 f(x)\,dx</m> from the areas of a square and a triangle.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              Cut the region at height <m>1</m>. Below the cut is a square, and above it is the spike.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The base of the spike is the width of <m>[0.545,0.555]</m>. Measure its height from the level <m>1</m>.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              The spike is a triangle, so its area is half of the base times the height. Check that the total is larger than the area of the square alone.
+            </p>
+          </hint>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Compute the left endpoint sums with <m>n=10</m> and with <m>n=20</m> equal subintervals. Compare their errors.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              List the left endpoints for each grid. Is <m>0.55</m> among them?
+            </p>
+          </hint>
+          <hint>
+            <p>
+              A sample away from the spike has value <m>1</m>. A sample at the peak has value <m>101</m>, and it is multiplied by the full width of its subinterval.
+            </p>
+          </hint>
+          <hint>
+            <p>
+              Measure each error from your exact value in the first part. The title of this checkpoint states the ratio of the two errors, so you can test your numbers.
+            </p>
+          </hint>
+        </task>
       </exercise>
 
   </subsection>
@@ -241,8 +400,8 @@ times, roundoff error may accumulate.</p>
 \frac{|I-A|}{|I|}.
 </me></p>
 
-  <p>For example, an absolute error of <m>0.01</m> is large if the true value is <m>0.02</m>, but tiny if
-the true value is <m>10{,}000</m>.</p>
+  <p>For example, an absolute error of <m>0.01</m> is half of a true value of <m>0.02</m>, and it is one
+millionth of a true value of <m>10{,}000</m>.</p>
 
   <note xml:id="note-sec-12-1-why-approximate-integrals-25">
     <title>Numerical integration needs an error statement</title>
@@ -258,26 +417,36 @@ the true value is <m>10{,}000</m>.</p>
 bound gives a guaranteed maximum possible error.</p>
 
   <p>Second, if we compute several approximations using smaller and smaller step sizes, we
-can watch the values stabilize.  This gives evidence, and often very good evidence, but it
-is not the same as a proof unless it is supported by a theorem.</p>
+can watch the values stabilize.  This is evidence, and often strong evidence.  A theorem turns
+such evidence into a guarantee.</p>
 
 
   <exercise xml:id="checkpoint-12-1-error-statement">
-        <title>What extra sentence makes a numerical answer useful?</title>
+        <title>The same absolute error, twice</title>
         <statement>
           <p>
-            Suppose a computation reports <m>\int_a^b f(x)\,dx\approx A</m>. In your own words, why is that incomplete, and what is the difference between watching approximations stabilize and having an error bound?
+            One rule returns <m>A=2.47</m> for an integral whose value is <m>2.50</m>. Another returns <m>A=0.02</m> for an integral whose value is <m>0.05</m>. Find the absolute error and the relative error in each case. Which answer would you accept for a design that tolerates an error of two percent?
           </p>
         </statement>
         <hint>
           <p>
-            Absolute error is <m>|I-A|</m>. Stabilization is evidence. A bound is a guarantee, provided the hypotheses of the theorem hold.
+            Compute <m>|I-A|</m> in each case.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Divide each absolute error by the true value <m>|I|</m>, and write the result as a percentage.
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Compute two percent of each true value. This is the largest absolute error that the design allows. Compare it with the error you found.
           </p>
         </hint>
       </exercise>
 
   <example xml:id="ex-sec-12-1-why-approximate-integrals-1">
-    <title>watching approximations stabilize</title>
+    <title>Midpoint values of <m>\int_0^1 e^{-x^2}\,dx</m> settle down</title>
     <p>For</p>
 
   <p><me>I=\int_0^1 e^{-x^2}\,dx,</me></p>
@@ -285,7 +454,7 @@ is not the same as a proof unless it is supported by a theorem.</p>
   <p>the midpoint rule, developed in the next section, gives the following approximations.</p>
 
   <table xml:id="tab-sec-12-1-why-approximate-integrals-2">
-    <title>watching approximations stabilize</title><tabular halign="left" width="100%">
+    <title>Midpoint approximations to <m>\int_0^1 e^{-x^2}\,dx</m></title><tabular halign="left" width="100%">
       <col width="50.0%"/><col width="50.0%"/><row bottom="minor">
         <cell><p><alert>number of subintervals</alert></p></cell>
         <cell><p><alert>approximation</alert></p></cell>
@@ -313,12 +482,40 @@ is not the same as a proof unless it is supported by a theorem.</p>
 
   <p><me>0.7468.</me></p>
 
-  <p>That is encouraging.  But the table alone does not prove how close the last value is.
-For proof, we need an error estimate.</p>
+  <p>That is good evidence.  To prove how close the last value is, we need an error bound.</p>
 
   <p>The next section builds two rules whose geometry is easy to see and whose errors can be
 controlled: the midpoint rule and the trapezoidal rule.</p>
     </example>
+
+  <exercise xml:id="checkpoint-12-1-agreement-as-evidence">
+        <title>Do close values prove accuracy?</title>
+        <statement correct="no">
+          <p>
+            Two midpoint approximations to an integral are <m>0.746944</m> with <m>n=16</m> and <m>0.746854</m> with <m>n=32</m>. Since they differ by <m>0.00009</m>, the second value is guaranteed to lie within <m>0.00009</m> of the integral.
+          </p>
+        </statement>
+        <feedback>
+          <p>
+            The number <m>0.00009</m> measures the distance between two approximations. The error is the distance from an approximation to the integral, and a theorem is needed to connect the two.
+          </p>
+        </feedback>
+        <hint>
+          <p>
+            Which two numbers does the difference <m>0.00009</m> compare? Which two numbers does the error compare?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            The word <q>guaranteed</q> asks for a reason that works for every integrand. Which facts about the integrand does the argument use?
+          </p>
+        </hint>
+        <hint>
+          <p>
+            Apply the same reasoning to an integrand with a narrow spike that both sets of midpoints miss. What would the two sums say?
+          </p>
+        </hint>
+      </exercise>
   </subsection>
 
 
